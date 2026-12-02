@@ -24,7 +24,7 @@ function loadKatex() {
 }
 
 const katex = loadKatex();
-const DEFAULT_DOCS_DIR = path.resolve(__dirname, '../docs');
+const DEFAULT_DOCS_DIR = path.resolve(__dirname, '../markdown/docs');
 
 /**
  * Remove fenced code blocks, inline code, and HTML comments

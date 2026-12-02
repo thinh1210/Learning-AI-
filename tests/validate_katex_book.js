@@ -97,7 +97,7 @@ function main() {
   const args = process.argv.slice(2);
   const verbose = args.includes('--verbose');
   const dirIdx = args.indexOf('--dir');
-  const target = path.resolve(ROOT, dirIdx >= 0 ? args[dirIdx + 1] : 'docs/book');
+  const target = path.resolve(ROOT, dirIdx >= 0 ? args[dirIdx + 1] : 'markdown/docs/book');
 
   console.log('='.repeat(78));
   console.log('📐 CỔNG 1 — KIỂM ĐỊNH KATEX CHO docs/book');

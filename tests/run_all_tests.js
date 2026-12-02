@@ -15,8 +15,9 @@ const { validateAllDocs, runSelfTest, validateFormula } = require('./validate_ka
 const { validateAllSimulations, createMockCanvasContext, EXPECTED_GLOBALS } = require('./validate_simulations');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DOCS_DIR = path.join(ROOT_DIR, 'docs');
-const SIM_DIR = path.join(ROOT_DIR, 'simulations');
+const DOCS_DIR = path.join(ROOT_DIR, 'markdown/docs');
+const HTML_DOCS_DIR = path.join(ROOT_DIR, 'html/docs');
+const SIM_DIR = path.join(ROOT_DIR, 'html/simulations');
 
 // Test Execution Statistics
 const stats = {
@@ -91,25 +92,26 @@ async function runTier1() {
     );
   });
 
-  // 2b. Companion Theory HTML Pages Integrity (docs/*.html & docs/book/**/*.html)
+  // 2b. Companion Theory HTML Pages Integrity (html/docs/*.html & html/docs/book/**/*.html)
   const missingCompanionHtml = [];
   const collectMd = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) collectMd(p);
       else if (e.isFile() && e.name.endsWith('.md')) {
-        if (!fs.existsSync(p.replace(/\.md$/i, '.html'))) missingCompanionHtml.push(path.relative(ROOT_DIR, p));
+        const htmlCompanion = path.join(HTML_DOCS_DIR, path.relative(DOCS_DIR, p).replace(/\.md$/i, '.html'));
+        if (!fs.existsSync(htmlCompanion)) missingCompanionHtml.push(path.relative(ROOT_DIR, htmlCompanion));
       }
     }
   };
   collectMd(DOCS_DIR);
-  const docsIndexHtml = path.join(DOCS_DIR, 'index.html');
-  const ch13Html = fs.existsSync(path.join(DOCS_DIR, 'book/part6_performance/ch13_computational_performance.html'))
-    ? fs.readFileSync(path.join(DOCS_DIR, 'book/part6_performance/ch13_computational_performance.html'), 'utf-8') : '';
+  const docsIndexHtml = path.join(HTML_DOCS_DIR, 'index.html');
+  const ch13Html = fs.existsSync(path.join(HTML_DOCS_DIR, 'book/part6_performance/ch13_computational_performance.html'))
+    ? fs.readFileSync(path.join(HTML_DOCS_DIR, 'book/part6_performance/ch13_computational_performance.html'), 'utf-8') : '';
   const hasPerSectionSimBtn = ch13Html.includes('section-sim-callout') && ch13Html.includes('hardware_simulations.html#tab-roofline');
   recordResult(
     t,
-    'Companion HTML Theory Pages Beside Markdown + Per-Section Simulation Jump Buttons',
+    'Companion HTML Theory Pages in html/docs + Per-Section Simulation Jump Buttons',
     missingCompanionHtml.length === 0 && fs.existsSync(docsIndexHtml) && hasPerSectionSimBtn,
     missingCompanionHtml.length ? `Missing HTML: ${missingCompanionHtml.slice(0, 5).join(', ')}` : (!hasPerSectionSimBtn ? 'Missing section-sim-callout in ch13 HTML' : '')
   );

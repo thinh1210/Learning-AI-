@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SIM_DIR = path.join(ROOT, 'simulations');
+const SIM_DIR = path.join(ROOT, 'html/simulations');
 
 // Phân nhóm danh mục theo thanh dọc (không dùng emoji rối mắt)
 const NAV_GROUPS = [

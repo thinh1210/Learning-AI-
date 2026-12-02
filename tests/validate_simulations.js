@@ -24,7 +24,7 @@ function loadJSDOM() {
 }
 
 const { JSDOM, VirtualConsole } = loadJSDOM();
-const DEFAULT_SIM_DIR = path.resolve(__dirname, '../simulations');
+const DEFAULT_SIM_DIR = path.resolve(__dirname, '../html/simulations');
 
 /**
  * Complete Mock for HTML5 2D Canvas Context

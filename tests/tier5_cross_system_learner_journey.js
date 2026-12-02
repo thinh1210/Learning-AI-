@@ -30,8 +30,8 @@ function loadJSDOM() {
 const { JSDOM, VirtualConsole } = loadJSDOM();
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DOCS_DIR = path.join(ROOT_DIR, 'docs');
-const SIM_DIR = path.join(ROOT_DIR, 'simulations');
+const DOCS_DIR = path.join(ROOT_DIR, 'markdown/docs');
+const SIM_DIR = path.join(ROOT_DIR, 'html/simulations');
 const SCRIPTS_DIR = path.join(SIM_DIR, 'scripts');
 
 /**
