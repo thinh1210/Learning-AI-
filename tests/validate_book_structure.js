@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const BOOK = path.join(ROOT, 'docs/book');
+const BOOK = path.join(ROOT, 'markdown/docs/book');
 
 const REQUIRED_SECTIONS = [
   { id: '§0', re: /^##\s*§?0[.\s]/im, name: '0. Bản đồ chương & Nhận bàn giao' },

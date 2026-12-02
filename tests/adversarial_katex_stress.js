@@ -30,7 +30,7 @@ function loadKatex() {
 
 const katex = loadKatex();
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DOCS_DIR = path.join(ROOT_DIR, 'docs');
+const DOCS_DIR = path.join(ROOT_DIR, 'markdown/docs');
 
 const TARGET_DOCS = [
   '01_ai_evolution_and_papers.md',

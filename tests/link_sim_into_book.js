@@ -18,8 +18,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const BOOK = path.join(ROOT, 'docs/book');
-const SIM = path.join(ROOT, 'simulations');
+const BOOK = path.join(ROOT, 'markdown/docs/book');
+const SIM = path.join(ROOT, 'html/simulations');
 
 // chương -> [ [tệp lab, tab, mô tả ngắn gọn việc nó minh hoạ] ]
 const MAP = {

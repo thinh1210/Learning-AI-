@@ -20,9 +20,14 @@ function loadKatex() {
 const katex = loadKatex();
 
 const ROOT = path.resolve(__dirname, '..');
-const DOCS_DIR = path.join(ROOT, 'docs');
+const MD_ROOT = path.join(ROOT, 'markdown');
+const HTML_ROOT = path.join(ROOT, 'html');
+const MD_DOCS_DIR = path.join(MD_ROOT, 'docs');
+const MD_BOOK_DIR = path.join(MD_DOCS_DIR, 'book');
+const MD_SIM_DIR = path.join(MD_ROOT, 'simulations');
+const DOCS_DIR = path.join(HTML_ROOT, 'docs');
 const BOOK_DIR = path.join(DOCS_DIR, 'book');
-const SIM_DIR = path.join(ROOT, 'simulations');
+const SIM_DIR = path.join(HTML_ROOT, 'simulations');
 const { NAV_GROUPS } = require('./sync_sim_nav_groups');
 
 // Document-level primary simulations + section keyword rules ("nếu có")
@@ -144,7 +149,7 @@ function matchSectionSim(docKey, headingText) {
 }
 
 function getDocKey(absPath) {
-  const rel = path.relative(ROOT, absPath).replace(/\\/g, '/');
+  const rel = path.relative(MD_ROOT, absPath).replace(/\\/g, '/');
   if (rel === 'papers/INDEX.md') return 'papers_index';
   if (rel === 'simulations/SIMULATION_MAP.md') return 'sim_map';
   if (rel === 'simulations/AUTHORING_GUIDE.md') return 'authoring_guide';
@@ -160,8 +165,8 @@ function getDocKey(absPath) {
 
 function collectMarkdownTargets() {
   const out = [];
-  for (const f of fs.readdirSync(DOCS_DIR).sort()) {
-    if (f.endsWith('.md')) out.push(path.join(DOCS_DIR, f));
+  for (const f of fs.readdirSync(MD_DOCS_DIR).sort()) {
+    if (f.endsWith('.md')) out.push(path.join(MD_DOCS_DIR, f));
   }
   function walkBook(dir) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -170,11 +175,11 @@ function collectMarkdownTargets() {
       else if (e.isFile() && e.name.endsWith('.md')) out.push(p);
     }
   }
-  if (fs.existsSync(BOOK_DIR)) walkBook(BOOK_DIR);
-  const papersIdx = path.join(ROOT, 'papers/INDEX.md');
+  if (fs.existsSync(MD_BOOK_DIR)) walkBook(MD_BOOK_DIR);
+  const papersIdx = path.join(MD_ROOT, 'papers/INDEX.md');
   if (fs.existsSync(papersIdx)) out.push(papersIdx);
   for (const simDoc of ['SIMULATION_MAP.md', 'AUTHORING_GUIDE.md']) {
-    const p = path.join(SIM_DIR, simDoc);
+    const p = path.join(MD_SIM_DIR, simDoc);
     if (fs.existsSync(p)) out.push(p);
   }
   return out;
@@ -246,11 +251,13 @@ function renderMarkdownDocument(mdText, srcAbsPath, simRelPrefix, docKey, isBund
     if (hashPart && !/^#tab-/i.test(hashPart)) {
       hashPart = '';
     }
+    // Strip extra ../html/ prefix when markdown links to html/simulations/*.html
+    basePart = basePart.replace(/^((\.\.\/)+)\.\.\/html\/simulations\//, '$1simulations/');
     // Keep only links that point to companion HTML or simulation HTML or valid files
     url = basePart + hashPart;
     if (isBundleMode) {
       const targetAbs = path.resolve(srcDir, basePart);
-      const relRoot = path.relative(ROOT, targetAbs).replace(/\\/g, '/');
+      const relRoot = path.relative(MD_ROOT, targetAbs).replace(/\\/g, '/');
       if (!relRoot.startsWith('..')) {
         url = `@@ROOT_REL@@${relRoot}${hashPart}`;
       }
@@ -565,7 +572,7 @@ function buildDocsIndex(targets, docEntries) {
 
   const navGroupsHtml = groups.map(grp => {
     const rows = grp.items.map((item, idx) => {
-      const targetAbs = path.join(ROOT, item.relHtml);
+      const targetAbs = path.join(HTML_ROOT, item.relHtml);
       const relHref = path.relative(outDir, targetAbs).replace(/\\/g, '/');
       const isDefault = grp.id === 'monographs' && item.key === 'doc12' ? ' active' : '';
       return `<a href="${relHref}" data-embed-key="${escapeHtml(item.relHtml)}" data-doc-group="${grp.id}" class="chapter-item-btn docs-dir-link${isDefault}" style="text-decoration:none;">
@@ -728,11 +735,13 @@ function main() {
   const docEntries = [];
 
   for (const abs of targets) {
-    const outAbs = abs.replace(/\.md$/i, '.html');
+    const relMd = path.relative(MD_ROOT, abs);
+    const outAbs = path.join(HTML_ROOT, relMd.replace(/\.md$/i, '.html'));
+    fs.mkdirSync(path.dirname(outAbs), { recursive: true });
     const outDir = path.dirname(outAbs);
     const mdText = fs.readFileSync(abs, 'utf-8');
     const docKey = getDocKey(abs);
-    const relFromRoot = path.relative(ROOT, outAbs).replace(/\\/g, '/');
+    const relFromRoot = path.relative(HTML_ROOT, outAbs).replace(/\\/g, '/');
     const rawSimRel = path.relative(outDir, SIM_DIR).replace(/\\/g, '/');
     const simRelPrefix = (rawSimRel === '' || rawSimRel === '.') ? '' : rawSimRel;
     const relCss = simRelPrefix ? `${simRelPrefix}/styles.css` : 'styles.css';

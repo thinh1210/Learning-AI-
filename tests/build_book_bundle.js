@@ -7,7 +7,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SIM_DIR = path.join(ROOT, 'simulations');
+const MD_SIM_DIR = path.join(ROOT, 'markdown', 'simulations');
+const SIM_DIR = path.join(ROOT, 'html', 'simulations');
 const OUT_FILE = path.join(SIM_DIR, 'scripts', 'book_content_bundle.js');
 
 const { BOOK_HIERARCHY } = require(path.join(SIM_DIR, 'scripts', 'book_data.js'));
@@ -19,7 +20,7 @@ function main() {
   for (const part of BOOK_HIERARCHY) {
     for (const ch of part.chapters) {
       const mdRel = ch.file.replace(/\.html$/i, '.md');
-      const mdPath = path.resolve(SIM_DIR, mdRel);
+      const mdPath = path.resolve(MD_SIM_DIR, mdRel);
       if (fs.existsSync(mdPath)) {
         bundle[ch.id] = fs.readFileSync(mdPath, 'utf-8');
         count++;
