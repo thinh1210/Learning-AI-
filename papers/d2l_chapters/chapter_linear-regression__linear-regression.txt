@@ -1,0 +1,58 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.1. Linear Regression
+URL: https://d2l.ai/chapter_linear-regression/linear-regression.html
+HEADINGS:
+  - 3.1.Linear Regression¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.1.1.Basics¶
+  - 3.1.1.1.Model¶
+  - 3.1.1.2.Loss Function¶
+  - 3.1.1.3.Analytic Solution¶
+  - 3.1.1.4.Minibatch Stochastic Gradient Descent¶
+  - 3.1.1.5.Predictions¶
+  - 3.1.2.Vectorization for Speed¶
+  - 3.1.3.The Normal Distribution and Squared Loss¶
+  - 3.1.4.Linear Regression as a Neural Network¶
+  - 3.1.4.1.Biology¶
+  - 3.1.5.Summary¶
+  - 3.1.6.Exercises¶
+MATH COUNT: 138
+  [Math 1]: \(\mathbf{x}\)
+  [Math 2]: \(y\)
+  [Math 3]: \(E[Y \mid X=\mathbf{x}]\)
+  [Math 4]: \(\mathbf{x}\)
+  [Math 5]: \(n\)
+  [Math 6]: \(\mathbf{x}^{(i)}\)
+  [Math 7]: \(i^{\textrm{th}}\)
+  [Math 8]: \(x_j^{(i)}\)
+  [Math 9]: \(j^{\textrm{th}}\)
+  [Math 10]: (3.1.1)¶\[\textrm{price} = w_{\textrm{area}} \cdot \textrm{area} + w_{\textrm{age}} \cdot \textrm{age} + b.\]
+  [Math 11]: \(w_{\textrm{area}}\)
+  [Math 12]: \(w_{\textrm{age}}\)
+  [Math 13]: \(b\)
+  [Math 14]: \(\mathbf{w}\)
+  [Math 15]: \(b\)
+  [Math 16]: \(d\)
+  [Math 17]: \(1\)
+  [Math 18]: \(d\)
+  [Math 19]: \(\hat{y}\)
+  [Math 20]: (3.1.2)¶\[\hat{y} = w_1  x_1 + \cdots + w_d  x_d + b.\]
+  [Math 21]: \(\mathbf{x} \in \mathbb{R}^d\)
+  [Math 22]: \(\mathbf{w} \in \mathbb{R}^d\)
+  [Math 23]: \(\mathbf{w}\)
+  [Math 24]: \(\mathbf{x}\)
+  [Math 25]: (3.1.3)¶\[\hat{y} = \mathbf{w}^\top \mathbf{x} + b.\]
+  [Math 26]: \(\mathbf{x}\)
+  [Math 27]: \(n\)
+  [Math 28]: \(\mathbf{X} \in \mathbb{R}^{n \times d}\)
+  [Math 29]: \(\mathbf{X}\)
+  [Math 30]: \(\mathbf{X}\)
+  [Math 31]: \(\hat{\mathbf{y}} \in \mathbb{R}^n\)
+  [Math 32]: (3.1.4)¶\[{\hat{\mathbf{y}}} = \mathbf{X} \mathbf{w} + b,\]
+  [Math 33]: \(\mathbf{X}\)
+  [Math 34]: \(\mathbf{y}\)
+  [Math 35]: \(\mathbf{w}\)
+  [Math 36]: \(b\)
+  [Math 37]: \(\mathbf{X}\)
+  [Math 38]: \(y\)
+  [Math 39]: \(\mathbf{x}\)
+  [Math 40]: \(n\)

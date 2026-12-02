@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Vision & Generative AI Interactive Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: linear-gradient(135deg, var(--accent-cyan), #0891b2);">CV</div>
+      <div class="brand-title">
+        <h1>Computer Vision & Generative AI Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC THỊ GIÁC MÁY TÍNH</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link active">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.3);">
+        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 02
+      </span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Mô Phỏng Cốt Lõi: Tích Chập 2D, ResNet & Diffusion
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
+        Trải nghiệm trực quan cách bộ lọc tích chập (Convolution Kernel) trích xuất đặc trưng biên cạnh, 
+        cách liên kết tắt của <strong>ResNet</strong> giải cứu dòng gradient không bị tiêu biến, 
+        và quy trình thêm nhiễu / khử nhiễu của <strong>Diffusion Models (DDPM)</strong>.
+      </p>
+    </div>
+
+    <!-- Tabs for Switching Simulations -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-conv">📐 1. Tích Chập 2D & Trích Xuất Đặc Trưng</button>
+        <button class="tab-btn" data-target="tab-resnet">⚡ 2. Dòng Chảy Gradient ResNet (Vanishing Gradient)</button>
+        <button class="tab-btn" data-target="tab-diffusion">🎨 3. Mô Hình Khuếch Tán Tạo Sinh (DDPM)</button>
+        <button class="tab-btn" data-target="tab-vit">🧩 4. Vision Transformer (ViT) Patchify</button>
+        <button class="tab-btn" data-target="tab-receptive-field">🔍 5. Trường Tiếp Nhận (Receptive Field & VGG)</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: 2D CONVOLUTION SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-conv" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Phép Toán Tích Chập 2D Rời Rạc & Bản Đồ Đặc Trưng
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 07 §3.1–3.4 — Tích chập 2D, đệm và bước nhảy ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (7.L3: công thức n_out)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \mathbf{O}[i,j]=\sum_{m=0}^{k-1}\sum_{n=0}^{k-1}\mathbf{I}[\,i\,s+m,\;j\,s+n\,]\;\mathbf{K}[m,n] \]
+            \[ n_{\text{out}}=\left\lfloor\frac{n+2p-k}{s}\right\rfloor+1 \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: ảnh 6×6 (vạch đứng ở cột 2–3) với kernel Sobel-X, s = 1, p = 0 cho bản đồ đặc trưng <strong>4×4</strong> = ⌊(6+0−3)/1⌋+1 và O[0,0] = 1·(1+2+1) = <strong>4,00</strong>; đổi p = 1 được 6×6, đổi s = 2 được 2×2 — đúng công thức ch07 §3.3.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Bộ lọc chập (Kernel \(3 \times 3\)) trượt qua ma trận ảnh đầu vào, thực hiện phép nhân từng phần tử tương ứng rồi cộng lại. 
+            Bạn có thể <strong>click trực tiếp vào ô vuông ma trận ảnh để bật/tắt pixel</strong> hoặc chọn các mẫu có sẵn!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group">
+              <label for="conv-input-preset">Mẫu Ảnh Đầu Vào:</label>
+              <select id="conv-input-preset">
+                <option value="vertical-stripe">Vạch Thẳng Đứng (Vertical Line)</option>
+                <option value="horizontal-stripe">Vạch Nằm Ngang (Horizontal Line)</option>
+                <option value="cross">Dấu Thập (Cross Pattern)</option>
+                <option value="box">Khung Hộp (Box Boundary)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="conv-kernel-preset">Bộ Lọc Tích Chập (Kernel):</label>
+              <select id="conv-kernel-preset">
+                <option value="sobel-v">Sobel Dò Biên Đứng (Sobel-X)</option>
+                <option value="sobel-h">Sobel Dò Biên Ngang (Sobel-Y)</option>
+                <option value="laplacian">Toán Tử Laplacian (Ridge)</option>
+                <option value="sharpen">Làm Sắc Nét (Sharpen)</option>
+                <option value="blur">Làm Mờ (Box Blur)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="conv-stride-select">Bước Nhảy (Stride):</label>
+              <select id="conv-stride-select">
+                <option value="1" selected>Stride = 1</option>
+                <option value="2">Stride = 2</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="conv-padding-select">Viền Đệm (Padding):</label>
+              <select id="conv-padding-select">
+                <option value="0" selected>Padding = 0 (Valid)</option>
+                <option value="1">Padding = 1 (Same)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" onclick="convInstance.stepForward()">Bước Tiếp ▶</button>
+              <button class="btn btn-cyan" id="conv-play-btn" onclick="convInstance.toggleAutoPlay()">▶ Quét Tự Động</button>
+            </div>
+          </div>
+
+          <!-- Visual Display: Input + Kernel = Output -->
+          <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem;">
+            
+            <!-- Input Grid -->
+            <div style="text-align: center;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                ẢNH ĐẦU VÀO (\(\mathbf{I}\))
+              </div>
+              <div id="conv-input-container"></div>
+              <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.4rem;">Click ô để đổi pixel (0 / 1)</div>
+            </div>
+
+            <!-- Operator * -->
+            <div style="font-size: 2rem; font-weight: 800; color: var(--accent-pink);">*</div>
+
+            <!-- Kernel Grid -->
+            <div style="text-align: center;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent-pink); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                BỘ LỌC CHẬP (\(\mathbf{K}\))
+              </div>
+              <div id="conv-kernel-container"></div>
+            </div>
+
+            <!-- Operator = -->
+            <div style="font-size: 2rem; font-weight: 800; color: var(--accent-emerald);">=</div>
+
+            <!-- Output Grid -->
+            <div style="text-align: center;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                BẢN ĐỒ ĐẶC TRƯNG (\(\mathbf{O}\))
+              </div>
+              <div id="conv-output-container"></div>
+              <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.4rem;">Click ô để xem công thức</div>
+            </div>
+
+          </div>
+
+          <!-- Math Breakdown -->
+          <div id="conv-math-display" class="card" style="background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 1.25rem;">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: RESNET GRADIENT SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-resnet" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Đột Phá ResNet & Giải Cứu Dòng Chảy Gradient (Vanishing Gradient)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 08 §3.3 — Khối dư, liên kết tắt và dòng gradient ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (8.L2: nhân tử I không bị triệt tiêu)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \frac{\partial\mathcal{L}}{\partial\mathbf{h}^{(l)}}=\frac{\partial\mathcal{L}}{\partial\mathbf{h}^{(L)}}\prod_{j=l+1}^{L}\Big(\mathbf{I}+\frac{\partial\mathcal{F}}{\partial\mathbf{h}^{(j-1)}}\Big)\qquad\text{(ResNet)} \]
+            \[ \frac{\partial\mathcal{L}}{\partial\mathbf{h}^{(l)}}=\frac{\partial\mathcal{L}}{\partial\mathbf{h}^{(L)}}\prod_{j=l+1}^{L}\mathbf{W}^{(j)}\sigma^{\prime(j)}\approx\rho^{\,L-l}\qquad\text{(mạng phẳng, }\rho=0{,}82\text{ trong mô hình của tab)} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: mô hình suy giảm của tab dùng hệ số ρ = 0,82 mỗi tầng, nên mạng phẳng 20 tầng còn ‖∂L/∂h⁽¹⁾‖ = 0,82¹⁹ = <strong>2,3039×10⁻²</strong> trong khi nhánh identity giữ ≈<strong>1,0</strong> — đúng Bổ đề 8.L2 (ch08 §3.3).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trong mạng sâu truyền thống (Plain Network), gradient suy giảm theo hàm mũ khi lan truyền ngược qua nhiều tầng: 
+            \(\frac{\partial \mathcal{L}}{\partial \mathbf{x}_l} \propto \prod \mathbf{W}_i \sigma' \to 0\). 
+            ResNet phát minh liên kết tắt <strong>Identity Shortcut (\(\mathbf{y} = \mathcal{F}(\mathbf{x}) + \mathbf{x}\))</strong>, 
+            tạo ra số hạng ma trận đơn vị \(\mathbf{I}\) trong đạo hàm giúp dòng gradient truyền nguyên vẹn về tầng đầu tiên!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; max-width: 100%;">
+              <label for="resnet-depth-slider">Chiều Sâu Mạng Nơ-ron (Layers): <span id="resnet-depth-val" style="color:var(--accent-cyan); font-weight:700;">20</span> Tầng</label>
+              <input type="range" id="resnet-depth-slider" min="5" max="50" step="1" value="20">
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); padding-top: 1.2rem;">
+              Kéo con trượt để kiểm tra mạng từ 5 tầng đến 50 tầng.
+            </div>
+          </div>
+
+          <!-- Canvas Chart -->
+          <div class="canvas-stage">
+            <canvas id="resnet-gradient-canvas" style="width: 100%; height: 340px; display: block;"></canvas>
+          </div>
+
+          <!-- Stats & Explanation -->
+          <div id="resnet-stats-display">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: DIFFUSION MODELS SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-diffusion" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-pink);">▍</span> Mô Hình Khuếch Tán Tạo Sinh (DDPM Forward & Reverse Process)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 20 §3.7 + Chương 23 — Từ GAN đến mô hình khuếch tán (DDPM) ·
+            <a href="" style="color: var(--accent-indigo);">ch20 §3.7</a> &nbsp;·&nbsp; <a href="" style="color: var(--accent-indigo);">ch23 — ELBO &amp; biên duyên</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ q(\mathbf{x}_t\mid\mathbf{x}_{t-1})=\mathcal{N}\!\big(\sqrt{1-\beta_t}\,\mathbf{x}_{t-1},\ \beta_t\mathbf{I}\big)\;\Longrightarrow\;\mathbf{x}_t=\sqrt{\bar\alpha_t}\,\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol{\epsilon},\quad \bar\alpha_t=\prod_{s\le t}(1-\beta_s) \]
+            \[ \bar\alpha_t=\Big(\frac{f_t}{f_0}\Big)^{2},\qquad f_t=\cos\!\Big(\frac{t/T+s}{1+s}\cdot\frac{\pi}{2}\Big),\quad s=0{,}008\ \text{(lịch cosine của tab)} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: lịch cosine của tab cho ᾱ₀ = <strong>1,0</strong> (tín hiệu 100%) và ᾱ₁₀₀₀ = <strong>10⁻⁴</strong> → √ᾱ_T = <strong>0,0100</strong>, tức ở t = T ảnh chỉ còn 1,0% tín hiệu và <strong>99,995%</strong> nhiễu (panel hiển thị làm tròn 100,0%) — đúng giới hạn nhiễu trắng ở ch20 §3.7.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Mô hình Diffusion (nền tảng của Stable Diffusion, Midjourney, DiT) phá hủy dữ liệu dần dần bằng nhiễu Gauss ở chiều thuận (\(q\)), 
+            sau đó huấn luyện mạng nơ-ron học cách đảo ngược quá trình ở chiều nghịch (\(p_\theta\)) để khôi phục ảnh chân thực từ nhiễu trắng!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group">
+              <label for="diffusion-preset-select">Mẫu Ảnh Gốc (\(\mathbf{x}_0\)):</label>
+              <select id="diffusion-preset-select">
+                <option value="digit-8">Chữ số '8' (MNIST style)</option>
+                <option value="smile">Mặt Cười (Smiley Face)</option>
+                <option value="diamond">Hình Thoi (Diamond Geometric)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 260px;">
+              <label for="diffusion-time-slider">Bước Thời Gian (\(t\)): <span id="diffusion-time-val" style="color:var(--accent-pink); font-weight:700;">0</span> / 1000</label>
+              <input type="range" id="diffusion-time-slider" min="0" max="1000" step="10" value="0">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-cyan" id="diffusion-play-btn">▶ Khử Nhiễu Nghịch (Reverse Denoise)</button>
+            </div>
+          </div>
+
+          <!-- Canvas Visualizer Stage -->
+          <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            
+            <div style="text-align: center;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-pink); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                ẢNH TẠI BƯỚC THỜI GIAN \(\mathbf{x}_t\)
+              </div>
+              <div style="padding: 6px; background: var(--bg-subtle); border: 2px solid var(--border-color); border-radius: 10px; display: inline-block;">
+                <canvas id="diffusion-canvas" style="display: block; border-radius: 6px;"></canvas>
+              </div>
+            </div>
+
+            <div style="max-width: 100%;">
+              <h4 style="color: var(--text-bright); font-size: 1.1rem; margin-bottom: 0.5rem;">Cơ Chế Markov Hai Chiều:</h4>
+              <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                • <strong>Khuếch tán thuận (\(q\)):</strong> \(q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) = \mathcal{N}(\mathbf{x}_t; \sqrt{1 - \beta_t}\mathbf{x}_{t-1}, \beta_t \mathbf{I})\). 
+                Khi \(t=1000\), ảnh trở thành nhiễu trắng Gauss hoàn toàn không mang thông tin.
+              </p>
+              <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+                • <strong>Khử nhiễu nghịch (\(p_\theta\)):</strong> Mạng nơ-ron U-Net hoặc DiT dự đoán chính xác vector nhiễu \(\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)\) để trừ dần, trả lại ảnh sắc nét nguyên bản!
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Math Display -->
+          <div id="diffusion-math-display" class="card" style="background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 1.25rem;">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: VISION TRANSFORMER PATCHIFY -->
+      <!-- ========================================== -->
+      <div id="tab-vit" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-purple);">▍</span> Vision Transformer (ViT): "An Image is Worth 16x16 Words"
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 11 §3.7 — Vision Transformer: cắt mảnh và chiếu tuyến tính ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ N=\frac{H\cdot W}{P^{2}},\qquad \mathbf{z}_0=\big[\mathbf{x}_{cls};\ \mathbf{x}_p\mathbf{E}\big]+\mathbf{E}_{pos}\in\mathbb{R}^{(N+1)\times D} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: 224×224 chia mảnh 16×16 cho N = <strong>196</strong> patch, chuỗi (N+1)×D = 197×768 = <strong>151 296</strong> phần tử, và riêng phép chiếu patch tốn 16·16·3·768 = <strong>589 824</strong> trọng số (ch11 §3.7).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+            Khác với mạng CNN quét cục bộ bằng bộ lọc, ViT cắt bức ảnh 2D thành chuỗi các mảnh nhỏ (Patches), trải phẳng và chiếu tuyến tính thành các vector nhúng (Patch Tokens) như các từ trong câu!
+          </p>
+
+          <!-- Interactive ViT Diagram -->
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.75rem; text-align: center;">
+            <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem;">
+              
+              <!-- Step 1: Input Image -->
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; width: 220px;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                  1. ẢNH ĐẦU VÀO
+                </div>
+                <div style="font-size: 1.25rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-bright);">
+                  \(H \times W \times C\)
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">Ví dụ: \(224 \times 224 \times 3\)</div>
+              </div>
+
+              <div style="font-size: 1.5rem; color: var(--text-dim);">➔</div>
+
+              <!-- Step 2: Patch Extraction -->
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; width: 240px;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-pink); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                  2. CẮT MẢNH (PATCHIFY)
+                </div>
+                <div style="font-size: 1.25rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-bright);">
+                  \(N = \frac{H \cdot W}{P^2}\) Patches
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">Mỗi patch \(16 \times 16\) (\(N = 196\))</div>
+              </div>
+
+              <div style="font-size: 1.5rem; color: var(--text-dim);">➔</div>
+
+              <!-- Step 3: Linear Projection -->
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; width: 240px;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-indigo); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                  3. CHIẾU TUYẾN TÍNH
+                </div>
+                <div style="font-size: 1.25rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-bright);">
+                  \(\mathbf{x}_p \mathbf{E} \in \mathbb{R}^{N \times D}\)
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">Chiều ẩn \(D = 768\)</div>
+              </div>
+
+              <div style="font-size: 1.5rem; color: var(--text-dim);">➔</div>
+
+              <!-- Step 4: Token [CLS] + Positional -->
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; width: 250px;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                  4. [CLS] + POSITIONAL
+                </div>
+                <div style="font-size: 1.15rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-bright);">
+                  \(\mathbf{z}_0 = [\mathbf{x}_{cls}; \mathbf{x}_p \mathbf{E}] + \mathbf{E}_{pos}\)
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">Kích thước: \((N+1) \times D\)</div>
+              </div>
+
+            </div>
+
+            <div style="text-align: left; background: var(--bg-subtle); padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid var(--border-color); font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+              💡 <strong>Tại sao ViT cần dữ liệu lớn?</strong> Mạng CNN có sẵn <em>Inductive Bias</em> (tính tương đương tịnh tiến và cấu trúc lân cận cục bộ). 
+              ViT không hề giả định điểm ảnh nào gần điểm ảnh nào; toàn bộ quan hệ không gian 2D phải tự học qua ma trận Self-Attention giữa 196 patches! 
+              Khi được huấn luyện trên hàng trăm triệu ảnh (JFT-300M), ViT học được các trường nhìn toàn cục cực kỳ mạnh mẽ vượt xa CNN.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: RECEPTIVE FIELD & VGG STACKING -->
+      <!-- ========================================== -->
+      <div id="tab-receptive-field" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Giải Tích Trường Tiếp Nhận (Receptive Field) & Xếp Chồng VGG \(3 \times 3\)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 07 §3.3 + Chương 08 §3.4 — Truy hồi trường tiếp nhận và vì sao VGG xếp chồng 3×3 ·
+            <a href="" style="color: var(--accent-indigo);">ch07 — đệm/bước nhảy</a> &nbsp;·&nbsp; <a href="" style="color: var(--accent-indigo);">ch08 — VGG</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (8.L5: chồng k tầng 3×3)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ RF_l=RF_{l-1}+(k_l-1)\,j_{l-1},\qquad j_l=j_{l-1}\,s_l,\qquad k^{\text{eff}}=d(k-1)+1,\qquad RF_0=j_0=1 \]
+            \[ \underbrace{9k\,C^{2}}_{\text{chồng } k \text{ tầng } 3\times3}\quad\text{vs}\quad\underbrace{(2k+1)^{2}C^{2}}_{\text{một kernel lớn}} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: 3 tầng 3×3 cho RF = <strong>7×7</strong> với 3·9C² = 27C² tham số so với 49C² của một tầng 7×7 ⇒ tiết kiệm <strong>44,9%</strong>; preset 2 tầng cho RF = 5×5 với 18C² vs 25C² ⇒ <strong>28,0%</strong> — khớp bảng ở ch08 §3.4.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trường tiếp nhận (RF) đo lường kích thước vùng điểm ảnh trên ảnh gốc ảnh hưởng tới một giá trị kích hoạt ở tầng sâu. 
+            Công thức truy hồi: \(RF_l = RF_{l-1} + (k_l - 1) \cdot j_{l-1}\), với bước nhảy \(j_l = j_{l-1} \cdot s_l\). 
+            VGG chứng minh: <strong>Ba tầng \(3 \times 3\)</strong> đạt đúng \(RF = 7 \times 7\) nhưng tiết kiệm tới <strong>44.9% số tham số</strong> và sở hữu 3 hàm phi tuyến ReLU thay vì chỉ 1!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 240px;">
+              <label for="rf-preset-select">Mô Hình Kiến Trúc So Sánh:</label>
+              <select id="rf-preset-select">
+                <option value="vgg-compare" selected>VGG: 3 tầng 3×3 vs 1 tầng 7×7 (45% params)</option>
+                <option value="vgg-5x5">VGG: 2 tầng 3×3 vs 1 tầng 5×5 (28% params)</option>
+                <option value="strided-down">CNN Giảm Mẫu (Stride s=2 Downsampling)</option>
+                <option value="dilated">Tích Chập Giãn (Dilated / Atrous Conv d=2)</option>
+                <option value="custom">Tùy Biến Siêu Tham Số (Custom)...</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 140px;">
+              <label for="rf-layers-slider">Số Tầng Chập (L): <span id="rf-layers-val" style="color:var(--accent-cyan); font-weight:700;">3</span></label>
+              <input type="range" id="rf-layers-slider" min="1" max="6" step="1" value="3">
+            </div>
+
+            <div class="control-group" style="min-width: 140px;">
+              <label for="rf-kernel-slider">Kernel Size (k): <span id="rf-kernel-val" style="color:var(--accent-amber); font-weight:700;">3</span></label>
+              <input type="range" id="rf-kernel-slider" min="1" max="9" step="2" value="3">
+            </div>
+
+            <div class="control-group" style="min-width: 140px;">
+              <label for="rf-stride-slider">Stride (s): <span id="rf-stride-val" style="color:var(--accent-emerald); font-weight:700;">1</span></label>
+              <input type="range" id="rf-stride-slider" min="1" max="3" step="1" value="1">
+            </div>
+
+            <div class="control-group" style="min-width: 140px;">
+              <label for="rf-dilation-slider">Dilation (d): <span id="rf-dilation-val" style="color:var(--accent-purple); font-weight:700;">1</span></label>
+              <input type="range" id="rf-dilation-slider" min="1" max="3" step="1" value="1">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="rf-reset-btn">↺ Mặc Định (VGG)</button>
+            </div>
+          </div>
+
+          <!-- Canvas Visualizer -->
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px;">
+            <canvas id="rf-canvas" width="700" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <!-- Stats readout -->
+          <div id="rf-stats-display"></div>
+
+          <!-- Mathematical details -->
+          <div id="rf-math-details" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Computer Vision & Generative AI Lab • Tích hợp từ Dive into Deep Learning & Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/conv_simulator.js"></script>
+  <script src="scripts/resnet_simulator.js"></script>
+  <script src="scripts/diffusion_simulator.js"></script>
+</body>
+</html>

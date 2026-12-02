@@ -1,0 +1,61 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.1. Geometry and Linear Algebraic Operations
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/geometry-linear-algebraic-ops.html
+HEADINGS:
+  - 22.1.Geometry and Linear Algebraic Operations¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.1.1.Geometry of Vectors¶
+  - 22.1.2.Dot Products and Angles¶
+  - 22.1.2.1.Cosine Similarity¶
+  - 22.1.3.Hyperplanes¶
+  - 22.1.4.Geometry of Linear Transformations¶
+  - 22.1.5.Linear Dependence¶
+  - 22.1.6.Rank¶
+  - 22.1.7.Invertibility¶
+  - 22.1.7.1.Numerical Issues¶
+  - 22.1.8.Determinant¶
+  - 22.1.9.Tensors and Common Linear Algebra Operations¶
+  - 22.1.9.1.Common Examples from Linear Algebra¶
+  - 22.1.9.2.Expressing in Code¶
+  - 22.1.10.Summary¶
+  - 22.1.11.Exercises¶
+MATH COUNT: 182
+  [Math 1]: (22.1.1)¶\[\begin{split}\mathbf{x} = \begin{bmatrix}1\\7\\0\\1\end{bmatrix},\end{split}\]
+  [Math 2]: (22.1.2)¶\[\mathbf{x}^\top = \begin{bmatrix}1 & 7 & 0 & 1\end{bmatrix}.\]
+  [Math 3]: \(\mathit{x}\)
+  [Math 4]: \(\mathit{y}\)
+  [Math 5]: \(\mathbf{v} = [3,2]^\top\)
+  [Math 6]: \(3\)
+  [Math 7]: \(2\)
+  [Math 8]: \(3\)
+  [Math 9]: \(2\)
+  [Math 10]: \((3,2)^\top\)
+  [Math 11]: \(\mathbf{u} = \mathbf{v} + (\mathbf{u}-\mathbf{v})\)
+  [Math 12]: \(\mathbf{u}-\mathbf{v}\)
+  [Math 13]: \(\mathbf{v}\)
+  [Math 14]: \(\mathbf{u}\)
+  [Math 15]: \(\mathbf{u}\)
+  [Math 16]: \(\mathbf{v}\)
+  [Math 17]: (22.1.3)¶\[\mathbf{u}^\top\mathbf{v} = \sum_i u_i\cdot v_i.\]
+  [Math 18]: (22.1.4)¶\[\mathbf{u}\cdot\mathbf{v} = \mathbf{u}^\top\mathbf{v} = \mathbf{v}^\top\mathbf{u},\]
+  [Math 19]: \(\theta\)
+  [Math 20]: (22.1.5)¶\[\mathbf{v} = (r,0) \; \textrm{and} \; \mathbf{w} = (s\cos(\theta), s \sin(\theta)).\]
+  [Math 21]: \(\mathbf{v}\)
+  [Math 22]: \(r\)
+  [Math 23]: \(x\)
+  [Math 24]: \(\mathbf{w}\)
+  [Math 25]: \(s\)
+  [Math 26]: \(\theta\)
+  [Math 27]: \(x\)
+  [Math 28]: (22.1.6)¶\[\mathbf{v}\cdot\mathbf{w} = rs\cos(\theta) = \|\mathbf{v}\|\|\mathbf{w}\|\cos(\theta).\]
+  [Math 29]: (22.1.7)¶\[\theta = \arccos\left(\frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}\right).\]
+  [Math 30]: \(\|\mathbf{v} - \mathbf{w}\|^2\)
+  [Math 31]: \(\mathbf{v}\)
+  [Math 32]: \(\mathbf{w}\)
+  [Math 33]: (22.1.8)¶\[\theta = \arccos\left(\frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}\right).\]
+  [Math 34]: \(\pi/2\)
+  [Math 35]: \(90^{\circ}\)
+  [Math 36]: \(\theta = \pi/2\)
+  [Math 37]: \(\cos(\theta) = 0\)
+  [Math 38]: \(\mathbf{v}\cdot\mathbf{w} = 0\)
+  [Math 39]: \(10\%\)
+  [Math 40]: \(\mathbf{v}\)

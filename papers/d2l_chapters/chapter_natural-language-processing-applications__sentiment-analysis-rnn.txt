@@ -1,0 +1,11 @@
+CHAPTER: 16. Natural Language Processing: Applications
+SECTION: 16.2. Sentiment Analysis: Using Recurrent Neural Networks
+URL: https://d2l.ai/chapter_natural-language-processing-applications/sentiment-analysis-rnn.html
+HEADINGS:
+  - 16.2.Sentiment Analysis: Using Recurrent Neural Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 16.2.1.Representing Single Text with RNNs¶
+  - 16.2.2.Loading Pretrained Word Vectors¶
+  - 16.2.3.Training and Evaluating the Model¶
+  - 16.2.4.Summary¶
+  - 16.2.5.Exercises¶
+MATH COUNT: 0

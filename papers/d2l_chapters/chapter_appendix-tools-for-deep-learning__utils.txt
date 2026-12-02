@@ -1,0 +1,6 @@
+CHAPTER: 23. Appendix: Tools for Deep Learning
+SECTION: 23.7. Utility Functions and Classes
+URL: https://d2l.ai/chapter_appendix-tools-for-deep-learning/utils.html
+HEADINGS:
+  - 23.7.Utility Functions and Classes¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+MATH COUNT: 0

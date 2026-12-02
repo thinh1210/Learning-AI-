@@ -1,0 +1,58 @@
+CHAPTER: 16. Natural Language Processing: Applications
+SECTION: 16.5. Natural Language Inference: Using Attention
+URL: https://d2l.ai/chapter_natural-language-processing-applications/natural-language-inference-attention.html
+HEADINGS:
+  - 16.5.Natural Language Inference: Using Attention¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 16.5.1.The Model¶
+  - 16.5.1.1.Attending¶
+  - 16.5.1.2.Comparing¶
+  - 16.5.1.3.Aggregating¶
+  - 16.5.1.4.Putting It All Together¶
+  - 16.5.2.Training and Evaluating the Model¶
+  - 16.5.2.1.Reading the dataset¶
+  - 16.5.2.2.Creating the Model¶
+  - 16.5.2.3.Training and Evaluating the Model¶
+  - 16.5.2.4.Using the Model¶
+  - 16.5.3.Summary¶
+  - 16.5.4.Exercises¶
+MATH COUNT: 43
+  [Math 1]: \(\mathbf{A} = (\mathbf{a}_1, \ldots, \mathbf{a}_m)\)
+  [Math 2]: \(\mathbf{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_n)\)
+  [Math 3]: \(m\)
+  [Math 4]: \(n\)
+  [Math 5]: \(\mathbf{a}_i, \mathbf{b}_j \in \mathbb{R}^{d}\)
+  [Math 6]: \(i = 1, \ldots, m, j = 1, \ldots, n\)
+  [Math 7]: \(d\)
+  [Math 8]: \(e_{ij} \in \mathbb{R}\)
+  [Math 9]: (16.5.1)¶\[e_{ij} = f(\mathbf{a}_i)^\top f(\mathbf{b}_j),\]
+  [Math 10]: \(f\)
+  [Math 11]: \(f\)
+  [Math 12]: \(f\)
+  [Math 13]: \(\mathbf{a}_i\)
+  [Math 14]: \(\mathbf{b}_j\)
+  [Math 15]: \(m + n\)
+  [Math 16]: \(f\)
+  [Math 17]: \(mn\)
+  [Math 18]: \(i\)
+  [Math 19]: (16.5.2)¶\[\boldsymbol{\beta}_i = \sum_{j=1}^{n}\frac{\exp(e_{ij})}{ \sum_{k=1}^{n} \exp(e_{ik})} \mathbf{b}_j.\]
+  [Math 20]: \(j\)
+  [Math 21]: (16.5.3)¶\[\boldsymbol{\alpha}_j = \sum_{i=1}^{m}\frac{\exp(e_{ij})}{ \sum_{k=1}^{m} \exp(e_{kj})} \mathbf{a}_i.\]
+  [Math 22]: \([\cdot, \cdot]\)
+  [Math 23]: \(g\)
+  [Math 24]: (16.5.4)¶\[\begin{split}\mathbf{v}_{A,i} = g([\mathbf{a}_i, \boldsymbol{\beta}_i]), i = 1, \ldots, m\\ \mathbf{v}_{B,j} = g([\mathbf{b}_j, \boldsymbol{\alpha}_j]), j = 1, \ldots, n.\end{split}\]
+  [Math 25]: \(\mathbf{v}_{A,i}\)
+  [Math 26]: \(i\)
+  [Math 27]: \(i\)
+  [Math 28]: \(\mathbf{v}_{B,j}\)
+  [Math 29]: \(j\)
+  [Math 30]: \(j\)
+  [Math 31]: \(\mathbf{v}_{A,i}\)
+  [Math 32]: \(i = 1, \ldots, m\)
+  [Math 33]: \(\mathbf{v}_{B,j}\)
+  [Math 34]: \(j = 1, \ldots, n\)
+  [Math 35]: (16.5.5)¶\[\mathbf{v}_A = \sum_{i=1}^{m} \mathbf{v}_{A,i}, \quad \mathbf{v}_B = \sum_{j=1}^{n}\mathbf{v}_{B,j}.\]
+  [Math 36]: \(h\)
+  [Math 37]: (16.5.6)¶\[\hat{\mathbf{y}} = h([\mathbf{v}_A, \mathbf{v}_B]).\]
+  [Math 38]: \(256\)
+  [Math 39]: \(50\)
+  [Math 40]: \(\mathbf{a}_i\)

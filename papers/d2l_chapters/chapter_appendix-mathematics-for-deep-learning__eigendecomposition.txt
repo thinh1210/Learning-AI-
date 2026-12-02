@@ -1,0 +1,80 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.2. Eigendecompositions
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.html
+HEADINGS:
+  - 22.2.Eigendecompositions¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.2.1.Finding Eigenvalues¶
+  - 22.2.1.1.An Example¶
+  - 22.2.2.Decomposing Matrices¶
+  - 22.2.3.Operations on Eigendecompositions¶
+  - 22.2.4.Eigendecompositions of Symmetric Matrices¶
+  - 22.2.5.Gershgorin Circle Theorem¶
+  - 22.2.6.A Useful Application: The Growth of Iterated Maps¶
+  - 22.2.6.1.Eigenvectors as Long Term Behavior¶
+  - 22.2.6.2.Behavior on Random Data¶
+  - 22.2.6.3.Relating Back to Eigenvectors¶
+  - 22.2.6.4.An Observation¶
+  - 22.2.6.5.Fixing the Normalization¶
+  - 22.2.7.Discussion¶
+  - 22.2.8.Summary¶
+  - 22.2.9.Exercises¶
+MATH COUNT: 96
+  [Math 1]: \(A\)
+  [Math 2]: (22.2.1)¶\[\begin{split}\mathbf{A} = \begin{bmatrix}
+2 & 0 \\
+0 & -1
+\end{bmatrix}.\end{split}\]
+  [Math 3]: \(A\)
+  [Math 4]: \(\mathbf{v} = [x, y]^\top\)
+  [Math 5]: \(\mathbf{A}\mathbf{v} = [2x, -y]^\top\)
+  [Math 6]: \(x\)
+  [Math 7]: \(y\)
+  [Math 8]: \([1, 0]^\top\)
+  [Math 9]: \([2, 0]^\top\)
+  [Math 10]: \([0, 1]^\top\)
+  [Math 11]: \([0, -1]^\top\)
+  [Math 12]: \(2\)
+  [Math 13]: \(-1\)
+  [Math 14]: \(\lambda\)
+  [Math 15]: \(\mathbf{v}\)
+  [Math 16]: (22.2.2)¶\[\mathbf{A}\mathbf{v} = \lambda \mathbf{v}.\]
+  [Math 17]: \(\mathbf{v}\)
+  [Math 18]: \(A\)
+  [Math 19]: \(\lambda\)
+  [Math 20]: \(\lambda \mathbf{v}\)
+  [Math 21]: (22.2.3)¶\[(\mathbf{A} - \lambda \mathbf{I})\mathbf{v} = 0.\]
+  [Math 22]: \((\mathbf{A} - \lambda \mathbf{I})\)
+  [Math 23]: \(\lambda\)
+  [Math 24]: \(\det(\mathbf{A}-\lambda \mathbf{I}) = 0\)
+  [Math 25]: \(\mathbf{A}\mathbf{v} = \lambda \mathbf{v}\)
+  [Math 26]: (22.2.4)¶\[\begin{split}\mathbf{A} = \begin{bmatrix}
+2 & 1\\
+2 & 3
+\end{bmatrix}.\end{split}\]
+  [Math 27]: \(\det(\mathbf{A}-\lambda \mathbf{I}) = 0\)
+  [Math 28]: \(0 = (2-\lambda)(3-\lambda)-2 = (4-\lambda)(1-\lambda)\)
+  [Math 29]: \(4\)
+  [Math 30]: \(1\)
+  [Math 31]: (22.2.5)¶\[\begin{split}\begin{bmatrix}
+2 & 1\\
+2 & 3
+\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix} = \begin{bmatrix}x \\ y\end{bmatrix}  \; \textrm{and} \;
+\begin{bmatrix}
+2 & 1\\
+2 & 3
+\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}  = \begin{bmatrix}4x \\ 4y\end{bmatrix} .\end{split}\]
+  [Math 32]: \([1, -1]^\top\)
+  [Math 33]: \([1, 2]^\top\)
+  [Math 34]: (22.2.6)¶\[\begin{split}\mathbf{W} = \begin{bmatrix}
+1 & 1 \\
+-1 & 2
+\end{bmatrix},\end{split}\]
+  [Math 35]: \(\mathbf{A}\)
+  [Math 36]: (22.2.7)¶\[\begin{split}\boldsymbol{\Sigma} = \begin{bmatrix}
+1 & 0 \\
+0 & 4
+\end{bmatrix},\end{split}\]
+  [Math 37]: (22.2.8)¶\[\mathbf{A}\mathbf{W} =\mathbf{W} \boldsymbol{\Sigma} .\]
+  [Math 38]: \(W\)
+  [Math 39]: \(W^{-1}\)
+  [Math 40]: (22.2.9)¶\[\mathbf{A} = \mathbf{W} \boldsymbol{\Sigma} \mathbf{W}^{-1}.\]

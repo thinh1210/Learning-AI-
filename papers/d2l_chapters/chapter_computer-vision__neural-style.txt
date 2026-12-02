@@ -1,0 +1,44 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.12. Neural Style Transfer
+URL: https://d2l.ai/chapter_computer-vision/neural-style.html
+HEADINGS:
+  - 14.12.Neural Style Transfer¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.12.1.Method¶
+  - 14.12.2.Reading the Content and Style Images¶
+  - 14.12.3.Preprocessing and Postprocessing¶
+  - 14.12.4.Extracting Features¶
+  - 14.12.5.Defining the Loss Function¶
+  - 14.12.5.1.Content Loss¶
+  - 14.12.5.2.Style Loss¶
+  - 14.12.5.3.Total Variation Loss¶
+  - 14.12.5.4.Loss Function¶
+  - 14.12.6.Initializing the Synthesized Image¶
+  - 14.12.7.Training¶
+  - 14.12.8.Summary¶
+  - 14.12.9.Exercises¶
+MATH COUNT: 25
+  [Math 1]: \(c\)
+  [Math 2]: \(h\)
+  [Math 3]: \(w\)
+  [Math 4]: \(\mathbf{X}\)
+  [Math 5]: \(c\)
+  [Math 6]: \(hw\)
+  [Math 7]: \(c\)
+  [Math 8]: \(\mathbf{x}_1, \ldots, \mathbf{x}_c\)
+  [Math 9]: \(hw\)
+  [Math 10]: \(\mathbf{x}_i\)
+  [Math 11]: \(i\)
+  [Math 12]: \(\mathbf{X}\mathbf{X}^\top \in \mathbb{R}^{c \times c}\)
+  [Math 13]: \(x_{ij}\)
+  [Math 14]: \(i\)
+  [Math 15]: \(j\)
+  [Math 16]: \(\mathbf{x}_i\)
+  [Math 17]: \(\mathbf{x}_j\)
+  [Math 18]: \(i\)
+  [Math 19]: \(j\)
+  [Math 20]: \(hw\)
+  [Math 21]: \(c\)
+  [Math 22]: \(chw\)
+  [Math 23]: \(x_{i, j}\)
+  [Math 24]: \((i, j)\)
+  [Math 25]: (14.12.1)¶\[\sum_{i, j} \left|x_{i, j} - x_{i+1, j}\right| + \left|x_{i, j} - x_{i, j+1}\right|\]

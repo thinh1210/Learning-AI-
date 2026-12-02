@@ -1,0 +1,62 @@
+CHAPTER: 5. Multilayer Perceptrons
+SECTION: 5.4. Numerical Stability and Initialization
+URL: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+HEADINGS:
+  - 5.4.Numerical Stability and Initialization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 5.4.1.Vanishing and Exploding Gradients¶
+  - 5.4.1.1.Vanishing Gradients¶
+  - 5.4.1.2.Exploding Gradients¶
+  - 5.4.1.3.Breaking the Symmetry¶
+  - 5.4.2.Parameter Initialization¶
+  - 5.4.2.1.Default Initialization¶
+  - 5.4.2.2.Xavier Initialization¶
+  - 5.4.2.3.Beyond¶
+  - 5.4.3.Summary¶
+  - 5.4.4.Exercises¶
+MATH COUNT: 47
+  [Math 1]: \(L\)
+  [Math 2]: \(\mathbf{x}\)
+  [Math 3]: \(\mathbf{o}\)
+  [Math 4]: \(l\)
+  [Math 5]: \(f_l\)
+  [Math 6]: \(\mathbf{W}^{(l)}\)
+  [Math 7]: \(\mathbf{h}^{(l)}\)
+  [Math 8]: \(\mathbf{h}^{(0)} = \mathbf{x}\)
+  [Math 9]: (5.4.1)¶\[\mathbf{h}^{(l)} = f_l (\mathbf{h}^{(l-1)}) \textrm{ and thus } \mathbf{o} = f_L \circ \cdots \circ f_1(\mathbf{x}).\]
+  [Math 10]: \(\mathbf{o}\)
+  [Math 11]: \(\mathbf{W}^{(l)}\)
+  [Math 12]: (5.4.2)¶\[\partial_{\mathbf{W}^{(l)}} \mathbf{o} = \underbrace{\partial_{\mathbf{h}^{(L-1)}} \mathbf{h}^{(L)}}_{ \mathbf{M}^{(L)} \stackrel{\textrm{def}}{=}} \cdots \underbrace{\partial_{\mathbf{h}^{(l)}} \mathbf{h}^{(l+1)}}_{ \mathbf{M}^{(l+1)} \stackrel{\textrm{def}}{=}} \underbrace{\partial_{\mathbf{W}^{(l)}} \mathbf{h}^{(l)}}_{ \mathbf{v}^{(l)} \stackrel{\textrm{def}}{=}}.\]
+  [Math 13]: \(L-l\)
+  [Math 14]: \(\mathbf{M}^{(L)} \cdots \mathbf{M}^{(l+1)}\)
+  [Math 15]: \(\mathbf{v}^{(l)}\)
+  [Math 16]: \(\mathbf{M}^{(l)}\)
+  [Math 17]: \(\sigma\)
+  [Math 18]: \(1/(1 + \exp(-x))\)
+  [Math 19]: \(\sigma^2=1\)
+  [Math 20]: \(\mathbf{W}^{(1)}\)
+  [Math 21]: \(\mathbf{W}^{(1)} = c\)
+  [Math 22]: \(c\)
+  [Math 23]: \(\mathbf{W}^{(1)}\)
+  [Math 24]: \(\mathbf{W}^{(1)}\)
+  [Math 25]: \(o_{i}\)
+  [Math 26]: \(n_\textrm{in}\)
+  [Math 27]: \(x_j\)
+  [Math 28]: \(w_{ij}\)
+  [Math 29]: (5.4.3)¶\[o_{i} = \sum_{j=1}^{n_\textrm{in}} w_{ij} x_j.\]
+  [Math 30]: \(w_{ij}\)
+  [Math 31]: \(\sigma^2\)
+  [Math 32]: \(x_j\)
+  [Math 33]: \(\gamma^2\)
+  [Math 34]: \(w_{ij}\)
+  [Math 35]: \(o_i\)
+  [Math 36]: (5.4.4)¶\[\begin{split}\begin{aligned}
+    E[o_i] & = \sum_{j=1}^{n_\textrm{in}} E[w_{ij} x_j] \\&= \sum_{j=1}^{n_\textrm{in}} E[w_{ij}] E[x_j] \\&= 0, \end{aligned}\end{split}\]
+  [Math 37]: (5.4.5)¶\[\begin{split}\begin{aligned}
+    \textrm{Var}[o_i] & = E[o_i^2] - (E[o_i])^2 \\
+        & = \sum_{j=1}^{n_\textrm{in}} E[w^2_{ij} x^2_j] - 0 \\
+        & = \sum_{j=1}^{n_\textrm{in}} E[w^2_{ij}] E[x^2_j] \\
+        & = n_\textrm{in} \sigma^2 \gamma^2.
+\end{aligned}\end{split}\]
+  [Math 38]: \(n_\textrm{in} \sigma^2 = 1\)
+  [Math 39]: \(n_\textrm{out} \sigma^2 = 1\)
+  [Math 40]: \(n_\textrm{out}\)

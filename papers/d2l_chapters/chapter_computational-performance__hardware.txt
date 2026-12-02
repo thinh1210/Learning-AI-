@@ -1,0 +1,25 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.4. Hardware
+URL: https://d2l.ai/chapter_computational-performance/hardware.html
+HEADINGS:
+  - 13.4.Hardware¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.4.1.Computers¶
+  - 13.4.2.Memory¶
+  - 13.4.3.Storage¶
+  - 13.4.3.1.Hard Disk Drives¶
+  - 13.4.3.2.Solid State Drives¶
+  - 13.4.3.3.Cloud Storage¶
+  - 13.4.4.CPUs¶
+  - 13.4.4.1.Microarchitecture¶
+  - 13.4.4.2.Vectorization¶
+  - 13.4.4.3.Cache¶
+  - 13.4.5.GPUs and other Accelerators¶
+  - 13.4.6.Networks and Buses¶
+  - 13.4.7.More Latency Numbers¶
+  - 13.4.8.Summary¶
+  - 13.4.9.Exercises¶
+MATH COUNT: 4
+  [Math 1]: \(4 \times 256 \textrm{ bit} = 128 \textrm{ bytes}\)
+  [Math 2]: \(2 \times 10^9 \times 128 = 256 \times 10^9\)
+  [Math 3]: \(4 \times 4\)
+  [Math 4]: \(16 \times 16\)

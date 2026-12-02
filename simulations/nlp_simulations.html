@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLP & LLM Interactive Simulation Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: var(--accent-indigo); color: #ffffff;">NLP</div>
+      <div class="brand-title">
+        <h1>NLP & Large Language Models Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC XỬ LÝ NGÔN NGỮ TỰ NHIÊN</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link active">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag">🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 01</span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Mô Phỏng Cốt Lõi: Tokenization & Attention Mechanism
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
+        Trải nghiệm trực quan cách thuật toán <strong>Byte-Pair Encoding (BPE)</strong> học từ vựng nén, 
+        cơ chế <strong>Scaled Dot-Product Self-Attention</strong>, 
+        và các cải tiến tối ưu hiện đại như <strong>RoPE (Rotary Position Embedding)</strong> và <strong>FlashAttention</strong>.
+      </p>
+    </div>
+
+    <!-- Tabs for Switching Simulations -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-bpe">🔤 1. Mô Phỏng Byte-Pair Encoding (BPE)</button>
+        <button class="tab-btn" data-target="tab-attention">🔥 2. Mô Phỏng Scaled Dot-Product Attention</button>
+        <button class="tab-btn" data-target="tab-kvcache">⚡ 3. Sinh Tự Hồi Quy & KV-Cache Visualizer</button>
+        <button class="tab-btn" data-target="tab-rope">🔄 4. Mã Hóa Vị Trí Xoay (RoPE 2D Rotation)</button>
+        <button class="tab-btn" data-target="tab-flash-attn">⚡ 5. FlashAttention Fused SRAM Tiling</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: BPE TOKENIZER SIMULATION -->
+      <!-- ========================================== -->
+      <div id="tab-bpe" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> Thuật toán Phân Mảnh Từ Subword (Byte-Pair Encoding)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 15 §3.5 — Subword và thuật toán Byte-Pair Encoding ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (15.L5: |V_k| = |V₀| + k)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ (u^{\star},v^{\star})=\arg\max_{(u,v)}c(u,v),\qquad c(u,v)=\sum_{w} n_w\cdot\#\big[(u,v)\ \text{liền kề trong } w\big] \]
+            \[ T_k=T_0-\sum_{m=1}^{k}c_m,\qquad \big|V_k\big|=\big|V_0\big|+k \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: ngữ liệu mặc định có T₀ = <strong>40 token</strong> và |V₀| = <strong>11</strong> (8 ký tự giữa từ + 3 biến thể kết thúc từ); bước gộp đầu tiên chọn cặp ('l','o') với tần suất <strong>4</strong> nên phải thu được T₁ = 36 và |V₁| = 12 — đúng bất biến |V_k| = |V₀| + k của Bổ đề 15.L5 (ch15 §3.5).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            BPE bắt đầu từ các ký tự đơn lẻ. Tại mỗi bước lặp, thuật toán quét toàn bộ ngữ liệu, tìm cặp token liền kề có tần suất xuất hiện cao nhất và gộp (merge) chúng lại thành một token mới.
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; min-width: 280px;">
+              <label for="bpe-corpus-input">Văn bản Ngữ Liệu Huấn Luyện (Training Corpus):</label>
+              <input type="text" id="bpe-corpus-input" value="low lower newest widest low lower newest widest">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" onclick="bpeInstance.reset()">↺ Khởi tạo lại</button>
+              <button class="btn btn-secondary" onclick="bpeInstance.stepBackward()">◀ Lùi 1 bước</button>
+              <button class="btn" onclick="bpeInstance.stepForward()">Tiến 1 bước ▶</button>
+              <button class="btn btn-cyan" id="bpe-play-btn" onclick="bpeInstance.toggleAutoPlay()">▶ Tự động Chạy</button>
+            </div>
+          </div>
+
+          <!-- Status Banner -->
+          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem 1.25rem; margin-bottom: 1.5rem;">
+            <div id="bpe-status-msg" style="font-size: 0.9rem; color: var(--text-main);">Sẵn sàng. Bấm "Tiến 1 bước" để bắt đầu hợp nhất cặp đầu tiên.</div>
+            <div id="bpe-step-counter" class="badge-tag" style="margin: 0;">Bước 0 | Kích thước từ vựng: 11</div>
+          </div>
+
+          <!-- Live Corpus Token Display -->
+          <div style="margin-bottom: 1.5rem;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              TRẠNG THÁI TOKEN HÓA HIỆN TẠI TRONG NGỮ LIỆU:
+            </div>
+            <div id="bpe-tokens-display" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem; min-height: 80px;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Grids for Pairs and Vocabulary -->
+          <div class="grid-2">
+            <!-- Adjacent Pairs Frequency Table -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                TẦN SUẤT CẶP LIỀN KỀ (TOP BIGRAMS):
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr>
+                      <th>Cặp Ký Tự</th>
+                      <th>Tần Suất</th>
+                      <th>Thao Tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bpe-pairs-body">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Vocabulary Table -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                TỪ VỰNG HỌC ĐƯỢC (VOCABULARY TOKENS):
+              </div>
+              <div style="overflow-x: auto; max-height: 220px;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr>
+                      <th>Token ID</th>
+                      <th>Chuỗi Token</th>
+                      <th>Phân loại</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bpe-vocab-body">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: ATTENTION SIMULATION -->
+      <!-- ========================================== -->
+      <div id="tab-attention" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Scaled Dot-Product & Multi-Head Self-Attention
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 11 §3.2–3.3 — Hàm chấm điểm, phép chia √d_k và multi-head attention ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (11.L2: vì sao chia √d_k)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \text{Attention}(\mathbf{Q},\mathbf{K},\mathbf{V})=\operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}}\right)\mathbf{V},\qquad s_{ij}=\frac{\mathbf{q}_i^{\top}\mathbf{k}_j}{\sqrt{d_k}},\quad A_{ij}=\frac{\exp\!\big(s_{ij}/\tau\big)}{\sum_{j'}\exp\!\big(s_{ij'}/\tau\big)} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: d_k = 16 nên √d_k = <strong>4</strong>; ô Query “The” → Key “The” ở Head 1 có ⟨q,k⟩ = <strong>−3,4090</strong> và sau khi chia là <strong>−0,8523</strong>; mỗi hàng của ma trận chú ý cộng lại đúng <strong>1,0000</strong> nhờ softmax chuẩn hoá — đúng Bổ đề 11.L2 (ch11 §3.2).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Mô phỏng phép tính toán chú ý cốt lõi của Transformer: 
+            \(\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_k}}\right)\mathbf{V}\).
+            Bạn có thể thử tắt co giãn \(\sqrt{d_k}\) để thấy rõ hiện tượng bão hòa Softmax gradient!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 2; min-width: 300px;">
+              <label for="attn-text-input">Câu Đầu Vào (Input Tokens):</label>
+              <input type="text" id="attn-text-input" value="The animal did not cross the street because it was too tired">
+            </div>
+
+            <div class="control-group" style="min-width: 150px;">
+              <label for="attn-head-select">Attention Head:</label>
+              <select id="attn-head-select">
+                <option value="0">Head 1 (Ngữ nghĩa "it" ➔ "animal")</option>
+                <option value="1">Head 2 (Ngữ nghĩa "it" ➔ "tired")</option>
+                <option value="2">Head 3 (Cấu trúc Cú pháp)</option>
+                <option value="3">Head 4 (Tương tác Cục bộ)</option>
+                <option value="-1">Trung bình cộng (All Heads)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 140px;">
+              <label for="attn-temp-slider">Nhiệt độ \(\tau\): <span id="attn-temp-value">1.00</span></label>
+              <input type="range" id="attn-temp-slider" min="0.1" max="2.5" step="0.05" value="1.0">
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center; padding-top: 1.2rem;">
+              <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <input type="checkbox" id="attn-scale-toggle" checked>
+                <span>Chia cho \(\sqrt{d_k}\)</span>
+              </label>
+
+              <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <input type="checkbox" id="attn-causal-toggle">
+                <span>Mặt nạ Causal (Decoder)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Heatmap Container -->
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-indigo); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                BẢN ĐỒ NHIỆT MA TRẬN CHÚ Ý (ATTENTION WEIGHTS MATRIX):
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">
+                💡 Click vào bất kỳ ô nào để xem chi tiết giải tích toán học
+              </div>
+            </div>
+
+            <div id="attn-heatmap-container" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Detailed Math Box -->
+          <div id="attn-math-details" class="card" style="background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 1.25rem;">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: KV CACHE VISUALIZER -->
+      <!-- ========================================== -->
+      <div id="tab-kvcache" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Cơ Chế Tăng Tốc Suy Luận Key-Value (KV) Cache
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 23 §3.4 — Prefill, decode và dung lượng KV-cache ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (23.L4: chi phí KV-cache)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \text{Mem}_{\text{KV}}=2\,L\,B\,T\,h_{kv}\,d_k\cdot\text{bytes} \]
+            \[ \text{FLOPs}_{\text{decode}}=2N,\quad Q_{\text{decode}}\approx 2N\cdot\text{bytes}\;\Longrightarrow\;I\approx 1\ \text{FLOP/byte (memory-bound)} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: LLaMA-3 70B (L = 80, h_kv = 8, d_k = 128, BF16) tốn đúng <strong>320 KiB mỗi token</strong> và với T = 8 192, B = 1 thì 2·2·80·8·128·8192 = 2,684×10⁹ B = <strong>2,50 GiB</strong> — khớp con số trong ch23 §3.4 (Bổ đề 23.L4).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trong quá trình sinh token tự hồi quy (Autoregressive Generation), mô hình sinh từng token một. Nếu không có KV Cache, ở mỗi token mới sinh, mô hình phải tính lại toàn bộ ma trận \(Q, K, V\) cho tất cả các token trước đó, dẫn đến độ phức tạp tính toán tăng bậc hai \(O(N^2)\). 
+            <strong>KV Cache lưu trữ lại các vector \(K\) và \(V\) của các token quá khứ trên VRAM, đưa độ phức tạp về tuyến tính \(O(N)\).</strong>
+          </p>
+
+          <div class="grid-2" style="margin-bottom: 1.5rem;">
+            <!-- Comparison 1: Without KV Cache -->
+            <div style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 10px; padding: 1.25rem;">
+              <h4 style="color: var(--accent-rose); font-size: 1.05rem; margin-bottom: 0.5rem;">❌ Không dùng KV Cache (Naive Recomputation):</h4>
+              <ul style="color: var(--text-main); font-size: 0.85rem; line-height: 1.7; list-style: none;">
+                <li>• Bước 1: Tính Q, K, V cho token 1.</li>
+                <li>• Bước 2: Tính lại Q, K, V cho token 1 và token 2.</li>
+                <li>• Bước 3: Tính lại Q, K, V cho token 1, 2 và token 3...</li>
+                <li>• <strong>Tổng số phép tính:</strong> \(1 + 2 + 3 + \dots + N = \frac{N(N+1)}{2} \approx O(N^2)\) FLOPs.</li>
+                <li>• Lãng phí tài nguyên tính toán GPU cực lớn khi ngữ cảnh dài.</li>
+              </ul>
+            </div>
+
+            <!-- Comparison 2: With KV Cache -->
+            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 1.25rem;">
+              <h4 style="color: #10b981; font-size: 1.05rem; margin-bottom: 0.5rem;">✅ Có KV Cache (Modern LLM Standard):</h4>
+              <ul style="color: var(--text-main); font-size: 0.85rem; line-height: 1.7; list-style: none;">
+                <li>• Lưu vector \(K_{1..t}\) và \(V_{1..t}\) vào GPU VRAM một lần duy nhất.</li>
+                <li>• Tại bước \(t+1\): Chỉ tính duy nhất vector \(Q_{t+1}, K_{t+1}, V_{t+1}\).</li>
+                <li>• Nối \(K_{t+1}, V_{t+1}\) vào bộ đệm cache.</li>
+                <li>• <strong>Độ phức tạp tính toán:</strong> Tuyến tính \(O(N)\) FLOPs.</li>
+                <li>• Tốc độ sinh từ (Tokens/second) tăng vọt gấp hàng chục lần!</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive KV Cache Memory Calculator -->
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.75rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CÔNG CỤ TÍNH TOÁN DUNG LƯỢNG VRAM TIÊU THỤ CHO KV CACHE (INTERACTIVE CALCULATOR):
+            </div>
+            <div class="grid-3" style="gap: 1rem; margin-bottom: 1.25rem;">
+              <div class="control-group">
+                <label>Mô hình (Model Config):</label>
+                <select id="kv-model-select" onchange="calculateKVCache()">
+                  <option value="llama3-8b">LLaMA 3 (8B) - 32 Layers, 8 KV Heads (GQA)</option>
+                  <option value="llama3-70b" selected>LLaMA 3 (70B) - 80 Layers, 8 KV Heads (GQA)</option>
+                  <option value="gpt3-175b">GPT-3 (175B) - 96 Layers, 96 KV Heads (MHA)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label>Độ dài Ngữ cảnh (Context Tokens):</label>
+                <input type="number" id="kv-context-len" value="8192" step="1024" min="512" max="131072" oninput="calculateKVCache()">
+              </div>
+
+              <div class="control-group">
+                <label>Batch Size (Số luồng đồng thời):</label>
+                <input type="number" id="kv-batch-size" value="1" min="1" max="128" oninput="calculateKVCache()">
+              </div>
+            </div>
+
+            <div id="kv-cache-result" style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--accent-indigo);">
+              <!-- Calculated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: ROTARY POSITION EMBEDDING (RoPE) -->
+      <!-- ========================================== -->
+      <div id="tab-rope" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Mã Hóa Vị Trí Xoay (RoPE) & Chứng Minh Bảo Toàn Tích Vô Hướng 2D
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 11 §3.5 — Positional encoding và mã hoá vị trí xoay RoPE ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (11.L3: dịch vị trí là phép quay)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \mathbf{R}_{m\theta_i}=\begin{pmatrix}\cos(m\theta_i) & -\sin(m\theta_i)\\ \sin(m\theta_i) & \cos(m\theta_i)\end{pmatrix},\qquad \theta_i=10000^{-2(i-1)/d} \]
+            \[ \tilde{\mathbf{q}}_m^{\top}\tilde{\mathbf{k}}_n=\mathbf{q}^{\top}\big(\mathbf{R}_{m\theta_i}\big)^{\top}\mathbf{R}_{n\theta_i}\mathbf{k}=\mathbf{q}^{\top}\mathbf{R}_{(n-m)\theta_i}\mathbf{k} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: với cặp chiều i = 1 (θ₁ = 1 rad), q₀ = (1; 0,2) và k₀ = (0,7; 0,7): ⟨q̃₄, k̃₂⟩ = ⟨q̃₉, k̃₇⟩ = <strong>0,15964322</strong> — tích vô hướng bất biến tuyệt đối khi dịch cả hai vị trí đi +5, đúng hệ quả của Bổ đề 11.L3 (ch11 §3.5).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            RoPE (Su et al. 2021) phân rã không gian ẩn \(d\)-chiều thành \(d/2\) mặt phẳng 2D độc lập. 
+            Tại mỗi cặp chiều \(i\), vector Query và Key được quay một góc tỉ lệ với vị trí token: \(\theta_q = m\theta_i\) và \(\theta_k = n\theta_i\). 
+            Do ma trận quay 2D trực giao \(\mathbf{R}_m^T \mathbf{R}_n = \mathbf{R}_{n - m}\), tích vô hướng <strong>hoàn toàn chỉ phụ thuộc khoảng cách tương đối \((m - n)\)</strong>.
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; min-width: 170px;">
+              <label for="rope-m-slider">Vị Trí Query Token (m): <span id="rope-m-val" style="color:var(--accent-cyan); font-weight:700;">4</span></label>
+              <input type="range" id="rope-m-slider" min="0" max="32" step="1" value="4">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 170px;">
+              <label for="rope-n-slider">Vị Trí Key Token (n): <span id="rope-n-val" style="color:var(--accent-amber); font-weight:700;">2</span></label>
+              <input type="range" id="rope-n-slider" min="0" max="32" step="1" value="2">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 170px;">
+              <label for="rope-dim-slider">Cặp Chiều Không Gian (i): <span id="rope-dim-val" style="color:var(--accent-purple); font-weight:700;">1</span> / 32</label>
+              <input type="range" id="rope-dim-slider" min="1" max="8" step="1" value="1">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="rope-reset-btn">↺ Đặt Lại</button>
+              <button class="btn btn-cyan" id="rope-shift-btn">Tịnh Tiến Cả Hai (Δ=+5) ⚡</button>
+            </div>
+          </div>
+
+          <!-- Canvas Visualizer -->
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px;">
+            <canvas id="rope-canvas" width="600" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <!-- Stats display -->
+          <div id="rope-stats-display"></div>
+
+          <!-- Mathematical Details -->
+          <div id="rope-math-details" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: FLASHATTENTION TILING & ONLINE SOFTMAX -->
+      <!-- ========================================== -->
+      <div id="tab-flash-attn" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> FlashAttention: Fused Kernel Tiling & Thuật Toán Online Softmax
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 11 §3.8 + Chương 13 §3.2 — FlashAttention và ngân sách I/O của attention ·
+            <a href="" style="color: var(--accent-indigo);">ch11 — GQA/FlashAttention</a> &nbsp;·&nbsp; <a href="" style="color: var(--accent-indigo);">ch13 — roofline I/O</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (13.L1: mô hình roofline)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ m^{(new)}=\max\!\big(m^{(prev)},\tilde{m}\big),\qquad \ell^{(new)}=e^{m^{(prev)}-m^{(new)}}\ell^{(prev)}+e^{\tilde{m}-m^{(new)}}\tilde{\ell} \]
+            \[ \mathbf{O}^{(new)}=\operatorname{diag}\!\big(e^{m^{(prev)}-m^{(new)}}\big)\mathbf{O}^{(prev)}+e^{\tilde{\mathbf{S}}-m^{(new)}}\mathbf{V}_j,\qquad \text{I/O}_{\text{naive}}=O(N^{2})\;\to\;\text{I/O}_{\text{fused}}=O\!\left(N^{2}d/M_{\text{SRAM}}\right) \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: N = 2 048, d = 128, fp16 → attention chuẩn cần (N²·2 + 2Nd·2) B = <strong>9,00 MB</strong> HBM I/O, còn FlashAttention chỉ cần 4Nd·2 B = <strong>2,00 MB</strong> (tiết kiệm <strong>77,8%</strong>), chia thành N/B_c = <strong>32 khối</strong> — đúng lập luận bậc I/O ở ch13 §3.2 và Bổ đề 23.L5.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Attention truyền thống bị nghẽn bởi tốc độ đọc/ghi bộ nhớ ngoài HBM để lưu ma trận \(N \times N\). 
+            FlashAttention chia nhỏ tensor thành các khối block nạp trọn vào bộ nhớ đệm SRAM siêu tốc trên GPU chip (19 TB/s), 
+            sử dụng kỹ thuật <strong>Online Softmax</strong> để cập nhật mẫu số và giá trị trung bình cộng dồn mà không bao giờ cần cấp phát ma trận đầy đủ!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 220px;">
+              <label for="fa-seqlen-select">Chiều Dài Chuỗi Ngữ Cảnh (N):</label>
+              <select id="fa-seqlen-select">
+                <option value="512">512 Tokens</option>
+                <option value="1024">1,024 Tokens</option>
+                <option value="2048" selected>2,048 Tokens</option>
+                <option value="4096">4,096 Tokens</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 200px;">
+              <label for="fa-blocksize-select">Kích Thước Khối SRAM (Block Size Bc):</label>
+              <select id="fa-blocksize-select">
+                <option value="32">32 Tokens (Small SRAM)</option>
+                <option value="64" selected>64 Tokens (Standard H100)</option>
+                <option value="128">128 Tokens (Large SRAM)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="fa-reset-btn">↺ Khởi Tạo Lại</button>
+              <button class="btn btn-cyan" id="fa-step-btn">Duyệt Khối Tiếp ▶</button>
+            </div>
+          </div>
+
+          <!-- Visual Tiling Display -->
+          <div id="fa-tiling-display"></div>
+
+          <!-- Mathematical Details -->
+          <div id="fa-math-details" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>NLP & LLM Simulation Lab • Tích hợp từ Dive into Deep Learning & Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/bpe_simulator.js"></script>
+  <script src="scripts/attention_simulator.js"></script>
+  <script>
+    function calculateKVCache() {
+      const modelSel = document.getElementById('kv-model-select');
+      const ctxInput = document.getElementById('kv-context-len');
+      const batchInput = document.getElementById('kv-batch-size');
+      if (!modelSel || !ctxInput || !batchInput) return; // guard: panel chưa tồn tại
+
+      const model = modelSel.value;
+      // Kẹp giá trị biên: rỗng / NaN / âm đều quy về mặc định hợp lệ
+      const contextLen = Math.max(1, parseInt(ctxInput.value, 10) || 8192);
+      const batch = Math.max(1, parseInt(batchInput.value, 10) || 1);
+
+      let layers = 80;
+      let kvHeads = 8;
+      let headDim = 128;
+
+      if (model === 'llama3-8b') {
+        layers = 32; kvHeads = 8; headDim = 128;
+      } else if (model === 'llama3-70b') {
+        layers = 80; kvHeads = 8; headDim = 128;
+      } else if (model === 'gpt3-175b') {
+        layers = 96; kvHeads = 96; headDim = 128;
+      }
+
+      // KV Cache formula: 2 (for K and V) * 2 bytes (FP16) * batch * layers * kvHeads * headDim * contextLen
+      const bytesPerToken = 2 * 2 * layers * kvHeads * headDim;
+      const totalBytes = bytesPerToken * contextLen * batch;
+      const totalMB = totalBytes / (1024 * 1024);
+      const totalGB = totalBytes / (1024 * 1024 * 1024);
+
+      const resElem = document.getElementById('kv-cache-result');
+      if (resElem) {
+        resElem.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <div style="color:var(--text-muted); font-size:0.8rem;">DUNG LƯỢNG KV CACHE CẦN THIẾT TRÊN VRAM:</div>
+              <div style="font-size:1.6rem; font-weight:800; color:var(--accent-emerald);">
+                ${totalGB >= 1.0 ? totalGB.toFixed(2) + ' GiB VRAM' : totalMB.toFixed(1) + ' MiB VRAM'}
+              </div>
+            </div>
+            <div style="font-size:0.82rem; color: var(--text-main); line-height:1.5;">
+              Công thức: \\(2 \\times 2\\text{ bytes (FP16)} \\times \\text{Layers}(${layers}) \\times H_{KV}(${kvHeads}) \\times d_k(${headDim}) \\times T(${contextLen}) \\times B(${batch})\\)<br/>
+              Mỗi token tiêu tốn: <strong>${(bytesPerToken / 1024).toFixed(1)} KB</strong> trong bộ nhớ GPU.
+            </div>
+          </div>
+        `;
+        if (window.renderMathInElement) {
+          renderMathInElement(resElem);
+        }
+      }
+    }
+    document.addEventListener('DOMContentLoaded', calculateKVCache);
+  </script>
+</body>
+</html>

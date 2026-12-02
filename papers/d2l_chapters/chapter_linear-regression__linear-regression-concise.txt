@@ -1,0 +1,17 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.5. Concise Implementation of Linear Regression
+URL: https://d2l.ai/chapter_linear-regression/linear-regression-concise.html
+HEADINGS:
+  - 3.5.Concise Implementation of Linear Regression¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.5.1.Defining the Model¶
+  - 3.5.2.Defining the Loss Function¶
+  - 3.5.3.Defining the Optimization Algorithm¶
+  - 3.5.4.Training¶
+  - 3.5.5.Summary¶
+  - 3.5.6.Exercises¶
+MATH COUNT: 5
+  [Math 1]: \(1/2\)
+  [Math 2]: \(1/2\)
+  [Math 3]: (3.5.1)¶\[\begin{split}l(y,y') = \begin{cases}|y-y'| -\frac{\sigma}{2} & \textrm{ if } |y-y'| > \sigma \\ \frac{1}{2 \sigma} (y-y')^2 & \textrm{ otherwise}\end{cases}\end{split}\]
+  [Math 4]: \(\hat{\mathbf{w}} - \mathbf{w}\)
+  [Math 5]: \(\hat{b} - b\)

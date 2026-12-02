@@ -1,0 +1,40 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.5. Personalized Ranking for Recommender Systems
+URL: https://d2l.ai/chapter_recommender-systems/ranking.html
+HEADINGS:
+  - 21.5.Personalized Ranking for Recommender Systems¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.5.1.Bayesian Personalized Ranking Loss and its Implementation¶
+  - 21.5.2.Hinge Loss and its Implementation¶
+  - 21.5.3.Summary¶
+  - 21.5.4.Exercises¶
+MATH COUNT: 24
+  [Math 1]: \((u, i, j)\)
+  [Math 2]: \(u\)
+  [Math 3]: \(i\)
+  [Math 4]: \(j\)
+  [Math 5]: (21.5.1)¶\[p(\Theta \mid >_u )  \propto  p(>_u \mid \Theta) p(\Theta)\]
+  [Math 6]: \(\Theta\)
+  [Math 7]: \(>_u\)
+  [Math 8]: \(u\)
+  [Math 9]: (21.5.2)¶\[\begin{split}\begin{aligned}
+\textrm{BPR-OPT} : &= \ln p(\Theta \mid >_u) \\
+         & \propto \ln p(>_u \mid \Theta) p(\Theta) \\
+         &= \ln \prod_{(u, i, j \in D)} \sigma(\hat{y}_{ui} - \hat{y}_{uj}) p(\Theta) \\
+         &= \sum_{(u, i, j \in D)} \ln \sigma(\hat{y}_{ui} - \hat{y}_{uj}) + \ln p(\Theta) \\
+         &= \sum_{(u, i, j \in D)} \ln \sigma(\hat{y}_{ui} - \hat{y}_{uj}) - \lambda_\Theta \|\Theta \|^2
+\end{aligned}\end{split}\]
+  [Math 10]: \(D \stackrel{\textrm{def}}{=} \{(u, i, j) \mid i \in I^+_u \wedge j \in I \backslash I^+_u \}\)
+  [Math 11]: \(I^+_u\)
+  [Math 12]: \(u\)
+  [Math 13]: \(I\)
+  [Math 14]: \(I \backslash I^+_u\)
+  [Math 15]: \(\hat{y}_{ui}\)
+  [Math 16]: \(\hat{y}_{uj}\)
+  [Math 17]: \(u\)
+  [Math 18]: \(i\)
+  [Math 19]: \(j\)
+  [Math 20]: \(p(\Theta)\)
+  [Math 21]: \(\Sigma_\Theta\)
+  [Math 22]: \(\Sigma_\Theta = \lambda_\Theta I\)
+  [Math 23]: (21.5.3)¶\[\sum_{(u, i, j \in D)} \max( m - \hat{y}_{ui} + \hat{y}_{uj}, 0)\]
+  [Math 24]: \(m\)

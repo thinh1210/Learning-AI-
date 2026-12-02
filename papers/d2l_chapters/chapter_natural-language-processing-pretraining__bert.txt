@@ -1,0 +1,26 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.8. Bidirectional Encoder Representations from Transformers (BERT)
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/bert.html
+HEADINGS:
+  - 15.8.Bidirectional Encoder Representations from Transformers (BERT)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.8.1.From Context-Independent to Context-Sensitive¶
+  - 15.8.2.From Task-Specific to Task-Agnostic¶
+  - 15.8.3.BERT: Combining the Best of Both Worlds¶
+  - 15.8.4.Input Representation¶
+  - 15.8.5.Pretraining Tasks¶
+  - 15.8.5.1.Masked Language Modeling¶
+  - 15.8.5.2.Next Sentence Prediction¶
+  - 15.8.6.Putting It All Together¶
+  - 15.8.7.Summary¶
+  - 15.8.8.Exercises¶
+MATH COUNT: 10
+  [Math 1]: \(x\)
+  [Math 2]: \(f(x)\)
+  [Math 3]: \(x\)
+  [Math 4]: \(x\)
+  [Math 5]: \(f(x, c(x))\)
+  [Math 6]: \(x\)
+  [Math 7]: \(c(x)\)
+  [Math 8]: \(\mathbf{e}_A\)
+  [Math 9]: \(\mathbf{e}_B\)
+  [Math 10]: \(\mathbf{e}_A\)

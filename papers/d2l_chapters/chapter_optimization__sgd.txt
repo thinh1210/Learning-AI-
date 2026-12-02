@@ -1,0 +1,56 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.4. Stochastic Gradient Descent
+URL: https://d2l.ai/chapter_optimization/sgd.html
+HEADINGS:
+  - 12.4.Stochastic Gradient Descent¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.4.1.Stochastic Gradient Updates¶
+  - 12.4.2.Dynamic Learning Rate¶
+  - 12.4.3.Convergence Analysis for Convex Objectives¶
+  - 12.4.4.Stochastic Gradients and Finite Samples¶
+  - 12.4.5.Summary¶
+  - 12.4.6.Exercises¶
+MATH COUNT: 104
+  [Math 1]: \(n\)
+  [Math 2]: \(f_i(\mathbf{x})\)
+  [Math 3]: \(i\)
+  [Math 4]: \(\mathbf{x}\)
+  [Math 5]: (12.4.1)¶\[f(\mathbf{x}) = \frac{1}{n} \sum_{i = 1}^n f_i(\mathbf{x}).\]
+  [Math 6]: \(\mathbf{x}\)
+  [Math 7]: (12.4.2)¶\[\nabla f(\mathbf{x}) = \frac{1}{n} \sum_{i = 1}^n \nabla f_i(\mathbf{x}).\]
+  [Math 8]: \(\mathcal{O}(n)\)
+  [Math 9]: \(n\)
+  [Math 10]: \(i\in\{1,\ldots, n\}\)
+  [Math 11]: \(\nabla f_i(\mathbf{x})\)
+  [Math 12]: \(\mathbf{x}\)
+  [Math 13]: (12.4.3)¶\[\mathbf{x} \leftarrow \mathbf{x} - \eta \nabla f_i(\mathbf{x}),\]
+  [Math 14]: \(\eta\)
+  [Math 15]: \(\mathcal{O}(n)\)
+  [Math 16]: \(\mathcal{O}(1)\)
+  [Math 17]: \(\nabla f_i(\mathbf{x})\)
+  [Math 18]: \(\nabla f(\mathbf{x})\)
+  [Math 19]: (12.4.4)¶\[\mathbb{E}_i \nabla f_i(\mathbf{x}) = \frac{1}{n} \sum_{i = 1}^n \nabla f_i(\mathbf{x}) = \nabla f(\mathbf{x}).\]
+  [Math 20]: \(\eta \nabla f_i(\mathbf{x})\)
+  [Math 21]: \(\eta\)
+  [Math 22]: \(\eta\)
+  [Math 23]: \(\eta(t)\)
+  [Math 24]: \(\eta\)
+  [Math 25]: \(\eta\)
+  [Math 26]: (12.4.5)¶\[\begin{split}\begin{aligned}
+    \eta(t) & = \eta_i \textrm{ if } t_i \leq t \leq t_{i+1}  && \textrm{piecewise constant} \\
+    \eta(t) & = \eta_0 \cdot e^{-\lambda t} && \textrm{exponential decay} \\
+    \eta(t) & = \eta_0 \cdot (\beta t + 1)^{-\alpha} && \textrm{polynomial decay}
+\end{aligned}\end{split}\]
+  [Math 27]: \(\alpha = 0.5\)
+  [Math 28]: \(\mathbf{x} = (0, 0)\)
+  [Math 29]: \(f(\boldsymbol{\xi}, \mathbf{x})\)
+  [Math 30]: \(\mathbf{x}\)
+  [Math 31]: \(\boldsymbol{\xi}\)
+  [Math 32]: (12.4.6)¶\[\mathbf{x}_{t+1} = \mathbf{x}_{t} - \eta_t \partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x}),\]
+  [Math 33]: \(f(\boldsymbol{\xi}_t, \mathbf{x})\)
+  [Math 34]: \(\boldsymbol{\xi}_t\)
+  [Math 35]: \(t\)
+  [Math 36]: \(\mathbf{x}\)
+  [Math 37]: (12.4.7)¶\[R(\mathbf{x}) = E_{\boldsymbol{\xi}}[f(\boldsymbol{\xi}, \mathbf{x})]\]
+  [Math 38]: \(R^*\)
+  [Math 39]: \(\mathbf{x}\)
+  [Math 40]: \(\mathbf{x}^*\)

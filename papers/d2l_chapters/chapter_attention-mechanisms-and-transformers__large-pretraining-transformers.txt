@@ -1,0 +1,19 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.9. Large-Scale Pretraining with Transformers
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html
+HEADINGS:
+  - 11.9.Large-Scale Pretraining with Transformers¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.9.1.Encoder-Only¶
+  - 11.9.1.1.Pretraining BERT¶
+  - 11.9.1.2.Fine-Tuning BERT¶
+  - 11.9.2.Encoder–Decoder¶
+  - 11.9.2.1.Pretraining T5¶
+  - 11.9.2.2.Fine-Tuning T5¶
+  - 11.9.3.Decoder-Only¶
+  - 11.9.3.1.GPT and GPT-2¶
+  - 11.9.3.2.GPT-3 and Beyond¶
+  - 11.9.4.Scalability¶
+  - 11.9.5.Large Language Models¶
+  - 11.9.6.Summary and Discussion¶
+  - 11.9.7.Exercises¶
+MATH COUNT: 0

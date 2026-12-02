@@ -1,0 +1,54 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.5. Integral Calculus
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/integral-calculus.html
+HEADINGS:
+  - 22.5.Integral Calculus¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.5.1.Geometric Interpretation¶
+  - 22.5.2.The Fundamental Theorem of Calculus¶
+  - 22.5.3.Change of Variables¶
+  - 22.5.4.A Comment on Sign Conventions¶
+  - 22.5.5.Multiple Integrals¶
+  - 22.5.6.Change of Variables in Multiple Integrals¶
+  - 22.5.7.Summary¶
+  - 22.5.8.Exercises¶
+MATH COUNT: 130
+  [Math 1]: \(f(x)\)
+  [Math 2]: \(f(x)\)
+  [Math 3]: \(f(x)\)
+  [Math 4]: \(x\)
+  [Math 5]: \(f(x) = x^{2}\)
+  [Math 6]: \(a\)
+  [Math 7]: \(b\)
+  [Math 8]: (22.5.1)¶\[\textrm{Area}(\mathcal{A}) = \int_a^b f(x) \;dx.\]
+  [Math 9]: \(\sum\)
+  [Math 10]: (22.5.2)¶\[\int_a^b f(x) \;dx = \int_a^b f(z) \;dz.\]
+  [Math 11]: \(a\)
+  [Math 12]: \(b\)
+  [Math 13]: \(N\)
+  [Math 14]: \(N\)
+  [Math 15]: (22.5.3)¶\[\int_a^b x \;dx.\]
+  [Math 16]: (22.5.4)¶\[\int_a^b \frac{x}{1+x^{2}} \;dx.\]
+  [Math 17]: (22.5.5)¶\[F(x) = \int_0^x f(y) dy.\]
+  [Math 18]: \(0\)
+  [Math 19]: \(x\)
+  [Math 20]: \(x\)
+  [Math 21]: (22.5.6)¶\[\int_a^b f(x) \;dx = F(b) - F(a).\]
+  [Math 22]: \(F(x)\)
+  [Math 23]: (22.5.7)¶\[F(x+\epsilon) - F(x) = \int_x^{x+\epsilon} f(y) \; dy.\]
+  [Math 24]: \(f(x)\)
+  [Math 25]: \(\epsilon\)
+  [Math 26]: \(\epsilon \rightarrow 0\)
+  [Math 27]: (22.5.8)¶\[F(x+\epsilon) - F(x) \approx \epsilon f(x).\]
+  [Math 28]: \(F\)
+  [Math 29]: (22.5.9)¶\[\frac{dF}{dx}(x) = f(x).\]
+  [Math 30]: (22.5.10)¶\[\frac{d}{dx}\int_0^x  f(y) \; dy = f(x).\]
+  [Math 31]: \(F(x)\)
+  [Math 32]: \(F(x) + C\)
+  [Math 33]: \(C\)
+  [Math 34]: (22.5.11)¶\[\int_a^b f(x) \; dx = (F(b) + C) - (F(a) + C) = F(b) - F(a).\]
+  [Math 35]: \(x^{n}\)
+  [Math 36]: \(nx^{n-1}\)
+  [Math 37]: (22.5.12)¶\[\int_0^{x} ny^{n-1} \; dy = x^n - 0^n = x^n.\]
+  [Math 38]: \(e^{x}\)
+  [Math 39]: (22.5.13)¶\[\int_0^{x} e^{x} \; dx = e^{x} - e^{0} = e^x - 1.\]
+  [Math 40]: (22.5.14)¶\[F(x) = \int_0^x f(y) \; dy.\]

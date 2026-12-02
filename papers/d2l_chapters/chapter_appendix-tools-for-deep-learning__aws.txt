@@ -1,0 +1,19 @@
+CHAPTER: 23. Appendix: Tools for Deep Learning
+SECTION: 23.3. Using AWS EC2 Instances
+URL: https://d2l.ai/chapter_appendix-tools-for-deep-learning/aws.html
+HEADINGS:
+  - 23.3.Using AWS EC2 Instances¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 23.3.1.Creating and Running an EC2 Instance¶
+  - 23.3.1.1.Presetting Location¶
+  - 23.3.1.2.Increasing Limits¶
+  - 23.3.1.3.Launching an Instance¶
+  - 23.3.1.4.Connecting to the Instance¶
+  - 23.3.2.Installing CUDA¶
+  - 23.3.3.Installing Libraries for Running the Code¶
+  - 23.3.4.Running the Jupyter Notebook remotely¶
+  - 23.3.5.Closing Unused Instances¶
+  - 23.3.6.Summary¶
+  - 23.3.7.Exercises¶
+MATH COUNT: 2
+  [Math 1]: \(\rightarrow\)
+  [Math 2]: \(\rightarrow\)

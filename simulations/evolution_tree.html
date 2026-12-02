@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Evolution & Landmark Papers Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: var(--accent-purple); color: #ffffff, var(--accent-pink));">EVO</div>
+      <div class="brand-title">
+        <h1>AI Evolution & Papers Explorer</h1>
+        <span>LỊCH SỬ TIẾN HÓA & DANH MỤC BÀI BÁO KHOA HỌC BẢN LỀ</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link active">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.3);">
+        📜 DÒNG THỜI GIAN TIẾN HÓA, ĐỒ THỊ TRÍCH DẪN & KHO 45 BÀI BÁO PDF GỐC
+      </span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Cây Phân Cấp Tiến Hóa & 45 Landmark/Cited Papers (2012 - 2025)
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
+        Khám phá quá trình phát triển của Trí tuệ Nhân tạo qua 4 kỷ nguyên cùng kho lưu trữ toàn văn <strong>45 bài báo gốc</strong>
+        (<code>01_alexnet_2012.pdf</code> đến <code>45_llava_liu_2023.pdf</code>), truy vết đầy đủ chuỗi trích dẫn tiền nhiệm
+        (<code>citedPredecessors</code>), các công trình kế thừa (<code>citedBy</code>) và sự biến đổi mô hình toán học cốt lõi.
+      </p>
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.85rem;">
+        <a href="../papers/INDEX.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+          📚 Danh Mục Tổng Hợp 45 Papers (Nhúng HTML)
+        </a>
+        <a href="../docs/02_nlp_hierarchy_and_deep_dive.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+          💬 Toán Học & Lineage NLP (docs/02)
+        </a>
+        <a href="../docs/03_vision_hierarchy_and_deep_dive.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+          👁️ Toán Học & Lineage Vision (docs/03)
+        </a>
+        <a href="../docs/05_reinforcement_learning_deep_dive.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+          🎯 Toán Học & Lineage RL/Alignment (docs/05)
+        </a>
+      </div>
+    </div>
+
+    <!-- View Switcher Tabs: Tree vs Timeline -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-timeline">⏳ 1. Danh Mục Tương Tác 45 Papers & Chuỗi Trích Dẫn (2012 - 2025)</button>
+        <button class="tab-btn" data-target="tab-tree">🌳 2. Cây Phân Cấp Kiến Trúc (NLP & Vision Hierarchy)</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: TIMELINE & PAPERS -->
+      <!-- ========================================== -->
+      <div id="tab-timeline" class="tab-content active">
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 01 + Danh mục 45 bài báo gốc của kho tri thức ·
+            <a href="../docs/book/part1_foundations/ch01_introduction.html" style="color: var(--accent-indigo);">chương 01 — giới thiệu</a> &nbsp;·&nbsp; <a href="../papers/INDEX.html" style="color: var(--accent-indigo);">papers/INDEX</a> &nbsp;·&nbsp; <a href="book_reader.html#ch01" style="color: var(--text-dim);">bổ đề nền (1.L4–1.L5)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \big|\mathcal{P}\big|=\sum_{e\in\mathcal{E}}\big|\mathcal{P}_e\big|=18+10+13+4=45,\qquad \big|\mathcal{P}\big|=\sum_{d\in\mathcal{D}}\big|\mathcal{P}_d\big|=20+18+5+2=45 \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: kho dữ liệu của tab có đúng <strong>45 bài</strong> (mã #01–#45, xuất bản 2012–2025), chia thành <strong>18/10/13/4</strong> theo kỷ nguyên và <strong>20/18/5/2</strong> theo phân nhánh — cả hai cách đếm đều bằng 45, khớp danh mục <a href="../papers/INDEX.html" style="color:var(--accent-indigo);">papers/INDEX.html</a>.</p>
+        
+        <!-- Filter Controls -->
+        <div class="sim-controls" style="margin-bottom: 2rem;">
+          
+          <!-- Era Filter -->
+          <div class="control-group">
+            <label>Lọc Theo Kỷ Nguyên (Eras):</label>
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              <button class="btn btn-outline era-filter-btn active" data-era="all">Tất cả Kỷ nguyên</button>
+              <button class="btn btn-outline era-filter-btn" data-era="renaissance">2012-2016 (Renaissance)</button>
+              <button class="btn btn-outline era-filter-btn" data-era="transformer">2017-2020 (Transformer)</button>
+              <button class="btn btn-outline era-filter-btn" data-era="foundation">2021-2023 (Foundation/GenAI)</button>
+              <button class="btn btn-outline era-filter-btn" data-era="frontier">2024-2025 (Reasoning/Frontiers)</button>
+            </div>
+          </div>
+
+          <!-- Domain Filter -->
+          <div class="control-group">
+            <label>Lọc Theo Phân Nhánh (Domains):</label>
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              <button class="btn btn-outline domain-filter-btn active" data-domain="all">Tất cả Nhánh</button>
+              <button class="btn btn-outline domain-filter-btn" data-domain="nlp">NLP & LLMs</button>
+              <button class="btn btn-outline domain-filter-btn" data-domain="vision">Computer Vision</button>
+              <button class="btn btn-outline domain-filter-btn" data-domain="multimodal">Multimodal</button>
+              <button class="btn btn-outline domain-filter-btn" data-domain="systems">Systems & Efficiency</button>
+            </div>
+          </div>
+
+          <!-- Search Box -->
+          <div class="control-group" style="flex: 1; min-width: 240px;">
+            <label for="paper-search-input">Tìm Kiếm Bài Báo (Tiêu đề, Tác giả, Năm):</label>
+            <input type="text" id="paper-search-input" placeholder="Ví dụ: Transformer, ResNet, DeepSeek, 2025...">
+          </div>
+
+        </div>
+
+        <!-- Timeline Container populated by JS -->
+        <div id="timeline-list-container" style="max-width: none; margin: 0 auto;">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: HIERARCHICAL TREE EXPLORER -->
+      <!-- ========================================== -->
+      <div id="tab-tree" class="tab-content">
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 01 §3.5 + Mục lục bộ sách 29 chương ·
+            <a href="../docs/book/part1_foundations/ch01_introduction.html" style="color: var(--accent-indigo);">ch01 §3.5 — cây phân cấp</a> &nbsp;·&nbsp; <a href="../docs/book/README.html" style="color: var(--accent-indigo);">docs/book/README.html</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \#\text{tham số}\big(\text{cây phân cấp } k \text{ bit}\big)=8(k-1)\ \ll\ 2^{k}\ \text{(bảng tra cứu)},\qquad \text{độ sâu}=2\log_2 k \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: với k = 8 đầu vào, cây phân cấp tốn 8(8−1) = <strong>56 tham số</strong> và độ sâu 2·log₂8 = <strong>6 lớp</strong>, so với 2⁸ = <strong>256 tham số</strong> của bảng tra cứu (tỉ số 4,6×) — đúng Bổ đề 1.L5 ở ch01 §3.5. Cây của tab gồm <strong>9 mức</strong> NLP (Level 0–8) và <strong>8 mức</strong> Vision (Level 0–7).</p>
+        <div class="grid-2">
+          
+          <!-- NLP Branch Tree Card -->
+          <div class="card" style="border-top: 4px solid var(--accent-indigo);">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-indigo); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: 0.5rem;">
+              NHÁNH 1: TỔNG QUAN ➔ CHI TIẾT NLP & LLMS
+            </div>
+            <h3 style="color: var(--text-bright); font-size: 1.35rem; margin-bottom: 1.25rem;">Cây Phân Cấp Xử Lý Ngôn Ngữ Tự Nhiên</h3>
+
+            <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.88rem; line-height: 1.6;">
+              
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 0: Bản chất Ký hiệu & Ngữ nghĩa</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Hệ thống ký hiệu rời rạc \(\to\) Không gian vector ngữ nghĩa liên tục \(\mathbb{R}^d\). Giả thuyết phân phối của Harris (1954).
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 1: Phân mảnh từ (Subword Tokenization)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Byte-Pair Encoding (BPE), WordPiece (BERT), SentencePiece/Unigram. Ngăn chặn triệt để lỗi Out-Of-Vocabulary (OOV).
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 2: Embeddings Tĩnh (Static Word Vectors)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Word2Vec (Skip-Gram, CBOW với Negative Sampling), GloVe (Phân tích ma trận đồng xuất hiện toàn cục). Giới hạn: Vector tĩnh, đa nghĩa.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 3: Mạng Tuần hoàn & Seq2Seq</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Vanilla RNN, Tiêu biến Gradient (Vanishing Gradient), LSTM (Cell State & 3 Cổng), GRU, Seq2Seq Encoder-Decoder với Bahdanau/Luong Attention.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 4: Kiến trúc Transformer Cốt lõi</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Scaled Dot-Product Attention, Multi-Head Attention, Positional Encoding, Pre-LayerNorm, Feed-Forward Networks.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 5: Bộ ba Mô hình Tiền huấn luyện</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Encoder-only (BERT, RoBERTa), Decoder-only (GPT Family, LLaMA), Encoder-Decoder (T5, BART). In-Context Few-shot Learning.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 6: Cải tiến Kiến trúc LLM Hiện đại</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Rotary Position Embedding (RoPE), SwiGLU, RMSNorm, Grouped-Query Attention (GQA), Multi-Head Latent Attention (MLA), Mixture of Experts (MoE).
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 7: Căn chỉnh & Tinh chỉnh Hiệu quả</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Supervised Fine-Tuning (SFT), LoRA & QLoRA, RLHF (Reward Modeling + PPO), Direct Preference Optimization (DPO).
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-indigo);">Level 8: Kỷ nguyên Suy luận & Tác tử (2024-2025)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Test-time Compute Scaling, Long Internal Chain of Thought, DeepSeek-R1, OpenAI o1, Advanced RAG, Model Context Protocol (MCP).
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Vision Branch Tree Card -->
+          <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: 0.5rem;">
+              NHÁNH 2: TỔNG QUAN ➔ CHI TIẾT COMPUTER VISION
+            </div>
+            <h3 style="color: var(--text-bright); font-size: 1.35rem; margin-bottom: 1.25rem;">Cây Phân Cấp Thị Giác Máy Tính</h3>
+
+            <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.88rem; line-height: 1.6;">
+              
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 0: Bản chất Dữ liệu Không gian Ảnh số</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Tensor \(C \times H \times W\), không gian màu RGB, biến thiên góc nhìn, tỷ lệ, che khuất. Chuyển dịch từ SIFT/HOG sang Deep Features.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 1: Phép toán Tích chập & Pooling Không gian</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Phép chập 2D rời rạc, Kernel, Stride, Padding. Inductive Biases: Chia sẻ trọng số (Weight sharing), Tương đương tịnh tiến (Translation equivariance).
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 2: Mạng Tích chập Phân loại (ConvNets)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  LeNet-5, AlexNet (ReLU/Dropout/GPU), VGG (Xếp chồng \(3 \times 3\)), ResNet (Identity Shortcut cứu gradient), ConvNeXt.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 3: Phát hiện Đối tượng (Object Detection)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Bounding boxes, IoU, NMS. Two-stage (R-CNN, Fast, Faster R-CNN, RPN) vs One-stage (YOLO v1-v11, SSD, RetinaNet Focal Loss) vs DETR.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 4: Phân đoạn Ảnh (Image Segmentation)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  Semantic (FCN, U-Net Skip connections), Instance (Mask R-CNN RoIAlign), Foundation Models: Segment Anything Model (SAM & SAM 2).
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 5: Vision Transformers & Tự giám sát</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  ViT (Patchify \(16 \times 16\), Positional Embeddings), Swin Transformer (Shifted Windows), Masked Autoencoders (MAE che 75%), DINOv2.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 6: Thị giác Tạo sinh (Generative Vision)</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  GAN (Minimax game), VAE (Reparameterization Trick, ELBO), DDPM (Gaussian Markov Forward/Reverse), Latent Diffusion (Stable Diffusion), DiT & Sora.
+                </p>
+              </div>
+
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem;">
+                <strong style="color: var(--accent-cyan);">Level 7: Thị giác - Ngôn ngữ & Đa phương thức</strong>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem;">
+                  CLIP (Contrastive Pre-training 400M pairs), LLaVA (Visual Instruction Tuning), Gemini/GPT-4o Native Omnimodels.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>AI Evolution & Landmark Papers Explorer • Tích hợp từ Dive into Deep Learning & Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/evolution_tree.js"></script>
+</body>
+</html>

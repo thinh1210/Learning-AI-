@@ -1,0 +1,56 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.7. Weight Decay
+URL: https://d2l.ai/chapter_linear-regression/weight-decay.html
+HEADINGS:
+  - 3.7.Weight Decay¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.7.1.Norms and Weight Decay¶
+  - 3.7.2.High-Dimensional Linear Regression¶
+  - 3.7.3.Implementation from Scratch¶
+  - 3.7.3.1.Defining\(\ell_2\)Norm Penalty¶
+  - 3.7.3.2.Defining the Model¶
+  - 3.7.3.3.Training without Regularization¶
+  - 3.7.3.4.Using Weight Decay¶
+  - 3.7.4.Concise Implementation¶
+  - 3.7.5.Summary¶
+  - 3.7.6.Exercises¶
+MATH COUNT: 67
+  [Math 1]: \(x_1^2 x_2\)
+  [Math 2]: \(x_3 x_5^2\)
+  [Math 3]: \(d\)
+  [Math 4]: \(d\)
+  [Math 5]: \(k\)
+  [Math 6]: \(d\)
+  [Math 7]: \({k - 1 + d} \choose {k - 1}\)
+  [Math 8]: \(2\)
+  [Math 9]: \(3\)
+  [Math 10]: \(\ell_2\)
+  [Math 11]: \(f\)
+  [Math 12]: \(f = 0\)
+  [Math 13]: \(0\)
+  [Math 14]: \(f(\mathbf{x}) = \mathbf{w}^\top \mathbf{x}\)
+  [Math 15]: \(\| \mathbf{w} \|^2\)
+  [Math 16]: \(\ell_2\)
+  [Math 17]: \(\ell_1\)
+  [Math 18]: \(\ell_p\)
+  [Math 19]: \(\| \mathbf{w} \|^2\)
+  [Math 20]: (3.7.1)¶\[L(\mathbf{w}, b) = \frac{1}{n}\sum_{i=1}^n \frac{1}{2}\left(\mathbf{w}^\top \mathbf{x}^{(i)} + b - y^{(i)}\right)^2.\]
+  [Math 21]: \(\mathbf{x}^{(i)}\)
+  [Math 22]: \(y^{(i)}\)
+  [Math 23]: \(i\)
+  [Math 24]: \((\mathbf{w}, b)\)
+  [Math 25]: \(\| \mathbf{w} \|^2\)
+  [Math 26]: \(\lambda\)
+  [Math 27]: (3.7.2)¶\[L(\mathbf{w}, b) + \frac{\lambda}{2} \|\mathbf{w}\|^2.\]
+  [Math 28]: \(\lambda = 0\)
+  [Math 29]: \(\lambda > 0\)
+  [Math 30]: \(\| \mathbf{w} \|\)
+  [Math 31]: \(2\)
+  [Math 32]: \(2\)
+  [Math 33]: \(1/2\)
+  [Math 34]: \(\ell_2\)
+  [Math 35]: \(\ell_2\)
+  [Math 36]: \(\ell_1\)
+  [Math 37]: \(\ell_2\)
+  [Math 38]: \(\ell_1\)
+  [Math 39]: \(\ell_2\)
+  [Math 40]: \(\ell_1\)

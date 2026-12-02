@@ -1,0 +1,11 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.6. Concise Implementation for Multiple GPUs
+URL: https://d2l.ai/chapter_computational-performance/multiple-gpus-concise.html
+HEADINGS:
+  - 13.6.Concise Implementation for Multiple GPUs¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.6.1.A Toy Network¶
+  - 13.6.2.Network Initialization¶
+  - 13.6.3.Training¶
+  - 13.6.4.Summary¶
+  - 13.6.5.Exercises¶
+MATH COUNT: 0

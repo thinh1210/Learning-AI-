@@ -1,0 +1,17 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.2. The MovieLens Dataset
+URL: https://d2l.ai/chapter_recommender-systems/movielens.html
+HEADINGS:
+  - 21.2.The MovieLens Dataset¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.2.1.Getting the Data¶
+  - 21.2.2.Statistics of the Dataset¶
+  - 21.2.3.Splitting the dataset¶
+  - 21.2.4.Loading the data¶
+  - 21.2.5.Summary¶
+  - 21.2.6.Exercises¶
+MATH COUNT: 5
+  [Math 1]: \(100,000\)
+  [Math 2]: \(100,000\)
+  [Math 3]: \(n \times m\)
+  [Math 4]: \(n\)
+  [Math 5]: \(m\)

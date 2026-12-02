@@ -1,0 +1,8 @@
+CHAPTER: 6. Builders’ Guide
+SECTION: 6.4. Lazy Initialization
+URL: https://d2l.ai/chapter_builders-guide/lazy-init.html
+HEADINGS:
+  - 6.4.Lazy Initialization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 6.4.1.Summary¶
+  - 6.4.2.Exercises¶
+MATH COUNT: 0

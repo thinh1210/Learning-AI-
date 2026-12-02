@@ -1,0 +1,49 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.3. Matrix Factorization
+URL: https://d2l.ai/chapter_recommender-systems/mf.html
+HEADINGS:
+  - 21.3.Matrix Factorization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.3.1.The Matrix Factorization Model¶
+  - 21.3.2.Model Implementation¶
+  - 21.3.3.Evaluation Measures¶
+  - 21.3.4.Training and Evaluating the Model¶
+  - 21.3.5.Summary¶
+  - 21.3.6.Exercises¶
+MATH COUNT: 35
+  [Math 1]: \(\mathbf{R} \in \mathbb{R}^{m \times n}\)
+  [Math 2]: \(m\)
+  [Math 3]: \(n\)
+  [Math 4]: \(\mathbf{R}\)
+  [Math 5]: \(\mathbf{P} \in \mathbb{R}^{m \times k}\)
+  [Math 6]: \(\mathbf{Q} \in \mathbb{R}^{n \times k}\)
+  [Math 7]: \(k \ll m, n\)
+  [Math 8]: \(\mathbf{p}_u\)
+  [Math 9]: \(u^\textrm{th}\)
+  [Math 10]: \(\mathbf{P}\)
+  [Math 11]: \(\mathbf{q}_i\)
+  [Math 12]: \(i^\textrm{th}\)
+  [Math 13]: \(\mathbf{Q}\)
+  [Math 14]: \(i\)
+  [Math 15]: \(\mathbf{q}_i\)
+  [Math 16]: \(u\)
+  [Math 17]: \(\mathbf{p}_u\)
+  [Math 18]: (21.3.1)¶\[\hat{\mathbf{R}} = \mathbf{PQ}^\top\]
+  [Math 19]: \(\hat{\mathbf{R}}\in \mathbb{R}^{m \times n}\)
+  [Math 20]: \(\mathbf{R}\)
+  [Math 21]: \(u\)
+  [Math 22]: \(i\)
+  [Math 23]: (21.3.2)¶\[\hat{\mathbf{R}}_{ui} = \mathbf{p}_u\mathbf{q}^\top_i + b_u + b_i\]
+  [Math 24]: (21.3.3)¶\[\underset{\mathbf{P}, \mathbf{Q}, b}{\mathrm{argmin}} \sum_{(u, i) \in \mathcal{K}} \| \mathbf{R}_{ui} -
+\hat{\mathbf{R}}_{ui} \|^2 + \lambda (\| \mathbf{P} \|^2_F + \| \mathbf{Q}
+\|^2_F + b_u^2 + b_i^2 )\]
+  [Math 25]: \(\lambda\)
+  [Math 26]: \(\lambda (\| \mathbf{P} \|^2_F + \| \mathbf{Q} \|^2_F + b_u^2 + b_i^2 )\)
+  [Math 27]: \((u, i)\)
+  [Math 28]: \(\mathbf{R}_{ui}\)
+  [Math 29]: \(\mathcal{K}=\{(u, i) \mid \mathbf{R}_{ui} \textrm{ is known}\}\)
+  [Math 30]: \(k\)
+  [Math 31]: (21.3.4)¶\[\textrm{RMSE} = \sqrt{\frac{1}{|\mathcal{T}|}\sum_{(u, i) \in \mathcal{T}}(\mathbf{R}_{ui} -\hat{\mathbf{R}}_{ui})^2}\]
+  [Math 32]: \(\mathcal{T}\)
+  [Math 33]: \(|\mathcal{T}|\)
+  [Math 34]: \(\ell_2\)
+  [Math 35]: \(\ell_2\)

@@ -1,0 +1,73 @@
+CHAPTER: 4. Linear Neural Networks for Classification
+SECTION: 4.7. Environment and Distribution Shift
+URL: https://d2l.ai/chapter_linear-classification/environment-and-distribution-shift.html
+HEADINGS:
+  - 4.7.Environment and Distribution Shift¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 4.7.1.Types of Distribution Shift¶
+  - 4.7.1.1.Covariate Shift¶
+  - 4.7.1.2.Label Shift¶
+  - 4.7.1.3.Concept Shift¶
+  - 4.7.2.Examples of Distribution Shift¶
+  - 4.7.2.1.Medical Diagnostics¶
+  - 4.7.2.2.Self-Driving Cars¶
+  - 4.7.2.3.Nonstationary Distributions¶
+  - 4.7.2.4.More Anecdotes¶
+  - 4.7.3.Correction of Distribution Shift¶
+  - 4.7.3.1.Empirical Risk and Risk¶
+  - 4.7.3.2.Covariate Shift Correction¶
+  - 4.7.3.3.Label Shift Correction¶
+  - 4.7.3.4.Concept Shift Correction¶
+  - 4.7.4.A Taxonomy of Learning Problems¶
+  - 4.7.4.1.Batch Learning¶
+  - 4.7.4.2.Online Learning¶
+  - 4.7.4.3.Bandits¶
+  - 4.7.4.4.Control¶
+  - 4.7.4.5.Reinforcement Learning¶
+  - 4.7.4.6.Considering the Environment¶
+  - 4.7.5.Fairness, Accountability, and Transparency in Machine Learning¶
+  - 4.7.6.Summary¶
+  - 4.7.7.Exercises¶
+MATH COUNT: 111
+  [Math 1]: \(p_S(\mathbf{x},y)\)
+  [Math 2]: \(p_T(\mathbf{x},y)\)
+  [Math 3]: \(p_S\)
+  [Math 4]: \(p_T\)
+  [Math 5]: \(p_S(\mathbf{x}) = p_T(\mathbf{x})\)
+  [Math 6]: \(p_S(y \mid \mathbf{x}) = 1 - p_T(y \mid \mathbf{x})\)
+  [Math 7]: \(p(\mathbf{x})\)
+  [Math 8]: \(P(y \mid \mathbf{x})\)
+  [Math 9]: \(\mathbf{x}\)
+  [Math 10]: \(y\)
+  [Math 11]: \(P(y)\)
+  [Math 12]: \(P(\mathbf{x} \mid y)\)
+  [Math 13]: \(y\)
+  [Math 14]: \(\mathbf{x}\)
+  [Math 15]: \(y\)
+  [Math 16]: \(\mathbf{x}\)
+  [Math 17]: \(P(y \mid \mathbf{x})\)
+  [Math 18]: \(P(\mathbf{x}, y)\)
+  [Math 19]: \(\{(\mathbf{x}_1, y_1), \ldots, (\mathbf{x}_n, y_n)\}\)
+  [Math 20]: \(f\)
+  [Math 21]: (4.7.1)¶\[\mathop{\mathrm{minimize}}_f \frac{1}{n} \sum_{i=1}^n l(f(\mathbf{x}_i), y_i),\]
+  [Math 22]: \(l\)
+  [Math 23]: \(f(\mathbf{x}_i)\)
+  [Math 24]: \(y_i\)
+  [Math 25]: \(p(\mathbf{x},y)\)
+  [Math 26]: (4.7.2)¶\[E_{p(\mathbf{x}, y)} [l(f(\mathbf{x}), y)] = \int\int l(f(\mathbf{x}), y) p(\mathbf{x}, y) \;d\mathbf{x}dy.\]
+  [Math 27]: \(P(y \mid \mathbf{x})\)
+  [Math 28]: \((\mathbf{x}_i, y_i)\)
+  [Math 29]: \(\mathbf{x}_i\)
+  [Math 30]: \(q(\mathbf{x})\)
+  [Math 31]: \(p(\mathbf{x})\)
+  [Math 32]: \(p(y \mid \mathbf{x}) = q(y \mid \mathbf{x})\)
+  [Math 33]: \(q(\mathbf{x})\)
+  [Math 34]: (4.7.3)¶\[\begin{aligned}
+\int\int l(f(\mathbf{x}), y) p(y \mid \mathbf{x})p(\mathbf{x}) \;d\mathbf{x}dy =
+\int\int l(f(\mathbf{x}), y) q(y \mid \mathbf{x})q(\mathbf{x})\frac{p(\mathbf{x})}{q(\mathbf{x})} \;d\mathbf{x}dy.
+\end{aligned}\]
+  [Math 35]: (4.7.4)¶\[\beta_i \stackrel{\textrm{def}}{=} \frac{p(\mathbf{x}_i)}{q(\mathbf{x}_i)}.\]
+  [Math 36]: \(\beta_i\)
+  [Math 37]: \((\mathbf{x}_i, y_i)\)
+  [Math 38]: (4.7.5)¶\[\mathop{\mathrm{minimize}}_f \frac{1}{n} \sum_{i=1}^n \beta_i l(f(\mathbf{x}_i), y_i).\]
+  [Math 39]: \(p\)
+  [Math 40]: \(q\)

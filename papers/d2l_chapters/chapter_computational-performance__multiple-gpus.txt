@@ -1,0 +1,24 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.5. Training on Multiple GPUs
+URL: https://d2l.ai/chapter_computational-performance/multiple-gpus.html
+HEADINGS:
+  - 13.5.Training on Multiple GPUs¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.5.1.Splitting the Problem¶
+  - 13.5.2.Data Parallelism¶
+  - 13.5.3.A Toy Network¶
+  - 13.5.4.Data Synchronization¶
+  - 13.5.5.Distributing Data¶
+  - 13.5.6.Training¶
+  - 13.5.7.Summary¶
+  - 13.5.8.Exercises¶
+MATH COUNT: 10
+  [Math 1]: \(k\)
+  [Math 2]: \(k=2\)
+  [Math 3]: \(k\)
+  [Math 4]: \(k\)
+  [Math 5]: \(k\)
+  [Math 6]: \(k\)
+  [Math 7]: \(4 \times 5\)
+  [Math 8]: \(k\)
+  [Math 9]: \(b\)
+  [Math 10]: \(k \cdot b\)

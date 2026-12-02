@@ -1,0 +1,55 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.4. Anchor Boxes
+URL: https://d2l.ai/chapter_computer-vision/anchor.html
+HEADINGS:
+  - 14.4.Anchor Boxes¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.4.1.Generating Multiple Anchor Boxes¶
+  - 14.4.2.Intersection over Union (IoU)¶
+  - 14.4.3.Labeling Anchor Boxes in Training Data¶
+  - 14.4.3.1.Assigning Ground-Truth Bounding Boxes to Anchor Boxes¶
+  - 14.4.3.2.Labeling Classes and Offsets¶
+  - 14.4.3.3.An Example¶
+  - 14.4.4.Predicting Bounding Boxes with Non-Maximum Suppression¶
+  - 14.4.5.Summary¶
+  - 14.4.6.Exercises¶
+MATH COUNT: 129
+  [Math 1]: \(h\)
+  [Math 2]: \(w\)
+  [Math 3]: \(s\in (0, 1]\)
+  [Math 4]: \(r > 0\)
+  [Math 5]: \(ws\sqrt{r}\)
+  [Math 6]: \(hs/\sqrt{r}\)
+  [Math 7]: \(s_1,\ldots, s_n\)
+  [Math 8]: \(r_1,\ldots, r_m\)
+  [Math 9]: \(whnm\)
+  [Math 10]: \(s_1\)
+  [Math 11]: \(r_1\)
+  [Math 12]: (14.4.1)¶\[(s_1, r_1), (s_1, r_2), \ldots, (s_1, r_m), (s_2, r_1), (s_3, r_1), \ldots, (s_n, r_1).\]
+  [Math 13]: \(n+m-1\)
+  [Math 14]: \(wh(n+m-1)\)
+  [Math 15]: \((x, y)\)
+  [Math 16]: \((x, y)\)
+  [Math 17]: \(x\)
+  [Math 18]: \(y\)
+  [Math 19]: \(\mathcal{A}\)
+  [Math 20]: \(\mathcal{B}\)
+  [Math 21]: (14.4.2)¶\[J(\mathcal{A},\mathcal{B}) = \frac{\left|\mathcal{A} \cap \mathcal{B}\right|}{\left| \mathcal{A} \cup \mathcal{B}\right|}.\]
+  [Math 22]: \(A_1, A_2, \ldots, A_{n_a}\)
+  [Math 23]: \(B_1, B_2, \ldots, B_{n_b}\)
+  [Math 24]: \(n_a \geq n_b\)
+  [Math 25]: \(\mathbf{X} \in \mathbb{R}^{n_a \times n_b}\)
+  [Math 26]: \(x_{ij}\)
+  [Math 27]: \(i^\textrm{th}\)
+  [Math 28]: \(j^\textrm{th}\)
+  [Math 29]: \(A_i\)
+  [Math 30]: \(B_j\)
+  [Math 31]: \(\mathbf{X}\)
+  [Math 32]: \(i_1\)
+  [Math 33]: \(j_1\)
+  [Math 34]: \(B_{j_1}\)
+  [Math 35]: \(A_{i_1}\)
+  [Math 36]: \(A_{i_1}\)
+  [Math 37]: \(B_{j_1}\)
+  [Math 38]: \({i_1}^\textrm{th}\)
+  [Math 39]: \({j_1}^\textrm{th}\)
+  [Math 40]: \(\mathbf{X}\)

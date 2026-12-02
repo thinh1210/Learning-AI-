@@ -1,0 +1,53 @@
+CHAPTER: 17. Reinforcement Learning
+SECTION: 17.3. Q-Learning
+URL: https://d2l.ai/chapter_reinforcement-learning/qlearning.html
+HEADINGS:
+  - 17.3.Q-Learning¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 17.3.1.The Q-Learning Algorithm¶
+  - 17.3.2.An Optimization Problem Underlying Q-Learning¶
+  - 17.3.3.Exploration in Q-Learning¶
+  - 17.3.4.The “Self-correcting” Property of Q-Learning¶
+  - 17.3.5.Implementation of Q-Learning¶
+  - 17.3.6.Summary¶
+  - 17.3.7.Exercises¶
+MATH COUNT: 92
+  [Math 1]: (17.3.1)¶\[Q_{k+1}(s, a) = r(s, a) + \gamma \sum_{s' \in \mathcal{S}} P(s' \mid s, a) \max_{a' \in \mathcal{A}} Q_k (s', a'); \ \textrm{for all } s \in \mathcal{S} \textrm{ and } a \in \mathcal{A}.\]
+  [Math 2]: \(P(s' \mid s, a)\)
+  [Math 3]: \(s' \in \mathcal{S}\)
+  [Math 4]: \(\pi_e(a \mid s)\)
+  [Math 5]: \(n\)
+  [Math 6]: \(T\)
+  [Math 7]: \(\{ (s_t^i, a_t^i)_{t=0,\ldots,T-1}\}_{i=1,\ldots, n}\)
+  [Math 8]: \(Q^*(s, a)\)
+  [Math 9]: \(\pi_e\)
+  [Math 10]: (17.3.2)¶\[\hat{Q} = \min_Q \underbrace{\frac{1}{nT} \sum_{i=1}^n \sum_{t=0}^{T-1} (Q(s_t^i, a_t^i) - r(s_t^i, a_t^i) - \gamma \max_{a'} Q(s_{t+1}^i, a'))^2}_{\stackrel{\textrm{def}}{=} \ell(Q)}.\]
+  [Math 11]: \(\pi_e\)
+  [Math 12]: \(\pi^*\)
+  [Math 13]: \(P(s' \mid s, a)\)
+  [Math 14]: \(\pi_e\)
+  [Math 15]: \(a_t^i\)
+  [Math 16]: \(s_t^i\)
+  [Math 17]: \(s_{t+1}^i\)
+  [Math 18]: \(Q(s, a)\)
+  [Math 19]: \(s \in \mathcal{S}\)
+  [Math 20]: \(a \in \mathcal{A}\)
+  [Math 21]: \((s_t^i, a_t^i)\)
+  [Math 22]: (17.3.3)¶\[\begin{split}\begin{aligned}Q(s_t^i, a_t^i) &\leftarrow Q(s_t^i, a_t^i) - \alpha \nabla_{Q(s_t^i,a_t^i)} \ell(Q) \\&=(1 - \alpha) Q(s_t^i,a_t^i) - \alpha \Big( r(s_t^i, a_t^i) + \gamma \max_{a'} Q(s_{t+1}^i, a') \Big),\end{aligned}\end{split}\]
+  [Math 23]: \(\alpha\)
+  [Math 24]: (17.3.4)¶\[Q(s_t^i, a_t^i) =(1 - \alpha) Q(s_t^i,a_t^i) - \alpha \Big( r(s_t^i, a_t^i) + \gamma (1 - \mathbb{1}_{s_{t+1}^i \textrm{ is terminal}} )\max_{a'} Q(s_{t+1}^i, a') \Big).\]
+  [Math 25]: \(\mathbb{1}_{s_{t+1}^i \textrm{ is terminal}}\)
+  [Math 26]: \(s_{t+1}^i\)
+  [Math 27]: \((s, a)\)
+  [Math 28]: \(-\infty\)
+  [Math 29]: \(\hat{Q}\)
+  [Math 30]: \(Q^*\)
+  [Math 31]: (17.3.5)¶\[\hat{\pi}(s) = \mathrm{argmax}_{a} \hat{Q}(s, a).\]
+  [Math 32]: \(\pi_e\)
+  [Math 33]: \(s'\)
+  [Math 34]: \(P(s' \mid s, a)\)
+  [Math 35]: \(\pi_e\)
+  [Math 36]: \(\hat{Q}\)
+  [Math 37]: \(Q^*\)
+  [Math 38]: \(Q^*\)
+  [Math 39]: \(s \in \mathcal{S}\)
+  [Math 40]: \(\pi_e\)

@@ -1,0 +1,55 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.3. Attention Scoring Functions
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html
+HEADINGS:
+  - 11.3.Attention Scoring Functions¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.3.1.Dot Product Attention¶
+  - 11.3.2.Convenience Functions¶
+  - 11.3.2.1.Masked Softmax Operation¶
+  - 11.3.2.2.Batch Matrix Multiplication¶
+  - 11.3.3.Scaled Dot Product Attention¶
+  - 11.3.4.Additive Attention¶
+  - 11.3.5.Summary¶
+  - 11.3.6.Exercises¶
+MATH COUNT: 65
+  [Math 1]: \(a\)
+  [Math 2]: \(\mathit{a}\)
+  [Math 3]: (11.3.1)¶\[a(\mathbf{q}, \mathbf{k}_i) = -\frac{1}{2} \|\mathbf{q} - \mathbf{k}_i\|^2  = \mathbf{q}^\top \mathbf{k}_i -\frac{1}{2} \|\mathbf{k}_i\|^2  -\frac{1}{2} \|\mathbf{q}\|^2.\]
+  [Math 4]: \(\mathbf{q}\)
+  [Math 5]: \((\mathbf{q}, \mathbf{k}_i)\)
+  [Math 6]: \(1\)
+  [Math 7]: \(\|\mathbf{k}_i\|\)
+  [Math 8]: \(\mathbf{k}_i\)
+  [Math 9]: \(a\)
+  [Math 10]: \(\mathbf{q} \in \mathbb{R}^d\)
+  [Math 11]: \(\mathbf{k}_i \in \mathbb{R}^d\)
+  [Math 12]: \(d\)
+  [Math 13]: \(1\)
+  [Math 14]: \(1/\sqrt{d}\)
+  [Math 15]: (11.3.2)¶\[a(\mathbf{q}, \mathbf{k}_i) = \mathbf{q}^\top \mathbf{k}_i / \sqrt{d}.\]
+  [Math 16]: \(\alpha\)
+  [Math 17]: (11.3.3)¶\[\alpha(\mathbf{q}, \mathbf{k}_i) = \mathrm{softmax}(a(\mathbf{q}, \mathbf{k}_i)) = \frac{\exp(\mathbf{q}^\top \mathbf{k}_i / \sqrt{d})}{\sum_{j=1} \exp(\mathbf{q}^\top \mathbf{k}_j / \sqrt{d})}.\]
+  [Math 18]: \(\sum_{i=1}^n \alpha(\mathbf{q}, \mathbf{k}_i) \mathbf{v}_i\)
+  [Math 19]: \(\sum_{i=1}^l \alpha(\mathbf{q}, \mathbf{k}_i) \mathbf{v}_i\)
+  [Math 20]: \(l \leq n\)
+  [Math 21]: \(\mathbf{v}_i\)
+  [Math 22]: \(i > l\)
+  [Math 23]: \(-10^{6}\)
+  [Math 24]: \(2 \times 4\)
+  [Math 25]: \(2\)
+  [Math 26]: \(3\)
+  [Math 27]: (11.3.4)¶\[\begin{split}\mathbf{Q} = [\mathbf{Q}_1, \mathbf{Q}_2, \ldots, \mathbf{Q}_n]  \in \mathbb{R}^{n \times a \times b}, \\
+    \mathbf{K} = [\mathbf{K}_1, \mathbf{K}_2, \ldots, \mathbf{K}_n]  \in \mathbb{R}^{n \times b \times c}.\end{split}\]
+  [Math 28]: (11.3.5)¶\[\textrm{BMM}(\mathbf{Q}, \mathbf{K}) = [\mathbf{Q}_1 \mathbf{K}_1, \mathbf{Q}_2 \mathbf{K}_2, \ldots, \mathbf{Q}_n \mathbf{K}_n] \in \mathbb{R}^{n \times a \times c}.\]
+  [Math 29]: \(d\)
+  [Math 30]: \(\mathbf{q}^\top \mathbf{k}\)
+  [Math 31]: \(\mathbf{q}^\top \mathbf{M} \mathbf{k}\)
+  [Math 32]: \(\mathbf{M}\)
+  [Math 33]: \(n\)
+  [Math 34]: \(m\)
+  [Math 35]: \(d\)
+  [Math 36]: \(v\)
+  [Math 37]: \(\mathbf Q\in\mathbb R^{n\times d}\)
+  [Math 38]: \(\mathbf K\in\mathbb R^{m\times d}\)
+  [Math 39]: \(\mathbf V\in\mathbb R^{m\times v}\)
+  [Math 40]: (11.3.6)¶\[\mathrm{softmax}\left(\frac{\mathbf Q \mathbf K^\top }{\sqrt{d}}\right) \mathbf V \in \mathbb{R}^{n\times v}.\]

@@ -1,0 +1,65 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.6. Momentum
+URL: https://d2l.ai/chapter_optimization/momentum.html
+HEADINGS:
+  - 12.6.Momentum¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.6.1.Basics¶
+  - 12.6.1.1.Leaky Averages¶
+  - 12.6.1.2.An Ill-conditioned Problem¶
+  - 12.6.1.3.The Momentum Method¶
+  - 12.6.1.4.Effective Sample Weight¶
+  - 12.6.2.Practical Experiments¶
+  - 12.6.2.1.Implementation from Scratch¶
+  - 12.6.2.2.Concise Implementation¶
+  - 12.6.3.Theoretical Analysis¶
+  - 12.6.3.1.Quadratic Convex Functions¶
+  - 12.6.3.2.Scalar Functions¶
+  - 12.6.4.Summary¶
+  - 12.6.5.Exercises¶
+MATH COUNT: 97
+  [Math 1]: (12.6.1)¶\[\mathbf{g}_{t, t-1} = \partial_{\mathbf{w}} \frac{1}{|\mathcal{B}_t|} \sum_{i \in \mathcal{B}_t} f(\mathbf{x}_{i}, \mathbf{w}_{t-1}) = \frac{1}{|\mathcal{B}_t|} \sum_{i \in \mathcal{B}_t} \mathbf{h}_{i, t-1}.\]
+  [Math 2]: \(\mathbf{h}_{i, t-1} = \partial_{\mathbf{w}} f(\mathbf{x}_i, \mathbf{w}_{t-1})\)
+  [Math 3]: \(i\)
+  [Math 4]: \(t-1\)
+  [Math 5]: (12.6.2)¶\[\mathbf{v}_t = \beta \mathbf{v}_{t-1} + \mathbf{g}_{t, t-1}\]
+  [Math 6]: \(\beta \in (0, 1)\)
+  [Math 7]: \(\mathbf{v}\)
+  [Math 8]: \(\mathbf{v}_t\)
+  [Math 9]: (12.6.3)¶\[\begin{aligned}
+\mathbf{v}_t = \beta^2 \mathbf{v}_{t-2} + \beta \mathbf{g}_{t-1, t-2} + \mathbf{g}_{t, t-1}
+= \ldots, = \sum_{\tau = 0}^{t-1} \beta^{\tau} \mathbf{g}_{t-\tau, t-\tau-1}.
+\end{aligned}\]
+  [Math 10]: \(\beta\)
+  [Math 11]: \(\beta\)
+  [Math 12]: \(f(\mathbf{x}) = x_1^2 + 2 x_2^2\)
+  [Math 13]: \(x_1\)
+  [Math 14]: (12.6.4)¶\[f(\mathbf{x}) = 0.1 x_1^2 + 2 x_2^2.\]
+  [Math 15]: \(f\)
+  [Math 16]: \((0, 0)\)
+  [Math 17]: \(x_1\)
+  [Math 18]: \(0.4\)
+  [Math 19]: \(x_2\)
+  [Math 20]: \(x_1\)
+  [Math 21]: \(x_2\)
+  [Math 22]: \(x_1\)
+  [Math 23]: \(x_1\)
+  [Math 24]: \(x_2\)
+  [Math 25]: \(0.4\)
+  [Math 26]: \(0.6\)
+  [Math 27]: \(x_1\)
+  [Math 28]: \(x_1\)
+  [Math 29]: \(x_2\)
+  [Math 30]: \(\mathbf{v}_t\)
+  [Math 31]: \(\mathbf{g}_t\)
+  [Math 32]: (12.6.5)¶\[\begin{split}\begin{aligned}
+\mathbf{v}_t &\leftarrow \beta \mathbf{v}_{t-1} + \mathbf{g}_{t, t-1}, \\
+\mathbf{x}_t &\leftarrow \mathbf{x}_{t-1} - \eta_t \mathbf{v}_t.
+\end{aligned}\end{split}\]
+  [Math 33]: \(\beta = 0\)
+  [Math 34]: \(\beta = 0.25\)
+  [Math 35]: \(\mathbf{g}_{t, t-1}\)
+  [Math 36]: \(\mathbf{g}_t\)
+  [Math 37]: \(\mathbf{v}_0 = 0\)
+  [Math 38]: \(t=0\)
+  [Math 39]: \(\mathbf{v}_t = \sum_{\tau = 0}^{t-1} \beta^{\tau} \mathbf{g}_{t-\tau, t-\tau-1}\)
+  [Math 40]: \(\sum_{\tau=0}^\infty \beta^\tau = \frac{1}{1-\beta}\)

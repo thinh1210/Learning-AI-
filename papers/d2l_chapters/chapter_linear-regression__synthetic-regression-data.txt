@@ -1,0 +1,21 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.3. Synthetic Regression Data
+URL: https://d2l.ai/chapter_linear-regression/synthetic-regression-data.html
+HEADINGS:
+  - 3.3.Synthetic Regression Data¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.3.1.Generating the Dataset¶
+  - 3.3.2.Reading the Dataset¶
+  - 3.3.3.Concise Implementation of the Data Loader¶
+  - 3.3.4.Summary¶
+  - 3.3.5.Exercises¶
+MATH COUNT: 10
+  [Math 1]: \(\mathbf{X}\)
+  [Math 2]: \(\mathbb{R}^{1000 \times 2}\)
+  [Math 3]: \(\boldsymbol{\epsilon}\)
+  [Math 4]: (3.3.1)¶\[\mathbf{y}= \mathbf{X} \mathbf{w} + b + \boldsymbol{\epsilon}.\]
+  [Math 5]: \(\boldsymbol{\epsilon}\)
+  [Math 6]: \(\mu= 0\)
+  [Math 7]: \(\sigma = 0.01\)
+  [Math 8]: \(\mathbf{w} = [2, -3.4]^\top\)
+  [Math 9]: \(b = 4.2\)
+  [Math 10]: \(\mathbb{R}^2\)

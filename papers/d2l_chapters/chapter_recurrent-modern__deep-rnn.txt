@@ -1,0 +1,43 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.3. Deep Recurrent Neural Networks
+URL: https://d2l.ai/chapter_recurrent-modern/deep-rnn.html
+HEADINGS:
+  - 10.3.Deep Recurrent Neural Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.3.1.Implementation from Scratch¶
+  - 10.3.2.Concise Implementation¶
+  - 10.3.3.Summary¶
+  - 10.3.4.Exercises¶
+MATH COUNT: 33
+  [Math 1]: \(T\)
+  [Math 2]: \(T\)
+  [Math 3]: \(T\)
+  [Math 4]: \(T\)
+  [Math 5]: \(L\)
+  [Math 6]: \(\mathbf{X}_t \in \mathbb{R}^{n \times d}\)
+  [Math 7]: \(=n\)
+  [Math 8]: \(=d\)
+  [Math 9]: \(t\)
+  [Math 10]: \(l^\textrm{th}\)
+  [Math 11]: \(l=1,\ldots,L\)
+  [Math 12]: \(\mathbf{H}_t^{(l)} \in \mathbb{R}^{n \times h}\)
+  [Math 13]: \(=h\)
+  [Math 14]: \(\mathbf{O}_t \in \mathbb{R}^{n \times q}\)
+  [Math 15]: \(q\)
+  [Math 16]: \(\mathbf{H}_t^{(0)} = \mathbf{X}_t\)
+  [Math 17]: \(l^\textrm{th}\)
+  [Math 18]: \(\phi_l\)
+  [Math 19]: (10.3.1)¶\[\mathbf{H}_t^{(l)} = \phi_l(\mathbf{H}_t^{(l-1)} \mathbf{W}_{\textrm{xh}}^{(l)} + \mathbf{H}_{t-1}^{(l)} \mathbf{W}_{\textrm{hh}}^{(l)}  + \mathbf{b}_\textrm{h}^{(l)}),\]
+  [Math 20]: \(\mathbf{W}_{\textrm{xh}}^{(l)} \in \mathbb{R}^{h \times h}\)
+  [Math 21]: \(\mathbf{W}_{\textrm{hh}}^{(l)} \in \mathbb{R}^{h \times h}\)
+  [Math 22]: \(\mathbf{b}_\textrm{h}^{(l)} \in \mathbb{R}^{1 \times h}\)
+  [Math 23]: \(l^\textrm{th}\)
+  [Math 24]: \(L^\textrm{th}\)
+  [Math 25]: (10.3.2)¶\[\mathbf{O}_t = \mathbf{H}_t^{(L)} \mathbf{W}_{\textrm{hq}} + \mathbf{b}_\textrm{q},\]
+  [Math 26]: \(\mathbf{W}_{\textrm{hq}} \in \mathbb{R}^{h \times q}\)
+  [Math 27]: \(\mathbf{b}_\textrm{q} \in \mathbb{R}^{1 \times q}\)
+  [Math 28]: \(L\)
+  [Math 29]: \(h\)
+  [Math 30]: \(h\)
+  [Math 31]: \((64, 2056)\)
+  [Math 32]: \(L\)
+  [Math 33]: \((1, 8)\)

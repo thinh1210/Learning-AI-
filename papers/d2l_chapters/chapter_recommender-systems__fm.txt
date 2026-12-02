@@ -1,0 +1,40 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.9. Factorization Machines
+URL: https://d2l.ai/chapter_recommender-systems/fm.html
+HEADINGS:
+  - 21.9.Factorization Machines¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.9.1.2-Way Factorization Machines¶
+  - 21.9.2.An Efficient Optimization Criterion¶
+  - 21.9.3.Model Implementation¶
+  - 21.9.4.Load the Advertising Dataset¶
+  - 21.9.5.Train the Model¶
+  - 21.9.6.Summary¶
+  - 21.9.7.Exercises¶
+MATH COUNT: 21
+  [Math 1]: \(\chi\)
+  [Math 2]: \(\chi\)
+  [Math 3]: \(x \in \mathbb{R}^d\)
+  [Math 4]: \(y\)
+  [Math 5]: (21.9.1)¶\[\hat{y}(x) = \mathbf{w}_0 + \sum_{i=1}^d \mathbf{w}_i x_i + \sum_{i=1}^d\sum_{j=i+1}^d \langle\mathbf{v}_i, \mathbf{v}_j\rangle x_i x_j\]
+  [Math 6]: \(\mathbf{w}_0 \in \mathbb{R}\)
+  [Math 7]: \(\mathbf{w} \in \mathbb{R}^d\)
+  [Math 8]: \(\mathbf{V} \in \mathbb{R}^{d\times k}\)
+  [Math 9]: \(\mathbf{v}_i\)
+  [Math 10]: \(i^\textrm{th}\)
+  [Math 11]: \(\mathbf{V}\)
+  [Math 12]: \(k\)
+  [Math 13]: \(\langle\cdot, \cdot \rangle\)
+  [Math 14]: \(\langle \mathbf{v}_i, \mathbf{v}_j \rangle\)
+  [Math 15]: \(i^\textrm{th}\)
+  [Math 16]: \(j^\textrm{th}\)
+  [Math 17]: \(i\)
+  [Math 18]: \(j\)
+  [Math 19]: \(\mathcal{O}(kd^2)\)
+  [Math 20]: \(\mathcal{O}(kd)\)
+  [Math 21]: (21.9.2)¶\[\begin{split}\begin{aligned}
+&\sum_{i=1}^d \sum_{j=i+1}^d \langle\mathbf{v}_i, \mathbf{v}_j\rangle x_i x_j \\
+ &= \frac{1}{2} \sum_{i=1}^d \sum_{j=1}^d\langle\mathbf{v}_i, \mathbf{v}_j\rangle x_i x_j - \frac{1}{2}\sum_{i=1}^d \langle\mathbf{v}_i, \mathbf{v}_i\rangle x_i x_i \\
+ &= \frac{1}{2} \big (\sum_{i=1}^d \sum_{j=1}^d \sum_{l=1}^k\mathbf{v}_{i, l} \mathbf{v}_{j, l} x_i x_j - \sum_{i=1}^d \sum_{l=1}^k \mathbf{v}_{i, l} \mathbf{v}_{i, l} x_i x_i \big)\\
+ &=  \frac{1}{2} \sum_{l=1}^k \big ((\sum_{i=1}^d \mathbf{v}_{i, l} x_i) (\sum_{j=1}^d \mathbf{v}_{j, l}x_j) - \sum_{i=1}^d \mathbf{v}_{i, l}^2 x_i^2 \big ) \\
+ &= \frac{1}{2} \sum_{l=1}^k \big ((\sum_{i=1}^d \mathbf{v}_{i, l} x_i)^2 - \sum_{i=1}^d \mathbf{v}_{i, l}^2 x_i^2)
+ \end{aligned}\end{split}\]

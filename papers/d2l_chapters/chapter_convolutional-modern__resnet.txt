@@ -1,0 +1,53 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.6. Residual Networks (ResNet) and ResNeXt
+URL: https://d2l.ai/chapter_convolutional-modern/resnet.html
+HEADINGS:
+  - 8.6.Residual Networks (ResNet) and ResNeXt¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.6.1.Function Classes¶
+  - 8.6.2.Residual Blocks¶
+  - 8.6.3.ResNet Model¶
+  - 8.6.4.Training¶
+  - 8.6.5.ResNeXt¶
+  - 8.6.6.Summary and Discussion¶
+  - 8.6.7.Exercises¶
+MATH COUNT: 83
+  [Math 1]: \(\mathcal{F}\)
+  [Math 2]: \(f \in \mathcal{F}\)
+  [Math 3]: \(f^*\)
+  [Math 4]: \(\mathcal{F}\)
+  [Math 5]: \(f^*_\mathcal{F}\)
+  [Math 6]: \(\mathcal{F}\)
+  [Math 7]: \(\mathbf{X}\)
+  [Math 8]: \(\mathbf{y}\)
+  [Math 9]: (8.6.1)¶\[f^*_\mathcal{F} \stackrel{\textrm{def}}{=} \mathop{\mathrm{argmin}}_f L(\mathbf{X}, \mathbf{y}, f) \textrm{ subject to } f \in \mathcal{F}.\]
+  [Math 10]: \(\mathcal{F}\)
+  [Math 11]: \(f^*_\mathcal{F}\)
+  [Math 12]: \(\mathcal{F}'\)
+  [Math 13]: \(f^*_{\mathcal{F}'}\)
+  [Math 14]: \(f^*_{\mathcal{F}}\)
+  [Math 15]: \(\mathcal{F} \not\subseteq \mathcal{F}'\)
+  [Math 16]: \(f^*_{\mathcal{F}'}\)
+  [Math 17]: \(f^*\)
+  [Math 18]: \(\mathcal{F}_3\)
+  [Math 19]: \(f^*\)
+  [Math 20]: \(\mathcal{F}_1\)
+  [Math 21]: \(\mathcal{F}_6\)
+  [Math 22]: \(f^*\)
+  [Math 23]: \(\mathcal{F}_1 \subseteq \cdots \subseteq \mathcal{F}_6\)
+  [Math 24]: \(\mathit{f}^*\)
+  [Math 25]: \(f(\mathbf{x}) = \mathbf{x}\)
+  [Math 26]: \(\mathbf{x}\)
+  [Math 27]: \(f(\mathbf{x})\)
+  [Math 28]: \(f(\mathbf{x})\)
+  [Math 29]: \(g(\mathbf{x}) = f(\mathbf{x}) - \mathbf{x}\)
+  [Math 30]: \(f(\mathbf{x}) = \mathbf{x}\)
+  [Math 31]: \(g(\mathbf{x}) = 0\)
+  [Math 32]: \(\mathbf{x}\)
+  [Math 33]: \(\mathit{f}(\mathbf{x})\)
+  [Math 34]: \(\mathit{g}(\mathbf{x}) = \mathit{f}(\mathbf{x}) - \mathbf{x}\)
+  [Math 35]: \(\mathit{f}(\mathbf{x}) = \mathbf{x}\)
+  [Math 36]: \(3\times 3\)
+  [Math 37]: \(3\times 3\)
+  [Math 38]: \(1\times 1\)
+  [Math 39]: \(1 \times 1\)
+  [Math 40]: \(1 \times 1\)

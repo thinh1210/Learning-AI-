@@ -1,0 +1,41 @@
+CHAPTER: 1. Introduction
+SECTION: 1.1. A Motivating Example
+URL: https://d2l.ai/chapter_introduction/index.html
+HEADINGS:
+  - 1.Introduction¶
+  - 1.1.A Motivating Example¶
+  - 1.2.Key Components¶
+  - 1.2.1.Data¶
+  - 1.2.2.Models¶
+  - 1.2.3.Objective Functions¶
+  - 1.2.4.Optimization Algorithms¶
+  - 1.3.Kinds of Machine Learning Problems¶
+  - 1.3.1.Supervised Learning¶
+  - 1.3.2.Unsupervised and Self-Supervised Learning¶
+  - 1.3.3.Interacting with an Environment¶
+  - 1.3.4.Reinforcement Learning¶
+  - 1.4.Roots¶
+  - 1.5.The Road to Deep Learning¶
+  - 1.6.Success Stories¶
+  - 1.7.The Essence of Deep Learning¶
+  - 1.8.Summary¶
+  - 1.9.Exercises¶
+MATH COUNT: 18
+  [Math 1]: \(100\%\)
+  [Math 2]: \(\{\textrm{yes}, \textrm{no}\}\)
+  [Math 3]: \(\{\textrm{yes}, \textrm{no}\}\)
+  [Math 4]: \(\{\textrm{yes}, \textrm{no}\}\)
+  [Math 5]: \(200\times 200\)
+  [Math 6]: \(200\times200\times3=120000\)
+  [Math 7]: \([600, 1, 1, 60]\)
+  [Math 8]: \([3000, 4, 3, 10]\)
+  [Math 9]: \(\textrm{\{cat, dog\}}\)
+  [Math 10]: \(\textrm{\{cat, dog\}}\)
+  [Math 11]: \(\textrm{\{0, 1, 2, ... 9, a, b, c, ...\}}\)
+  [Math 12]: \(0.2 \times \infty + 0.8 \times 0 = \infty\)
+  [Math 13]: \(0.2 \times 0 + 0.8 \times 1 = 0.8\)
+  [Math 14]: \(-\)
+  [Math 15]: \(+\)
+  [Math 16]: \(=\)
+  [Math 17]: \(1\)
+  [Math 18]: \(-1\)

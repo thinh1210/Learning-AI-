@@ -1,0 +1,60 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.5. Batch Normalization
+URL: https://d2l.ai/chapter_convolutional-modern/batch-norm.html
+HEADINGS:
+  - 8.5.Batch Normalization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.5.1.Training Deep Networks¶
+  - 8.5.2.Batch Normalization Layers¶
+  - 8.5.2.1.Fully Connected Layers¶
+  - 8.5.2.2.Convolutional Layers¶
+  - 8.5.2.3.Layer Normalization¶
+  - 8.5.2.4.Batch Normalization During Prediction¶
+  - 8.5.3.Implementation from Scratch¶
+  - 8.5.4.LeNet with Batch Normalization¶
+  - 8.5.5.Concise Implementation¶
+  - 8.5.6.Discussion¶
+  - 8.5.7.Exercises¶
+MATH COUNT: 44
+  [Math 1]: \(\boldsymbol{\mu} = 0\)
+  [Math 2]: \(\boldsymbol{\Sigma} = \boldsymbol{1}\)
+  [Math 3]: \(\Sigma_{ii} = 1\)
+  [Math 4]: \(\mathcal{B}\)
+  [Math 5]: \(\mathbf{x} \in \mathcal{B}\)
+  [Math 6]: \(\textrm{BN}\)
+  [Math 7]: (8.5.1)¶\[\textrm{BN}(\mathbf{x}) = \boldsymbol{\gamma} \odot \frac{\mathbf{x} - \hat{\boldsymbol{\mu}}_\mathcal{B}}{\hat{\boldsymbol{\sigma}}_\mathcal{B}} + \boldsymbol{\beta}.\]
+  [Math 8]: \(\hat{\boldsymbol{\mu}}_\mathcal{B}\)
+  [Math 9]: \(\hat{\boldsymbol{\sigma}}_\mathcal{B}\)
+  [Math 10]: \(\mathcal{B}\)
+  [Math 11]: \(\boldsymbol{\gamma}\)
+  [Math 12]: \(\boldsymbol{\beta}\)
+  [Math 13]: \(\mathbf{x}\)
+  [Math 14]: \(\hat{\boldsymbol{\mu}}_\mathcal{B}\)
+  [Math 15]: \({\hat{\boldsymbol{\sigma}}_\mathcal{B}}\)
+  [Math 16]: \(\hat{\boldsymbol{\mu}}_\mathcal{B}\)
+  [Math 17]: \({\hat{\boldsymbol{\sigma}}_\mathcal{B}}\)
+  [Math 18]: (8.5.2)¶\[\hat{\boldsymbol{\mu}}_\mathcal{B} = \frac{1}{|\mathcal{B}|} \sum_{\mathbf{x} \in \mathcal{B}} \mathbf{x}
+\textrm{ and }
+\hat{\boldsymbol{\sigma}}_\mathcal{B}^2 = \frac{1}{|\mathcal{B}|} \sum_{\mathbf{x} \in \mathcal{B}} (\mathbf{x} - \hat{\boldsymbol{\mu}}_{\mathcal{B}})^2 + \epsilon.\]
+  [Math 19]: \(\epsilon > 0\)
+  [Math 20]: \(\hat{\boldsymbol{\mu}}_\mathcal{B}\)
+  [Math 21]: \({\hat{\boldsymbol{\sigma}}_\mathcal{B}}\)
+  [Math 22]: \(\hat{\boldsymbol{\sigma}}\)
+  [Math 23]: \(\hat{\boldsymbol{\mu}}\)
+  [Math 24]: \(\mathbf{x}\)
+  [Math 25]: \(\mathbf{W}\mathbf{x} + \mathbf{b}\)
+  [Math 26]: \(\mathbf{W}\)
+  [Math 27]: \(\mathbf{b}\)
+  [Math 28]: \(\phi\)
+  [Math 29]: \(\mathbf{h}\)
+  [Math 30]: (8.5.3)¶\[\mathbf{h} = \phi(\textrm{BN}(\mathbf{W}\mathbf{x} + \mathbf{b}) ).\]
+  [Math 31]: \(m\)
+  [Math 32]: \(p\)
+  [Math 33]: \(q\)
+  [Math 34]: \(m \cdot p \cdot q\)
+  [Math 35]: \(n\)
+  [Math 36]: \(\mathbf{x}\)
+  [Math 37]: (8.5.4)¶\[\mathbf{x} \rightarrow \textrm{LN}(\mathbf{x}) =  \frac{\mathbf{x} - \hat{\mu}}{\hat\sigma},\]
+  [Math 38]: (8.5.5)¶\[\hat{\mu} \stackrel{\textrm{def}}{=} \frac{1}{n} \sum_{i=1}^n x_i \textrm{ and }
+\hat{\sigma}^2 \stackrel{\textrm{def}}{=} \frac{1}{n} \sum_{i=1}^n (x_i - \hat{\mu})^2 + \epsilon.\]
+  [Math 39]: \(\epsilon > 0\)
+  [Math 40]: \(\epsilon\)

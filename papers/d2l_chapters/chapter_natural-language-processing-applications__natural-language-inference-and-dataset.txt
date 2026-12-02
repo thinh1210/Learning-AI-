@@ -1,0 +1,14 @@
+CHAPTER: 16. Natural Language Processing: Applications
+SECTION: 16.4. Natural Language Inference and the Dataset
+URL: https://d2l.ai/chapter_natural-language-processing-applications/natural-language-inference-and-dataset.html
+HEADINGS:
+  - 16.4.Natural Language Inference and the Dataset¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 16.4.1.Natural Language Inference¶
+  - 16.4.2.The Stanford Natural Language Inference (SNLI) Dataset¶
+  - 16.4.2.1.Reading the Dataset¶
+  - 16.4.2.2.Defining a Class for Loading the Dataset¶
+  - 16.4.2.3.Putting It All Together¶
+  - 16.4.3.Summary¶
+  - 16.4.4.Exercises¶
+MATH COUNT: 1
+  [Math 1]: \(n\)

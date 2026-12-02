@@ -1,0 +1,63 @@
+CHAPTER: 18. Gaussian Processes
+SECTION: 18.3. Gaussian Process Inference
+URL: https://d2l.ai/chapter_gaussian-processes/gp-inference.html
+HEADINGS:
+  - 18.3.Gaussian Process Inference¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 18.3.1.Posterior Inference for Regression¶
+  - 18.3.2.Equations for Making Predictions and Learning Kernel Hyperparameters in GP Regression¶
+  - 18.3.3.Interpreting Equations for Learning and Predictions¶
+  - 18.3.4.Worked Example from Scratch¶
+  - 18.3.5.Making Life Easy with GPyTorch¶
+  - 18.3.6.Summary¶
+  - 18.3.7.Exercises¶
+MATH COUNT: 111
+  [Math 1]: \(f(x)\)
+  [Math 2]: \(y(x)\)
+  [Math 3]: \(x\)
+  [Math 4]: \(x\)
+  [Math 5]: \(y\)
+  [Math 6]: \(y\)
+  [Math 7]: \(CO_2\)
+  [Math 8]: \(f(x)\)
+  [Math 9]: \(\epsilon(x)\)
+  [Math 10]: (18.3.1)¶\[y(x) = f(x) + \epsilon(x),\]
+  [Math 11]: \(\epsilon(x) \sim \mathcal{N}(0,\sigma^2)\)
+  [Math 12]: \(\mathbf{y} = y(X) = (y(x_1),\dots,y(x_n))^{\top}\)
+  [Math 13]: \(\textbf{f} = (f(x_1),\dots,f(x_n))^{\top}\)
+  [Math 14]: \(X = {x_1, \dots, x_n}\)
+  [Math 15]: \(f(x) \sim \mathcal{GP}(m,k)\)
+  [Math 16]: \(\textbf{f}\)
+  [Math 17]: \(\mu_i = m(x_i)\)
+  [Math 18]: \(K_{ij} = k(x_i,x_j)\)
+  [Math 19]: \(k(x_i,x_j) = a^2 \exp\left(-\frac{1}{2\ell^2}||x_i-x_j||^2\right)\)
+  [Math 20]: \(m(x)=0\)
+  [Math 21]: (18.3.2)¶\[X_* = x_{*1},x_{*2},\dots,x_{*m}.\]
+  [Math 22]: \(x^2\)
+  [Math 23]: \(p(\mathbf{f}_* | \mathbf{y}, X)\)
+  [Math 24]: \(\mathbf{f}_* = f(X_*)\)
+  [Math 25]: \(\mathbf{y}\)
+  [Math 26]: \(X\)
+  [Math 27]: \(\mathbf{y} = \mathbf{f} + \mathbf{\epsilon}\)
+  [Math 28]: \(\mathbf{f} \sim \mathcal{N}(0,K(X,X))\)
+  [Math 29]: \(K(X,X)\)
+  [Math 30]: \(n \times n\)
+  [Math 31]: \(x_i, x_j \in X\)
+  [Math 32]: \(\mathbf{\epsilon}\)
+  [Math 33]: \(\mathcal{N}(0,\sigma^2)\)
+  [Math 34]: \(\mathcal{N}(0,\sigma^2I)\)
+  [Math 35]: \(\mathbf{y}\)
+  [Math 36]: \(\mathcal{N}(0, K(X,X) + \sigma^2I)\)
+  [Math 37]: \(\textrm{cov}(\mathbf{f}_*, \mathbf{y}) = \textrm{cov}(\mathbf{y},\mathbf{f}_*)^{\top} = K(X_*,X)\)
+  [Math 38]: \(K(X_*,X)\)
+  [Math 39]: \(m \times n\)
+  [Math 40]: (18.3.3)¶\[\begin{split}\begin{bmatrix}
+\mathbf{y} \\
+\mathbf{f}_*
+\end{bmatrix}
+\sim
+\mathcal{N}\left(0,
+\mathbf{A} = \begin{bmatrix}
+K(X,X)+\sigma^2I & K(X,X_*) \\
+K(X_*,X) & K(X_*,X_*)
+\end{bmatrix}
+\right)\end{split}\]

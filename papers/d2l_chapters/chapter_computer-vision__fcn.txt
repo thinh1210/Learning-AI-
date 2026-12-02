@@ -1,0 +1,38 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.11. Fully Convolutional Networks
+URL: https://d2l.ai/chapter_computer-vision/fcn.html
+HEADINGS:
+  - 14.11.Fully Convolutional Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.11.1.The Model¶
+  - 14.11.2.Initializing Transposed Convolutional Layers¶
+  - 14.11.3.Reading the Dataset¶
+  - 14.11.4.Training¶
+  - 14.11.5.Prediction¶
+  - 14.11.6.Summary¶
+  - 14.11.7.Exercises¶
+MATH COUNT: 25
+  [Math 1]: \(1\times 1\)
+  [Math 2]: \(1\times 1\)
+  [Math 3]: \((320-64+16\times2+32)/32=10\)
+  [Math 4]: \((480-64+16\times2+32)/32=15\)
+  [Math 5]: \(32\)
+  [Math 6]: \(64\)
+  [Math 7]: \(16\)
+  [Math 8]: \(s\)
+  [Math 9]: \(s/2\)
+  [Math 10]: \(s/2\)
+  [Math 11]: \(2s\)
+  [Math 12]: \(s\)
+  [Math 13]: \((x, y)\)
+  [Math 14]: \((x, y)\)
+  [Math 15]: \((x', y')\)
+  [Math 16]: \(x'\)
+  [Math 17]: \(y'\)
+  [Math 18]: \((x', y')\)
+  [Math 19]: \((x, y)\)
+  [Math 20]: \((x', y')\)
+  [Math 21]: \(1\times 1\)
+  [Math 22]: \(320\times 480\)
+  [Math 23]: \(32\)
+  [Math 24]: \(320\times480\)
+  [Math 25]: \(1\times 1\)

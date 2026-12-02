@@ -1,0 +1,56 @@
+CHAPTER: 17. Reinforcement Learning
+SECTION: 17.2. Value Iteration
+URL: https://d2l.ai/chapter_reinforcement-learning/value-iter.html
+HEADINGS:
+  - 17.2.Value Iteration¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 17.2.1.Stochastic Policy¶
+  - 17.2.2.Value Function¶
+  - 17.2.3.Action-Value Function¶
+  - 17.2.4.Optimal Stochastic Policy¶
+  - 17.2.5.Principle of Dynamic Programming¶
+  - 17.2.6.Value Iteration¶
+  - 17.2.7.Policy Evaluation¶
+  - 17.2.8.Implementation of Value Iteration¶
+  - 17.2.9.Summary¶
+  - 17.2.10.Exercises¶
+MATH COUNT: 115
+  [Math 1]: \(\pi(a \mid s)\)
+  [Math 2]: \(a \in \mathcal{A}\)
+  [Math 3]: \(s \in \mathcal{S}\)
+  [Math 4]: \(\pi(a \mid s) \equiv P(a \mid s)\)
+  [Math 5]: \(\mathcal{A}=\)
+  [Math 6]: \(s \in \mathcal{S}\)
+  [Math 7]: \(\mathcal{A}\)
+  [Math 8]: \([0.4, 0.2, 0.1, 0.3]\)
+  [Math 9]: \(s' \in \mathcal{S}\)
+  [Math 10]: \(\pi(a \mid s')\)
+  [Math 11]: \([0.1, 0.1, 0.2, 0.6]\)
+  [Math 12]: \(\sum_a \pi(a \mid s) = 1\)
+  [Math 13]: \(s\)
+  [Math 14]: \(\pi(a \mid s)\)
+  [Math 15]: \([1, 0, 0, 0]\)
+  [Math 16]: \(\pi(s)\)
+  [Math 17]: \(\pi(a \mid s)\)
+  [Math 18]: \(s_0\)
+  [Math 19]: \(a_t \sim \pi(s_t)\)
+  [Math 20]: \(s_{t+1}\)
+  [Math 21]: \(\tau = (s_0, a_0, r_0, s_1, a_1, r_1, \ldots)\)
+  [Math 22]: \(a_t\)
+  [Math 23]: \(R(\tau) = \sum_{t=0}^\infty \gamma^t r(s_t, a_t)\)
+  [Math 24]: (17.2.1)¶\[V^\pi(s_0) = E_{a_t \sim \pi(s_t)} \Big[ R(\tau) \Big] = E_{a_t \sim \pi(s_t)} \Big[ \sum_{t=0}^\infty \gamma^t r(s_t, a_t) \Big],\]
+  [Math 25]: \(s_{t+1} \sim P(s_{t+1} \mid s_t, a_t)\)
+  [Math 26]: \(r(s_t, a_t)\)
+  [Math 27]: \(a_t\)
+  [Math 28]: \(s_t\)
+  [Math 29]: \(t\)
+  [Math 30]: \(\pi\)
+  [Math 31]: \(s_0\)
+  [Math 32]: \(\pi\)
+  [Math 33]: \(V^\pi(s_0)\)
+  [Math 34]: \(\gamma\)
+  [Math 35]: \(s_0\)
+  [Math 36]: \(\pi\)
+  [Math 37]: \(s_0 \to s_1\)
+  [Math 38]: \(a_0\)
+  [Math 39]: \(\tau' = (s_1, a_1, r_1, \ldots)\)
+  [Math 40]: \(s_0\)

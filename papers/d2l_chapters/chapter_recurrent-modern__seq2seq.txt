@@ -1,0 +1,56 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.7. Sequence-to-Sequence Learning for Machine Translation
+URL: https://d2l.ai/chapter_recurrent-modern/seq2seq.html
+HEADINGS:
+  - 10.7.Sequence-to-Sequence Learning for Machine Translation¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.7.1.Teacher Forcing¶
+  - 10.7.2.Encoder¶
+  - 10.7.3.Decoder¶
+  - 10.7.4.Encoder–Decoder for Sequence-to-Sequence Learning¶
+  - 10.7.5.Loss Function with Masking¶
+  - 10.7.6.Training¶
+  - 10.7.7.Prediction¶
+  - 10.7.8.Evaluation of Predicted Sequences¶
+  - 10.7.9.Summary¶
+  - 10.7.10.Exercises¶
+MATH COUNT: 80
+  [Math 1]: \(\rightarrow\)
+  [Math 2]: \(\mathbf{c}\)
+  [Math 3]: \(x_1, \ldots, x_T\)
+  [Math 4]: \(x_t\)
+  [Math 5]: \(t^{\textrm{th}}\)
+  [Math 6]: \(t\)
+  [Math 7]: \(\mathbf{x}_t\)
+  [Math 8]: \(x_t\)
+  [Math 9]: \(\mathbf{h} _{t-1}\)
+  [Math 10]: \(\mathbf{h}_t\)
+  [Math 11]: \(f\)
+  [Math 12]: (10.7.1)¶\[\mathbf{h}_t = f(\mathbf{x}_t, \mathbf{h}_{t-1}).\]
+  [Math 13]: \(q\)
+  [Math 14]: (10.7.2)¶\[\mathbf{c} =  q(\mathbf{h}_1, \ldots, \mathbf{h}_T).\]
+  [Math 15]: \(\mathbf{h}_T\)
+  [Math 16]: \(i\)
+  [Math 17]: \(i^{\textrm{th}}\)
+  [Math 18]: \(=4\)
+  [Math 19]: \(=9\)
+  [Math 20]: \(y_1, y_2, \ldots, y_{T'}\)
+  [Math 21]: \(t'\)
+  [Math 22]: \(t^\prime\)
+  [Math 23]: \(y_{t'+1}\)
+  [Math 24]: \(y_1, \ldots, y_{t'}\)
+  [Math 25]: \(\mathbf{c}\)
+  [Math 26]: \(P(y_{t'+1} \mid y_1, \ldots, y_{t'}, \mathbf{c})\)
+  [Math 27]: \(t^\prime+1\)
+  [Math 28]: \(y_{t^\prime}\)
+  [Math 29]: \(\mathbf{s}_{t^\prime-1}\)
+  [Math 30]: \(\mathbf{c}\)
+  [Math 31]: \(\mathbf{s}_{t^\prime}\)
+  [Math 32]: \(g\)
+  [Math 33]: (10.7.3)¶\[\mathbf{s}_{t^\prime} = g(y_{t^\prime-1}, \mathbf{c}, \mathbf{s}_{t^\prime-1}).\]
+  [Math 34]: \(p(y_{t^{\prime}+1} \mid y_1, \ldots, y_{t^\prime}, \mathbf{c})\)
+  [Math 35]: \({t^\prime+1}\)
+  [Math 36]: \(n\)
+  [Math 37]: \(n\)
+  [Math 38]: \(p_n\)
+  [Math 39]: \(n\)
+  [Math 40]: \(n\)

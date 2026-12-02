@@ -1,0 +1,63 @@
+CHAPTER: 5. Multilayer Perceptrons
+SECTION: 5.1. Multilayer Perceptrons
+URL: https://d2l.ai/chapter_multilayer-perceptrons/mlp.html
+HEADINGS:
+  - 5.1.Multilayer Perceptrons¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 5.1.1.Hidden Layers¶
+  - 5.1.1.1.Limitations of Linear Models¶
+  - 5.1.1.2.Incorporating Hidden Layers¶
+  - 5.1.1.3.From Linear to Nonlinear¶
+  - 5.1.1.4.Universal Approximators¶
+  - 5.1.2.Activation Functions¶
+  - 5.1.2.1.ReLU Function¶
+  - 5.1.2.2.Sigmoid Function¶
+  - 5.1.2.3.Tanh Function¶
+  - 5.1.3.Summary and Discussion¶
+  - 5.1.4.Exercises¶
+MATH COUNT: 40
+  [Math 1]: \(L-1\)
+  [Math 2]: \(\mathbf{X} \in \mathbb{R}^{n \times d}\)
+  [Math 3]: \(n\)
+  [Math 4]: \(d\)
+  [Math 5]: \(h\)
+  [Math 6]: \(\mathbf{H} \in \mathbb{R}^{n \times h}\)
+  [Math 7]: \(\mathbf{W}^{(1)} \in \mathbb{R}^{d \times h}\)
+  [Math 8]: \(\mathbf{b}^{(1)} \in \mathbb{R}^{1 \times h}\)
+  [Math 9]: \(\mathbf{W}^{(2)} \in \mathbb{R}^{h \times q}\)
+  [Math 10]: \(\mathbf{b}^{(2)} \in \mathbb{R}^{1 \times q}\)
+  [Math 11]: \(\mathbf{O} \in \mathbb{R}^{n \times q}\)
+  [Math 12]: (5.1.1)¶\[\begin{split}\begin{aligned}
+    \mathbf{H} & = \mathbf{X} \mathbf{W}^{(1)} + \mathbf{b}^{(1)}, \\
+    \mathbf{O} & = \mathbf{H}\mathbf{W}^{(2)} + \mathbf{b}^{(2)}.
+\end{aligned}\end{split}\]
+  [Math 13]: \(\mathbf{W} = \mathbf{W}^{(1)}\mathbf{W}^{(2)}\)
+  [Math 14]: \(\mathbf{b} = \mathbf{b}^{(1)} \mathbf{W}^{(2)} + \mathbf{b}^{(2)}\)
+  [Math 15]: (5.1.2)¶\[\mathbf{O} = (\mathbf{X} \mathbf{W}^{(1)} + \mathbf{b}^{(1)})\mathbf{W}^{(2)} + \mathbf{b}^{(2)} = \mathbf{X} \mathbf{W}^{(1)}\mathbf{W}^{(2)} + \mathbf{b}^{(1)} \mathbf{W}^{(2)} + \mathbf{b}^{(2)} = \mathbf{X} \mathbf{W} + \mathbf{b}.\]
+  [Math 16]: \(\sigma\)
+  [Math 17]: \(\sigma(x) = \mathrm{max}(0, x)\)
+  [Math 18]: \(\sigma(\cdot)\)
+  [Math 19]: (5.1.3)¶\[\begin{split}\begin{aligned}
+    \mathbf{H} & = \sigma(\mathbf{X} \mathbf{W}^{(1)} + \mathbf{b}^{(1)}), \\
+    \mathbf{O} & = \mathbf{H}\mathbf{W}^{(2)} + \mathbf{b}^{(2)}.\\
+\end{aligned}\end{split}\]
+  [Math 20]: \(\mathbf{X}\)
+  [Math 21]: \(\sigma\)
+  [Math 22]: \(\mathbf{H}^{(1)} = \sigma_1(\mathbf{X} \mathbf{W}^{(1)} + \mathbf{b}^{(1)})\)
+  [Math 23]: \(\mathbf{H}^{(2)} = \sigma_2(\mathbf{H}^{(1)} \mathbf{W}^{(2)} + \mathbf{b}^{(2)})\)
+  [Math 24]: \(x\)
+  [Math 25]: \(0\)
+  [Math 26]: (5.1.4)¶\[\operatorname{ReLU}(x) = \max(x, 0).\]
+  [Math 27]: (5.1.5)¶\[\operatorname{pReLU}(x) = \max(0, x) + \alpha \min(0, x).\]
+  [Math 28]: \(\mathbb{R}\)
+  [Math 29]: (5.1.6)¶\[\operatorname{sigmoid}(x) = \frac{1}{1 + \exp(-x)}.\]
+  [Math 30]: (5.1.7)¶\[\frac{d}{dx} \operatorname{sigmoid}(x) = \frac{\exp(-x)}{(1 + \exp(-x))^2} = \operatorname{sigmoid}(x)\left(1-\operatorname{sigmoid}(x)\right).\]
+  [Math 31]: \(-1\)
+  [Math 32]: \(1\)
+  [Math 33]: (5.1.8)¶\[\operatorname{tanh}(x) = \frac{1 - \exp(-2x)}{1 + \exp(-2x)}.\]
+  [Math 34]: (5.1.9)¶\[\frac{d}{dx} \operatorname{tanh}(x) = 1 - \operatorname{tanh}^2(x).\]
+  [Math 35]: \(x \Phi(x)\)
+  [Math 36]: \(\Phi(x)\)
+  [Math 37]: \(\sigma(x) = x \operatorname{sigmoid}(\beta x)\)
+  [Math 38]: \(\sigma\)
+  [Math 39]: \(x \operatorname{sigmoid}(\beta x)\)
+  [Math 40]: \(\operatorname{tanh}(x) + 1 = 2 \operatorname{sigmoid}(2x)\)

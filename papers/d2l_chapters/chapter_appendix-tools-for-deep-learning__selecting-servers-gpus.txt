@@ -1,0 +1,13 @@
+CHAPTER: 23. Appendix: Tools for Deep Learning
+SECTION: 23.5. Selecting Servers and GPUs
+URL: https://d2l.ai/chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.html
+HEADINGS:
+  - 23.5.Selecting Servers and GPUs¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 23.5.1.Selecting Servers¶
+  - 23.5.2.Selecting GPUs¶
+  - 23.5.3.Summary¶
+MATH COUNT: 4
+  [Math 1]: \(\times\)
+  [Math 2]: \(\times\)
+  [Math 3]: \(\times\)
+  [Math 4]: \(\times\)

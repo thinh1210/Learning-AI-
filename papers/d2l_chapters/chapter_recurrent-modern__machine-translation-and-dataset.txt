@@ -1,0 +1,13 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.5. Machine Translation and the Dataset
+URL: https://d2l.ai/chapter_recurrent-modern/machine-translation-and-dataset.html
+HEADINGS:
+  - 10.5.Machine Translation and the Dataset¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.5.1.Downloading and Preprocessing the Dataset¶
+  - 10.5.2.Tokenization¶
+  - 10.5.3.Loading Sequences of Fixed Length¶
+  - 10.5.4.Reading the Dataset¶
+  - 10.5.5.Summary¶
+  - 10.5.6.Exercises¶
+MATH COUNT: 1
+  [Math 1]: \(i^\textrm{th}\)

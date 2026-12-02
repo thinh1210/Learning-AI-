@@ -1,0 +1,19 @@
+CHAPTER: 6. Builders’ Guide
+SECTION: 6.7. GPUs
+URL: https://d2l.ai/chapter_builders-guide/use-gpu.html
+HEADINGS:
+  - 6.7.GPUs¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 6.7.1.Computing Devices¶
+  - 6.7.2.Tensors and GPUs¶
+  - 6.7.2.1.Storage on the GPU¶
+  - 6.7.2.2.Copying¶
+  - 6.7.2.3.Side Notes¶
+  - 6.7.3.Neural Networks and GPUs¶
+  - 6.7.4.Summary¶
+  - 6.7.5.Exercises¶
+MATH COUNT: 5
+  [Math 1]: \(i^\textrm{th}\)
+  [Math 2]: \(i\)
+  [Math 3]: \(i^\textrm{th}\)
+  [Math 4]: \(i\)
+  [Math 5]: \(100 \times 100\)

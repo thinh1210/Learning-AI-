@@ -1,0 +1,60 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.2. Convexity
+URL: https://d2l.ai/chapter_optimization/convexity.html
+HEADINGS:
+  - 12.2.Convexity¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.2.1.Definitions¶
+  - 12.2.1.1.Convex Sets¶
+  - 12.2.1.2.Convex Functions¶
+  - 12.2.1.3.Jensen’s Inequality¶
+  - 12.2.2.Properties¶
+  - 12.2.2.1.Local Minima Are Global Minima¶
+  - 12.2.2.2.Below Sets of Convex Functions Are Convex¶
+  - 12.2.2.3.Convexity and Second Derivatives¶
+  - 12.2.3.Constraints¶
+  - 12.2.3.1.Lagrangian¶
+  - 12.2.3.2.Penalties¶
+  - 12.2.3.3.Projections¶
+  - 12.2.4.Summary¶
+  - 12.2.5.Exercises¶
+MATH COUNT: 208
+  [Math 1]: \(\mathcal{X}\)
+  [Math 2]: \(a, b \in \mathcal{X}\)
+  [Math 3]: \(a\)
+  [Math 4]: \(b\)
+  [Math 5]: \(\mathcal{X}\)
+  [Math 6]: \(\lambda \in [0, 1]\)
+  [Math 7]: (12.2.1)¶\[\lambda  a + (1-\lambda)  b \in \mathcal{X} \textrm{ whenever } a, b \in \mathcal{X}.\]
+  [Math 8]: \(\mathcal{X}\)
+  [Math 9]: \(\mathcal{Y}\)
+  [Math 10]: \(\mathcal{X} \cap \mathcal{Y}\)
+  [Math 11]: \(a, b \in \mathcal{X} \cap \mathcal{Y}\)
+  [Math 12]: \(\mathcal{X}\)
+  [Math 13]: \(\mathcal{Y}\)
+  [Math 14]: \(a\)
+  [Math 15]: \(b\)
+  [Math 16]: \(\mathcal{X}\)
+  [Math 17]: \(\mathcal{Y}\)
+  [Math 18]: \(\mathcal{X} \cap \mathcal{Y}\)
+  [Math 19]: \(\mathcal{X}_i\)
+  [Math 20]: \(\cap_{i} \mathcal{X}_i\)
+  [Math 21]: \(\mathcal{X} \cap \mathcal{Y} = \emptyset\)
+  [Math 22]: \(a \in \mathcal{X}\)
+  [Math 23]: \(b \in \mathcal{Y}\)
+  [Math 24]: \(a\)
+  [Math 25]: \(b\)
+  [Math 26]: \(\mathcal{X}\)
+  [Math 27]: \(\mathcal{Y}\)
+  [Math 28]: \(\mathcal{X} \cap \mathcal{Y} = \emptyset\)
+  [Math 29]: \(\mathcal{X} \cup \mathcal{Y}\)
+  [Math 30]: \(\mathbb{R}^d\)
+  [Math 31]: \(d\)
+  [Math 32]: \(\mathbb{R}^d\)
+  [Math 33]: \(\mathbb{R}^d\)
+  [Math 34]: \(r\)
+  [Math 35]: \(\{\mathbf{x} | \mathbf{x} \in \mathbb{R}^d \textrm{ and } \|\mathbf{x}\| \leq r\}\)
+  [Math 36]: \(f\)
+  [Math 37]: \(\mathcal{X}\)
+  [Math 38]: \(f: \mathcal{X} \to \mathbb{R}\)
+  [Math 39]: \(x, x' \in \mathcal{X}\)
+  [Math 40]: \(\lambda \in [0, 1]\)

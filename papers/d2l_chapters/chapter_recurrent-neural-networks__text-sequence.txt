@@ -1,0 +1,25 @@
+CHAPTER: 9. Recurrent Neural Networks
+SECTION: 9.2. Converting Raw Text into Sequence Data
+URL: https://d2l.ai/chapter_recurrent-neural-networks/text-sequence.html
+HEADINGS:
+  - 9.2.Converting Raw Text into Sequence Data¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 9.2.1.Reading the Dataset¶
+  - 9.2.2.Tokenization¶
+  - 9.2.3.Vocabulary¶
+  - 9.2.4.Putting It All Together¶
+  - 9.2.5.Exploratory Language Statistics¶
+  - 9.2.6.Summary¶
+  - 9.2.7.Exercises¶
+MATH COUNT: 12
+  [Math 1]: \(10^{\textrm{th}}\)
+  [Math 2]: \(1/5\)
+  [Math 3]: \(n_i\)
+  [Math 4]: \(i^\textrm{th}\)
+  [Math 5]: (9.2.1)¶\[n_i \propto \frac{1}{i^\alpha},\]
+  [Math 6]: (9.2.2)¶\[\log n_i = -\alpha \log i + c,\]
+  [Math 7]: \(\alpha\)
+  [Math 8]: \(c\)
+  [Math 9]: \(\alpha\)
+  [Math 10]: \(n\)
+  [Math 11]: \(n\)
+  [Math 12]: \(n\)

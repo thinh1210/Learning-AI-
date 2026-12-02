@@ -1,0 +1,53 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.6. Self-Attention and Positional Encoding
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html
+HEADINGS:
+  - 11.6.Self-Attention and Positional Encoding¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.6.1.Self-Attention¶
+  - 11.6.2.Comparing CNNs, RNNs, and Self-Attention¶
+  - 11.6.3.Positional Encoding¶
+  - 11.6.3.1.Absolute Positional Information¶
+  - 11.6.3.2.Relative Positional Information¶
+  - 11.6.4.Summary¶
+  - 11.6.5.Exercises¶
+MATH COUNT: 61
+  [Math 1]: \(\mathbf{x}_1, \ldots, \mathbf{x}_n\)
+  [Math 2]: \(\mathbf{x}_i \in \mathbb{R}^d\)
+  [Math 3]: \(1 \leq i \leq n\)
+  [Math 4]: \(\mathbf{y}_1, \ldots, \mathbf{y}_n\)
+  [Math 5]: (11.6.1)¶\[\mathbf{y}_i = f(\mathbf{x}_i, (\mathbf{x}_1, \mathbf{x}_1), \ldots, (\mathbf{x}_n, \mathbf{x}_n)) \in \mathbb{R}^d\]
+  [Math 6]: \(d\)
+  [Math 7]: \(n\)
+  [Math 8]: \(d\)
+  [Math 9]: \(n\)
+  [Math 10]: \(n\)
+  [Math 11]: \(k\)
+  [Math 12]: \(d\)
+  [Math 13]: \(\mathcal{O}(knd^2)\)
+  [Math 14]: \(\mathcal{O}(1)\)
+  [Math 15]: \(\mathcal{O}(n/k)\)
+  [Math 16]: \(\mathbf{x}_1\)
+  [Math 17]: \(\mathbf{x}_5\)
+  [Math 18]: \(d \times d\)
+  [Math 19]: \(d\)
+  [Math 20]: \(\mathcal{O}(d^2)\)
+  [Math 21]: \(n\)
+  [Math 22]: \(\mathcal{O}(nd^2)\)
+  [Math 23]: \(\mathcal{O}(n)\)
+  [Math 24]: \(\mathcal{O}(n)\)
+  [Math 25]: \(n \times d\)
+  [Math 26]: \(n \times d\)
+  [Math 27]: \(d \times n\)
+  [Math 28]: \(n \times n\)
+  [Math 29]: \(n \times d\)
+  [Math 30]: \(\mathcal{O}(n^2d)\)
+  [Math 31]: \(\mathcal{O}(1)\)
+  [Math 32]: \(\mathcal{O}(1)\)
+  [Math 33]: \(\mathbf{X} \in \mathbb{R}^{n \times d}\)
+  [Math 34]: \(d\)
+  [Math 35]: \(n\)
+  [Math 36]: \(\mathbf{X} + \mathbf{P}\)
+  [Math 37]: \(\mathbf{P} \in \mathbb{R}^{n \times d}\)
+  [Math 38]: \(i^\textrm{th}\)
+  [Math 39]: \((2j)^\textrm{th}\)
+  [Math 40]: \((2j + 1)^\textrm{th}\)

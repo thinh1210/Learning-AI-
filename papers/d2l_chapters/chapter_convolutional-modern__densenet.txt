@@ -1,0 +1,27 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.7. Densely Connected Networks (DenseNet)
+URL: https://d2l.ai/chapter_convolutional-modern/densenet.html
+HEADINGS:
+  - 8.7.Densely Connected Networks (DenseNet)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.7.1.From ResNet to DenseNet¶
+  - 8.7.2.Dense Blocks¶
+  - 8.7.3.Transition Layers¶
+  - 8.7.4.DenseNet Model¶
+  - 8.7.5.Training¶
+  - 8.7.6.Summary and Discussion¶
+  - 8.7.7.Exercises¶
+MATH COUNT: 11
+  [Math 1]: \(x = 0\)
+  [Math 2]: (8.7.1)¶\[f(x) = f(0) + x \cdot \left[f'(0) + x \cdot \left[\frac{f''(0)}{2!}  + x \cdot \left[\frac{f'''(0)}{3!}  + \cdots \right]\right]\right].\]
+  [Math 3]: (8.7.2)¶\[f(\mathbf{x}) = \mathbf{x} + g(\mathbf{x}).\]
+  [Math 4]: \(f\)
+  [Math 5]: \([,]\)
+  [Math 6]: \(\mathbf{x}\)
+  [Math 7]: (8.7.3)¶\[\mathbf{x} \to \left[
+\mathbf{x},
+f_1(\mathbf{x}),
+f_2\left(\left[\mathbf{x}, f_1\left(\mathbf{x}\right)\right]\right), f_3\left(\left[\mathbf{x}, f_1\left(\mathbf{x}\right), f_2\left(\left[\mathbf{x}, f_1\left(\mathbf{x}\right)\right]\right)\right]\right), \ldots\right].\]
+  [Math 8]: \(\mathbf{x} \to \left[\mathbf{x}, f_1(\mathbf{x}), f_2\left(\left[\mathbf{x}, f_1\left(\mathbf{x}\right)\right]\right), \ldots \right]\)
+  [Math 9]: \(3 + 10 + 10=23\)
+  [Math 10]: \(1\times 1\)
+  [Math 11]: \(224\times 224\)

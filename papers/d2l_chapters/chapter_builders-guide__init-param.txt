@@ -1,0 +1,20 @@
+CHAPTER: 6. Builders’ Guide
+SECTION: 6.3. Parameter Initialization
+URL: https://d2l.ai/chapter_builders-guide/init-param.html
+HEADINGS:
+  - 6.3.Parameter Initialization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 6.3.1.Built-in Initialization¶
+  - 6.3.1.1.Custom Initialization¶
+  - 6.3.2.Summary¶
+  - 6.3.3.Exercises¶
+MATH COUNT: 4
+  [Math 1]: \(U(-0.07, 0.07)\)
+  [Math 2]: \(1 / \textrm{fan}_{\textrm{in}}\)
+  [Math 3]: \(w\)
+  [Math 4]: (6.3.1)¶\[\begin{split}\begin{aligned}
+    w \sim \begin{cases}
+        U(5, 10) & \textrm{ with probability } \frac{1}{4} \\
+            0    & \textrm{ with probability } \frac{1}{2} \\
+        U(-10, -5) & \textrm{ with probability } \frac{1}{4}
+    \end{cases}
+\end{aligned}\end{split}\]

@@ -1,0 +1,33 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.5. Multiscale Object Detection
+URL: https://d2l.ai/chapter_computer-vision/multiscale-object-detection.html
+HEADINGS:
+  - 14.5.Multiscale Object Detection¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.5.1.Multiscale Anchor Boxes¶
+  - 14.5.2.Multiscale Detection¶
+  - 14.5.3.Summary¶
+  - 14.5.4.Exercises¶
+MATH COUNT: 23
+  [Math 1]: \(561 \times 728\)
+  [Math 2]: \(561 \times 728 \times 5\)
+  [Math 3]: \(1 \times 1\)
+  [Math 4]: \(1 \times 2\)
+  [Math 5]: \(2 \times 2\)
+  [Math 6]: \(2 \times 2\)
+  [Math 7]: \((x, y)\)
+  [Math 8]: \(c\)
+  [Math 9]: \(h \times w\)
+  [Math 10]: \(hw\)
+  [Math 11]: \(a\)
+  [Math 12]: \(4 \times 4\)
+  [Math 13]: \(hw\)
+  [Math 14]: \(c\)
+  [Math 15]: \(hw\)
+  [Math 16]: \(c\)
+  [Math 17]: \(c\)
+  [Math 18]: \(c\)
+  [Math 19]: \(a\)
+  [Math 20]: \(1 \times c \times h \times w\)
+  [Math 21]: \(c\)
+  [Math 22]: \(h\)
+  [Math 23]: \(w\)

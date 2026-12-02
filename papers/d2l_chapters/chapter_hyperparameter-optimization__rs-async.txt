@@ -1,0 +1,13 @@
+CHAPTER: 19. Hyperparameter Optimization
+SECTION: 19.3. Asynchronous Random Search
+URL: https://d2l.ai/chapter_hyperparameter-optimization/rs-async.html
+HEADINGS:
+  - 19.3.Asynchronous Random Search¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 19.3.1.Objective Function¶
+  - 19.3.2.Asynchronous Scheduler¶
+  - 19.3.3.Visualize the Asynchronous Optimization Process¶
+  - 19.3.4.Summary¶
+  - 19.3.5.Exercises¶
+MATH COUNT: 2
+  [Math 1]: \(K\)
+  [Math 2]: \(K\)

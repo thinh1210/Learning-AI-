@@ -1,0 +1,22 @@
+CHAPTER: 16. Natural Language Processing: Applications
+SECTION: 16.6. Fine-Tuning BERT for Sequence-Level and Token-Level Applications
+URL: https://d2l.ai/chapter_natural-language-processing-applications/finetuning-bert.html
+HEADINGS:
+  - 16.6.Fine-Tuning BERT for Sequence-Level and Token-Level Applications¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 16.6.1.Single Text Classification¶
+  - 16.6.2.Text Pair Classification or Regression¶
+  - 16.6.3.Text Tagging¶
+  - 16.6.4.Question Answering¶
+  - 16.6.5.Summary¶
+  - 16.6.6.Exercises¶
+MATH COUNT: 10
+  [Math 1]: \(i\)
+  [Math 2]: \(s_i\)
+  [Math 3]: \(i\)
+  [Math 4]: \(p_i\)
+  [Math 5]: \(i\)
+  [Math 6]: \(e_i\)
+  [Math 7]: \(s_i + e_j\)
+  [Math 8]: \(i\)
+  [Math 9]: \(j\)
+  [Math 10]: \(i \leq j\)

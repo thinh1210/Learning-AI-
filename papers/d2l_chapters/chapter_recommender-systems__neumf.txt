@@ -1,0 +1,58 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.6. Neural Collaborative Filtering for Personalized Ranking
+URL: https://d2l.ai/chapter_recommender-systems/neumf.html
+HEADINGS:
+  - 21.6.Neural Collaborative Filtering for Personalized Ranking¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.6.1.The NeuMF model¶
+  - 21.6.2.Model Implementation¶
+  - 21.6.3.Customized Dataset with Negative Sampling¶
+  - 21.6.4.Evaluator¶
+  - 21.6.5.Training and Evaluating the Model¶
+  - 21.6.6.Summary¶
+  - 21.6.7.Exercises¶
+MATH COUNT: 38
+  [Math 1]: (21.6.1)¶\[\begin{split}\mathbf{x} = \mathbf{p}_u \odot \mathbf{q}_i \\
+\hat{y}_{ui} = \alpha(\mathbf{h}^\top \mathbf{x}),\end{split}\]
+  [Math 2]: \(\odot\)
+  [Math 3]: \(\mathbf{P} \in \mathbb{R}^{m \times k}\)
+  [Math 4]: \(\mathbf{Q} \in \mathbb{R}^{n \times k}\)
+  [Math 5]: \(\mathbf{p}_u \in \mathbb{R}^{ k}\)
+  [Math 6]: \(u^\textrm{th}\)
+  [Math 7]: \(P\)
+  [Math 8]: \(\mathbf{q}_i \in \mathbb{R}^{ k}\)
+  [Math 9]: \(i^\textrm{th}\)
+  [Math 10]: \(Q\)
+  [Math 11]: \(\alpha\)
+  [Math 12]: \(h\)
+  [Math 13]: \(\hat{y}_{ui}\)
+  [Math 14]: \(u\)
+  [Math 15]: \(i\)
+  [Math 16]: (21.6.2)¶\[\begin{split}\begin{aligned}
+z^{(1)} &= \phi_1(\mathbf{U}_u, \mathbf{V}_i) = \left[ \mathbf{U}_u, \mathbf{V}_i \right] \\
+\phi^{(2)}(z^{(1)})  &= \alpha^1(\mathbf{W}^{(2)} z^{(1)} + b^{(2)}) \\
+&... \\
+\phi^{(L)}(z^{(L-1)}) &= \alpha^L(\mathbf{W}^{(L)} z^{(L-1)} + b^{(L)})) \\
+\hat{y}_{ui} &= \alpha(\mathbf{h}^\top\phi^L(z^{(L-1)}))
+\end{aligned}\end{split}\]
+  [Math 17]: \(\mathbf{W}^*, \mathbf{b}^*\)
+  [Math 18]: \(\alpha^*\)
+  [Math 19]: \(\phi^*\)
+  [Math 20]: \(\mathbf{z}^*\)
+  [Math 21]: \(\mathbf{h}\)
+  [Math 22]: (21.6.3)¶\[\hat{y}_{ui} = \sigma(\mathbf{h}^\top[\mathbf{x}, \phi^L(z^{(L-1)})]).\]
+  [Math 23]: \(\ell\)
+  [Math 24]: \(\textrm{Hit}@\ell\)
+  [Math 25]: \(\ell\)
+  [Math 26]: \(\ell\)
+  [Math 27]: (21.6.4)¶\[\textrm{Hit}@\ell = \frac{1}{m} \sum_{u \in \mathcal{U}} \textbf{1}(rank_{u, g_u} <= \ell),\]
+  [Math 28]: \(\textbf{1}\)
+  [Math 29]: \(\ell\)
+  [Math 30]: \(rank_{u, g_u}\)
+  [Math 31]: \(g_u\)
+  [Math 32]: \(u\)
+  [Math 33]: \(m\)
+  [Math 34]: \(\mathcal{U}\)
+  [Math 35]: (21.6.5)¶\[\textrm{AUC} = \frac{1}{m} \sum_{u \in \mathcal{U}} \frac{1}{|\mathcal{I} \backslash S_u|} \sum_{j \in I \backslash S_u} \textbf{1}(rank_{u, g_u} < rank_{u, j}),\]
+  [Math 36]: \(\mathcal{I}\)
+  [Math 37]: \(S_u\)
+  [Math 38]: \(u\)

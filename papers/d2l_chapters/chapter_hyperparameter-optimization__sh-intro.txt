@@ -1,0 +1,48 @@
+CHAPTER: 19. Hyperparameter Optimization
+SECTION: 19.4. Multi-Fidelity Hyperparameter Optimization
+URL: https://d2l.ai/chapter_hyperparameter-optimization/sh-intro.html
+HEADINGS:
+  - 19.4.Multi-Fidelity Hyperparameter Optimization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 19.4.1.Successive Halving¶
+  - 19.4.2.Summary¶
+MATH COUNT: 43
+  [Math 1]: \(f(\mathbf{x}, r)\)
+  [Math 2]: \(r \in [r_{\mathrm{min}}, r_{max}]\)
+  [Math 3]: \(\mathbf{x}\)
+  [Math 4]: \(f(\mathbf{x}, r)\)
+  [Math 5]: \(r\)
+  [Math 6]: \(c(\mathbf{x}, r)\)
+  [Math 7]: \(r\)
+  [Math 8]: \(N\)
+  [Math 9]: \(r_{\mathrm{min}}\)
+  [Math 10]: \(r_{max}\)
+  [Math 11]: \(r_{\mathrm{min}}\)
+  [Math 12]: \(r_{max}\)
+  [Math 13]: \(\eta\in\{2, 3, \dots\}\)
+  [Math 14]: \(r_{max} = r_{\mathrm{min}} \eta^K\)
+  [Math 15]: \(K \in \mathbb{I}\)
+  [Math 16]: \(N = \eta^K\)
+  [Math 17]: \(\mathcal{R} = \{ r_{\mathrm{min}}, r_{\mathrm{min}}\eta, r_{\mathrm{min}}\eta^2, \dots, r_{max} \}\)
+  [Math 18]: \(N\)
+  [Math 19]: \(r_{\mathrm{min}}\)
+  [Math 20]: \(1 / \eta\)
+  [Math 21]: \(\eta^{K-1}\)
+  [Math 22]: \(r_{\mathrm{min}}\eta\)
+  [Math 23]: \(1 / \eta\)
+  [Math 24]: \(\eta\)
+  [Math 25]: \(N\)
+  [Math 26]: \(r_{max}\)
+  [Math 27]: \(r_{\mathrm{min}}\)
+  [Math 28]: \(r_{max}\)
+  [Math 29]: \(\eta\)
+  [Math 30]: \(r_i\)
+  [Math 31]: \(n = \textrm{prefact} \cdot \eta^{K}\)
+  [Math 32]: \(r_{\mathrm{min}}\)
+  [Math 33]: \(\textrm{prefact}\)
+  [Math 34]: \(\textrm{prefact} = 1\)
+  [Math 35]: \(r_{max}\)
+  [Math 36]: \(\frac{1}{\eta}\)
+  [Math 37]: \(r_{\mathrm{min}} = 2\)
+  [Math 38]: \(\eta = 2\)
+  [Math 39]: \(r_{max} = 10\)
+  [Math 40]: \(2, 4, 8, 10\)

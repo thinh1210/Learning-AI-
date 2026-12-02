@@ -1,0 +1,13 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.1. Compilers and Interpreters
+URL: https://d2l.ai/chapter_computational-performance/hybridize.html
+HEADINGS:
+  - 13.1.Compilers and Interpreters¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.1.1.Symbolic Programming¶
+  - 13.1.2.Hybrid Programming¶
+  - 13.1.3.Hybridizing theSequentialClass¶
+  - 13.1.3.1.Acceleration by Hybridization¶
+  - 13.1.3.2.Serialization¶
+  - 13.1.4.Summary¶
+  - 13.1.5.Exercises¶
+MATH COUNT: 0

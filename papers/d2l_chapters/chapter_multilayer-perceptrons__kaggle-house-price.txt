@@ -1,0 +1,39 @@
+CHAPTER: 5. Multilayer Perceptrons
+SECTION: 5.7. Predicting House Prices on Kaggle
+URL: https://d2l.ai/chapter_multilayer-perceptrons/kaggle-house-price.html
+HEADINGS:
+  - 5.7.Predicting House Prices on Kaggle¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 5.7.1.Downloading Data¶
+  - 5.7.2.Kaggle¶
+  - 5.7.3.Accessing and Reading the Dataset¶
+  - 5.7.4.Data Preprocessing¶
+  - 5.7.5.Error Measure¶
+  - 5.7.6.\(K\)-Fold Cross-Validation¶
+  - 5.7.7.Model Selection¶
+  - 5.7.8.Submitting Predictions on Kaggle¶
+  - 5.7.9.Summary and Discussion¶
+  - 5.7.10.Exercises¶
+MATH COUNT: 23
+  [Math 1]: (5.7.1)¶\[x \leftarrow \frac{x - \mu}{\sigma},\]
+  [Math 2]: \(\mu\)
+  [Math 3]: \(\sigma\)
+  [Math 4]: \(E[\frac{x-\mu}{\sigma}] = \frac{\mu - \mu}{\sigma} = 0\)
+  [Math 5]: \(E[(x-\mu)^2] = (\sigma^2 + \mu^2) - 2\mu^2+\mu^2 = \sigma^2\)
+  [Math 6]: \(\frac{y - \hat{y}}{y}\)
+  [Math 7]: \(y - \hat{y}\)
+  [Math 8]: \(\delta\)
+  [Math 9]: \(|\log y - \log \hat{y}| \leq \delta\)
+  [Math 10]: \(e^{-\delta} \leq \frac{\hat{y}}{y} \leq e^\delta\)
+  [Math 11]: (5.7.2)¶\[\sqrt{\frac{1}{n}\sum_{i=1}^n\left(\log y_i -\log \hat{y}_i\right)^2}.\]
+  [Math 12]: \(K\)
+  [Math 13]: \(i^\textrm{th}\)
+  [Math 14]: \(K\)
+  [Math 15]: \(i^\textrm{th}\)
+  [Math 16]: \(K\)
+  [Math 17]: \(K\)
+  [Math 18]: \(K\)
+  [Math 19]: \(K\)
+  [Math 20]: \(K\)
+  [Math 21]: \(K\)
+  [Math 22]: \(K\)
+  [Math 23]: \(K\)

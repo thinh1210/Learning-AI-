@@ -1,0 +1,26 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.3. Network in Network (NiN)
+URL: https://d2l.ai/chapter_convolutional-modern/nin.html
+HEADINGS:
+  - 8.3.Network in Network (NiN)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.3.1.NiN Blocks¶
+  - 8.3.2.NiN Model¶
+  - 8.3.3.Training¶
+  - 8.3.4.Summary¶
+  - 8.3.5.Exercises¶
+MATH COUNT: 15
+  [Math 1]: \(1 \times 1\)
+  [Math 2]: \(1 \times 1\)
+  [Math 3]: \(1 \times 1\)
+  [Math 4]: \(3 \times 3\)
+  [Math 5]: \(11\times 11\)
+  [Math 6]: \(5\times 5\)
+  [Math 7]: \(3\times 3\)
+  [Math 8]: \(3\times 3\)
+  [Math 9]: \(1 \times 1\)
+  [Math 10]: \(1 \times 1\)
+  [Math 11]: \(1\times 1\)
+  [Math 12]: \(1 \times 1\)
+  [Math 13]: \(3 \times 3\)
+  [Math 14]: \(384 \times 5 \times 5\)
+  [Math 15]: \(10 \times 5 \times 5\)

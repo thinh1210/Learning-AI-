@@ -1,0 +1,18 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.4. Pretraining word2vec
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec-pretraining.html
+HEADINGS:
+  - 15.4.Pretraining word2vec¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.4.1.The Skip-Gram Model¶
+  - 15.4.1.1.Embedding Layer¶
+  - 15.4.1.2.Defining the Forward Propagation¶
+  - 15.4.2.Training¶
+  - 15.4.2.1.Binary Cross-Entropy Loss¶
+  - 15.4.2.2.Initializing Model Parameters¶
+  - 15.4.2.3.Defining the Training Loop¶
+  - 15.4.3.Applying Word Embeddings¶
+  - 15.4.4.Summary¶
+  - 15.4.5.Exercises¶
+MATH COUNT: 2
+  [Math 1]: \(i\)
+  [Math 2]: \(i^\textrm{th}\)

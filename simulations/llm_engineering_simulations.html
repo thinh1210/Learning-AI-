@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Engineering Lab — Quantization, KV-Cache, RAG &amp; Agents — AI Simulation Suite</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: linear-gradient(135deg, var(--accent-amber), #d97706);">LLM</div>
+      <div class="brand-title">
+        <h1>LLM Engineering Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC KỸ NGHỆ MÔ HÌNH NGÔN NGỮ LỚN</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link active">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag">🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC — PART XI (ch23–ch27)</span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Mô Phỏng Kỹ Nghệ LLM: Lượng Tử Hoá, KV-Cache, Sampling, Structured Output, RAG &amp; Agent
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
+        Sáu mô phỏng dưới đây không phải hình minh hoạ trang trí: mỗi tab <strong>tính đúng một công thức</strong>
+        trong <code>docs/book/part11_ai_engineering/</code> và tái tạo được các con số in trong sách
+        (\(2{,}5\) GiB KV-cache, \(48{,}1\) dB SNR của int8, \(3{,}06\times\) overhead MCP, \(0{,}95^{20}=0{,}358\)).
+        Mọi con số đọc ra đều tính từ công thức ở hộp toán ngay trên nó — bạn kiểm tay được.
+      </p>
+    </div>
+
+    <!-- Tabs for Switching Simulations -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-quantization">🧮 1. Lượng Tử Hoá Trọng Số</button>
+        <button class="tab-btn" data-target="tab-kv-cache">💾 2. KV-Cache &amp; GQA</button>
+        <button class="tab-btn" data-target="tab-sampling">🎲 3. Sampling: T, top-k, top-p</button>
+        <button class="tab-btn" data-target="tab-constrained">🧷 4. Giải Mã Ràng Buộc Văn Phạm</button>
+        <button class="tab-btn" data-target="tab-rag-pipeline">📚 5. Pipeline RAG &amp; Ngân Sách Ngữ Cảnh</button>
+        <button class="tab-btn" data-target="tab-agent-cost">🕸️ 6. Chi Phí Agent &amp; Overhead MCP</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: WEIGHT QUANTIZATION -->
+      <!-- ========================================== -->
+      <div id="tab-quantization" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-amber);">▍</span> Lượng Tử Hoá Đều: Nửa Bước Lượng Tử Là Chặn Trên
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 23 §3.5 — Lượng tử hoá và nén: đánh đổi chất lượng–bộ nhớ · <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Lượng tử hoá = làm tròn mọi trọng số về một cái thang có \(2^b\) nấc. Chia đều khoảng \([w_{\min}, w_{\max}]\)
+            thành \(2^b-1\) khoảng thì mọi số thực rơi vào một khoảng nào đó và điểm gần nhất cách nó <em>nhiều nhất nửa khoảng</em>.
+            Đó là toàn bộ chứng minh của Bổ đề 23.L6 — và hệ quả rất cụ thể: sai số tương đối là \(1/(2^b-1)\), tức
+            int8 cho \(0{,}3922\%\) (SNR \(48{,}13\) dB) còn int4 cho \(6{,}6667\%\) (SNR \(23{,}52\) dB).
+          </p>
+
+          <div class="math-box">
+            \[ Q(w)=\Delta\cdot\operatorname{round}\!\left(\frac{w-w_{\min}}{\Delta}\right)+w_{\min},\qquad \Delta=\frac{w_{\max}-w_{\min}}{2^{b}-1} \]
+            \[ \lvert\varepsilon\rvert=\lvert Q(w)-w\rvert\le\frac{\Delta}{2},\qquad \frac{\operatorname{RMS}(\varepsilon)}{\operatorname{RMS}(w)}=\frac{1}{2^{b}-1},\qquad \operatorname{SNR}_{\text{dB}}=20\log_{10}\!\big(2^{b}-1\big) \]
+          </div>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 190px;">
+              <label for="quant-bits">Số bit \(b\):</label>
+              <select id="quant-bits">
+                <option value="2">int2 — 4 mức</option>
+                <option value="3">int3 — 8 mức</option>
+                <option value="4">int4 — 16 mức</option>
+                <option value="8" selected>int8 — 256 mức</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 240px;">
+              <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer; text-transform: none; letter-spacing: normal;">
+                <input type="checkbox" id="quant-outlier-toggle">
+                <span style="color: var(--text-main); font-weight: 600;">Có 1 trọng số ngoại lai (outlier)</span>
+              </label>
+            </div>
+
+            <div class="control-group" style="min-width: 240px; flex: 1;">
+              <label for="quant-outlier-mag">Độ lớn outlier \(A\) (đơn vị \(\sigma\)): <span id="quant-outlier-val" style="color: var(--accent-rose); font-weight: 700;">20.0</span></label>
+              <input type="range" id="quant-outlier-mag" min="3" max="30" step="0.5" value="20">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="quant-reset">↺ Sinh lại 5000 mẫu</button>
+            </div>
+          </div>
+
+          <!-- Quantitative readouts -->
+          <div id="quant-stats"></div>
+
+          <!-- Histogram -->
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 400px; margin-bottom: 1.25rem;">
+            <canvas id="quant-canvas" width="880" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <!-- Theory table -->
+          <div id="quant-table"></div>
+
+          <div id="quant-note" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.65;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: KV CACHE & GQA -->
+      <!-- ========================================== -->
+      <div id="tab-kv-cache" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Bộ Nhớ KV-Cache: Vì Sao GQA Giảm Đúng \(h/h_{kv}\) Lần
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 23 §3.4 — Suy luận và KV-cache: prefill, decode, paged memory · <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Decode bị chặn bởi <strong>băng thông</strong>, không phải tính toán, nên bộ nhớ KV-cache trở thành tài nguyên
+            khan hiếm nhất: nó quyết định <em>số người dùng đồng thời</em>. GQA/MQA giảm kích thước cache đúng
+            \(h/h_{kv}\) lần trong khi FLOPs của attention <strong>không đổi</strong> — vì mỗi đầu truy vấn vẫn phải
+            tính \(\mathbf{q}_t\mathbf{K}^{\top}\) trên \(T\) vị trí.
+          </p>
+
+          <div class="math-box">
+            \[ \operatorname{Mem}_{\mathrm{KV}}=2\cdot L\cdot B\cdot T\cdot h_{kv}\cdot d_k\cdot \text{bytes} \]
+            \[ \frac{\operatorname{Mem}_{\mathrm{MHA}}}{\operatorname{Mem}_{\mathrm{GQA}}}=\frac{2\,L\,B\,T\,h\,d_k\,b}{2\,L\,B\,T\,h_{kv}\,d_k\,b}=\frac{h}{h_{kv}},\qquad \text{FLOPs attention}=\Theta\big(h\,T\,d_k\big)\ \text{(không đổi)} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 250px;">
+              <label for="kv-preset">Cấu hình mô hình (preset):</label>
+              <select id="kv-preset">
+                <option value="llama3-70b" selected>Llama-3-70B — L=80, h=64, h_kv=8, d_k=128 (GQA)</option>
+                <option value="llama3-8b">Llama-3-8B — L=32, h=32, h_kv=8, d_k=128 (GQA)</option>
+                <option value="gpt3-175b">GPT-3-175B — L=96, h=96, h_kv=96, d_k=128 (MHA)</option>
+                <option value="llama3-405b">Llama-3.1-405B — L=126, h=128, h_kv=8, d_k=128 (GQA)</option>
+                <option value="custom">Tuỳ chỉnh (giữ giá trị hiện tại)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 150px;">
+              <label for="kv-layers">Số lớp \(L\):</label>
+              <input type="number" id="kv-layers" value="80" min="1" max="200" step="1">
+            </div>
+
+            <div class="control-group" style="min-width: 160px;">
+              <label for="kv-query-heads">Số đầu truy vấn \(h\):</label>
+              <input type="number" id="kv-query-heads" value="64" min="1" max="128" step="1">
+            </div>
+
+            <div class="control-group" style="min-width: 170px;">
+              <label for="kv-kv-heads">Số đầu KV \(h_{kv}\):</label>
+              <input type="number" id="kv-kv-heads" value="8" min="1" max="128" step="1">
+            </div>
+
+            <div class="control-group" style="min-width: 150px;">
+              <label for="kv-head-dim">Chiều đầu \(d_k\):</label>
+              <input type="number" id="kv-head-dim" value="128" min="16" max="512" step="16">
+            </div>
+
+            <div class="control-group" style="min-width: 165px;">
+              <label for="kv-seq-len">Độ dài ngữ cảnh \(T\):</label>
+              <input type="number" id="kv-seq-len" value="8192" min="128" max="131072" step="128">
+            </div>
+
+            <div class="control-group" style="min-width: 130px;">
+              <label for="kv-batch">Batch \(B\):</label>
+              <input type="number" id="kv-batch" value="1" min="1" max="512" step="1">
+            </div>
+
+            <div class="control-group" style="min-width: 150px;">
+              <label for="kv-dtype">Kiểu số (bytes):</label>
+              <select id="kv-dtype">
+                <option value="2" selected>bf16 / fp16 — 2 byte</option>
+                <option value="1">fp8 / int8 — 1 byte</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="kv-reset">↺ Về Llama-3-70B</button>
+            </div>
+          </div>
+
+          <div id="kv-stats"></div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 420px; margin-bottom: 1.25rem;">
+            <canvas id="kv-canvas" width="880" height="400" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="kv-note" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.65;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: SAMPLING -->
+      <!-- ========================================== -->
+      <div id="tab-sampling" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-purple);">▍</span> Giải Mã: Temperature, Top-\(k\), Top-\(p\) — Và Vì Sao Sampling Không Sửa Được Tri Thức Sai
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 23 §3.6 — Sampling và kiểm soát đầu ra · <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Mọi bộ điều khiển giải mã chỉ <strong>nhân</strong> mỗi xác suất với một hằng số dương (hoặc đặt bằng \(0\))
+            rồi chuẩn hoá lại. Do đó tỉ số \(p_{\text{đúng}}/p_{\text{sai}}\) được <strong>bảo toàn</strong> với mọi \(T\), \(k\), \(p\)
+            — nhiệt độ chỉ khuếch đại hay thu nhỏ độ chênh, <em>không đổi dấu</em>. Muốn sửa kiến thức sai phải
+            <strong>thêm thông tin</strong> (RAG, tab 5) hoặc <strong>đổi trọng số</strong> (fine-tune).
+          </p>
+
+          <div class="math-box">
+            \[ p_T(y)=\frac{\exp(o_y/T)}{\sum_{y'}\exp(o_{y'}/T)},\qquad H(p)=-\sum_{y}p(y)\log_2 p(y)\ \text{(bit)} \]
+            \[ \frac{p_T(y_{\text{đúng}}\mid x)}{p_T(y_{\text{sai}}\mid x)}=\exp\!\left(\frac{o_{\text{đúng}}-o_{\text{sai}}}{T}\right)=\exp\!\left(-\frac{\delta}{T}\right),\qquad \mathbb{E}[\text{số mẫu cần}]\approx\frac{1}{p_T(y_{\text{đúng}})}=1+\exp\!\left(\frac{\delta}{T}\right) \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="samp-temp">Temperature \(T\): <span id="samp-temp-val" style="color: var(--accent-purple); font-weight: 700;">1.00</span></label>
+              <input type="range" id="samp-temp" min="0.1" max="2" step="0.05" value="1">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="samp-topk">Top-\(k\): <span id="samp-topk-val" style="color: var(--accent-cyan); font-weight: 700;">8</span></label>
+              <input type="range" id="samp-topk" min="1" max="8" step="1" value="8">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="samp-topp">Top-\(p\) (nucleus): <span id="samp-topp-val" style="color: var(--accent-emerald); font-weight: 700;">0.90</span></label>
+              <input type="range" id="samp-topp" min="0.05" max="1" step="0.01" value="0.9">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 230px;">
+              <label for="samp-delta">Độ chênh logit \(\delta=o_{\text{sai}}-o_{\text{đúng}}\) (nat): <span id="samp-delta-val" style="color: var(--accent-rose); font-weight: 700;">10.0</span></label>
+              <input type="range" id="samp-delta" min="0" max="10" step="0.1" value="10">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="samp-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="samp-stats"></div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px; margin-bottom: 1.25rem;">
+            <canvas id="samp-canvas" width="880" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="samp-table"></div>
+
+          <div id="samp-conclusion" style="margin-top: 1.25rem;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: GRAMMAR-CONSTRAINED DECODING -->
+      <!-- ========================================== -->
+      <div id="tab-constrained" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Giải Mã Ràng Buộc Văn Phạm: Mặt Nạ Logit Chính Là Điều Kiện Hoá
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 24 §3.3 — Structured output: JSON schema, function calling, grammar-constrained decoding · <a href="../docs/book/part11_ai_engineering/ch24_prompt_engineering_and_structured_output.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Văn phạm mô phỏng: <code>{ "name": &lt;string&gt;, "age": &lt;int&gt; }</code> trên một từ vựng 12 token.
+            Ở mỗi bước, mọi token không giữ được tính "tiền tố hợp lệ" bị đặt logit \(-\infty\), phần còn lại được
+            <strong>tái chuẩn hoá</strong>. Kết quả: \(P(\text{hợp lệ})=1\) <em>theo cấu trúc</em>, không phụ thuộc mô hình.
+          </p>
+
+          <div class="math-box">
+            \[ o'_y=\begin{cases}o_y &amp; y\in\mathcal{V}_{\text{hợp}}\\[2pt] -\infty &amp; y\notin\mathcal{V}_{\text{hợp}}\end{cases},\qquad q(y)=\operatorname{softmax}(o')_y=\frac{e^{o_y}}{\sum_{y'\in\mathcal{V}_{\text{hợp}}}e^{o_{y'}}}=\frac{p_\theta(y\mid x)}{\sum_{y'\in\mathcal{V}_{\text{hợp}}}p_\theta(y'\mid x)} \]
+            \[ q(w)=\frac{p(w)}{\prod_{t}Z_t(w_{&lt;t})}\ \neq\ p\big(w\mid w\in\mathcal{L}_n\big)=\frac{p(w)}{\sum_{w'\in\mathcal{L}_n}p(w')}\qquad\text{(tái chuẩn hoá từng bước} \neq \text{điều kiện toàn cục)} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 260px;">
+              <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer; text-transform: none; letter-spacing: normal;">
+                <input type="checkbox" id="cons-mask-toggle" checked>
+                <span style="color: var(--text-main); font-weight: 600;">Bật mặt nạ văn phạm (mask logits)</span>
+              </label>
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 220px;">
+              <label for="cons-temp">Temperature khi lấy mẫu: <span id="cons-temp-val" style="color: var(--accent-emerald); font-weight: 700;">0.70</span></label>
+              <input type="range" id="cons-temp" min="0.1" max="1.5" step="0.05" value="0.7">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn" id="cons-step">Bước tiếp ▶</button>
+              <button class="btn btn-cyan" id="cons-run">Chạy hết ⏩</button>
+              <button class="btn btn-secondary" id="cons-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="cons-status" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem 1.25rem; margin-bottom: 1.25rem;">
+            <div id="cons-status-msg" style="font-size: 0.9rem; color: var(--text-main);">Sẵn sàng. Bấm "Bước tiếp" để sinh token đầu tiên.</div>
+            <div id="cons-step-counter" class="badge-tag" style="margin: 0;">Bước 0</div>
+          </div>
+
+          <div id="cons-mask" style="margin-bottom: 1.25rem;"></div>
+
+          <div id="cons-prefix" style="margin-bottom: 1.25rem;"></div>
+
+          <div id="cons-compare"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: RAG PIPELINE + CONTEXT BUDGET -->
+      <!-- ========================================== -->
+      <div id="tab-rag-pipeline" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> Pipeline RAG: Truy Hồi → Rerank → Ngân Sách Token Ngữ Cảnh
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 25 §3.1–3.4 — Kiến trúc RAG, biểu diễn &amp; tương đồng, chunking, reranking · <a href="../docs/book/part11_ai_engineering/ch25_retrieval_augmented_generation.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Corpus 40 tài liệu, mỗi tài liệu một vector 2-D nên vẽ được trên mặt phẳng. Truy hồi thô (bi-encoder)
+            chỉ thấy <strong>cosine</strong>; rerank (cross-encoder) chấm lại bằng <strong>khoảng cách Euclid thật</strong>
+            — tiêu chí đúng của bài toán. Vì \(\operatorname{rank}(S)\le d_e\), tồn tại những kiểu liên quan mà
+            bi-encoder <em>không thể</em> biểu diễn: đó chính là chỗ rerank kiếm lại được thứ hạng.
+          </p>
+
+          <div class="math-box">
+            \[ \operatorname{Recall@}k=\frac{\lvert\operatorname{top}_k(q)\cap\mathcal{G}_q\rvert}{\lvert\mathcal{G}_q\rvert},\qquad P\big(\text{trả lời đúng}\big)\ \le\ \operatorname{Recall@}k\quad\text{(recall@}k\text{ là trần trên của chất lượng)} \]
+            \[ \cos(\mathbf{e}_q,\mathbf{e}_j)=\frac{\mathbf{e}_q^{\top}\mathbf{e}_j}{\lVert\mathbf{e}_q\rVert\,\lVert\mathbf{e}_j\rVert},\qquad \operatorname{rank}(S)\le\min\{\operatorname{rank}(E_Q),\operatorname{rank}(E_D)\}\le d_e \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; min-width: 200px;">
+              <label for="rag-k">Số tài liệu lấy \(k\): <span id="rag-k-val" style="color: var(--accent-cyan); font-weight: 700;">1</span></label>
+              <input type="range" id="rag-k" min="1" max="20" step="1" value="1">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="rag-budget">Ngân sách token ngữ cảnh: <span id="rag-budget-val" style="color: var(--accent-amber); font-weight: 700;">1200</span></label>
+              <input type="range" id="rag-budget" min="200" max="4000" step="50" value="1200">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 200px;">
+              <label for="rag-qx">Toạ độ truy vấn \(q_x\): <span id="rag-qx-val" style="color: var(--accent-purple); font-weight: 700;">0.35</span></label>
+              <input type="range" id="rag-qx" min="-1" max="1" step="0.01" value="0.35">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 200px;">
+              <label for="rag-qy">Toạ độ truy vấn \(q_y\): <span id="rag-qy-val" style="color: var(--accent-purple); font-weight: 700;">0.25</span></label>
+              <input type="range" id="rag-qy" min="-1" max="1" step="0.01" value="0.25">
+            </div>
+
+            <div class="control-group" style="min-width: 240px;">
+              <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer; text-transform: none; letter-spacing: normal;">
+                <input type="checkbox" id="rag-rerank">
+                <span style="color: var(--text-main); font-weight: 600;">Bật rerank (xếp lại bằng Euclid)</span>
+              </label>
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="rag-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="rag-stats"></div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 460px; margin-bottom: 1.25rem;">
+            <canvas id="rag-canvas" width="880" height="440" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="rag-note" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.65;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 6: AGENT LOOP COST + MCP OVERHEAD -->
+      <!-- ========================================== -->
+      <div id="tab-agent-cost" class="tab-content">
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-rose);">▍</span> (a) Vòng Lặp Agent: Chi Phí Bậc Ba Và Độ Tin Cậy \(p^{n}\)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 26 §3.4 — Bộ nhớ và ngữ cảnh: tóm tắt, nén, truy hồi theo yêu cầu · <a href="../docs/book/part11_ai_engineering/ch26_ai_agents.html">lý thuyết</a>
+          </p>
+
+          <div class="math-box">
+            \[ C_{\text{tot}}(n)=c_p\,d\sum_{t=1}^{n}\big(T_0+t\Delta\big)^{2}=c_p\,d\left(nT_0^{2}+T_0\Delta\,n(n+1)+\frac{\Delta^{2}n(n+1)(2n+1)}{6}\right)=\Theta\big(d\,\Delta^{2}n^{3}\big) \]
+            \[ P\big(\text{toàn chuỗi đúng}\big)=p^{n},\qquad p'=1-(1-p)(1-q)^{r},\qquad \frac{C_{\text{tot}}\big|_{\text{số bước}\to(r+1)n}}{C_{\text{tot}}(n)}=(r+1)^{3} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; min-width: 190px;">
+              <label for="agent-n">Số bước \(n\): <span id="agent-n-val" style="color: var(--accent-rose); font-weight: 700;">20</span></label>
+              <input type="range" id="agent-n" min="1" max="40" step="1" value="20">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="agent-delta">Token thêm mỗi bước \(\Delta\): <span id="agent-delta-val" style="color: var(--accent-amber); font-weight: 700;">600</span></label>
+              <input type="range" id="agent-delta" min="100" max="2000" step="50" value="600">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="agent-p">Xác suất mỗi bước đúng \(p\): <span id="agent-p-val" style="color: var(--accent-emerald); font-weight: 700;">0.950</span></label>
+              <input type="range" id="agent-p" min="0.5" max="0.999" step="0.001" value="0.95">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="agent-q">Xác suất kiểm chứng bắt được lỗi \(q\): <span id="agent-q-val" style="color: var(--accent-cyan); font-weight: 700;">0.90</span></label>
+              <input type="range" id="agent-q" min="0.5" max="0.99" step="0.01" value="0.9">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 200px;">
+              <label for="agent-r">Số lần thử lại tối đa \(r\): <span id="agent-r-val" style="color: var(--accent-purple); font-weight: 700;">2</span></label>
+              <input type="range" id="agent-r" min="0" max="3" step="1" value="2">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="agent-price">Giá token vào ($/1M token): <span id="agent-price-val" style="color: var(--accent-cyan); font-weight: 700;">3.00</span></label>
+              <input type="range" id="agent-price" min="0.1" max="30" step="0.1" value="3">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="agent-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="agent-stats"></div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px; margin-bottom: 1.25rem;">
+            <canvas id="agent-canvas" width="880" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="agent-note" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.65;"></div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-pink);">▍</span> (b) MCP: Catalogue Công Cụ Chiếm \(\Theta(M\bar d_t)\) Token <em>Mỗi Lượt</em>
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 27 §3.3 — Chi phí: tích hợp (27.L1) và ngữ cảnh (27.L4) · <a href="../docs/book/part11_ai_engineering/ch27_model_context_protocol.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Để mô hình biết nó <em>có thể</em> gọi công cụ nào, danh sách công cụ phải có mặt trong ngữ cảnh ở
+            <strong>mọi</strong> lượt — kể cả lượt không dùng công cụ nào. Đó là chi phí cố định, và vì attention là
+            bình phương theo độ dài ngữ cảnh, \(D\) token đó còn làm <em>mọi</em> token khác đắt lên theo \((1+D/T)^2\).
+          </p>
+
+          <div class="math-box">
+            \[ D=\sum_{i=1}^{M}d_{t,i}=\Theta\big(M\bar d_t\big)\ \text{token mỗi lượt},\qquad nD=\Theta\big(nM\bar d_t\big)\ \text{qua }n\text{ lượt} \]
+            \[ \frac{C_{\text{có catalogue}}}{C_{\text{không}}}=\frac{c_pd\,(T+D)^{2}}{c_pd\,T^{2}}=\left(1+\frac{D}{T}\right)^{2},\qquad \text{lọc } M' \text{ có lợi khi } \frac{M'}{M}&lt;1-\frac{1}{n} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex: 1; min-width: 200px;">
+              <label for="mcp-tools">Số công cụ \(M\): <span id="mcp-tools-val" style="color: var(--accent-pink); font-weight: 700;">50</span></label>
+              <input type="range" id="mcp-tools" min="1" max="200" step="1" value="50">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 220px;">
+              <label for="mcp-desc">Token mô tả mỗi công cụ \(\bar d_t\): <span id="mcp-desc-val" style="color: var(--accent-amber); font-weight: 700;">120</span></label>
+              <input type="range" id="mcp-desc" min="20" max="500" step="10" value="120">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 210px;">
+              <label for="mcp-content">Ngữ cảnh nội dung \(T\): <span id="mcp-content-val" style="color: var(--accent-cyan); font-weight: 700;">8000</span></label>
+              <input type="range" id="mcp-content" min="1000" max="32000" step="500" value="8000">
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 220px;">
+              <label for="mcp-filter">Công cụ sau lọc \(M'\): <span id="mcp-filter-val" style="color: var(--accent-emerald); font-weight: 700;">50</span></label>
+              <input type="range" id="mcp-filter" min="1" max="200" step="1" value="50">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="mcp-reset">↺ Về ví dụ 27.L4</button>
+            </div>
+          </div>
+
+          <div id="mcp-stats"></div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px; margin-bottom: 1.25rem;">
+            <canvas id="mcp-canvas" width="880" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="mcp-note" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.65;"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>LLM Engineering Simulation Lab • Kỹ nghệ mô hình ngôn ngữ lớn (ch23–ch27) • Tích hợp từ Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/llm_engineering_simulator.js"></script>
+</body>
+</html>

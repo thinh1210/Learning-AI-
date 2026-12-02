@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math &amp; Probability Lab — AI Simulation Suite</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+  <style>
+    .math-lab-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+    .math-lab-readout > div {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.6rem 0.8rem;
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .math-lab-readout > div strong { color: var(--accent-indigo); }
+    .math-lab-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: 0 4px 4px 0;
+      padding: 0.6rem 0.9rem;
+      margin-top: 1rem;
+    }
+    .math-lab-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: var(--accent-purple); color: #ffffff;">∑</div>
+      <div class="brand-title">
+        <h1>Math &amp; Probability Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC ĐẠI SỐ TUYẾN TÍNH · XÁC SUẤT · TỐI ƯU</span>
+      </div>
+    </a>
+                        <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link active">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="badge-tag">🔬 NỀN TOÁN CHUNG CỦA CH18–CH22</div>
+      <h1 class="hero-title">Bốn cấu trúc của học sâu, nhìn bằng một ngôn ngữ</h1>
+      <p class="hero-subtitle">
+        <em>Phân rã</em> (trị riêng, SVD), <em>hợp lý</em> (GP, minimax), <em>thông tin</em> (entropy, KL, JS)
+        và <em>tìm kiếm</em> (grid vs random, successive halving) — mỗi tab chứng minh <strong>một</strong>
+        đẳng thức có thể kiểm tay được trên ví dụ số của sách.
+      </p>
+      <div class="ref-badges">
+        <a href="../docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html" class="ref-badge">
+          📘 ch22 — Mathematics for Deep Learning (Nhúng HTML tại đây)
+        </a>
+        <a href="../docs/book/part10_advanced/ch18_gaussian_processes.html" class="ref-badge">
+          📗 ch18 — Gaussian Processes (Nhúng HTML tại đây)
+        </a>
+        <a href="AUTHORING_GUIDE.html" class="ref-badge">
+          🧭 AUTHORING_GUIDE.html (Nhúng HTML tại đây)
+        </a>
+      </div>
+    </section>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-eigen-svd">🧪 1. Trị riêng, SVD &amp; Ellipsoid</button>
+        <button class="tab-btn" data-target="tab-information">🧪 2. Entropy, KL &amp; Thông tin tương hỗ</button>
+        <button class="tab-btn" data-target="tab-gp-posterior">🧪 3. Hậu nghiệm Quá trình Gauss</button>
+        <button class="tab-btn" data-target="tab-hpo-search">🧪 4. Grid vs Random &amp; Successive Halving</button>
+        <button class="tab-btn" data-target="tab-gan-minimax">🧪 5. GAN Minimax &amp; D<sub>JS</sub></button>
+        <button class="tab-btn" data-target="tab-recsys-mf">🧪 6. Phân rã ma trận &amp; NDCG@3</button>
+      </div>
+
+      <!-- ===================================================================
+           TAB 1 — EIGEN / SVD / ELLIPSOID
+      ==================================================================== -->
+      <div id="tab-eigen-svd" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-purple);">▍</span> Trị riêng, SVD, Ellipsoid &amp; Xấp xỉ Hạng k
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 22 §3.2–3.3 — Eigendecomposition, SVD &amp; Eckart–Young ·
+            <a href="../docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.1rem;">
+            Một ma trận 2×2 là một cỗ máy biến đổi hình khối. Nó kéo đường tròn đơn vị thành một
+            <strong>ellipsoid</strong>; các hướng đặc biệt (không bị bẻ hướng) là <strong>vector riêng</strong>,
+            hệ số kéo giãn là <strong>trị riêng</strong>. Hãy chỉnh 4 hệ số và đọc ngay
+            <strong>tr(A) = λ₁+λ₂</strong>, <strong>det(A) = λ₁λ₂</strong> và sai số xấp xỉ hạng 1
+            <strong>‖X − X₁‖<sub>F</sub> = σ₂</strong> (chính xác, không xấp xỉ).
+          </p>
+
+          <div class="math-box">
+            \[ \mathbf{A}=\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top=\sum_{i=1}^{2}\lambda_i\,\mathbf{q}_i\mathbf{q}_i^\top,
+               \qquad \operatorname{tr}(\mathbf{A})=\sum_i\lambda_i,\qquad \det(\mathbf{A})=\prod_i\lambda_i \]
+            \[ \mathbf{x}^\top\mathbf{A}\mathbf{x}=\sum_i\lambda_i(\mathbf{q}_i^\top\mathbf{x})^2
+               \;\Longrightarrow\; \{\mathbf{x}:\mathbf{x}^\top\mathbf{A}\mathbf{x}=1\}\ \text{là ellipsoid bán trục}\ \frac{1}{\sqrt{\lambda_i}}\ \text{dọc}\ \mathbf{q}_i \]
+            \[ \mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top,\qquad
+               \mathbf{X}_k=\sum_{i\le k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top,\qquad
+               \lVert\mathbf{X}-\mathbf{X}_1\rVert_F=\Big(\sum_{i>1}\sigma_i^2\Big)^{1/2}=\sigma_2 \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 170px;">
+              <label for="eig-a11">a₁₁</label>
+              <input type="range" id="eig-a11" min="-3" max="3" step="0.1" value="2">
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="eig-a12">a₁₂</label>
+              <input type="range" id="eig-a12" min="-3" max="3" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="eig-a21">a₂₁</label>
+              <input type="range" id="eig-a21" min="-3" max="3" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="eig-a22">a₂₂</label>
+              <input type="range" id="eig-a22" min="-3" max="3" step="0.1" value="2">
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top: 0;">
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <input type="checkbox" id="eig-sym" checked>
+                <span>Ma trận ĐỐI XỨNG (A ← (A+Aᵀ)/2)</span>
+              </label>
+              <button class="btn btn-secondary" id="eig-reset-btn">↺ A = [[2,1],[1,2]]</button>
+              <button class="btn btn-secondary" id="eig-asym-btn">↯ Ví dụ KHÔNG đối xứng [[1,1],[0,2]]</button>
+              <button class="btn btn-secondary" id="eig-ident-btn">= Ma trận đơn vị</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
+            <canvas id="eig-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div class="math-lab-readout">
+            <div><strong>Trị riêng</strong><br><span id="eig-lambda">…</span></div>
+            <div><strong>Vết &amp; định thức</strong><br><span id="eig-trace-det">…</span></div>
+            <div><strong>Kiểm tra Bổ đề 22.L2</strong><br><span id="eig-check">…</span></div>
+            <div><strong>Giá trị kỳ dị (SVD)</strong><br><span id="eig-svd">…</span></div>
+            <div><strong>Xấp xỉ hạng 1 (Eckart–Young)</strong><br><span id="eig-rank1">…</span></div>
+            <div><strong>Bán trục của {xᵀAx = 1}</strong><br><span id="eig-axes">…</span></div>
+            <div><strong>Trực giao của q₁, q₂</strong><br><span id="eig-ortho">…</span></div>
+          </div>
+
+          <div class="math-lab-note" id="eig-note">…</div>
+          <div class="math-lab-note" style="border-left-color: var(--accent-amber);">
+            <strong>Đọc hình:</strong> nét đứt xám = đường tròn đơn vị gốc; lưới xanh mảnh = ảnh của lưới
+            qua A; đường cyan đậm = ellipsoid ảnh A·(đường tròn đơn vị) — nửa trục của nó chính là
+            σ₁, σ₂; đường đứt nét đỏ = đường mức {xᵀAx = 1} với bán trục 1/√λᵢ (nghịch đảo của λ!);
+            mũi tên vàng/hồng = q₁, q₂.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB 2 — ENTROPY / KL / JS / MI
+      ==================================================================== -->
+      <div id="tab-information" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Entropy, KL, Cross-Entropy, Jensen–Shannon &amp; Thông tin tương hỗ
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 22 §3.7 — Lý thuyết thông tin (Bổ đề 22.L3 · Gibbs) và chương 04 §3.3 — Cross-Entropy ·
+            <a href="../docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.1rem;">
+            Hai phân phối 4 lớp chỉnh bằng slider (tự chuẩn hoá về tổng 1). Đọc ngay
+            <strong>H(P)</strong>, <strong>H(P,Q) = H(P) + D<sub>KL</sub>(P‖Q)</strong>,
+            <strong>D<sub>KL</sub> ≥ 0</strong> (Gibbs) và — quan trọng nhất —
+            <strong>D<sub>KL</sub>(P‖Q) ≠ D<sub>KL</sub>(Q‖P)</strong>: KL <em>không</em> đối xứng, nên nó
+            không phải một metric. Panel dưới cùng đo <strong>I(X;Y)</strong> trên bảng 2×2 để thấy
+            <strong>I = 0 ⇔ độc lập</strong>.
+          </p>
+
+          <div class="math-box">
+            \[ H(P)=-\sum_x P(x)\log P(x),\qquad H(P,Q)=-\sum_x P(x)\log Q(x) \]
+            \[ D_{\mathrm{KL}}(P\Vert Q)=\sum_x P(x)\log\frac{P(x)}{Q(x)}=H(P,Q)-H(P)\ \ge 0 \]
+            \[ D_{\mathrm{JS}}(P\Vert Q)=\tfrac12 D_{\mathrm{KL}}(P\Vert M)+\tfrac12 D_{\mathrm{KL}}(Q\Vert M),
+               \quad M=\tfrac12(P+Q) \]
+            \[ I(X;Y)=H(X)-H(X\mid Y)=H(X)+H(Y)-H(X,Y)=D_{\mathrm{KL}}\big(P_{XY}\Vert P_XP_Y\big) \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-p1">P₁</label>
+              <input type="range" id="info-p1" min="0" max="100" step="1" value="40">
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-p2">P₂</label>
+              <input type="range" id="info-p2" min="0" max="100" step="1" value="30">
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-p3">P₃</label>
+              <input type="range" id="info-p3" min="0" max="100" step="1" value="20">
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-p4">P₄</label>
+              <input type="range" id="info-p4" min="0" max="100" step="1" value="10">
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top: 0;">
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-q1">Q₁</label>
+              <input type="range" id="info-q1" min="0" max="100" step="1" value="25">
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-q2">Q₂</label>
+              <input type="range" id="info-q2" min="0" max="100" step="1" value="25">
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-q3">Q₃</label>
+              <input type="range" id="info-q3" min="0" max="100" step="1" value="25">
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="info-q4">Q₄</label>
+              <input type="range" id="info-q4" min="0" max="100" step="1" value="25">
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top: 0;">
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="info-reset-btn">↺ Mặc định P=(0.4,0.3,0.2,0.1), Q đều</button>
+              <button class="btn btn-secondary" id="info-asym-btn">⚡ Bất đối xứng cực đại</button>
+              <button class="btn btn-secondary" id="info-bai6-btn">📖 Ví dụ ch22 Bài 6 (3 lớp)</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
+            <canvas id="info-canvas" width="760" height="260" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div class="math-lab-readout">
+            <div><strong>Entropy</strong><br><span id="info-hp">…</span><br><span id="info-hq">…</span></div>
+            <div><strong>Cross-Entropy</strong><br><span id="info-hpq">…</span><br><span id="info-hqp">…</span></div>
+            <div><strong>KL (hai chiều)</strong><br><span id="info-klpq">…</span><br><span id="info-klqp">…</span></div>
+            <div><strong>Jensen–Shannon</strong><br><span id="info-js">…</span></div>
+            <div><strong>Gibbs &amp; phân rã CE</strong><br><span id="info-gibbs">…</span></div>
+            <div><strong>Bất đối xứng</strong><br><span id="info-asymmetry">…</span></div>
+            <div style="grid-column: 1 / -1;"><strong>Kiểm tra epoch-0</strong><br><span id="info-uniform-check">…</span></div>
+          </div>
+
+          <div style="overflow-x: auto; margin-top: 1rem;">
+            <div class="math-lab-caption">ĐÓNG GÓP TỪNG LỚP VÀO D<sub>KL</sub>(P‖Q) = Σ P(x)·log(P(x)/Q(x))</div>
+            <table class="heatmap-table" style="width: 100%;">
+              <thead>
+                <tr><th>Lớp</th><th>P(x)</th><th>Q(x)</th><th>−log Q(x)</th><th>P(x)·log(P/Q)</th></tr>
+              </thead>
+              <tbody id="info-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="math-lab-note">
+            <strong>Chứng minh KL không đối xứng (số cụ thể):</strong> với P=(0.8,0.2,0,0) và
+            Q=(0.1,0.1,0.4,0.4) — bấm nút “⚡ Bất đối xứng cực đại” — ta được
+            D<sub>KL</sub>(P‖Q) = 0.8·log8 + 0.2·log2 ≈ 1.8018, còn D<sub>KL</sub>(Q‖P) <em>bùng nổ</em>
+            vì Q có khối lượng ở nơi P = 0 (ch22 §3.7 [Bước 4] dùng đúng ví dụ P=(1,0), Q=(0.5,0.5):
+            D(P‖Q) = log2 ≈ 0.693 nhưng D(Q‖P) = ∞). Mô phỏng làm mịn Q ← Q(1−ε) + ε/V với ε = 1e−12
+            để con số hữu hạn và hiển thị được — đó <em>chính là</em> mẹo chẩn đoán ở ch22 §5.
+          </div>
+
+          <!-- MI panel -->
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+            <div class="math-lab-caption">THÔNG TIN TƯƠNG HỖI I(X;Y) TRÊN BẢNG 2×2</div>
+            <div class="sim-controls" style="margin-top: 0;">
+              <div class="control-group" style="min-width: 130px;">
+                <label for="info-j11">p(X=1,Y=1)</label>
+                <input type="number" id="info-j11" min="0" max="100" step="1" value="40">
+              </div>
+              <div class="control-group" style="min-width: 130px;">
+                <label for="info-j12">p(X=1,Y=2)</label>
+                <input type="number" id="info-j12" min="0" max="100" step="1" value="10">
+              </div>
+              <div class="control-group" style="min-width: 130px;">
+                <label for="info-j21">p(X=2,Y=1)</label>
+                <input type="number" id="info-j21" min="0" max="100" step="1" value="10">
+              </div>
+              <div class="control-group" style="min-width: 130px;">
+                <label for="info-j22">p(X=2,Y=2)</label>
+                <input type="number" id="info-j22" min="0" max="100" step="1" value="40">
+              </div>
+              <div style="display: flex; gap: 0.5rem; align-items: flex-end; flex-wrap: wrap;">
+                <button class="btn btn-secondary" id="info-mi-indep-btn">⇔ Đặt về ĐỘC LẬP (I=0)</button>
+                <button class="btn btn-secondary" id="info-mi-dep-btn">⇔ Đặt phụ thuộc mạnh</button>
+              </div>
+            </div>
+
+            <div class="math-lab-readout">
+              <div><strong>Entropy biên &amp; đồng thời</strong><br><span id="info-mi-hx">…</span></div>
+              <div><strong>Entropy có điều kiện</strong><br><span id="info-mi-cond">…</span></div>
+              <div><strong>Thông tin tương hỗ</strong><br><span id="info-mi-value">…</span></div>
+              <div><strong>Kiểm tra độc lập</strong><br><span id="info-mi-indep">…</span></div>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>Ô</th><th>p(x,y) chuẩn hoá</th><th>p(x)·p(y)</th><th>Sai lệch</th></tr>
+                </thead>
+                <tbody id="info-mi-table-body"></tbody>
+              </table>
+            </div>
+            <div class="math-lab-note">
+              I(X;Y) = 0 <strong>khi và chỉ khi</strong> p(x,y) = p(x)p(y) với mọi ô — tức độc lập.
+              Bấm “⇔ Đặt về ĐỘC LẬP” để thấy I sụp về đúng 0.000000; bấm “phụ thuộc mạnh” để thấy
+              I &gt; 0. Theo DPI (Bổ đề 22.L5): mọi biến đổi dữ liệu chỉ có thể <em>giảm</em> I.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB 3 — GP POSTERIOR
+      ==================================================================== -->
+      <div id="tab-gp-posterior" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Hồi quy Quá trình Gauss: Hậu nghiệm &amp; Hợp lý biên
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 18 §3.2–3.3 — Suy luận GP &amp; học siêu tham số bằng hợp lý biên ·
+            <a href="../docs/book/part10_advanced/ch18_gaussian_processes.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.1rem;">
+            <strong>Bấm chuột lên canvas để thêm điểm quan sát.</strong> Hãy nhìn dải ±2σ<sub>*</sub>:
+            nó <strong>thắt về 0 ngay tại điểm đã quan sát</strong> và <strong>nở lại bằng phương sai tiên nghiệm
+            σ<sub>w</sub>² khi ra xa dữ liệu</strong> — đó là toàn bộ nội dung “GP định lượng được bất định”
+            (ch18 §3.2 [Bước 5]). Hệ phương trình được giải bằng <strong>phân rã Cholesky</strong> (có jitter 1e−8),
+            <em>không</em> nghịch đảo ma trận trực tiếp.
+          </p>
+
+          <div class="math-box">
+            \[ k(\mathbf{x},\mathbf{x}')=\sigma_w^2\exp\!\Big(-\frac{\lVert\mathbf{x}-\mathbf{x}'\rVert^2}{2\ell^2}\Big),\qquad
+               \mathbf{A}=\mathbf{K}_{nn}+\sigma^2\mathbf{I}_n+\texttt{jitter}\,\mathbf{I}_n=\mathbf{L}\mathbf{L}^\top \]
+            \[ \boldsymbol\mu_*^{\text{hậu}}=\mathbf{K}_{*n}\mathbf{A}^{-1}\mathbf{y},\qquad
+               \sigma_*^2=\sigma_w^2-\mathbf{K}_{*n}\mathbf{A}^{-1}\mathbf{K}_{n*} \]
+            \[ \log p(\mathbf{y})=-\tfrac12\mathbf{y}^\top\mathbf{A}^{-1}\mathbf{y}-\tfrac12\log\det\mathbf{A}-\tfrac{n}{2}\log 2\pi \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 165px;">
+              <label for="gp-ls">lengthscale ℓ = <span id="gp-ls-val" style="color:var(--accent-cyan);font-weight:700;">1.00</span></label>
+              <input type="range" id="gp-ls" min="0.1" max="4" step="0.05" value="1">
+            </div>
+            <div class="control-group" style="min-width: 165px;">
+              <label for="gp-sw">phương sai σ<sub>w</sub>² = <span id="gp-sw-val" style="color:var(--accent-cyan);font-weight:700;">1.00</span></label>
+              <input type="range" id="gp-sw" min="0.1" max="4" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width: 165px;">
+              <label for="gp-noise">nhiễu σ² = <span id="gp-noise-val" style="color:var(--accent-cyan);font-weight:700;">0.020</span></label>
+              <input type="range" id="gp-noise" min="0" max="1" step="0.005" value="0.02">
+            </div>
+            <div class="control-group" style="min-width: 165px;">
+              <label for="gp-x0">điểm truy vấn x₀ = <span id="gp-x0-val" style="color:var(--accent-rose);font-weight:700;">0.00</span></label>
+              <input type="range" id="gp-x0" min="-3" max="3" step="0.05" value="0">
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top: 0;">
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="gp-default-btn">↺ 6 điểm mặc định</button>
+              <button class="btn btn-secondary" id="gp-clear-btn">🗑 Xoá hết điểm</button>
+              <button class="btn btn-secondary" id="gp-add-btn">＋ Thêm 1 điểm ngẫu nhiên</button>
+              <button class="btn btn-secondary" id="gp-example-btn">📖 Ví dụ ch18 §3.3 (X = 0,1,3)</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
+            <canvas id="gp-canvas" width="760" height="330" style="display: block; width: 100%; max-width: 100%;cursor:crosshair;"></canvas>
+          </div>
+
+          <div class="math-lab-readout">
+            <div><strong>Số điểm</strong><br><span id="gp-npts">…</span></div>
+            <div><strong>Trung bình hậu nghiệm tại x₀</strong><br><span id="gp-mu-x0">…</span></div>
+            <div><strong>Phương sai hậu nghiệm tại x₀</strong><br><span id="gp-var-x0">…</span></div>
+            <div><strong>Hợp lý biên</strong><br><span id="gp-logp">…</span></div>
+            <div style="grid-column: 1 / -1;"><strong>Phương sai TẠI điểm đã quan sát</strong><br><span id="gp-var-obs">…</span></div>
+            <div style="grid-column: 1 / -1;"><strong>Quét ℓ: hợp lý biên có ĐỈNH (đổi ℓ xa đỉnh ⇒ log p giảm)</strong><br><span id="gp-ls-scan">…</span></div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 0.6rem; margin-top: 1rem;">
+            <canvas id="gp-logp-canvas" width="760" height="200" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div class="math-lab-note">
+            <strong>Kiểm chứng bằng số của sách (ch18 §3.3 [Bước 5]):</strong> bấm nút
+            “📖 Ví dụ ch18 §3.3” để nạp X=(0,1,3), y=(0,0.8,0.2), σ<sub>w</sub>²=1, ℓ=1, σ²=0.1.
+            Khi đó log p(y) phải bằng <strong>−3.128441</strong>; đổi ℓ = 0.3 → <strong>−3.208869</strong>,
+            ℓ = 3 → <strong>−3.283448</strong>; đổi σ² = 1 (với ℓ = 1) → <strong>−3.927140</strong>. Đây là bảng số
+            của sách, không phải số bịa.
+          </div>
+          <div class="math-lab-note" style="border-left-color: var(--accent-amber);">
+            <em>Mô hình hoá đơn giản hoá — không phải mạng nơ-ron thật:</em> tiên nghiệm trung bình 0,
+            hạt nhân RBF, nhiễu Gauss đồng phương sai. Phương sai tại một điểm đã quan sát xấp xỉ
+            σ² − σ⁴(𝐀⁻¹)<sub>ii</sub> ≈ σ² (chính xác bằng 0 khi σ² → 0), đúng như ch18 §3.2 [Bước 5.3].
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB 4 — HPO: GRID vs RANDOM + SUCCESSIVE HALVING
+      ==================================================================== -->
+      <div id="tab-hpo-search" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-amber);">▍</span> Grid Search vs Random Search &amp; Successive Halving
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 19 §3.2–3.4 — Grid vs random, Successive Halving/Hyperband &amp; ASHA ·
+            <a href="../docs/book/part10_advanced/ch19_hyperparameter_optimization.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.1rem;">
+            Cùng một ngân sách <em>N</em> lần đánh giá. Cảnh quan có <strong>một vùng tốt rất hẹp</strong>
+            (tỉ lệ p ≈ 2%). Điều cần đếm không phải “số điểm” mà là
+            <strong>số cấu hình HIỆU DỤNG phân biệt</strong>: lưới chỉ thấy <em>m<sup>k</sup></em> cấu hình
+            khác nhau trên k trục thật sự ảnh hưởng, trong khi ngẫu nhiên thấy <em>N</em>.
+          </p>
+
+          <div class="math-box">
+            \[ \text{Lưới: } m=\big\lfloor N^{1/d}\big\rfloor,\qquad
+               \#\{\text{hiệu dụng}\}=\prod_{j\in S}m_j\le N^{k/d},
+               \qquad \text{cần } N_{\text{grid}}\ \ge\ n^{d/k}\ \text{để thấy } n \text{ cấu hình} \]
+            \[ \text{Ngẫu nhiên: } N_{\text{rand}}=n,\qquad
+               P(\text{trúng})\ \ge\ 1-(1-p)^{N}\ \Longrightarrow\ N\ \ge\ \frac{\log(1/\delta)}{p} \]
+            \[ \text{Successive halving: } n_r=n/\eta^{\,r},\quad r_r=r_{\min}\eta^{\,r},\quad
+               C_r=n_r r_r=\text{const},\qquad C_{\text{tổng}}=n\,r_{\min}\big(1+\log_\eta\tfrac{R_{\max}}{r_{\min}}\big) \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 190px;">
+              <label for="hpo-algo">Chiến lược tìm kiếm</label>
+              <select id="hpo-algo">
+                <option value="grid" selected>Lưới m×…×m (grid search)</option>
+                <option value="random">Ngẫu nhiên N điểm (random search)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 230px;">
+              <label for="hpo-effect">Số chiều THẬT SỰ ảnh hưởng</label>
+              <select id="hpo-effect">
+                <option value="both" selected>Cả 2 trục đều ảnh hưởng (k = 2)</option>
+                <option value="one">CHỈ λ₁ ảnh hưởng, λ₂ vô dụng (k = 1)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 140px;">
+              <label for="hpo-budget">Ngân sách N</label>
+              <input type="number" id="hpo-budget" min="16" max="400" step="4" value="100">
+            </div>
+            <div class="control-group" style="min-width: 140px;">
+              <label for="hpo-dim">Số chiều khai báo d</label>
+              <input type="number" id="hpo-dim" min="2" max="6" step="1" value="4">
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn" id="hpo-run-btn">🎲 Chạy tìm kiếm</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
+            <canvas id="hpo-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <div style="font-size:0.75rem;color:var(--text-dim);margin-top:.4rem;">
+              Toạ độ vẽ là (λ₁, λ₂); các chiều d &gt; 2 không vẽ được nhưng vẫn được dùng trong phép đếm m<sup>k</sup>.
+            </div>
+          </div>
+
+          <div class="math-lab-readout">
+            <div style="grid-column: 1 / -1;"><strong>Cấu hình tìm kiếm</strong><br><span id="hpo-summary">…</span></div>
+            <div><strong>Số cấu hình hiệu dụng phân biệt</strong><br><span id="hpo-distinct">…</span></div>
+            <div><strong>Ngân sách lưới cần để đạt N cấu hình hiệu dụng</strong><br><span id="hpo-need">…</span></div>
+            <div><strong>Vùng tốt</strong><br><span id="hpo-hits">…</span></div>
+            <div><strong>Bảo đảm xác suất</strong><br><span id="hpo-prob">…</span></div>
+          </div>
+
+          <div class="math-lab-note">
+            <strong>Ví dụ số chạy hết của ch19 §3.2 [Bước 5]:</strong> đặt d = 4, k = 2, N = 100 →
+            lưới cho m = ⌊100<sup>1/4</sup>⌋ = 3, chỉ dùng 81/100 lần đánh giá và chỉ thấy
+            <strong>m<sup>k</sup> = 9</strong> cấu hình hiệu dụng; ngẫu nhiên thấy <strong>100</strong>.
+            Muốn lưới có 100 cấu hình hiệu dụng thì cần 100<sup>4/2</sup> = <strong>10 000</strong> lần đánh giá —
+            gấp 100 lần. Nếu d = 6 và k = 1 (chỉ tốc độ học quan trọng) thì tỉ số là
+            100<sup>5</sup> = 10<sup>10</sup>.
+          </div>
+
+          <!-- Successive Halving -->
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+            <div class="math-lab-caption">SUCCESSIVE HALVING: DỪNG SỚM CÓ NGUYÊN TẮC</div>
+            <div class="sim-controls" style="margin-top: 0;">
+              <div class="control-group" style="min-width: 120px;">
+                <label for="hpo-eta">η (hệ số loại)</label>
+                <select id="hpo-eta">
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                </select>
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="hpo-n">n cấu hình</label>
+                <input type="number" id="hpo-n" min="4" max="128" step="4" value="64">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="hpo-rmin">r_min</label>
+                <input type="number" id="hpo-rmin" min="1" max="8" step="1" value="1">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="hpo-rmax">R_max</label>
+                <input type="number" id="hpo-rmax" min="8" max="256" step="8" value="64">
+              </div>
+            </div>
+
+            <div class="math-lab-readout">
+              <div style="grid-column: 1 / -1;"><strong>Cấu hình SH</strong><br><span id="hpo-sh-summary">…</span></div>
+              <div><strong>Tổng ngân sách</strong><br><span id="hpo-sh-budget">…</span></div>
+              <div><strong>Kiểm tra công thức</strong><br><span id="hpo-sh-formula">…</span></div>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>Vòng r</th><th>Sống (n<sub>r</sub>)</th><th>Ngân sách r<sub>r</sub></th><th>Chi phí n<sub>r</sub>·r<sub>r</sub></th></tr>
+                </thead>
+                <tbody id="hpo-sh-table-body"></tbody>
+              </table>
+            </div>
+            <div class="math-lab-note">
+              Với n = 64, η = 2, r_min = 1, R_max = 64: chi phí mỗi vòng đều bằng 64, tổng 448 so với
+              vét cạn 64×64 = 4096 ⇒ tiết kiệm <strong>9.14×</strong>. Nhưng hãy nhớ phản ví dụ của
+              ch19 §3.3 [Bước 5]: cấu hình “chậm mà tốt” (warmup + lr nhỏ) trông vô vọng ở epoch 1 và
+              bị SH loại <em>vĩnh viễn</em>. Tăng η thì rẻ hơn nhưng loại nhầm nhiều hơn — đó là
+              đánh đổi thật, không phải mẹo.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB 5 — GAN MINIMAX
+      ==================================================================== -->
+      <div id="tab-gan-minimax" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-rose);">▍</span> GAN Minimax trên phân phối 1-D: D<sup>⋆</sup> và C(G)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 20 §3.2 — Trò chơi minimax, D<sup>⋆</sup>, C(G) và nghiệm toàn cục ·
+            <a href="../docs/book/part10_advanced/ch20_generative_adversarial_networks.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.1rem;">
+            Tối ưu bộ phân biệt cho một công thức đóng, rồi thay vào hàm giá trị: giá trị minimax
+            <strong>trở thành một khoảng cách xác suất có tên</strong> —
+            C(G) = −log4 + 2·D<sub>JS</sub>. Bấm “1 bước leo gradient cho μ<sub>g</sub>” để thấy
+            p<sub>g</sub> trôi về p<sub>data</sub> và C(G) tiến về <strong>−2·log2 = −1.386294</strong>.
+          </p>
+
+          <div class="math-box">
+            \[ V(D,G)=\mathbb{E}_{p_{\text{data}}}[\log D(\mathbf{x})]+\mathbb{E}_{p_g}[\log(1-D(\mathbf{x}))] \]
+            \[ D^{\star}(\mathbf{x})=\frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x})+p_g(\mathbf{x})},
+               \qquad C(G)=\max_D V(D,G)=-\log 4+2\,D_{\mathrm{JS}}\big(p_{\text{data}}\Vert p_g\big) \]
+            \[ \min_G C(G)=-2\log 2=-1.386294\quad\Longleftrightarrow\quad p_g=p_{\text{data}}
+               \quad(\text{khi đó } D^{\star}\equiv\tfrac12) \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 215px;">
+              <label for="gan-mode">p_data (số thành phần)</label>
+              <select id="gan-mode">
+                <option value="1">1 Gauss — chế độ KIỂM TRA chính xác</option>
+                <option value="2" selected>2 Gauss (hỗn hợp)</option>
+                <option value="3">3 Gauss (hỗn hợp)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-mu1">vị trí μ₁</label>
+              <input type="range" id="gan-mu1" min="-4" max="4" step="0.1" value="0">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-mu2">vị trí μ₂</label>
+              <input type="range" id="gan-mu2" min="-4" max="4" step="0.1" value="2.4">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-mu3">vị trí μ₃</label>
+              <input type="range" id="gan-mu3" min="-4" max="4" step="0.1" value="-2.4">
+            </div>
+            <div class="control-group" style="min-width: 140px;">
+              <label for="gan-sd">độ lệch σ_data</label>
+              <input type="range" id="gan-sd" min="0.3" max="2" step="0.05" value="1">
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top: 0;">
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-w2">trọng số w₂</label>
+              <input type="range" id="gan-w2" min="0" max="1" step="0.01" value="0.45">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-w3">trọng số w₃</label>
+              <input type="range" id="gan-w3" min="0" max="1" step="0.01" value="0.25">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-mug">p_g: μ_g</label>
+              <input type="range" id="gan-mug" min="-8" max="8" step="0.05" value="-0.6">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="gan-sg">p_g: σ_g</label>
+              <input type="range" id="gan-sg" min="0.3" max="2.5" step="0.05" value="1.6">
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top: 0;">
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn" id="gan-step1-btn">⛰ 1 bước leo gradient cho μ_g</button>
+              <button class="btn btn-secondary" id="gan-step20-btn">⛰⛰ 20 bước</button>
+              <button class="btn btn-secondary" id="gan-exact-btn">🎯 Khớp chính xác p_g = p_d</button>
+              <button class="btn btn-secondary" id="gan-example-btn">📖 Ví dụ ch20 (p_d = N(0,1), p_g = N(μ,1))</button>
+              <button class="btn btn-secondary" id="gan-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
+            <canvas id="gan-canvas" width="760" height="320" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div class="math-lab-readout">
+            <div><strong>Chế độ p_data</strong><br><span id="gan-mode-val">…</span></div>
+            <div><strong>Jensen–Shannon (cầu phương số)</strong><br><span id="gan-js">…</span></div>
+            <div><strong>Giá trị minimax</strong><br><span id="gan-cost">…</span></div>
+            <div><strong>Chặn lý thuyết &amp; tự kiểm tra</strong><br><span id="gan-bound">…</span></div>
+            <div><strong>Bộ phân biệt tối ưu</strong><br><span id="gan-dstar">…</span></div>
+            <div style="grid-column: 1 / -1;"><strong>Tham số đang dùng</strong><br><span id="gan-params">…</span></div>
+            <div style="grid-column: 1 / -1;"><strong>Đối chiếu bảng số ch20 §3.2 [Bước 5]</strong><br><span id="gan-ref">…</span></div>
+            <div style="grid-column: 1 / -1;"><strong>Kết luận</strong><br><span id="gan-verdict">…</span></div>
+          </div>
+
+          <div class="math-lab-note">
+            <em>Mô hình hoá đơn giản hoá — không phải mạng thật:</em> p<sub>data</sub> là hỗn hợp Gauss biết
+            trước và p<sub>g</sub> là một Gauss đơn, nên D<sup>⋆</sup> và D<sub>JS</sub> tính được bằng
+            cầu phương hình thang 1025 điểm. Bảng ch20 §3.2 (p<sub>d</sub> = N(0,1), p<sub>g</sub> = N(μ,1)):
+            μ=0 → C=−1.386294; μ=0.5 → −1.325672; μ=1 → −1.163451; μ=2 → −0.712633; μ=4 → −0.120854;
+            μ=8 → −0.000187. Hãy để ý bài học định lượng của bảng: từ μ=4 đến μ=8 khoảng cách <em>tăng gấp đôi</em>
+            nhưng C(G) chỉ nhích từ −0.121 lên −0.0002 — <strong>thước đo đã bão hoà, gradient gần bằng 0</strong>
+            (động lực của WGAN ở ch20 §3.6).
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB 6 — RECSYS: MF + NDCG
+      ==================================================================== -->
+      <div id="tab-recsys-mf" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> Phân rã Ma trận (SGD) &amp; Đánh giá Xếp hạng NDCG@3
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 0.9rem;">
+            📖 Chương 21 §3.2–3.3 — Matrix factorization &amp; đánh giá xếp hạng (HitRate@K, NDCG@K, BPR) ·
+            <a href="../docs/book/part10_advanced/ch21_recommender_systems.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.1rem;">
+            Ma trận 6×7 cố định, <strong>25 ô quan sát</strong> và 17 ô là “?”. Huấn luyện bằng SGD trên
+            <em>đúng</em> các ô quan sát, rồi xếp hạng trên các ô “?” (đã loại vật phẩm trong tập huấn luyện —
+            ch21 §3.3 [Bước 7](a)). Ba cấu hình chỉ khác nhau ở k cho <strong>RMSE gần như trùng nhau nhưng
+            NDCG@3 rất khác</strong>: <em>RMSE thấp không bảo đảm xếp hạng tốt</em>.
+          </p>
+
+          <div class="math-box">
+            \[ \hat r_{ui}=\mu+b_u+b_i+\mathbf{p}_u^\top\mathbf{q}_i,\qquad
+               \mathcal{L}=\sum_{(u,i)\in\Omega}\big(r_{ui}-\hat r_{ui}\big)^2
+               +\lambda\big(\lVert\mathbf{P}\rVert_F^2+\lVert\mathbf{Q}\rVert_F^2+\textstyle\sum b_u^2+\sum b_i^2\big) \]
+            \[ e_{ui}=\hat r_{ui}-r_{ui},\qquad
+               \mathbf{p}_u\leftarrow\mathbf{p}_u-\eta\big(e_{ui}\mathbf{q}_i+\lambda\mathbf{p}_u\big),\qquad
+               \mathbf{q}_i\leftarrow\mathbf{q}_i-\eta\big(e_{ui}\mathbf{p}_u+\lambda\mathbf{q}_i\big) \]
+            \[ \operatorname{DCG}@K=\sum_{p=1}^{K}\frac{2^{\mathrm{rel}_p}-1}{\log_2(p+1)},\qquad
+               \operatorname{NDCG}@K=\frac{\operatorname{DCG}@K}{\operatorname{IDCG}@K},\qquad
+               \operatorname{HitRate}@K=\mathbb{1}\big[\operatorname{rank}_{u}\le K\big] \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 170px;">
+              <label for="mf-k">Số chiều ẩn k</label>
+              <select id="mf-k">
+                <option value="1">k = 1</option>
+                <option value="2" selected>k = 2</option>
+                <option value="3">k = 3</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="mf-user">Người dùng để xếp hạng</label>
+              <select id="mf-user">
+                <option value="1" selected>Người dùng 1</option>
+                <option value="2">Người dùng 2</option>
+                <option value="3">Người dùng 3</option>
+                <option value="4">Người dùng 4</option>
+                <option value="5">Người dùng 5</option>
+                <option value="6">Người dùng 6</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="mf-steps">Số bước SGD mỗi lần bấm (N)</label>
+              <input type="number" id="mf-steps" min="5" max="500" step="5" value="60">
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn" id="mf-run-btn">▶ Chạy N bước SGD</button>
+              <button class="btn btn-secondary" id="mf-reset-btn">↺ Khởi tạo lại</button>
+              <button class="btn btn-secondary" id="mf-compare-btn">⚖ So sánh k = 1, 2, 3</button>
+            </div>
+          </div>
+
+          <div class="math-lab-readout">
+            <div style="grid-column: 1 / -1;"><strong>Cấu hình huấn luyện</strong><br><span id="mf-info">…</span></div>
+            <div><strong>Sai số hồi quy</strong><br><span id="mf-rmse">…</span></div>
+            <div><strong>Xếp hạng người dùng</strong><br><span id="mf-user-title">…</span></div>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <div class="math-lab-caption">BẢN ĐỒ NHIỆT: GIÁ TRỊ THẬT / DỰ ĐOÁN</div>
+            <div id="mf-heatmap" style="overflow-x: auto;"></div>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <div class="math-lab-caption">DANH SÁCH ỨNG VIÊN ĐÃ XẾP HẠNG (TOP-3 TÔ SÁNG)</div>
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>Hạng</th><th>Vật phẩm</th><th>r̂ (dự đoán)</th><th>r (thật)</th><th>rel</th><th>Vị trí &amp; chiết khấu</th></tr>
+                </thead>
+                <tbody id="mf-rank-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="math-lab-readout">
+            <div><strong>DCG / IDCG</strong><br><span id="mf-dcg">…</span></div>
+            <div><strong>NDCG@3</strong><br><span id="mf-ndcg">…</span></div>
+            <div><strong>HitRate@3</strong><br><span id="mf-hitrate">…</span></div>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <div class="math-lab-caption">SO SÁNH BA CẤU HÌNH k (CÙNG 60 BƯỚC, CÙNG KHỞI TẠO)</div>
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>Cấu hình</th><th>RMSE (ô quan sát)</th><th>NDCG@3 (người dùng 1)</th><th>HitRate@3</th><th>Top-3 dự đoán</th></tr>
+                </thead>
+                <tbody id="mf-compare-body">
+                  <tr><td colspan="5" style="color:var(--text-dim);">Bấm “⚖ So sánh k = 1, 2, 3” để chạy.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="math-lab-readout" style="margin-top:.8rem;">
+              <div style="grid-column: 1 / -1;"><span id="mf-compare-msg">…</span></div>
+            </div>
+          </div>
+
+          <div class="math-lab-note" style="border-left-color: var(--accent-rose);">
+            <strong>RMSE thấp không bảo đảm xếp hạng tốt.</strong> Bấm “⚖ So sánh k = 1, 2, 3”: ba mô hình
+            có RMSE gần như trùng nhau (chênh &lt; 0.001) nhưng NDCG@3 có thể là 0.631 với cấu hình này và
+            0.000 với cấu hình khác. Lý do toán học (ch21 Bổ đề 21.L6(iii)): MSE <em>khuyến khích</em> co dự
+            đoán về trung bình để giảm phương sai sai số, mà co về trung bình <em>chính là</em> phá thứ hạng —
+            hai vật phẩm bị dự đoán bằng nhau thì không thể tách được top-1. Đây là lý do phải chọn mô hình
+            xếp hạng bằng NDCG/HitRate/AUC, và vì sao ch21 §3.3 dùng mất lỏng theo cặp (BPR:
+            <span style="font-family: var(--font-sans); font-variant-numeric: tabular-nums;">−log σ(x̂_ui − x̂_uj)</span>) thay cho MSE.
+          </div>
+          <div class="math-lab-note" style="border-left-color: var(--accent-amber);">
+            <em>Dữ liệu tổng hợp, không phải MovieLens:</em> ma trận 6×7 được dựng từ một cấu trúc hạng 2
+            cộng nhiễu nhỏ rồi làm tròn 0.5 điểm, để mọi con số ở đây kiểm tay lại được. Quy ước IDCG dùng
+            <em>chính K vị trí đầu</em> (ch21 Bài 5) — quy ước khác (sắp toàn bộ danh sách ứng viên) cho số
+            khác, phải ghi rõ khi báo cáo.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Math &amp; Probability Simulation Lab • Tích hợp từ ch18–ch22 của bộ sách AI Knowledge System</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/math_simulator.js"></script>
+</body>
+</html>

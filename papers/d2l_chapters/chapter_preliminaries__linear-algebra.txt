@@ -1,0 +1,59 @@
+CHAPTER: 2. Preliminaries
+SECTION: 2.3. Linear Algebra
+URL: https://d2l.ai/chapter_preliminaries/linear-algebra.html
+HEADINGS:
+  - 2.3.Linear Algebra¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 2.3.1.Scalars¶
+  - 2.3.2.Vectors¶
+  - 2.3.3.Matrices¶
+  - 2.3.4.Tensors¶
+  - 2.3.5.Basic Properties of Tensor Arithmetic¶
+  - 2.3.6.Reduction¶
+  - 2.3.7.Non-Reduction Sum¶
+  - 2.3.8.Dot Products¶
+  - 2.3.9.Matrix–Vector Products¶
+  - 2.3.10.Matrix–Matrix Multiplication¶
+  - 2.3.11.Norms¶
+  - 2.3.12.Discussion¶
+  - 2.3.13.Exercises¶
+MATH COUNT: 183
+  [Math 1]: \(72\)
+  [Math 2]: \(c = \frac{5}{9}(f - 32)\)
+  [Math 3]: \(f\)
+  [Math 4]: \(72\)
+  [Math 5]: \(5\)
+  [Math 6]: \(9\)
+  [Math 7]: \(32\)
+  [Math 8]: \(c\)
+  [Math 9]: \(f\)
+  [Math 10]: \(x\)
+  [Math 11]: \(y\)
+  [Math 12]: \(z\)
+  [Math 13]: \(\mathbb{R}\)
+  [Math 14]: \(x \in \mathbb{R}\)
+  [Math 15]: \(x\)
+  [Math 16]: \(\in\)
+  [Math 17]: \(x, y \in \{0, 1\}\)
+  [Math 18]: \(x\)
+  [Math 19]: \(y\)
+  [Math 20]: \(0\)
+  [Math 21]: \(1\)
+  [Math 22]: \(\mathbf{x}\)
+  [Math 23]: \(\mathbf{y}\)
+  [Math 24]: \(\mathbf{z}\)
+  [Math 25]: \(1^{\textrm{st}}\)
+  [Math 26]: \(0\)
+  [Math 27]: \(1\)
+  [Math 28]: \(x_2\)
+  [Math 29]: \(\mathbf{x}\)
+  [Math 30]: \(x_2\)
+  [Math 31]: (2.3.1)¶\[\begin{split}\mathbf{x} =\begin{bmatrix}x_{1}  \\ \vdots  \\x_{n}\end{bmatrix},\end{split}\]
+  [Math 32]: \(x_1, \ldots, x_n\)
+  [Math 33]: \(n\)
+  [Math 34]: \(\mathbf{x} \in \mathbb{R}^n\)
+  [Math 35]: \(n\)
+  [Math 36]: \(0^{\textrm{th}}\)
+  [Math 37]: \(1^{\textrm{st}}\)
+  [Math 38]: \(2^{\textrm{nd}}\)
+  [Math 39]: \(\mathbf{X}\)
+  [Math 40]: \(\mathbf{Y}\)

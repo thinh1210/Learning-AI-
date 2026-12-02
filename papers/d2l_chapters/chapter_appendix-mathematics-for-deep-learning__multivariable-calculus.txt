@@ -1,0 +1,65 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.4. Multivariable Calculus
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/multivariable-calculus.html
+HEADINGS:
+  - 22.4.Multivariable Calculus¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.4.1.Higher-Dimensional Differentiation¶
+  - 22.4.2.Geometry of Gradients and Gradient Descent¶
+  - 22.4.3.A Note on Mathematical Optimization¶
+  - 22.4.4.Multivariate Chain Rule¶
+  - 22.4.5.The Backpropagation Algorithm¶
+  - 22.4.6.Hessians¶
+  - 22.4.7.A Little Matrix Calculus¶
+  - 22.4.8.Summary¶
+  - 22.4.9.Exercises¶
+MATH COUNT: 234
+  [Math 1]: (22.4.1)¶\[L(w_1+\epsilon_1, w_2, \ldots, w_N) \approx L(w_1, w_2, \ldots, w_N) + \epsilon_1 \frac{d}{dw_1} L(w_1, w_2, \ldots, w_N).\]
+  [Math 2]: \(\frac{\partial}{\partial w_1}\)
+  [Math 3]: \(w_2\)
+  [Math 4]: \(w_2 + \epsilon_2\)
+  [Math 5]: (22.4.2)¶\[\begin{split}\begin{aligned}
+L(w_1+\epsilon_1, w_2+\epsilon_2, \ldots, w_N) & \approx L(w_1, w_2+\epsilon_2, \ldots, w_N) + \epsilon_1 \frac{\partial}{\partial w_1} L(w_1, w_2+\epsilon_2, \ldots, w_N+\epsilon_N) \\
+& \approx L(w_1, w_2, \ldots, w_N) \\
+& \quad + \epsilon_2\frac{\partial}{\partial w_2} L(w_1, w_2, \ldots, w_N) \\
+& \quad + \epsilon_1 \frac{\partial}{\partial w_1} L(w_1, w_2, \ldots, w_N) \\
+& \quad + \epsilon_1\epsilon_2\frac{\partial}{\partial w_2}\frac{\partial}{\partial w_1} L(w_1, w_2, \ldots, w_N) \\
+& \approx L(w_1, w_2, \ldots, w_N) \\
+& \quad + \epsilon_2\frac{\partial}{\partial w_2} L(w_1, w_2, \ldots, w_N) \\
+& \quad + \epsilon_1 \frac{\partial}{\partial w_1} L(w_1, w_2, \ldots, w_N).
+\end{aligned}\end{split}\]
+  [Math 6]: \(\epsilon_1\epsilon_2\)
+  [Math 7]: \(\epsilon^{2}\)
+  [Math 8]: (22.4.3)¶\[L(w_1+\epsilon_1, w_2+\epsilon_2, \ldots, w_N+\epsilon_N) \approx L(w_1, w_2, \ldots, w_N) + \sum_i \epsilon_i \frac{\partial}{\partial w_i} L(w_1, w_2, \ldots, w_N).\]
+  [Math 9]: (22.4.4)¶\[\boldsymbol{\epsilon} = [\epsilon_1, \ldots, \epsilon_N]^\top \; \textrm{and} \;
+\nabla_{\mathbf{x}} L = \left[\frac{\partial L}{\partial x_1}, \ldots, \frac{\partial L}{\partial x_N}\right]^\top,\]
+  [Math 10]: (22.4.5)¶\[L(\mathbf{w} + \boldsymbol{\epsilon}) \approx L(\mathbf{w}) + \boldsymbol{\epsilon}\cdot \nabla_{\mathbf{w}} L(\mathbf{w}).\]
+  [Math 11]: \(\nabla_{\mathbf{w}} L\)
+  [Math 12]: \(L\)
+  [Math 13]: \(L\)
+  [Math 14]: (22.4.6)¶\[f(x, y) = \log(e^x + e^y) \textrm{ with gradient } \nabla f (x, y) = \left[\frac{e^x}{e^x+e^y}, \frac{e^y}{e^x+e^y}\right].\]
+  [Math 15]: \((0, \log(2))\)
+  [Math 16]: (22.4.7)¶\[f(x, y) = \log(3) \textrm{ with gradient } \nabla f (x, y) = \left[\frac{1}{3}, \frac{2}{3}\right].\]
+  [Math 17]: \(f\)
+  [Math 18]: \((\epsilon_1, \log(2) + \epsilon_2)\)
+  [Math 19]: (22.4.8)¶\[f(\epsilon_1, \log(2) + \epsilon_2) \approx \log(3) + \frac{1}{3}\epsilon_1 + \frac{2}{3}\epsilon_2.\]
+  [Math 20]: (22.4.9)¶\[L(\mathbf{w} + \boldsymbol{\epsilon}) \approx L(\mathbf{w}) + \boldsymbol{\epsilon}\cdot \nabla_{\mathbf{w}} L(\mathbf{w}).\]
+  [Math 21]: \(L\)
+  [Math 22]: \(\mathbf{w}\)
+  [Math 23]: \(\mathbf{v}\)
+  [Math 24]: \(L\)
+  [Math 25]: \(\mathbf{w}\)
+  [Math 26]: \(\mathbf{w} \rightarrow \mathbf{w} + \epsilon\mathbf{v}\)
+  [Math 27]: \(\mathbf{v}\)
+  [Math 28]: (22.4.10)¶\[L(\mathbf{w} + \mathbf{v}) \approx L(\mathbf{w}) + \mathbf{v}\cdot \nabla_{\mathbf{w}} L(\mathbf{w}) = L(\mathbf{w}) + \|\nabla_{\mathbf{w}} L(\mathbf{w})\|\cos(\theta).\]
+  [Math 29]: \(\theta\)
+  [Math 30]: \(\mathbf{v}\)
+  [Math 31]: \(\nabla_{\mathbf{w}} L(\mathbf{w})\)
+  [Math 32]: \(L\)
+  [Math 33]: \(\cos(\theta)\)
+  [Math 34]: \(\cos(\theta) = -1\)
+  [Math 35]: \(\pi\)
+  [Math 36]: \(180\)
+  [Math 37]: \(\mathbf{v}\)
+  [Math 38]: \(\nabla_{\mathbf{w}} L(\mathbf{w})\)
+  [Math 39]: \(-\nabla_{\mathbf{w}}L(\mathbf{w})\)
+  [Math 40]: \(\mathbf{w}\)

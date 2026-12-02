@@ -1,0 +1,33 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.11. Learning Rate Scheduling
+URL: https://d2l.ai/chapter_optimization/lr-scheduler.html
+HEADINGS:
+  - 12.11.Learning Rate Scheduling¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.11.1.Toy Problem¶
+  - 12.11.2.Schedulers¶
+  - 12.11.3.Policies¶
+  - 12.11.3.1.Factor Scheduler¶
+  - 12.11.3.2.Multi Factor Scheduler¶
+  - 12.11.3.3.Cosine Scheduler¶
+  - 12.11.3.4.Warmup¶
+  - 12.11.4.Summary¶
+  - 12.11.5.Exercises¶
+MATH COUNT: 18
+  [Math 1]: \(\mathcal{O}(t^{-\frac{1}{2}})\)
+  [Math 2]: \(0.3\)
+  [Math 3]: \(30\)
+  [Math 4]: \(\eta = \eta_0 (t + 1)^{-\frac{1}{2}}\)
+  [Math 5]: \(\eta_{t+1} \leftarrow \eta_t \cdot \alpha\)
+  [Math 6]: \(\alpha \in (0, 1)\)
+  [Math 7]: \(\eta_{t+1} \leftarrow \mathop{\mathrm{max}}(\eta_{\mathrm{min}}, \eta_t \cdot \alpha)\)
+  [Math 8]: \(s = \{5, 10, 20\}\)
+  [Math 9]: \(\eta_{t+1} \leftarrow \eta_t \cdot \alpha\)
+  [Math 10]: \(t \in s\)
+  [Math 11]: \(t \in [0, T]\)
+  [Math 12]: (12.11.1)¶\[\eta_t = \eta_T + \frac{\eta_0 - \eta_T}{2} \left(1 + \cos(\pi t/T)\right)\]
+  [Math 13]: \(\eta_0\)
+  [Math 14]: \(\eta_T\)
+  [Math 15]: \(T\)
+  [Math 16]: \(t > T\)
+  [Math 17]: \(\eta_T\)
+  [Math 18]: \(T = 20\)

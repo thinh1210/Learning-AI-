@@ -1,0 +1,49 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.2. Attention Pooling by Similarity
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-pooling.html
+HEADINGS:
+  - 11.2.Attention Pooling by Similarity¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.2.1.Kernels and Data¶
+  - 11.2.2.Attention Pooling via Nadaraya–Watson Regression¶
+  - 11.2.3.Adapting Attention Pooling¶
+  - 11.2.4.Summary¶
+  - 11.2.5.Exercises¶
+MATH COUNT: 34
+  [Math 1]: \(\alpha(\mathbf{q}, \mathbf{k})\)
+  [Math 2]: \(\mathbf{q}\)
+  [Math 3]: \(\mathbf{k}\)
+  [Math 4]: (11.2.1)¶\[\begin{split}\begin{aligned}
+\alpha(\mathbf{q}, \mathbf{k}) & = \exp\left(-\frac{1}{2} \|\mathbf{q} - \mathbf{k}\|^2 \right) && \textrm{Gaussian;} \\
+\alpha(\mathbf{q}, \mathbf{k}) & = 1 \textrm{ if } \|\mathbf{q} - \mathbf{k}\| \leq 1 && \textrm{Boxcar;} \\
+\alpha(\mathbf{q}, \mathbf{k}) & = \mathop{\mathrm{max}}\left(0, 1 - \|\mathbf{q} - \mathbf{k}\|\right) && \textrm{Epanechikov.}
+\end{aligned}\end{split}\]
+  [Math 5]: (11.2.2)¶\[f(\mathbf{q}) = \sum_i \mathbf{v}_i \frac{\alpha(\mathbf{q}, \mathbf{k}_i)}{\sum_j \alpha(\mathbf{q}, \mathbf{k}_j)}.\]
+  [Math 6]: \((\mathbf{x}_i, y_i)\)
+  [Math 7]: \(\mathbf{v}_i = y_i\)
+  [Math 8]: \(\mathbf{k}_i = \mathbf{x}_i\)
+  [Math 9]: \(\mathbf{q}\)
+  [Math 10]: \(f\)
+  [Math 11]: \(y_i\)
+  [Math 12]: \(\mathbf{v}_i\)
+  [Math 13]: \(\alpha(\mathbf{k}, \mathbf{q})\)
+  [Math 14]: \(\mathbf{k}\)
+  [Math 15]: \(\mathbf{q}\)
+  [Math 16]: \(\alpha\)
+  [Math 17]: \(k, q \in \mathbb{R}\)
+  [Math 18]: \(k = 0\)
+  [Math 19]: \(1\)
+  [Math 20]: (11.2.3)¶\[y_i = 2\sin(x_i) + x_i + \epsilon,\]
+  [Math 21]: \(\epsilon\)
+  [Math 22]: \(f(x) = \frac{1}{n} \sum_i y_i\)
+  [Math 23]: \(\alpha(\mathbf{q}, \mathbf{k}) = \exp\left(-\frac{1}{2 \sigma^2} \|\mathbf{q} - \mathbf{k}\|^2 \right)\)
+  [Math 24]: \(\sigma^2\)
+  [Math 25]: \(\hat{p}(\mathbf{x}) = \frac{1}{n} \sum_i k(\mathbf{x}, \mathbf{x}_i)\)
+  [Math 26]: \(\hat{p}(\mathbf{x}, y=1) - \hat{p}(\mathbf{x}, y=-1)\)
+  [Math 27]: \((f(\mathbf{x_i}) - y_i)^2\)
+  [Math 28]: \(y_i\)
+  [Math 29]: \(f\)
+  [Math 30]: \((\mathbf{x}_i, y_i)\)
+  [Math 31]: \(f(\mathbf{x}_i)\)
+  [Math 32]: \(\mathbf{x}\)
+  [Math 33]: \(\|\mathbf{x}\| = 1\)
+  [Math 34]: \(\|\mathbf{x} - \mathbf{x}_i\|^2\)

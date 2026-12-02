@@ -1,0 +1,11 @@
+CHAPTER: 2. Preliminaries
+SECTION: 2.2. Data Preprocessing
+URL: https://d2l.ai/chapter_preliminaries/pandas.html
+HEADINGS:
+  - 2.2.Data Preprocessing¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 2.2.1.Reading the Dataset¶
+  - 2.2.2.Data Preparation¶
+  - 2.2.3.Conversion to the Tensor Format¶
+  - 2.2.4.Discussion¶
+  - 2.2.5.Exercises¶
+MATH COUNT: 0

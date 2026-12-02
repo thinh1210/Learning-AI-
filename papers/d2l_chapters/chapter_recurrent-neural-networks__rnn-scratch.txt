@@ -1,0 +1,46 @@
+CHAPTER: 9. Recurrent Neural Networks
+SECTION: 9.5. Recurrent Neural Network Implementation from Scratch
+URL: https://d2l.ai/chapter_recurrent-neural-networks/rnn-scratch.html
+HEADINGS:
+  - 9.5.Recurrent Neural Network Implementation from Scratch¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 9.5.1.RNN Model¶
+  - 9.5.2.RNN-Based Language Model¶
+  - 9.5.2.1.One-Hot Encoding¶
+  - 9.5.2.2.Transforming RNN Outputs¶
+  - 9.5.3.Gradient Clipping¶
+  - 9.5.4.Training¶
+  - 9.5.5.Decoding¶
+  - 9.5.6.Summary¶
+  - 9.5.7.Exercises¶
+MATH COUNT: 31
+  [Math 1]: \(\tanh\)
+  [Math 2]: \(45^{\textrm{th}}\)
+  [Math 3]: \(46^{\textrm{th}}\)
+  [Math 4]: \(N\)
+  [Math 5]: \(0\)
+  [Math 6]: \(1\)
+  [Math 7]: \(T\)
+  [Math 8]: \(\mathcal{O}(T)\)
+  [Math 9]: \(\mathbf{x}\)
+  [Math 10]: \(\mathbf{g}\)
+  [Math 11]: \(\eta > 0\)
+  [Math 12]: \(\mathbf{x} \gets \mathbf{x} - \eta \mathbf{g}\)
+  [Math 13]: \(f\)
+  [Math 14]: \(L\)
+  [Math 15]: \(\mathbf{x}\)
+  [Math 16]: \(\mathbf{y}\)
+  [Math 17]: (9.5.1)¶\[|f(\mathbf{x}) - f(\mathbf{y})| \leq L \|\mathbf{x} - \mathbf{y}\|.\]
+  [Math 18]: \(\eta \mathbf{g}\)
+  [Math 19]: \(L\)
+  [Math 20]: (9.5.2)¶\[|f(\mathbf{x}) - f(\mathbf{x} - \eta\mathbf{g})| \leq L \eta\|\mathbf{g}\|.\]
+  [Math 21]: \(L \eta \|\mathbf{g}\|\)
+  [Math 22]: \(\|\mathbf{g}\|\)
+  [Math 23]: \(L \eta \|\mathbf{g}\|\)
+  [Math 24]: \(\eta\)
+  [Math 25]: \(\mathbf{g}\)
+  [Math 26]: \(\theta\)
+  [Math 27]: (9.5.3)¶\[\mathbf{g} \leftarrow \min\left(1, \frac{\theta}{\|\mathbf{g}\|}\right) \mathbf{g}.\]
+  [Math 28]: \(\theta\)
+  [Math 29]: \(\mathbf{g}\)
+  [Math 30]: \(q(x_t \mid x_{t-1}, \ldots, x_1) \propto P(x_t \mid x_{t-1}, \ldots, x_1)^\alpha\)
+  [Math 31]: \(\alpha > 1\)

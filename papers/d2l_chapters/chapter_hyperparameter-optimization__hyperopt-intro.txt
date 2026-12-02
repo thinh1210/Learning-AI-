@@ -1,0 +1,32 @@
+CHAPTER: 19. Hyperparameter Optimization
+SECTION: 19.1. What Is Hyperparameter Optimization?
+URL: https://d2l.ai/chapter_hyperparameter-optimization/hyperopt-intro.html
+HEADINGS:
+  - 19.1.What Is Hyperparameter Optimization?¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 19.1.1.The Optimization Problem¶
+  - 19.1.1.1.The Objective Function¶
+  - 19.1.1.2.The Configuration Space¶
+  - 19.1.2.Random Search¶
+  - 19.1.3.Summary¶
+  - 19.1.4.Exercises¶
+MATH COUNT: 20
+  [Math 1]: \(f: \mathcal{X} \rightarrow \mathbb{R}\)
+  [Math 2]: \(\mathbf{x} \in \mathcal{X}\)
+  [Math 3]: \(f(\mathbf{x})\)
+  [Math 4]: \(f(\mathbf{x})\)
+  [Math 5]: \(\mathbf{x}_{\star} \in \mathrm{argmin}_{\mathbf{x} \in \mathcal{X}} f(\mathbf{x})\)
+  [Math 6]: \(f\)
+  [Math 7]: \(\mathbf{x}\)
+  [Math 8]: \(f\)
+  [Math 9]: \(y \sim f(\mathbf{x}) + \epsilon\)
+  [Math 10]: \(\epsilon \sim N(0, \sigma)\)
+  [Math 11]: \(f(\mathbf{x})\)
+  [Math 12]: \(\mathbf{x} \in \mathcal{X}\)
+  [Math 13]: \([8,256]\)
+  [Math 14]: \([0,0.99]\)
+  [Math 15]: \([32, 1024]\)
+  [Math 16]: \([1, 6]\)
+  [Math 17]: \(\mathcal{X}\)
+  [Math 18]: \(\mathbb{R}^d\)
+  [Math 19]: \(l\textrm{-th}\)
+  [Math 20]: \(l+1\)

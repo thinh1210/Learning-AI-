@@ -1,0 +1,24 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.10. Deep Factorization Machines
+URL: https://d2l.ai/chapter_recommender-systems/deepfm.html
+HEADINGS:
+  - 21.10.Deep Factorization Machines¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.10.1.Model Architectures¶
+  - 21.10.2.Implementation of DeepFM¶
+  - 21.10.3.Training and Evaluating the Model¶
+  - 21.10.4.Summary¶
+  - 21.10.5.Exercises¶
+MATH COUNT: 13
+  [Math 1]: \(\hat{y}^{(FM)}\)
+  [Math 2]: \(\mathbf{e}_i \in \mathbb{R}^{k}\)
+  [Math 3]: \(i^\textrm{th}\)
+  [Math 4]: (21.10.1)¶\[\mathbf{z}^{(0)}  = [\mathbf{e}_1, \mathbf{e}_2, ..., \mathbf{e}_f],\]
+  [Math 5]: \(f\)
+  [Math 6]: (21.10.2)¶\[\mathbf{z}^{(l)}  = \alpha(\mathbf{W}^{(l)}\mathbf{z}^{(l-1)} + \mathbf{b}^{(l)}),\]
+  [Math 7]: \(\alpha\)
+  [Math 8]: \(\mathbf{W}_{l}\)
+  [Math 9]: \(\mathbf{b}_{l}\)
+  [Math 10]: \(l^\textrm{th}\)
+  [Math 11]: \(y_{DNN}\)
+  [Math 12]: (21.10.3)¶\[\hat{y} = \sigma(\hat{y}^{(FM)} + \hat{y}^{(DNN)}),\]
+  [Math 13]: \(\sigma\)

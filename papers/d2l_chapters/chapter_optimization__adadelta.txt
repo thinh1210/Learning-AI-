@@ -1,0 +1,39 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.9. Adadelta
+URL: https://d2l.ai/chapter_optimization/adadelta.html
+HEADINGS:
+  - 12.9.Adadelta¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.9.1.The Algorithm¶
+  - 12.9.2.Implementation¶
+  - 12.9.3.Summary¶
+  - 12.9.4.Exercises¶
+MATH COUNT: 21
+  [Math 1]: \(\mathbf{s}_t\)
+  [Math 2]: \(\Delta\mathbf{x}_t\)
+  [Math 3]: \(\rho\)
+  [Math 4]: (12.9.1)¶\[\begin{aligned}
+    \mathbf{s}_t & = \rho \mathbf{s}_{t-1} + (1 - \rho) \mathbf{g}_t^2.
+\end{aligned}\]
+  [Math 5]: \(\mathbf{g}_t'\)
+  [Math 6]: (12.9.2)¶\[\begin{split}\begin{aligned}
+    \mathbf{x}_t  & = \mathbf{x}_{t-1} - \mathbf{g}_t'. \\
+\end{aligned}\end{split}\]
+  [Math 7]: \(\mathbf{g}_t'\)
+  [Math 8]: (12.9.3)¶\[\begin{split}\begin{aligned}
+    \mathbf{g}_t' & = \frac{\sqrt{\Delta\mathbf{x}_{t-1} + \epsilon}}{\sqrt{{\mathbf{s}_t + \epsilon}}} \odot \mathbf{g}_t, \\
+\end{aligned}\end{split}\]
+  [Math 9]: \(\Delta \mathbf{x}_{t-1}\)
+  [Math 10]: \(\mathbf{g}_t'\)
+  [Math 11]: \(\Delta \mathbf{x}_{0}\)
+  [Math 12]: \(0\)
+  [Math 13]: \(\mathbf{g}_t'\)
+  [Math 14]: (12.9.4)¶\[\begin{aligned}
+    \Delta \mathbf{x}_t & = \rho \Delta\mathbf{x}_{t-1} + (1 - \rho) {\mathbf{g}_t'}^2,
+\end{aligned}\]
+  [Math 15]: \(\epsilon\)
+  [Math 16]: \(10^{-5}\)
+  [Math 17]: \(\mathbf{s}_t\)
+  [Math 18]: \(\Delta\mathbf{x}_t\)
+  [Math 19]: \(\rho = 0.9\)
+  [Math 20]: \(\rho\)
+  [Math 21]: \(\mathbf{g}_t'\)

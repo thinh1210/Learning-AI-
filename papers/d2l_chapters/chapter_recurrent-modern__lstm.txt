@@ -1,0 +1,62 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.1. Long Short-Term Memory (LSTM)
+URL: https://d2l.ai/chapter_recurrent-modern/lstm.html
+HEADINGS:
+  - 10.1.Long Short-Term Memory (LSTM)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.1.1.Gated Memory Cell¶
+  - 10.1.1.1.Gated Hidden State¶
+  - 10.1.1.2.Input Gate, Forget Gate, and Output Gate¶
+  - 10.1.1.3.Input Node¶
+  - 10.1.1.4.Memory Cell Internal State¶
+  - 10.1.1.5.Hidden State¶
+  - 10.1.2.Implementation from Scratch¶
+  - 10.1.2.1.Initializing Model Parameters¶
+  - 10.1.2.2.Training and Prediction¶
+  - 10.1.3.Concise Implementation¶
+  - 10.1.4.Summary¶
+  - 10.1.5.Exercises¶
+MATH COUNT: 42
+  [Math 1]: \(0\)
+  [Math 2]: \((0, 1)\)
+  [Math 3]: \(h\)
+  [Math 4]: \(n\)
+  [Math 5]: \(d\)
+  [Math 6]: \(\mathbf{X}_t \in \mathbb{R}^{n \times d}\)
+  [Math 7]: \(\mathbf{H}_{t-1} \in \mathbb{R}^{n \times h}\)
+  [Math 8]: \(t\)
+  [Math 9]: \(\mathbf{I}_t \in \mathbb{R}^{n \times h}\)
+  [Math 10]: \(\mathbf{F}_t \in \mathbb{R}^{n \times h}\)
+  [Math 11]: \(\mathbf{O}_t \in \mathbb{R}^{n \times h}\)
+  [Math 12]: (10.1.1)¶\[\begin{split}\begin{aligned}
+\mathbf{I}_t &= \sigma(\mathbf{X}_t \mathbf{W}_{\textrm{xi}} + \mathbf{H}_{t-1} \mathbf{W}_{\textrm{hi}} + \mathbf{b}_\textrm{i}),\\
+\mathbf{F}_t &= \sigma(\mathbf{X}_t \mathbf{W}_{\textrm{xf}} + \mathbf{H}_{t-1} \mathbf{W}_{\textrm{hf}} + \mathbf{b}_\textrm{f}),\\
+\mathbf{O}_t &= \sigma(\mathbf{X}_t \mathbf{W}_{\textrm{xo}} + \mathbf{H}_{t-1} \mathbf{W}_{\textrm{ho}} + \mathbf{b}_\textrm{o}),
+\end{aligned}\end{split}\]
+  [Math 13]: \(\mathbf{W}_{\textrm{xi}}, \mathbf{W}_{\textrm{xf}}, \mathbf{W}_{\textrm{xo}} \in \mathbb{R}^{d \times h}\)
+  [Math 14]: \(\mathbf{W}_{\textrm{hi}}, \mathbf{W}_{\textrm{hf}}, \mathbf{W}_{\textrm{ho}} \in \mathbb{R}^{h \times h}\)
+  [Math 15]: \(\mathbf{b}_\textrm{i}, \mathbf{b}_\textrm{f}, \mathbf{b}_\textrm{o} \in \mathbb{R}^{1 \times h}\)
+  [Math 16]: \((0, 1)\)
+  [Math 17]: \(\tilde{\mathbf{C}}_t \in \mathbb{R}^{n \times h}\)
+  [Math 18]: \(\tanh\)
+  [Math 19]: \((-1, 1)\)
+  [Math 20]: \(t\)
+  [Math 21]: (10.1.2)¶\[\tilde{\mathbf{C}}_t = \textrm{tanh}(\mathbf{X}_t \mathbf{W}_{\textrm{xc}} + \mathbf{H}_{t-1} \mathbf{W}_{\textrm{hc}} + \mathbf{b}_\textrm{c}),\]
+  [Math 22]: \(\mathbf{W}_{\textrm{xc}} \in \mathbb{R}^{d \times h}\)
+  [Math 23]: \(\mathbf{W}_{\textrm{hc}} \in \mathbb{R}^{h \times h}\)
+  [Math 24]: \(\mathbf{b}_\textrm{c} \in \mathbb{R}^{1 \times h}\)
+  [Math 25]: \(\mathbf{I}_t\)
+  [Math 26]: \(\tilde{\mathbf{C}}_t\)
+  [Math 27]: \(\mathbf{F}_t\)
+  [Math 28]: \(\mathbf{C}_{t-1} \in \mathbb{R}^{n \times h}\)
+  [Math 29]: \(\odot\)
+  [Math 30]: (10.1.3)¶\[\mathbf{C}_t = \mathbf{F}_t \odot \mathbf{C}_{t-1} + \mathbf{I}_t \odot \tilde{\mathbf{C}}_t.\]
+  [Math 31]: \(\mathbf{C}_{t-1}\)
+  [Math 32]: \(\mathbf{H}_t \in \mathbb{R}^{n \times h}\)
+  [Math 33]: \(\tanh\)
+  [Math 34]: \(\mathbf{H}_t\)
+  [Math 35]: \((-1, 1)\)
+  [Math 36]: (10.1.4)¶\[\mathbf{H}_t = \mathbf{O}_t \odot \tanh(\mathbf{C}_t).\]
+  [Math 37]: \(-1\)
+  [Math 38]: \(1\)
+  [Math 39]: \(\tanh\)
+  [Math 40]: \(\tanh\)

@@ -1,0 +1,22 @@
+CHAPTER: 7. Convolutional Neural Networks
+SECTION: 7.6. Convolutional Neural Networks (LeNet)
+URL: https://d2l.ai/chapter_convolutional-neural-networks/lenet.html
+HEADINGS:
+  - 7.6.Convolutional Neural Networks (LeNet)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 7.6.1.LeNet¶
+  - 7.6.2.Training¶
+  - 7.6.3.Summary¶
+  - 7.6.4.Exercises¶
+MATH COUNT: 12
+  [Math 1]: \(28\times28\)
+  [Math 2]: \(784\)
+  [Math 3]: \(5\times 5\)
+  [Math 4]: \(2\times2\)
+  [Math 5]: \(4\)
+  [Math 6]: \(28 \times 28\)
+  [Math 7]: \(28 \times 28\)
+  [Math 8]: \(28 \times 28\)
+  [Math 9]: \(28 \times 28\)
+  [Math 10]: \(5 \times 5\)
+  [Math 11]: \(28 \times 28\)
+  [Math 12]: \(32 \times 32\)

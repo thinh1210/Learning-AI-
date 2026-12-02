@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reinforcement Learning & Reasoning Interactive Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: var(--accent-emerald); border-color: var(--accent-emerald); color: #ffffff;">RL</div>
+      <div class="brand-title">
+        <h1>Reinforcement Learning & Reasoning Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC HỌC TĂNG CƯỜNG (D2L.AI & DEEPSEEK-R1)</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link active">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
+        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 03
+      </span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Học Tăng Cường: Từ Phương Trình Bellman Đến DPO & DeepSeek-R1 (GRPO)
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
+        Khám phá bản chất giải tích của phương trình Bellman trong Quá trình Quyết định Markov (MDP), 
+        cơ chế căn chỉnh sở thích không cần mô hình thưởng (DPO), và đột phá chuẩn hóa nhóm không cần mạng Critic của <strong>DeepSeek-R1 (GRPO)</strong>.
+      </p>
+    </div>
+
+    <!-- Tabs for Switching Simulations -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-bellman">🗺️ 1. Lặp Giá Trị Bellman (GridWorld)</button>
+        <button class="tab-btn" data-target="tab-grpo">🧠 2. DeepSeek-R1: GRPO Group Relative Advantage</button>
+        <button class="tab-btn" data-target="tab-dpo">⚖️ 3. DPO vs PPO / RLHF Mathematical Inspector</button>
+        <button class="tab-btn" data-target="tab-ppo-clip">📉 4. Hàm Mục Tiêu PPO Clipped Objective</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: BELLMAN VALUE ITERATION -->
+      <!-- ========================================== -->
+      <div id="tab-bellman" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Phương Trình Bellman Tối Ưu & Định Lý Co Banach Trong GridWorld
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 17 §3.2 — Value iteration, ánh xạ co và chạy tay trên lưới ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (17.L2, 17.L3: toán tử co γ)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ v_{k+1}(s)=\max_{a}\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\,v_k(s')\Big] \]
+            \[ \lVert v_{k+1}-v^{\star}\rVert_\infty\le\gamma\,\lVert v_k-v^{\star}\rVert_\infty,\qquad \lVert v_{k+1}-v_k\rVert_\infty=\Delta_{\max}\downarrow\ \text{theo } \gamma^{k} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: lưới 4×4 mặc định (γ = 0,9; ★ = +10; ☠ = −10; chi phí −0,1 mỗi bước) hội tụ về V✱(0,3) = <strong>10,00</strong>, V✱(0,2) = <strong>10,00</strong>, V✱(0,1) = <strong>8,90</strong>, V✱(0,0) = <strong>7,91</strong>, với Δ_max giảm 10 → 9 → 8,1 → 7,29 (đúng hệ số co γ) — khớp ch17 §3.2 và Bổ đề 17.L3.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Phương trình Bellman tối ưu: 
+            \(V^*(s) = \max_{a \in \mathcal{A}} \sum_{s'} \mathcal{P}_{ss'}^a [ \mathcal{R}_{ss'}^a + \gamma V^*(s') ]\). 
+            Toán tử Bellman là một <strong>phép co \(\gamma\)-contraction</strong> trên chuẩn \(\|\cdot\|_\infty\), đảm bảo dãy số lặp luôn hội tụ về nghiệm tối ưu duy nhất \(V^*\) bất kể giá trị khởi tạo!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 260px;">
+              <label for="gw-gamma-slider">Hệ số Chiết khấu (\(\gamma\)): <span id="gw-gamma-val" style="color:var(--accent-emerald); font-weight:700;">0.90</span></label>
+              <input type="range" id="gw-gamma-slider" min="0.5" max="0.99" step="0.01" value="0.9">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" onclick="gwInstance.reset()">↺ Khởi Tạo Lại</button>
+              <button class="btn" onclick="gwInstance.stepBellman()">Bước Lặp Tiếp ▶</button>
+              <button class="btn btn-cyan" id="gw-play-btn" onclick="gwInstance.toggleAutoPlay()">▶ Lặp Tự Động (Value Iteration)</button>
+            </div>
+          </div>
+
+          <!-- Grid Display -->
+          <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            
+            <div style="text-align: center;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                MA TRẬN GIÁ TRỊ TRẠNG THÁI \(V(s)\) & CHÍNH SÁCH TỐI ƯU \(\pi^*(s)\)
+              </div>
+              <div id="gridworld-container"></div>
+              <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.4rem;">
+                Mục tiêu (★): +10 | Bẫy (☠): -10 | Chi phí mỗi bước di chuyển: -0.1
+              </div>
+            </div>
+
+            <div style="max-width: 480px; font-size: 0.88rem; line-height: 1.6; color: var(--text-main);">
+              <h4 style="color: var(--text-bright); font-size: 1.05rem; margin-bottom: 0.4rem;">Quy Luật Hội Tụ Giải Tích:</h4>
+              <p style="margin-bottom: 0.6rem;">
+                Tại mỗi ô trạng thái, tác tử thử 4 hướng đi (Lên ↑, Xuống ↓, Trái ←, Phải →). 
+                Toán tử \(\max_a\) chọn hướng đi có giá trị kỳ vọng lớn nhất.
+              </p>
+              <p style="margin-bottom: 0.6rem;">
+                Theo Định lý Điểm Bất Động Banach:
+                $$\|V_{k+1} - V^*\|_\infty \le \gamma \|V_k - V^*\|_\infty$$
+                Khoảng cách tới nghiệm tối ưu giảm ít nhất \(\gamma\) lần sau mỗi bước!
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Stats Display -->
+          <div id="gridworld-stats" class="card" style="background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 1.25rem;">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: GRPO SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-grpo" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Group Relative Policy Optimization (GRPO - Cốt Lõi DeepSeek-R1)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 23 §3.7 — Reasoning model và RL với phần thưởng kiểm chứng được (GRPO) ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (23.L3: baseline nhóm thay critic)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ A_i=\frac{r_i-\bar{r}}{\sigma_r},\qquad \bar{r}=\frac{1}{G}\sum_{j=1}^{G}r_j,\qquad \sigma_r=\sqrt{\frac{1}{G}\sum_{j=1}^{G}\big(r_j-\bar{r}\big)^{2}},\qquad \sum_{i=1}^{G}A_i=0 \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: phần thưởng mặc định (0; 9; 10; 3) cho r̄ = <strong>5,50</strong>, σ_r = <strong>4,1533</strong> và A = (−1,3242; 0,8427; 1,0835; −0,6019) với tổng = <strong>0</strong> — baseline nhóm thay mạng critic, đúng ch23 §3.7 và Bổ đề 23.L3.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trong PPO truyền thống, ta cần duy trì một mạng Critic lớn để ước lượng baseline \(V(s)\). 
+            DeepSeek-R1 đề xuất <strong>GRPO</strong>: Lấy mẫu \(G\) câu trả lời ứng viên cho cùng 1 câu hỏi, chấm điểm dựa trên quy tắc (Rule-based: Trình biên dịch Code, Trình giải Toán), 
+            và chuẩn hóa z-score trực tiếp trên nhóm để tìm ra hàm Lợi Thế Tương Đối \(A_i = \frac{r_i - \bar{r}}{\sigma_r}\)!
+          </p>
+
+          <!-- Interactive GRPO Inputs -->
+          <div class="sim-controls">
+            <div style="width: 100%; font-size: 0.82rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: 0.5rem;">
+              THỬ NGHIỆM ĐIỂM THƯỞNG CHO NHÓM 4 CÂU TRẢ LỜI ỨNG VIÊN CỦA PROMPT (REWARDS \(r_i \in [0, 10]\)):
+            </div>
+            
+            <div class="grid-4" style="width: 100%;">
+              <div class="control-group">
+                <label>Ứng viên 1 (Sai kết quả):</label>
+                <input type="number" id="grpo-r1" value="0.0" step="0.5" min="0" max="10" oninput="calculateGRPO()">
+              </div>
+              <div class="control-group">
+                <label>Ứng viên 2 (Đúng đáp án):</label>
+                <input type="number" id="grpo-r2" value="9.0" step="0.5" min="0" max="10" oninput="calculateGRPO()">
+              </div>
+              <div class="control-group">
+                <label>Ứng viên 3 (Đúng + Ngắn gọn):</label>
+                <input type="number" id="grpo-r3" value="10.0" step="0.5" min="0" max="10" oninput="calculateGRPO()">
+              </div>
+              <div class="control-group">
+                <label>Ứng viên 4 (Đúng nhưng lặp từ):</label>
+                <input type="number" id="grpo-r4" value="3.0" step="0.5" min="0" max="10" oninput="calculateGRPO()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-time GRPO Results -->
+          <div id="grpo-result-container" class="card" style="background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 1.5rem; margin-bottom: 1.5rem;">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Theoretical Insight -->
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1.25rem; border: 1px solid var(--border-color); font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+            💡 <strong>Tại sao GRPO kích phát năng lực tự suy luận (Aha moments)?</strong><br/>
+            Vì phần thưởng là nhị phân chính xác theo kết quả (0 hoặc 1), mô hình nhận thấy rằng nếu sinh ra thêm các bước tự kiểm tra nội tâm (<span style="color:var(--accent-cyan); font-family: var(--font-sans); font-variant-numeric: tabular-nums;">&lt;think&gt; ... &lt;/think&gt;</span>) và tự sửa sai trước khi chốt đáp án, xác suất đạt phần thưởng 1.0 sẽ cao hơn nhiều so với việc đoán mò ngay lập tức. Thuật toán GRPO tự động khuếch đại xác suất của các chuỗi suy nghĩ dài này qua lợi thế \(A_i > 0\)!
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: DPO VS PPO -->
+      <!-- ========================================== -->
+      <div id="tab-dpo" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-purple);">▍</span> So Sánh Bản Chất Giải Tích: DPO vs PPO / RLHF
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 23 §3.1 — Vòng đời ba giai đoạn: pretraining → SFT → preference (DPO) ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (23.L2: DPO suy ra từ RLHF)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \mathcal{L}_{\text{DPO}}=-\mathbb{E}\left[\log\sigma\!\left(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{ref}(y_w\mid x)}-\beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{ref}(y_l\mid x)}\right)\right] \]
+            \[ r^{\star}(x,y)=\beta\log\frac{\pi^{\star}(y\mid x)}{\pi_{ref}(y\mid x)}+\beta\log Z(x) \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: khi hai log-ratio triệt tiêu nhau (margin = 0) thì mất mát bằng −log σ(0) = ln 2 = <strong>0,6931</strong>; với β = 0,1 và các tỷ số (1,2; 0,8) thì margin = 0,1·(ln 1,2 − ln 0,8) = <strong>0,0406</strong> và 𝓛_DPO = <strong>0,6731</strong> — khớp nghiệm đóng ở ch23 §3.1 (Bổ đề 23.L2).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Direct Preference Optimization (DPO) chứng minh rằng: <strong>Chính sách tối ưu hóa của bài toán RLHF có một nghiệm giải tích đóng, cho phép suy ngược hàm thưởng ngầm định từ chính tỷ lệ xác suất của mô hình!</strong>
+          </p>
+
+          <div class="grid-2" style="margin-bottom: 1.5rem;">
+            
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.25rem;">
+              <h4 style="color: var(--accent-indigo); font-size: 1.05rem; margin-bottom: 0.5rem;">Quy Trình PPO / RLHF Cổ Điển:</h4>
+              <ol style="font-size: 0.85rem; color: var(--text-main); line-height: 1.8; padding-left: 1.2rem;">
+                <li>Huấn luyện Reward Model \(r_\psi(x, y)\) trên cặp so sánh \((y_w \succ y_l)\).</li>
+                <li>Khởi tạo mô hình Policy \(\pi_\theta\) và Critic \(V_\phi\).</li>
+                <li>Tại mỗi bước: Lấy mẫu \(y \sim \pi_\theta\), đưa qua Reward Model để chấm điểm.</li>
+                <li>Tính phạt KL: \(R = r_\psi(x, y) - \beta D_{KL}(\pi_\theta \parallel \pi_{ref})\).</li>
+                <li>Cập nhật qua thuật toán PPO Clipped Objective với mạng Critic để giảm phương sai.</li>
+              </ol>
+              <div style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--accent-rose);">
+                ⚠️ Cần 4 mô hình trong VRAM, rất dễ sụp đổ chính sách khi siêu tham số lệch nhẹ.
+              </div>
+            </div>
+
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.25rem;">
+              <h4 style="color: var(--accent-emerald); font-size: 1.05rem; margin-bottom: 0.5rem;">Quy Trình DPO Hiện Đại:</h4>
+              <ol style="font-size: 0.85rem; color: var(--text-main); line-height: 1.8; padding-left: 1.2rem;">
+                <li>Bỏ qua hoàn toàn việc huấn luyện Reward Model.</li>
+                <li>Bỏ qua hoàn toàn mạng Critic và vòng lặp PPO.</li>
+                <li>Sử dụng trực tiếp hàm mất mát giải tích đóng:
+                  $$\mathcal{L}_{DPO} = - \mathbb{E} \left[ \log \sigma \left( \beta \log \frac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)} - \beta \log \frac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)} \right) \right]$$
+                </li>
+                <li>Cập nhật gradient trực tiếp như bài toán phân loại nhị phân đơn giản!</li>
+              </ol>
+              <div style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--accent-emerald);">
+                ✅ Tiết kiệm hơn 50% bộ nhớ GPU, độ ổn định toán học tuyệt đối.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="math-box">
+            $$\text{Nghiệm Tối Ưu Giải Tích DPO: } r^*(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{ref}(y \mid x)} + \beta \log Z(x)$$
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: PPO CLIPPED SURROGATE OBJECTIVE -->
+      <!-- ========================================== -->
+      <div id="tab-ppo-clip" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Hàm Mục Tiêu PPO Clipped Surrogate Objective & Vùng Giới Hạn Cắt
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 17 §3.5–3.6 — Policy gradient, actor–critic và PPO ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ L^{\text{CLIP}}(\theta)=\hat{\mathbb{E}}_t\Big[\min\big(r_t(\theta)\hat{A}_t,\ \operatorname{clip}(r_t(\theta),\,1-\epsilon,\,1+\epsilon)\,\hat{A}_t\big)\Big],\qquad r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{old}(a_t\mid s_t)} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: mặc định A = +1,0; ε = 0,20; r = 1,15 nằm trong [0,80; 1,20] nên L^CLIP = <strong>1,15</strong> (không bị cắt); nâng r lên 1,35 thì L^CLIP = 1,20·A = <strong>1,20</strong> và gradient theo θ bằng 0 — đúng cận dưới bi quan ở ch17 §3.6.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Thuật toán PPO (Schulman et al. 2017) ngăn chặn chính sách \(\pi_\theta\) thay đổi quá đột ngột so với \(\pi_{old}\) bằng cách cắt tỉ số xác suất \(r_t(\theta) = \frac{\pi_\theta(a|s)}{\pi_{old}(a|s)}\) trong khoảng \([1-\epsilon, 1+\epsilon]\). 
+            Hàm \(\min\) tạo ra một cận dưới bi quan (pessimistic lower bound) triệt tiêu gradient khi chính sách vượt ngưỡng an toàn.
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 180px;">
+              <label for="ppo-adv-slider">Hàm Lợi Thế (Advantage A): <span id="ppo-adv-val" style="color:var(--accent-emerald); font-weight:700;">+1.00</span></label>
+              <input type="range" id="ppo-adv-slider" min="-2.0" max="2.0" step="0.1" value="1.0">
+            </div>
+
+            <div class="control-group" style="min-width: 170px;">
+              <label for="ppo-eps-slider">Ngưỡng Cắt (Epsilon ε): <span id="ppo-eps-val" style="color:var(--accent-cyan); font-weight:700;">0.20</span></label>
+              <input type="range" id="ppo-eps-slider" min="0.05" max="0.4" step="0.01" value="0.2">
+            </div>
+
+            <div class="control-group" style="min-width: 180px;">
+              <label for="ppo-r-slider">Tỷ Số Xác Suất r_t(θ): <span id="ppo-r-val" style="color:var(--accent-amber); font-weight:700;">1.15</span></label>
+              <input type="range" id="ppo-r-slider" min="0.0" max="2.5" step="0.05" value="1.15">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="ppo-reset-btn">↺ Đặt Lại</button>
+              <button class="btn btn-cyan" id="ppo-preset-pos">Lợi Thế Dương (A > 0)</button>
+              <button class="btn" id="ppo-preset-neg" style="background: var(--accent-rose); border-color: var(--accent-rose); color: #ffffff;">Lợi Thế Âm (A < 0)</button>
+            </div>
+          </div>
+
+          <!-- Canvas Visualizer -->
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px;">
+            <canvas id="ppo-canvas" width="700" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <!-- Stats display -->
+          <div id="ppo-stats-display"></div>
+
+          <!-- Mathematical Details -->
+          <div id="ppo-math-details" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Reinforcement Learning & Reasoning Lab • Tích hợp từ Dive into Deep Learning & Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/rl_simulator.js"></script>
+</body>
+</html>

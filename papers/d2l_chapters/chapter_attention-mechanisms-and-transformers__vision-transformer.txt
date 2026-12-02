@@ -1,0 +1,24 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.8. Transformers for Vision
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/vision-transformer.html
+HEADINGS:
+  - 11.8.Transformers for Vision¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.8.1.Model¶
+  - 11.8.2.Patch Embedding¶
+  - 11.8.3.Vision Transformer Encoder¶
+  - 11.8.4.Putting It All Together¶
+  - 11.8.5.Training¶
+  - 11.8.6.Summary and Discussion¶
+  - 11.8.7.Exercises¶
+MATH COUNT: 11
+  [Math 1]: \(2 \times 2\)
+  [Math 2]: \(\mathit{n}\)
+  [Math 3]: \(h\)
+  [Math 4]: \(w\)
+  [Math 5]: \(c\)
+  [Math 6]: \(p\)
+  [Math 7]: \(m = hw/p^2\)
+  [Math 8]: \(cp^2\)
+  [Math 9]: \(m\)
+  [Math 10]: \(m+1\)
+  [Math 11]: \(m+1\)

@@ -1,0 +1,57 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.3. Gradient Descent
+URL: https://d2l.ai/chapter_optimization/gd.html
+HEADINGS:
+  - 12.3.Gradient Descent¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.3.1.One-Dimensional Gradient Descent¶
+  - 12.3.1.1.Learning Rate¶
+  - 12.3.1.2.Local Minima¶
+  - 12.3.2.Multivariate Gradient Descent¶
+  - 12.3.3.Adaptive Methods¶
+  - 12.3.3.1.Newton’s Method¶
+  - 12.3.3.2.Convergence Analysis¶
+  - 12.3.3.3.Preconditioning¶
+  - 12.3.3.4.Gradient Descent with Line Search¶
+  - 12.3.4.Summary¶
+  - 12.3.5.Exercises¶
+MATH COUNT: 125
+  [Math 1]: \(f: \mathbb{R} \rightarrow \mathbb{R}\)
+  [Math 2]: (12.3.1)¶\[f(x + \epsilon) = f(x) + \epsilon f'(x) + \mathcal{O}(\epsilon^2).\]
+  [Math 3]: \(f(x+\epsilon)\)
+  [Math 4]: \(f(x)\)
+  [Math 5]: \(f'(x)\)
+  [Math 6]: \(x\)
+  [Math 7]: \(\epsilon\)
+  [Math 8]: \(f\)
+  [Math 9]: \(\eta > 0\)
+  [Math 10]: \(\epsilon = -\eta f'(x)\)
+  [Math 11]: (12.3.2)¶\[f(x - \eta f'(x)) = f(x) - \eta f'^2(x) + \mathcal{O}(\eta^2 f'^2(x)).\]
+  [Math 12]: \(f'(x) \neq 0\)
+  [Math 13]: \(\eta f'^2(x)>0\)
+  [Math 14]: \(\eta\)
+  [Math 15]: (12.3.3)¶\[f(x - \eta f'(x)) \lessapprox f(x).\]
+  [Math 16]: (12.3.4)¶\[x \leftarrow x - \eta f'(x)\]
+  [Math 17]: \(x\)
+  [Math 18]: \(f(x)\)
+  [Math 19]: \(x\)
+  [Math 20]: \(\eta > 0\)
+  [Math 21]: \(x\)
+  [Math 22]: \(|f'(x)|\)
+  [Math 23]: \(f(x)=x^2\)
+  [Math 24]: \(x=0\)
+  [Math 25]: \(f(x)\)
+  [Math 26]: \(x\)
+  [Math 27]: \(x=10\)
+  [Math 28]: \(\eta=0.2\)
+  [Math 29]: \(x\)
+  [Math 30]: \(x\)
+  [Math 31]: \(x\)
+  [Math 32]: \(\eta\)
+  [Math 33]: \(x\)
+  [Math 34]: \(\eta = 0.05\)
+  [Math 35]: \(\left|\eta f'(x)\right|\)
+  [Math 36]: \(\mathcal{O}(\eta^2 f'^2(x))\)
+  [Math 37]: \(x\)
+  [Math 38]: \(f(x)\)
+  [Math 39]: \(\eta=1.1\)
+  [Math 40]: \(x\)

@@ -1,0 +1,51 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.5. Word Embedding with Global Vectors (GloVe)
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/glove.html
+HEADINGS:
+  - 15.5.Word Embedding with Global Vectors (GloVe)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.5.1.Skip-Gram with Global Corpus Statistics¶
+  - 15.5.2.The GloVe Model¶
+  - 15.5.3.Interpreting GloVe from the Ratio of Co-occurrence Probabilities¶
+  - 15.5.4.Summary¶
+  - 15.5.5.Exercises¶
+MATH COUNT: 102
+  [Math 1]: \(q_{ij}\)
+  [Math 2]: \(P(w_j\mid w_i)\)
+  [Math 3]: \(w_j\)
+  [Math 4]: \(w_i\)
+  [Math 5]: (15.5.1)¶\[q_{ij}=\frac{\exp(\mathbf{u}_j^\top \mathbf{v}_i)}{ \sum_{k \in \mathcal{V}} \exp(\mathbf{u}_k^\top \mathbf{v}_i)},\]
+  [Math 6]: \(i\)
+  [Math 7]: \(\mathbf{v}_i\)
+  [Math 8]: \(\mathbf{u}_i\)
+  [Math 9]: \(w_i\)
+  [Math 10]: \(\mathcal{V} = \{0, 1, \ldots, |\mathcal{V}|-1\}\)
+  [Math 11]: \(w_i\)
+  [Math 12]: \(w_i\)
+  [Math 13]: \(\mathcal{C}_i\)
+  [Math 14]: \(w_i\)
+  [Math 15]: \(w_i\)
+  [Math 16]: \(k, j, m, k\)
+  [Math 17]: \(k, l, k, j\)
+  [Math 18]: \(\mathcal{C}_i = \{j, j, k, k, k, k, l, m\}\)
+  [Math 19]: \(j, k, l, m\)
+  [Math 20]: \(j\)
+  [Math 21]: \(\mathcal{C}_i\)
+  [Math 22]: \(x_{ij}\)
+  [Math 23]: \(w_j\)
+  [Math 24]: \(w_i\)
+  [Math 25]: (15.5.2)¶\[-\sum_{i\in\mathcal{V}}\sum_{j\in\mathcal{V}} x_{ij} \log\,q_{ij}.\]
+  [Math 26]: \(x_i\)
+  [Math 27]: \(w_i\)
+  [Math 28]: \(|\mathcal{C}_i|\)
+  [Math 29]: \(p_{ij}\)
+  [Math 30]: \(x_{ij}/x_i\)
+  [Math 31]: \(w_j\)
+  [Math 32]: \(w_i\)
+  [Math 33]: (15.5.3)¶\[-\sum_{i\in\mathcal{V}} x_i \sum_{j\in\mathcal{V}} p_{ij} \log\,q_{ij}.\]
+  [Math 34]: \(-\sum_{j\in\mathcal{V}} p_{ij} \log\,q_{ij}\)
+  [Math 35]: \(p_{ij}\)
+  [Math 36]: \(q_{ij}\)
+  [Math 37]: \(x_i\)
+  [Math 38]: \(q_{ij}\)
+  [Math 39]: \(p'_{ij}=x_{ij}\)
+  [Math 40]: \(q'_{ij}=\exp(\mathbf{u}_j^\top \mathbf{v}_i)\)

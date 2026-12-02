@@ -1,0 +1,26 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.6. Subword Embedding
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/subword-embedding.html
+HEADINGS:
+  - 15.6.Subword Embedding¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.6.1.The fastText Model¶
+  - 15.6.2.Byte Pair Encoding¶
+  - 15.6.3.Summary¶
+  - 15.6.4.Exercises¶
+MATH COUNT: 16
+  [Math 1]: \(n\)
+  [Math 2]: \(n\)
+  [Math 3]: \(n=3\)
+  [Math 4]: \(w\)
+  [Math 5]: \(\mathcal{G}_w\)
+  [Math 6]: \(\mathbf{z}_g\)
+  [Math 7]: \(g\)
+  [Math 8]: \(\mathbf{v}_w\)
+  [Math 9]: \(w\)
+  [Math 10]: (15.6.1)¶\[\mathbf{v}_w = \sum_{g\in\mathcal{G}_w} \mathbf{z}_g.\]
+  [Math 11]: \(3\)
+  [Math 12]: \(6\)
+  [Math 13]: \(3\times 10^8\)
+  [Math 14]: \(6\)
+  [Math 15]: \(m\)
+  [Math 16]: \(n\)

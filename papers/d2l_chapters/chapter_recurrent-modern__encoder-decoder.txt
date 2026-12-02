@@ -1,0 +1,11 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.6. The Encoder–Decoder Architecture
+URL: https://d2l.ai/chapter_recurrent-modern/encoder-decoder.html
+HEADINGS:
+  - 10.6.The Encoder–Decoder Architecture¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.6.1.Encoder¶
+  - 10.6.2.Decoder¶
+  - 10.6.3.Putting the Encoder and Decoder Together¶
+  - 10.6.4.Summary¶
+  - 10.6.5.Exercises¶
+MATH COUNT: 0

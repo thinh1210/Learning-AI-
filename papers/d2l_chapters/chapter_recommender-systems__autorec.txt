@@ -1,0 +1,26 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.4. AutoRec: Rating Prediction with Autoencoders
+URL: https://d2l.ai/chapter_recommender-systems/autorec.html
+HEADINGS:
+  - 21.4.AutoRec: Rating Prediction with Autoencoders¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.4.1.Model¶
+  - 21.4.2.Implementing the Model¶
+  - 21.4.3.Reimplementing the Evaluator¶
+  - 21.4.4.Training and Evaluating the Model¶
+  - 21.4.5.Summary¶
+  - 21.4.6.Exercises¶
+MATH COUNT: 14
+  [Math 1]: \(\mathbf{R}_{*i}\)
+  [Math 2]: \(i^\textrm{th}\)
+  [Math 3]: (21.4.1)¶\[h(\mathbf{R}_{*i}) = f(\mathbf{W} \cdot g(\mathbf{V} \mathbf{R}_{*i} + \mu) + b)\]
+  [Math 4]: \(f(\cdot)\)
+  [Math 5]: \(g(\cdot)\)
+  [Math 6]: \(\mathbf{W}\)
+  [Math 7]: \(\mathbf{V}\)
+  [Math 8]: \(\mu\)
+  [Math 9]: \(b\)
+  [Math 10]: \(h( \cdot )\)
+  [Math 11]: \(h(\mathbf{R}_{*i})\)
+  [Math 12]: \(i^\textrm{th}\)
+  [Math 13]: (21.4.2)¶\[\underset{\mathbf{W},\mathbf{V},\mu, b}{\mathrm{argmin}} \sum_{i=1}^M{\parallel \mathbf{R}_{*i} - h(\mathbf{R}_{*i})\parallel_{\mathcal{O}}^2} +\lambda(\| \mathbf{W} \|_F^2 + \| \mathbf{V}\|_F^2)\]
+  [Math 14]: \(\| \cdot \|_{\mathcal{O}}\)

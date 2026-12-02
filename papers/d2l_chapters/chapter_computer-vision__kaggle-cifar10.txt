@@ -1,0 +1,20 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.13. Image Classification (CIFAR-10) on Kaggle
+URL: https://d2l.ai/chapter_computer-vision/kaggle-cifar10.html
+HEADINGS:
+  - 14.13.Image Classification (CIFAR-10) on Kaggle¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.13.1.Obtaining and Organizing the Dataset¶
+  - 14.13.1.1.Downloading the Dataset¶
+  - 14.13.1.2.Organizing the Dataset¶
+  - 14.13.2.Image Augmentation¶
+  - 14.13.3.Reading the Dataset¶
+  - 14.13.4.Defining the Model¶
+  - 14.13.5.Defining the Training Function¶
+  - 14.13.6.Training and Validating the Model¶
+  - 14.13.7.Classifying the Testing Set and Submitting Results on Kaggle¶
+  - 14.13.8.Summary¶
+  - 14.13.9.Exercises¶
+MATH COUNT: 3
+  [Math 1]: \(n\)
+  [Math 2]: \(r\)
+  [Math 3]: \(\max(\lfloor nr\rfloor,1)\)

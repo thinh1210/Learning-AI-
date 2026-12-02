@@ -1,0 +1,10 @@
+CHAPTER: 9. Recurrent Neural Networks
+SECTION: 9.6. Concise Implementation of Recurrent Neural Networks
+URL: https://d2l.ai/chapter_recurrent-neural-networks/rnn-concise.html
+HEADINGS:
+  - 9.6.Concise Implementation of Recurrent Neural Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 9.6.1.Defining the Model¶
+  - 9.6.2.Training and Predicting¶
+  - 9.6.3.Summary¶
+  - 9.6.4.Exercises¶
+MATH COUNT: 0

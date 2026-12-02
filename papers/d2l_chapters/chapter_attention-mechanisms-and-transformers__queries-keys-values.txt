@@ -1,0 +1,49 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.1. Queries, Keys, and Values
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/queries-keys-values.html
+HEADINGS:
+  - 11.1.Queries, Keys, and Values¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.1.1.Visualization¶
+  - 11.1.2.Summary¶
+  - 11.1.3.Exercises¶
+MATH COUNT: 45
+  [Math 1]: \(224 \times 224\)
+  [Math 2]: \(k\)
+  [Math 3]: \(v\)
+  [Math 4]: \(\mathcal{D}\)
+  [Math 5]: \(\mathcal{D}\)
+  [Math 6]: \(q\)
+  [Math 7]: \(\mathcal{D}\)
+  [Math 8]: \(q\)
+  [Math 9]: \(k\)
+  [Math 10]: \(v\)
+  [Math 11]: \(k\)
+  [Math 12]: \(\mathcal{D} \stackrel{\textrm{def}}{=} \{(\mathbf{k}_1, \mathbf{v}_1), \ldots (\mathbf{k}_m, \mathbf{v}_m)\}\)
+  [Math 13]: \(m\)
+  [Math 14]: \(\mathbf{q}\)
+  [Math 15]: \(\mathcal{D}\)
+  [Math 16]: (11.1.1)¶\[\textrm{Attention}(\mathbf{q}, \mathcal{D}) \stackrel{\textrm{def}}{=} \sum_{i=1}^m \alpha(\mathbf{q}, \mathbf{k}_i) \mathbf{v}_i,\]
+  [Math 17]: \(\alpha(\mathbf{q}, \mathbf{k}_i) \in \mathbb{R}\)
+  [Math 18]: \(i = 1, \ldots, m\)
+  [Math 19]: \(\alpha\)
+  [Math 20]: \(\mathcal{D}\)
+  [Math 21]: \(\alpha(\mathbf{q}, \mathbf{k}_i)\)
+  [Math 22]: \(\mathbf{v}_i\)
+  [Math 23]: \(\alpha(\mathbf{q}, \mathbf{k}_i)\)
+  [Math 24]: \(\sum_i \alpha(\mathbf{q}, \mathbf{k}_i) = 1\)
+  [Math 25]: \(\alpha(\mathbf{q}, \mathbf{k}_i) \geq 0\)
+  [Math 26]: \(i\)
+  [Math 27]: \(\alpha(\mathbf{q}, \mathbf{k}_i)\)
+  [Math 28]: \(1\)
+  [Math 29]: \(0\)
+  [Math 30]: \(\alpha(\mathbf{q}, \mathbf{k}_i) = \frac{1}{m}\)
+  [Math 31]: \(i\)
+  [Math 32]: \(1\)
+  [Math 33]: (11.1.2)¶\[\alpha(\mathbf{q}, \mathbf{k}_i) = \frac{\alpha(\mathbf{q}, \mathbf{k}_i)}{{\sum_j} \alpha(\mathbf{q}, \mathbf{k}_j)}.\]
+  [Math 34]: \(a(\mathbf{q}, \mathbf{k})\)
+  [Math 35]: (11.1.3)¶\[\alpha(\mathbf{q}, \mathbf{k}_i) = \frac{\exp(a(\mathbf{q}, \mathbf{k}_i))}{\sum_j \exp(a(\mathbf{q}, \mathbf{k}_j))}.\]
+  [Math 36]: \(\mathbf{v}_\mathit{i}\)
+  [Math 37]: \(\mathbf{q}\)
+  [Math 38]: \(\mathbf{k}_\mathit{i}\)
+  [Math 39]: \(1\)
+  [Math 40]: \(1\)

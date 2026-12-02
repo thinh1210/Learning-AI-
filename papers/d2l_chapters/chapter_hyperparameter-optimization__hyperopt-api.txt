@@ -1,0 +1,19 @@
+CHAPTER: 19. Hyperparameter Optimization
+SECTION: 19.2. Hyperparameter Optimization API
+URL: https://d2l.ai/chapter_hyperparameter-optimization/hyperopt-api.html
+HEADINGS:
+  - 19.2.Hyperparameter Optimization API¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 19.2.1.Searcher¶
+  - 19.2.2.Scheduler¶
+  - 19.2.3.Tuner¶
+  - 19.2.4.Bookkeeping the Performance of HPO Algorithms¶
+  - 19.2.5.Example: Optimizing the Hyperparameters of a Convolutional Neural Network¶
+  - 19.2.6.Comparing HPO Algorithms¶
+  - 19.2.7.Summary¶
+  - 19.2.8.Exercises¶
+MATH COUNT: 5
+  [Math 1]: \(50\)
+  [Math 2]: \(50\)
+  [Math 3]: \([8, 1024]\)
+  [Math 4]: \([0, 0.95]\)
+  [Math 5]: \([16, 384]\)

@@ -1,0 +1,25 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.4. The Bahdanau Attention Mechanism
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/bahdanau-attention.html
+HEADINGS:
+  - 11.4.The Bahdanau Attention Mechanism¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.4.1.Model¶
+  - 11.4.2.Defining the Decoder with Attention¶
+  - 11.4.3.Training¶
+  - 11.4.4.Summary¶
+  - 11.4.5.Exercises¶
+MATH COUNT: 14
+  [Math 1]: \(\mathbf{c}\)
+  [Math 2]: \(\mathbf{h}_{t}\)
+  [Math 3]: \(\mathbf{s}_{t'-1}\)
+  [Math 4]: \(\mathbf{c}_{t'}\)
+  [Math 5]: \(t'\)
+  [Math 6]: \(T\)
+  [Math 7]: (11.4.1)¶\[\mathbf{c}_{t'} = \sum_{t=1}^{T} \alpha(\mathbf{s}_{t' - 1}, \mathbf{h}_{t}) \mathbf{h}_{t}.\]
+  [Math 8]: \(\mathbf{s}_{t' - 1}\)
+  [Math 9]: \(\mathbf{h}_{t}\)
+  [Math 10]: \(\mathbf{c}_{t'}\)
+  [Math 11]: \(\mathbf{s}_{t'}\)
+  [Math 12]: \(\alpha\)
+  [Math 13]: \(T\)
+  [Math 14]: \(t'-1\)

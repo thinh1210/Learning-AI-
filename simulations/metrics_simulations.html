@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metrics &amp; Ops Lab — AI Simulation Suite</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation (copy từ index.html + lab hiện tại) -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo">AI</div>
+      <div class="brand-title">
+        <h1>AI Knowledge &amp; Simulation Suite</h1>
+        <span>D2L.AI &amp; LEARN-AI-ENGINEERING SYNTHESIS</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link active">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero-section">
+      <span class="badge-tag">📏 PHÒNG THÍ NGHIỆM ĐO LƯỜNG &amp; VẬN HÀNH</span>
+      <h1 class="hero-title">Metrics &amp; Ops: đo cho đúng, chứ không đo cho đẹp</h1>
+      <p class="hero-subtitle">
+        Năm mô phỏng chứng minh năm điều <strong>kiểm tra được bằng số</strong>: accuracy đánh lừa trên dữ liệu mất cân bằng,
+        khoảng tin cậy khiến “cải tiến 0,5%” thành nhiễu, cosine khác dot khi độ dài biến thiên, p99 là trải nghiệm điển hình
+        chứ không phải trung bình, và với $n$ rất lớn thì <em>mọi</em> trôi đều “có ý nghĩa thống kê”.
+      </p>
+    </section>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-confusion">🧪 1. Accuracy Đánh Lừa &amp; P / R / F1</button>
+        <button class="tab-btn" data-target="tab-uncertainty">🧪 2. Khoảng Tin Cậy &amp; So Sánh</button>
+        <button class="tab-btn" data-target="tab-retrieval">🧪 3. Truy Hồi &amp; Chunking</button>
+        <button class="tab-btn" data-target="tab-tail-latency">🧪 4. Độ Trễ Đuôi &amp; Little's Law</button>
+        <button class="tab-btn" data-target="tab-drift">🧪 5. Phát Hiện Trôi Phân Phối</button>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 1: CONFUSION MATRIX — ACCURACY ĐÁNH LỪA                          -->
+      <!-- ==================================================================== -->
+      <div id="tab-confusion" class="tab-content active">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem;color: var(--text-bright);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;">
+            <span style="color:var(--accent-rose);">▍</span> Accuracy đánh lừa, Precision / Recall / F1, và ngưỡng quyết định τ
+          </h3>
+          <p style="color:var(--accent-cyan);font-size:.85rem;margin-bottom:.9rem;">
+            📖 Chương 16 §3.5 — Đánh giá: accuracy / $F_1$ / AUC và các bẫy trong NLP · <a href="../docs/book/part8_nlp/ch16_nlp_applications.html">lý thuyết</a>
+            &nbsp;·&nbsp; Chương 29 §3.1 — Chọn metric theo quyết định · <a href="../docs/book/part11_ai_engineering/ch29_evaluation_safety_and_governance.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:1.1rem;">
+            Nếu 99% mẫu là lớp âm, một chương trình <strong>luôn</strong> trả lời “âm” đạt 99% accuracy và bắt được <strong>0</strong> mẫu dương
+            (Bổ đề 16.L5). $F_1$ là trung bình <em>điều hòa</em> của precision và recall nên bị chi phối bởi số nhỏ: một vế bằng 0 thì $F_1=0$.
+            Panel (B) cho thấy đánh đổi Precision–Recall khi trượt ngưỡng τ: hai đại lượng luôn đổi <strong>ngược chiều</strong>.
+          </p>
+
+          <div class="math-box">
+            \[
+              \mathrm{Acc}=\frac{TP+TN}{n},\quad P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad
+              F_1=\frac{2PR}{P+R}=\frac{2TP}{2TP+FP+FN}
+            \]
+          </div>
+          <div class="math-box">
+            \[
+              r=\mathbb{P}(y=1)=\frac{TP+FN}{n},\qquad
+              \mathrm{Acc}_{\text{const}}=1-r,\qquad
+              \mathrm{AM}(P,R)-\mathrm{HM}(P,R)=\frac{(P-R)^{2}}{2(P+R)}\ \ge\ 0
+            \]
+          </div>
+
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:1.4rem 0 .6rem;">(A) Ma trận nhầm lẫn $2\times2$ — nhập tay hoặc sinh từ $r$ và chất lượng bộ phân loại</h4>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:130px;">
+              <label for="cm-tp">TP (dương đúng)</label>
+              <input type="number" id="cm-tp" min="0" max="100000000" step="1" value="40">
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="cm-fp">FP (dương sai)</label>
+              <input type="number" id="cm-fp" min="0" max="100000000" step="1" value="10">
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="cm-fn">FN (âm sai)</label>
+              <input type="number" id="cm-fn" min="0" max="100000000" step="1" value="60">
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="cm-tn">TN (âm đúng)</label>
+              <input type="number" id="cm-tn" min="0" max="100000000" step="1" value="890">
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:220px;">
+              <label for="cm-r">Tỉ lệ lớp dương (sinh ma trận) r: <span id="cm-r-val" style="color:var(--accent-cyan);">0.1000</span></label>
+              <input type="range" id="cm-r" min="0.001" max="0.999" step="0.001" value="0.1">
+            </div>
+            <div class="control-group" style="min-width:220px;">
+              <label for="cm-sep">Chất lượng bộ phân loại d′ (khoảng cách hai phân phối điểm, đơn vị σ): <span id="cm-sep-val" style="color:var(--accent-amber);">2.0000</span></label>
+              <input type="range" id="cm-sep" min="0" max="6" step="0.1" value="2">
+            </div>
+            <div class="control-group" style="min-width:200px;">
+              <label for="cm-n">Cỡ tập n: <span id="cm-n-val" style="color:var(--accent-indigo);">1000</span></label>
+              <input type="range" id="cm-n" min="100" max="100000" step="100" value="1000">
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-secondary" id="cm-gen-btn">⟳ Sinh ma trận từ r, d′</button>
+              <button class="btn btn-cyan" id="cm-unbalanced-btn">⚠ Chế độ mất cân bằng r = 0.01</button>
+              <button class="btn btn-outline" id="cm-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="cm-grid" style="margin-bottom:1rem;"></div>
+          <div id="cm-metrics"></div>
+          <div id="cm-verdict"></div>
+
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:1.6rem 0 .6rem;">(B) Ngưỡng τ, đường cong Precision–Recall và sự đổi ngược chiều</h4>
+          <div class="math-box">
+            \[
+              s\mid y=1\sim\mathcal{N}\!\left(+\tfrac{d'}{2},\,1\right),\qquad
+              s\mid y=0\sim\mathcal{N}\!\left(-\tfrac{d'}{2},\,1\right),\qquad
+              \hat{y}=\mathbf{1}[s\ge\tau]
+            \]
+            \[
+              P(\tau)=\frac{\#\{s_i\ge\tau,\ y_i=1\}}{\#\{s_i\ge\tau\}},\qquad
+              R(\tau)=\frac{\#\{s_i\ge\tau,\ y_i=1\}}{\#\{y_i=1\}},\qquad
+              F_1(\tau)=\frac{2P(\tau)R(\tau)}{P(\tau)+R(\tau)}
+            \]
+          </div>
+          <p style="color:var(--text-dim);font-size:.8rem;margin-bottom:.9rem;">
+            ⚠ Mô hình hoá đơn giản hoá: điểm số được sinh từ hai phân phối Gauss cùng phương sai, <strong>không</strong> phải logits của một mạng thật.
+            Mẫu $n=1000$ dùng seed cố định nên kết quả tái lập được.
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex:1;min-width:280px;">
+              <label for="cm-tau">Ngưỡng quyết định τ: <span id="cm-tau-val" style="color:var(--accent-purple);">0.0000</span></label>
+              <input type="range" id="cm-tau" min="-4" max="4" step="0.05" value="0">
+            </div>
+          </div>
+
+          <div id="cm-pr-out"></div>
+          <div class="visualizer-stage" style="padding:.75rem;margin-bottom:1rem;">
+            <canvas id="cm-pr-canvas" width="760" height="320" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="heatmap-table" style="width:100%;max-width:560px;">
+              <thead><tr><th>τ</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+              <tbody id="cm-pr-table-body"></tbody>
+            </table>
+          </div>
+          <p style="color:var(--text-dim);font-size:.8rem;margin-top:.6rem;">
+            Đọc bảng theo cột: τ tăng ⇒ Precision tăng, Recall giảm. Không có ngưỡng nào tốt cho cả hai — đó là lý do phải chọn τ từ
+            <strong>chi phí lỗi</strong> $c_{10},c_{01}$ (ch29 §3.1), không từ thói quen.
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 2: KHOẢNG TIN CẬY                                                -->
+      <!-- ==================================================================== -->
+      <div id="tab-uncertainty" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem;color: var(--text-bright);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;">
+            <span style="color:var(--accent-cyan);">▍</span> Khoảng tin cậy: đo trên bao nhiêu mẫu, và khi nào “hơn 0,5%” là không có gì
+          </h3>
+          <p style="color:var(--accent-cyan);font-size:.85rem;margin-bottom:.9rem;">
+            📖 Chương 29 §3.2 — Đánh giá LLM và nhiễm benchmark · <a href="../docs/book/part11_ai_engineering/ch29_evaluation_safety_and_governance.html">lý thuyết</a>
+            &nbsp;·&nbsp; Bổ đề 29.L2 (khoảng tin cậy cho độ chính xác)
+          </p>
+          <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:1.1rem;">
+            Với $n=1000$ và $\hat p=0{,}90$, độ lệch chuẩn là $0{,}0095$ nên khoảng tin cậy 95% rộng $\pm 1{,}9$ điểm phần trăm —
+            <strong>lớn gấp bốn lần</strong> “cải tiến” 0,5 điểm mà nhiều báo cáo ca ngợi. Hai khoảng được in song song:
+            <em>Wald</em> (xấp xỉ chuẩn, hỏng khi $\hat p$ gần 0/1) và <em>Wilson</em> (luôn nằm trong $[0,1]$, bất đối xứng).
+          </p>
+
+          <div class="math-box">
+            \[
+              \mathrm{SE}(\hat p)=\sqrt{\frac{\hat p\,(1-\hat p)}{n}},\qquad
+              \mathrm{CI}_{95}^{\text{Wald}}=\hat p\pm 1{,}96\,\mathrm{SE}
+            \]
+            \[
+              \mathrm{CI}_{95}^{\text{Wilson}}=
+              \frac{\hat p+\frac{z^{2}}{2n}\ \pm\ z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^{2}}{4n^{2}}}}{1+\dfrac{z^{2}}{n}},
+              \qquad z=1{,}96
+            \]
+          </div>
+          <div class="math-box">
+            \[
+              n\ \ge\ \frac{1{,}96^{2}}{4\varepsilon^{2}}\quad(\text{for }\pm\varepsilon,\ \hat p\approx0{,}5),
+              \qquad
+              \mathrm{SD}(\bar d)\le\frac{1}{\sqrt{n}}\ \Rightarrow\ \mathrm{CI}_{95}(\Delta)=\Delta\pm\frac{1{,}96}{\sqrt{n}}
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:230px;">
+              <label for="ci-n">Cỡ tập đánh giá n: <span id="ci-n-val" style="color:var(--accent-cyan);">1000</span></label>
+              <input type="range" id="ci-n" min="50" max="100000" step="50" value="1000">
+            </div>
+            <div class="control-group" style="min-width:210px;">
+              <label for="ci-phat">Độ chính xác mô hình A p̂: <span id="ci-phat-val" style="color:var(--accent-emerald);">0.9000</span></label>
+              <input type="range" id="ci-phat" min="0.001" max="0.999" step="0.001" value="0.9">
+            </div>
+            <div class="control-group" style="min-width:210px;">
+              <label for="ci-delta">Chênh lệch Δ = p̂_A − p̂_B: <span id="ci-delta-val" style="color:var(--accent-amber);">0.0050</span></label>
+              <input type="range" id="ci-delta" min="-0.1" max="0.1" step="0.001" value="0.005">
+            </div>
+            <div class="control-group" style="min-width:170px;">
+              <label for="ci-eps">Máy tính ngược: ±ε</label>
+              <input type="number" id="ci-eps" min="0.0001" max="0.5" step="0.0001" value="0.01">
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-cyan" id="ci-example-btn">📌 Ví dụ chương: 0,5% trên 1000 mẫu</button>
+              <button class="btn btn-outline" id="ci-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="ci-metrics"></div>
+          <div id="ci-formula" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;margin-bottom:.9rem;"></div>
+          <div id="ci-compare" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;margin-bottom:.9rem;"></div>
+
+          <div class="visualizer-stage" style="padding:.6rem;margin-bottom:.5rem;">
+            <canvas id="ci-canvas" width="820" height="220" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+          <p style="color:var(--text-dim);font-size:.8rem;margin-bottom:1rem;">
+            Dải màu = khoảng tin cậy 95% của chênh lệch $\Delta$, đường chấm = 0. Điểm Δ nằm trong dải ⇒ <strong>chưa kết luận được</strong>.
+          </p>
+
+          <div id="ci-verdict"></div>
+          <div id="ci-reverse" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;margin-bottom:.9rem;"></div>
+          <div id="ci-book" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 3: TRUY HỒI                                                      -->
+      <!-- ==================================================================== -->
+      <div id="tab-retrieval" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem;color: var(--text-bright);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;">
+            <span style="color:var(--accent-indigo);">▍</span> Truy hồi: cosine vs dot, recall@k / MRR / NDCG, và cái giá của chunking
+          </h3>
+          <p style="color:var(--accent-cyan);font-size:.85rem;margin-bottom:.9rem;">
+            📖 Chương 25 §3.2–3.5 — Biểu diễn &amp; tương đồng, chunking, đánh giá RAG · <a href="../docs/book/part11_ai_engineering/ch25_retrieval_augmented_generation.html">lý thuyết</a>
+          </p>
+
+          <!-- (a) cosine vs dot -->
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:.4rem 0 .6rem;">(a) Cosine đo hướng, dot đo hướng × độ dài</h4>
+          <div class="math-box">
+            \[
+              \cos(\mathbf{a},\mathbf{b})=\frac{\mathbf{a}^{\top}\mathbf{b}}{\lVert\mathbf{a}\rVert_2\,\lVert\mathbf{b}\rVert_2},
+              \qquad
+              \mathbf{a}^{\top}\mathbf{b}=\cos(\mathbf{a},\mathbf{b})\cdot\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert,
+              \qquad
+              \lVert\hat{\mathbf{a}}-\hat{\mathbf{b}}\rVert_2^{2}=2-2\cos(\mathbf{a},\mathbf{b})
+            \]
+          </div>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:190px;">
+              <label for="rv-a1">a₁: <span id="rv-a1-val" style="color:var(--accent-cyan);">1.2000</span></label>
+              <input type="range" id="rv-a1" min="-3" max="3" step="0.1" value="1.2">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label for="rv-a2">a₂: <span id="rv-a2-val" style="color:var(--accent-cyan);">0.7000</span></label>
+              <input type="range" id="rv-a2" min="-3" max="3" step="0.1" value="0.7">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label for="rv-b1">b₁: <span id="rv-b1-val" style="color:var(--accent-amber);">0.4000</span></label>
+              <input type="range" id="rv-b1" min="-3" max="3" step="0.1" value="0.4">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label for="rv-b2">b₂: <span id="rv-b2-val" style="color:var(--accent-amber);">1.6000</span></label>
+              <input type="range" id="rv-b2" min="-3" max="3" step="0.1" value="1.6">
+            </div>
+            <div class="control-group" style="min-width:230px;">
+              <label for="rv-ynorm">Độ dài tài liệu Y ‖Y‖: <span id="rv-ynorm-val" style="color:var(--accent-emerald);">3.0000</span></label>
+              <input type="range" id="rv-ynorm" min="1" max="5" step="0.1" value="3">
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:1rem;">
+            <div class="visualizer-stage" style="padding:.6rem;min-height:300px;">
+              <canvas id="rv-canvas" width="520" height="300" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            </div>
+            <div>
+              <div id="rv-vec-out"></div>
+              <div id="rv-cmp-out" style="background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.3);border-radius:8px;padding:.9rem;margin-top:.75rem;"></div>
+            </div>
+          </div>
+
+          <!-- (b) ranking metrics -->
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:1.6rem 0 .6rem;">(b) Một xếp hạng 8 tài liệu: HitRate, recall@k, MRR, NDCG@k</h4>
+          <div class="math-box">
+            \[
+              \mathrm{DCG}@k=\sum_{i=1}^{k}\frac{\mathrm{rel}_i}{\log_2(i+1)},\qquad
+              \mathrm{NDCG}@k=\frac{\mathrm{DCG}@k}{\mathrm{IDCG}@k}\in[0,1],
+              \qquad
+              \mathrm{IDCG}@k=\ \text{DCG of the ideal order}\ (\mathrm{rel}\downarrow)
+            \]
+            \[
+              \mathrm{HitRate}@k=\mathbf{1}\big[\lvert\mathrm{top}_k\cap\mathcal{G}_q\rvert>0\big],\qquad
+              \mathrm{Recall}@k=\frac{\lvert\mathrm{top}_k\cap\mathcal{G}_q\rvert}{\lvert\mathcal{G}_q\rvert},\qquad
+              \mathrm{MRR}@k=\frac{1}{\mathrm{rank}^{*}}\,\mathbf{1}[\mathrm{rank}^{*}\le k]
+            \]
+          </div>
+          <div class="sim-controls">
+            <div class="control-group" style="flex:1;min-width:280px;">
+              <label for="rv-k">Cắt top-k: <span id="rv-k-val" style="color:var(--accent-emerald);">3</span></label>
+              <input type="range" id="rv-k" min="1" max="8" step="1" value="3">
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-cyan" id="rv-ideal-btn">🏆 Xếp hạng lý tưởng (NDCG = 1)</button>
+              <button class="btn btn-outline" id="rv-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="rv-metrics-out"></div>
+          <div class="grid-2" style="margin-bottom:1rem;">
+            <div style="overflow-x:auto;">
+              <table class="heatmap-table" style="width:100%;">
+                <thead><tr><th>Hạng</th><th>Tài liệu</th><th>rel</th><th>Nhãn</th><th>1/log₂(i+1)</th></tr></thead>
+                <tbody id="rv-rank-body"></tbody>
+              </table>
+            </div>
+            <div id="rv-steps-out" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;"></div>
+          </div>
+
+          <!-- (c) chunking -->
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:1.6rem 0 .6rem;">(c) Chunking: số mảnh, chi phí lưu, và xác suất đáp án bị cắt vỡ</h4>
+          <div class="math-box">
+            \[
+              g=s-o,\qquad
+              m=\left\lceil\frac{N-o}{s-o}\right\rceil=\left\lfloor\frac{N-s}{s-o}\right\rfloor+1,
+              \qquad
+              \text{stored}=m\,s\ \approx\ N\cdot\frac{s}{s-o}
+            \]
+            \[
+              P_{\text{whole}}=\min\!\left(1,\ \frac{s-L}{s-o}\right),
+              \qquad
+              \mathbb{P}(\text{broken})=1-P_{\text{whole}},
+              \qquad
+              k=\left\lfloor\frac{B}{s}\right\rfloor\ \text{(chunks within budget } B\text{)}
+            \]
+          </div>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:150px;">
+              <label for="ck-N">N (token tài liệu)</label>
+              <input type="number" id="ck-N" min="100" max="10000000" step="1" value="50000">
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="ck-s">s (chunk size)</label>
+              <input type="number" id="ck-s" min="8" max="8192" step="1" value="512">
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="ck-o">o (overlap)</label>
+              <input type="number" id="ck-o" min="0" max="4096" step="1" value="128">
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="ck-L">L (độ dài đáp án)</label>
+              <input type="number" id="ck-L" min="1" max="8192" step="1" value="300">
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-cyan" id="ck-example-btn">📌 Ví dụ chương: N=50000, s=512, o=128, L=300</button>
+              <button class="btn btn-secondary" id="ck-struct-btn">🧱 Phương án s=600, o=0 (so sánh)</button>
+              <button class="btn btn-outline" id="ck-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+          <div id="ck-out"></div>
+          <div id="ck-note"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 4: ĐỘ TRỄ ĐUÔI & LITTLE'S LAW                                    -->
+      <!-- ==================================================================== -->
+      <div id="tab-tail-latency" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem;color: var(--text-bright);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;">
+            <span style="color:var(--accent-pink);">▍</span> Độ trễ đuôi: trung bình là con số không có thật
+          </h3>
+          <p style="color:var(--accent-cyan);font-size:.85rem;margin-bottom:.9rem;">
+            📖 Chương 28 §3.2–3.3 — Phục vụ, giám sát, hai đồng hồ và bốn loại tín hiệu · <a href="../docs/book/part11_ai_engineering/ch28_mlops_and_deployment.html">lý thuyết</a>
+            &nbsp;·&nbsp; Bổ đề 28.L1 (độ trễ đuôi), 28.L2 (Little's law)
+          </p>
+          <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:1.1rem;">
+            Độ trễ là biến <strong>hai chế độ</strong>: gần như mọi request nhanh, một ít chạm hàng đợi/khóa/GC và chậm gấp trăm lần.
+            Trung bình nằm <em>giữa</em> hai chế độ nên không request nào có độ trễ đó. Và vì mỗi người dùng bấm nút là một lần rơi vào phân phối,
+            câu hỏi đúng là “xác suất ít nhất một request chạm đuôi trong phiên của tôi” — xác suất đó tiến về 1 theo cấp số nhân.
+          </p>
+
+          <div class="math-box">
+            \[
+              p_{99}=L_{(\lceil 0{,}01\,n\rceil)}\quad(\text{k-th largest after sorting}),
+              \qquad
+              \mathbb{E}[L]=0{,}99\cdot1+0{,}01\cdot100=1{,}99\ \text{ms},
+              \qquad
+              p_{99}=100\ \text{ms}
+            \]
+          </div>
+          <div class="math-box">
+            \[
+              \mathbb{P}\Big(\bigcup_{i=1}^{n}\{L_i>t\}\Big)=1-(1-p)^{n},
+              \qquad
+              n\ \ge\ \frac{\log(1/\delta)}{-\log(1-p)},
+              \qquad
+              L=\lambda W,\qquad c\ \ge\ \frac{\lambda W}{\rho_{\max}}
+            \]
+          </div>
+
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:.4rem 0 .6rem;">(A) 2000 mẫu log-normal + nhiễu đuôi</h4>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:190px;">
+              <label for="lt-mu">μ (log, trung vị = e^μ ms): <span id="lt-mu-val" style="color:var(--accent-cyan);">0.0000</span></label>
+              <input type="range" id="lt-mu" min="0" max="4" step="0.05" value="0">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label for="lt-sigma">σ (log): <span id="lt-sigma-val" style="color:var(--accent-indigo);">0.6000</span></label>
+              <input type="range" id="lt-sigma" min="0" max="1.5" step="0.01" value="0.6">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label for="lt-ptail">Tỉ lệ nhiễu đuôi p: <span id="lt-ptail-val" style="color:var(--accent-amber);">0.01000</span></label>
+              <input type="range" id="lt-ptail" min="0" max="0.1" step="0.001" value="0.01">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label for="lt-factor">Hệ số phóng đại đuôi: <span id="lt-factor-val" style="color:var(--accent-rose);">100.0</span></label>
+              <input type="range" id="lt-factor" min="1" max="500" step="1" value="100">
+            </div>
+            <div style="display:flex;gap:.75rem;align-items:center;padding-top:1.1rem;">
+              <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.85rem;">
+                <input type="checkbox" id="lt-logx">
+                <span>Thang log₁₀ cho trục độ trễ</span>
+              </label>
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-cyan" id="lt-preset-btn">📌 Ví dụ chương: 99%·1 ms + 1%·100 ms</button>
+              <button class="btn btn-outline" id="lt-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="lt-stats"></div>
+          <div class="visualizer-stage" style="padding:.6rem;margin-bottom:1rem;">
+            <canvas id="lt-canvas" width="780" height="320" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+          <div id="lt-example" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;margin-bottom:1.6rem;"></div>
+
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:0 0 .6rem;">(B) Little's law: cần bao nhiêu worker</h4>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:170px;">
+              <label for="lt-lambda">λ (request/giây)</label>
+              <input type="number" id="lt-lambda" min="0.01" max="1000000" step="1" value="500">
+            </div>
+            <div class="control-group" style="min-width:170px;">
+              <label for="lt-w">W (ms/request)</label>
+              <input type="number" id="lt-w" min="0.01" max="100000" step="0.1" value="40">
+            </div>
+            <div class="control-group" style="min-width:170px;">
+              <label for="lt-rho">ρ_max (hệ số sử dụng tối đa)</label>
+              <input type="number" id="lt-rho" min="0.1" max="1" step="0.05" value="0.7">
+            </div>
+          </div>
+          <div id="lt-little" style="margin-bottom:1.6rem;"></div>
+
+          <h4 style="color: var(--text-bright);font-size:1.02rem;margin:0 0 .6rem;">(C) Xác suất chạm đuôi: $1-(1-p)^{n}$</h4>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:180px;">
+              <label for="lt-p">p (một request chạm đuôi)</label>
+              <input type="number" id="lt-p" min="0.000001" max="1" step="0.000001" value="0.01">
+            </div>
+            <div class="control-group" style="min-width:180px;">
+              <label for="lt-np">n (số request trong phiên)</label>
+              <input type="number" id="lt-np" min="1" max="1000000" step="1" value="100">
+            </div>
+          </div>
+          <div id="lt-tailprob"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 5: PHÁT HIỆN TRÔI PHÂN PHỐI                                      -->
+      <!-- ==================================================================== -->
+      <div id="tab-drift" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem;color: var(--text-bright);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;">
+            <span style="color:var(--accent-emerald);">▍</span> Phát hiện trôi phân phối bằng $\chi^{2}$, và nghịch lý p-value
+          </h3>
+          <p style="color:var(--accent-cyan);font-size:.85rem;margin-bottom:.9rem;">
+            📖 Chương 28 §3.3 — Phát hiện trôi bằng kiểm định, phân loại bằng tác động · <a href="../docs/book/part11_ai_engineering/ch28_mlops_and_deployment.html">lý thuyết</a>
+            &nbsp;·&nbsp; Bổ đề 28.L3 (độ phân giải $\Theta(1/\sqrt n)$ và nghịch lý p-value)
+          </p>
+          <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:1.1rem;">
+            Câu hỏi “hai phân phối có giống nhau không” <strong>không bao giờ</strong> trả lời được theo nghĩa tuyệt đối — chỉ trả lời được
+            “khác biệt quan sát được có lớn hơn nhiễu lấy mẫu hay không”. Nhiễu của một CDF ước lượng từ $n$ điểm là cỡ $1/\sqrt n$,
+            nên mọi kiểm định trôi chỉ phát hiện được dịch chuyển lớn hơn cỡ đó. Hệ quả nghịch lý: khi $n$ rất lớn,
+            <strong>mọi</strong> trôi — kể cả trôi vô hại về kinh doanh — đều “có ý nghĩa thống kê”. Bấm “Nghịch lý p-value” dưới đây để thấy.
+          </p>
+
+          <div class="math-box">
+            \[
+              X^{2}=\sum_{k=1}^{K}\frac{(O_k-E_k)^{2}}{E_k},\qquad E_k=n_{\text{new}}\,p_k,
+              \qquad X^{2}\ \approx\ \chi^{2}(K-1)\ \text{under } H_0:\ P=Q
+            \]
+            \[
+              \lambda_{\text{nc}}=n_{\text{new}}\,\delta^{2}\,\mathcal{I}
+              \qquad(\text{location shift, unit variance}\Rightarrow \mathcal{I}=1),
+              \qquad
+              \mathrm{TV}(\hat p,\hat q)=\tfrac12\sum_{k=1}^{K}\lvert \hat q_k-\hat p_k\rvert
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex:1;min-width:260px;">
+              <label for="dr-delta">Dịch chuyển δ (đơn vị độ lệch chuẩn): <span id="dr-delta-val" style="color:var(--accent-rose);">0.2000</span></label>
+              <input type="range" id="dr-delta" min="0" max="2" step="0.005" value="0.2">
+            </div>
+            <div class="control-group" style="flex:1;min-width:240px;">
+              <label for="dr-n">Cỡ mẫu n: <span id="dr-n-val" style="color:var(--accent-cyan);">10000</span></label>
+              <input type="range" id="dr-n" min="100" max="100000" step="100" value="10000">
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-cyan" id="dr-paradox-btn">⚠ Nghịch lý p-value: δ = 0,02 với n = 100 000</button>
+              <button class="btn btn-outline" id="dr-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="dr-metrics"></div>
+          <div class="visualizer-stage" style="padding:.6rem;margin-bottom:1rem;">
+            <canvas id="dr-canvas" width="780" height="320" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+          <div id="dr-detail" style="background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;margin-bottom:.5rem;"></div>
+          <div id="dr-verdict"></div>
+          <p style="color:var(--text-dim);font-size:.8rem;margin-top:.5rem;">
+            ⚠ Mẫu hiện tại được sinh <strong>tất định</strong> theo phân vị (stratified) để tái lập được, nên $X^{2}$ chủ yếu phản ánh dịch chuyển $\delta$;
+            dữ liệu thật cộng thêm nhiễu lấy mẫu i.i.d. Giá trị tới hạn và p-value tính chính xác từ CDF $\chi^{2}_{K-1}$
+            (hàm gamma không đầy đủ, sai số &lt; 1e-10) — ví dụ $\chi^{2}_{0{,}95}(19)=30{,}1435$.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Metrics &amp; Ops Lab • ch16 §3.5 · ch25 §3.2–3.5 · ch28 §3.2–3.3 · ch29 §3.1–3.2</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/metrics_simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.10. Transposed Convolution
+URL: https://d2l.ai/chapter_computer-vision/transposed-conv.html
+HEADINGS:
+  - 14.10.Transposed Convolution¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.10.1.Basic Operation¶
+  - 14.10.2.Padding, Strides, and Multiple Channels¶
+  - 14.10.3.Connection to Matrix Transposition¶
+  - 14.10.4.Summary¶
+  - 14.10.5.Exercises¶
+MATH COUNT: 43
+  [Math 1]: \(n_h \times n_w\)
+  [Math 2]: \(k_h \times k_w\)
+  [Math 3]: \(n_w\)
+  [Math 4]: \(n_h\)
+  [Math 5]: \(n_h n_w\)
+  [Math 6]: \((n_h + k_h - 1) \times (n_w + k_w - 1)\)
+  [Math 7]: \(k_h \times k_w\)
+  [Math 8]: \(2\times 2\)
+  [Math 9]: \(2\times 2\)
+  [Math 10]: \(2\times 2\)
+  [Math 11]: \(2\times 2\)
+  [Math 12]: \(c_i\)
+  [Math 13]: \(k_h\times k_w\)
+  [Math 14]: \(c_i\times k_h\times k_w\)
+  [Math 15]: \(\mathsf{X}\)
+  [Math 16]: \(f\)
+  [Math 17]: \(\mathsf{Y}=f(\mathsf{X})\)
+  [Math 18]: \(g\)
+  [Math 19]: \(f\)
+  [Math 20]: \(\mathsf{X}\)
+  [Math 21]: \(g(Y)\)
+  [Math 22]: \(\mathsf{X}\)
+  [Math 23]: \(3\times 3\)
+  [Math 24]: \(2\times 2\)
+  [Math 25]: \(4\)
+  [Math 26]: \(9\)
+  [Math 27]: \(2 \times 2\)
+  [Math 28]: \((9, 4)\)
+  [Math 29]: \(\mathbf{x}\)
+  [Math 30]: \(\mathbf{W}\)
+  [Math 31]: \(\mathbf{y}=\mathbf{W}\mathbf{x}\)
+  [Math 32]: \(\nabla_{\mathbf{x}}\mathbf{y}=\mathbf{W}^\top\)
+  [Math 33]: \(\mathbf{W}^\top\)
+  [Math 34]: \(\mathbf{W}^\top\)
+  [Math 35]: \(\mathbf{W}\)
+  [Math 36]: \(\mathsf{X}\)
+  [Math 37]: \(f\)
+  [Math 38]: \(\mathsf{Y}=f(\mathsf{X})\)
+  [Math 39]: \(g\)
+  [Math 40]: \(f\)

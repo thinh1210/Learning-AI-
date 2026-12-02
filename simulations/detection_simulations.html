@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Object Detection Lab — IoU, NMS, Anchor &amp; Focal Loss</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: var(--accent-rose); border-color: var(--accent-rose); color: #ffffff, var(--accent-amber));">🎯</div>
+      <div class="brand-title">
+        <h1>AI Knowledge &amp; Simulation Suite</h1>
+        <span>D2L.AI &amp; LEARN-AI-ENGINEERING SYNTHESIS</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link active">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3);">
+        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC — CHƯƠNG 14
+      </span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Phát Hiện Đối Tượng: IoU, NMS, Anchor &amp; Focal Loss
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
+        Nhãn của bài toán phát hiện là một <strong>tập</strong>, không phải một vector — nên phải có ba khâu tách rời:
+        sinh ứng viên (anchor), học (điểm số + độ lệch), và hậu kiểm (NMS). Lab này đo đúng ba khâu đó:
+        <strong>IoU</strong> có phải metric không, <strong>NMS</strong> phụ thuộc thứ tự đến mức nào,
+        <strong>offset hồi quy</strong> bất biến tỉ lệ ra sao, và <strong>focal loss</strong> tái phân bổ trọng số thế nào
+        khi tỉ lệ dương:âm là 1:4607.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-iou-nms">📐 1. IoU &amp; Non-Maximum Suppression</button>
+        <button class="tab-btn" data-target="tab-anchor">⚓ 2. Anchor Box &amp; Offset Bất Biến Tỉ Lệ</button>
+        <button class="tab-btn" data-target="tab-focal">⚖️ 3. Focal Loss &amp; Mất Cân Bằng Lớp</button>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 1: IoU & NMS                                                      -->
+      <!-- ==================================================================== -->
+      <div id="tab-iou-nms" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> IoU, Khoảng Cách Jaccard &amp; Thuật Toán NMS
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: 0.9rem;">
+            📖 Chương 14 §3.1 — Bài toán phát hiện đối tượng: nhãn có cấu trúc (Bổ đề 14.L1, 14.L2) ·
+            <a href="../docs/book/part7_vision/ch14_computer_vision.html">lý thuyết</a>
+          </p>
+
+          <div class="math-box">
+            \[ \operatorname{IoU}(A,B)=\frac{\lvert A\cap B\rvert}{\lvert A\cup B\rvert}=\frac{w_{\text{inter}}\,h_{\text{inter}}}{\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert} \]
+            \[ d_{\text{Jaccard}}(A,B)=1-\operatorname{IoU}(A,B) \]
+            \[ \text{NMS:}\quad i^{\star}=\arg\max_{i\in\mathcal{R}} s_i,\qquad \mathcal{R}\leftarrow\{\,j\in\mathcal{R}\;:\;\operatorname{IoU}(B_j,B_{i^{\star}})\le\tau\,\} \]
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            <strong>(a) Đo:</strong> kéo trực tiếp hai hộp trên canvas hoặc dùng thanh trượt. Mọi con số bên dưới
+            (\(w_{\text{inter}},h_{\text{inter}}\), diện tích hợp, IoU, khoảng cách Jaccard) được tính lại ngay.
+            Hộp lưu dạng <em>góc trên-trái + kích thước</em>: \(A=[x,x+w]\times[y,y+h]\).
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-a-x">Hộp A — \(x_A\)</label>
+              <input type="range" id="iou-a-x" min="0" max="100" step="1" value="14">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-a-y">Hộp A — \(y_A\)</label>
+              <input type="range" id="iou-a-y" min="0" max="100" step="1" value="22">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-a-w">Hộp A — \(w_A\)</label>
+              <input type="range" id="iou-a-w" min="0" max="100" step="1" value="44">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-a-h">Hộp A — \(h_A\)</label>
+              <input type="range" id="iou-a-h" min="0" max="100" step="1" value="36">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-b-x">Hộp B — \(x_B\)</label>
+              <input type="range" id="iou-b-x" min="0" max="100" step="1" value="36">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-b-y">Hộp B — \(y_B\)</label>
+              <input type="range" id="iou-b-y" min="0" max="100" step="1" value="38">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-b-w">Hộp B — \(w_B\)</label>
+              <input type="range" id="iou-b-w" min="0" max="100" step="1" value="44">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="iou-b-h">Hộp B — \(h_B\)</label>
+              <input type="range" id="iou-b-h" min="0" max="100" step="1" value="36">
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="iou-reset">↺ Hộp mặc định</button>
+              <button class="btn btn-cyan" id="iou-degenerate">⚠️ Hộp suy biến (\(w=0\))</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 400px;">
+            <canvas id="iou-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="iou-readout" style="margin-top: 1.25rem;"></div>
+
+          <!-- (b) NMS -->
+          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--border-color);">
+            <h4 style="color: var(--text-bright); font-size:1.1rem; margin-bottom:.4rem;">(b) NMS — và vì sao kết quả phụ thuộc thứ tự sắp xếp điểm</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+              Sáu hộp: <strong>H1, H2, H3</strong> là bộ ba phản ví dụ của chương — hộp vuông cạnh \(1\) tại
+              \(x=0,\ 0.25,\ 0.55\); ba hộp còn lại nằm xa để thấy NMS loại cả hộp trùng ở nơi khác.
+              Điểm số chỉnh được. Bật/tắt nút hoán vị để <strong>thấy</strong> kết quả đổi lực lượng.
+            </p>
+
+            <div class="sim-controls">
+              <div class="control-group" style="min-width: 210px; flex: 1;">
+                <label for="nms-tau">Ngưỡng \(\tau\): <span id="nms-tau-val" style="color:var(--accent-amber); font-weight:700;">0.5000</span></label>
+                <input type="range" id="nms-tau" min="0" max="1" step="0.01" value="0.5">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="nms-score-0">Điểm H1</label>
+                <input type="number" id="nms-score-0" min="0" max="1" step="0.01" value="0.9">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="nms-score-1">Điểm H2</label>
+                <input type="number" id="nms-score-1" min="0" max="1" step="0.01" value="0.8">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="nms-score-2">Điểm H3</label>
+                <input type="number" id="nms-score-2" min="0" max="1" step="0.01" value="0.7">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="nms-score-3">Điểm H4</label>
+                <input type="number" id="nms-score-3" min="0" max="1" step="0.01" value="0.65">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="nms-score-4">Điểm H5</label>
+                <input type="number" id="nms-score-4" min="0" max="1" step="0.01" value="0.6">
+              </div>
+              <div class="control-group" style="min-width: 120px;">
+                <label for="nms-score-5">Điểm H6</label>
+                <input type="number" id="nms-score-5" min="0" max="1" step="0.01" value="0.55">
+              </div>
+              <div style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap;">
+                <button class="btn btn-cyan" id="nms-run">▶ Chạy NMS</button>
+                <button class="btn btn-secondary" id="nms-toggle-order">🔀 Đổi thứ tự sắp xếp điểm</button>
+              </div>
+            </div>
+
+            <div class="visualizer-stage" style="padding: 1rem; min-height: 300px;">
+              <canvas id="nms-canvas" width="760" height="300" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            </div>
+
+            <div id="nms-output" style="margin-top: 1.25rem;"></div>
+          </div>
+
+          <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 8px;
+                      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
+                      font-size: 0.88rem; color: var(--accent-amber); line-height: 1.8;">
+            ⚠️ <strong>Hai sai lầm phổ biến mà tab này bác bỏ:</strong><br/>
+            ① “\(\operatorname{IoU}\) là metric” — <strong>sai</strong>: \(\operatorname{IoU}(A,A)=1\neq0\), vi phạm tiên đề đồng nhất.
+            Nhưng “\(1-\operatorname{IoU}\) vi phạm bất đẳng thức tam giác” cũng <strong>sai</strong>: nó là khoảng cách Jaccard thật,
+            và tam giác <em>thoả với đẳng thức</em>.<br/>
+            ② “NMS luôn cho cùng kết quả với cùng tập hộp” — <strong>sai</strong>: nó là hàm rời rạc của thứ tự (14.L2(iv)),
+            nên <strong>không khả vi</strong> (14.L2(v)) và buộc phải nằm ngoài mạng.
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 2: ANCHOR & OFFSET                                                -->
+      <!-- ==================================================================== -->
+      <div id="tab-anchor" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-amber);">▍</span> Anchor Box &amp; Độ Lệch Hồi Quy Bất Biến Tỉ Lệ
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: 0.9rem;">
+            📖 Chương 14 §3.2 — Anchor boxes: biến "tập" thành "vector cố định" (Bổ đề 14.L3) ·
+            <a href="../docs/book/part7_vision/ch14_computer_vision.html">lý thuyết</a>
+          </p>
+
+          <div class="math-box">
+            \[ t_x=\frac{x-x_a}{w_a},\qquad t_y=\frac{y-y_a}{h_a},\qquad t_w=\log\frac{w}{w_a},\qquad t_h=\log\frac{h}{h_a} \]
+            \[ x=t_xw_a+x_a,\qquad y=t_yh_a+y_a,\qquad w=w_a e^{t_w},\qquad h=h_a e^{t_h} \]
+            \[ \mathbf{t}\big(c\,\mathbf{b},\;c\,\mathbf{b}_a\big)=\mathbf{t}\big(\mathbf{b},\,\mathbf{b}_a\big)\qquad \forall\,c>0 \]
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Cả hai hộp dùng quy ước <strong>tâm + kích thước</strong> (khác tab 1): \(\mathbf{b}_a=(x_a,y_a,w_a,h_a)\) là anchor,
+            \(\mathbf{b}=(x,y,w,h)\) là hộp thật. Kéo thanh trượt để thấy \(\mathbf{t}\) đổi ra sao, rồi bật công tắc
+            <strong>“nhân mọi toạ độ với \(c\)”</strong> — offset phải <strong>đứng yên tuyệt đối</strong>.
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-ax">Anchor \(x_a\) (tâm)</label>
+              <input type="range" id="anchor-ax" min="0" max="256" step="1" value="84">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-ay">Anchor \(y_a\) (tâm)</label>
+              <input type="range" id="anchor-ay" min="0" max="256" step="1" value="84">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-aw">Anchor \(w_a\)</label>
+              <input type="range" id="anchor-aw" min="2" max="200" step="1" value="64">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-ah">Anchor \(h_a\)</label>
+              <input type="range" id="anchor-ah" min="2" max="200" step="1" value="64">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-tx">Hộp thật \(x\) (tâm)</label>
+              <input type="range" id="anchor-tx" min="0" max="256" step="1" value="100">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-ty">Hộp thật \(y\) (tâm)</label>
+              <input type="range" id="anchor-ty" min="0" max="256" step="1" value="92">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-tw">Hộp thật \(w\)</label>
+              <input type="range" id="anchor-tw" min="2" max="200" step="1" value="80">
+            </div>
+            <div class="control-group" style="min-width: 145px;">
+              <label for="anchor-th">Hộp thật \(h\)</label>
+              <input type="range" id="anchor-th" min="2" max="200" step="1" value="56">
+            </div>
+            <div class="control-group" style="min-width: 200px; flex: 1;">
+              <label for="anchor-c">Hệ số co giãn \(c\): <span id="anchor-c-val" style="color:var(--accent-emerald); font-weight:700;">×1.000</span></label>
+              <input type="range" id="anchor-c" min="0.5" max="4" step="0.05" value="1">
+            </div>
+            <div class="control-group" style="min-width: 220px;">
+              <span style="font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-cyan);">Công tắc bất biến tỉ lệ</span>
+              <label for="anchor-scale-on" style="display:flex; align-items:center; gap:.5rem; font-size:.85rem; font-weight:600; color: var(--text-main); cursor:pointer;">
+                <input type="checkbox" id="anchor-scale-on" style="width:18px; height:18px;">
+                <span>Nhân mọi toạ độ với \(c\)</span>
+              </label>
+            </div>
+            <div style="display:flex; gap:0.6rem; align-items:flex-end;">
+              <button class="btn btn-secondary" id="anchor-reset">↺ Mặc định</button>
+              <button class="btn btn-cyan" onclick="if (typeof detectionInst !== 'undefined' &amp;&amp; detectionInst) { detectionInst.refreshAll(); }">⟳ Tính lại</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 380px;">
+            <canvas id="anchor-canvas" width="760" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="anchor-readout" style="margin-top: 1.25rem;"></div>
+          <div id="anchor-scale-table" style="margin-top: 1.5rem;"></div>
+
+          <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color);">
+            <h4 style="color: var(--text-bright); font-size:1.05rem; margin-bottom:.6rem;">Panel nhỏ — vì sao 9216 anchor sinh ra tỉ lệ 1:4607</h4>
+            <div id="anchor-count-panel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 3: FOCAL LOSS                                                     -->
+      <!-- ==================================================================== -->
+      <div id="tab-focal" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-pink);">▍</span> Focal Loss: Trọng Số Mẫu Dễ &amp; Dạng Đóng Của Gradient
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: 0.9rem;">
+            📖 Chương 14 §3.2 — Vì sao mất cân bằng lớp buộc phải sửa hàm mất mát (Bổ đề 14.L4) ·
+            <a href="../docs/book/part7_vision/ch14_computer_vision.html">lý thuyết</a>
+          </p>
+
+          <div class="math-box">
+            \[ \text{CE}(p_t)=-\log p_t,\qquad \operatorname{FL}(p_t)=-\alpha_t\,(1-p_t)^{\gamma}\log p_t,\qquad \gamma\ge0 \]
+            \[ \rho_\gamma(p_t)=\frac{\lvert g'(p_t)\rvert}{\lvert \text{CE}'(p_t)\rvert}=(1-p_t)^{\gamma-1}\Big[(1-p_t)-\gamma\,p_t\log p_t\Big] \]
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            \(p_t\) là xác suất gán cho lớp đúng (\(p_t=p\) nếu \(y=1\), \(p_t=1-p\) nếu \(y=0\));
+            \(\alpha_t=\alpha\) nếu \(y=1\) và \(1-\alpha\) nếu \(y=0\). Tỉ số \(\rho_\gamma\) là
+            <strong>tỉ số biên độ gradient</strong> của FL so với CE, tính tại \(\alpha_t=1\).
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 230px; flex: 1;">
+              <label for="focal-p">Xác suất lớp đúng \(p_t\): <span id="focal-p-val" style="color:var(--accent-cyan); font-weight:700;">0.9000</span></label>
+              <input type="range" id="focal-p" min="0.01" max="0.999" step="0.001" value="0.9">
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="focal-gamma">Tham số \(\gamma\): <span id="focal-gamma-val" style="color:var(--accent-pink); font-weight:700;">2.00</span></label>
+              <input type="range" id="focal-gamma" min="0" max="5" step="0.1" value="2">
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="focal-alpha">Trọng số lớp \(\alpha\): <span id="focal-alpha-val" style="color:var(--accent-amber); font-weight:700;">0.2500</span></label>
+              <input type="range" id="focal-alpha" min="0" max="1" step="0.01" value="0.25">
+            </div>
+            <div class="control-group" style="min-width: 190px;">
+              <label for="focal-class-select">Nhãn của mẫu</label>
+              <select id="focal-class-select">
+                <option value="1" selected>Dương (y = 1) ⇒ αₜ = α</option>
+                <option value="0">Âm (y = 0) ⇒ αₜ = 1 − α</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:0.6rem; align-items:flex-end;">
+              <button class="btn btn-secondary" id="focal-reset">↺ Mặc định (\(\gamma=2,\alpha=0.25\))</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 1rem; min-height: 400px;">
+            <canvas id="focal-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="focal-readout" style="margin-top: 1.25rem;"></div>
+          <div id="focal-table" style="margin-top: 1.5rem;"></div>
+          <div id="focal-verify" style="margin-top: 1.5rem;"></div>
+
+          <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 8px;
+                      background: rgba(236, 72, 153, 0.08); border: 1px solid rgba(236, 72, 153, 0.35);
+                      font-size: 0.88rem; color: #f9a8d4; line-height: 1.8;">
+            📌 <strong>Đọc kết quả cho đúng:</strong> focal loss <em>không</em> "làm mất mát nhỏ đi" — nó
+            <strong>tái phân bổ</strong> trọng số: mẫu dễ mất gần hết quyền biểu quyết
+            (\((1-p_t)^{\gamma}=0.01\) tại \(p_t=0.9,\gamma=2\) tức nhỏ hơn <strong>100 lần</strong>),
+            còn mẫu khó \((p_t<0.2)\) được <strong>tăng</strong> quyền (hệ số \(>1\)). Đó là lý do không chọn \(\gamma\) quá lớn:
+            \(\gamma\) lớn làm mẫu khó bị tăng quyền quá mức, khiến mất mát <strong>bùng nổ trên nhãn nhiễu</strong> (§5 dòng 7).
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Điều khiển toàn lab -->
+    <div class="card" style="display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; justify-content:space-between;">
+      <div style="font-size:.88rem;color:var(--text-muted);line-height:1.7;">
+        Toàn bộ số liệu được tính lại từ công thức của Chương 14 (không có bảng tra sẵn).
+        Mô phỏng dùng hình học hộp thật — <em>không</em> phải mạng nơ-ron đang huấn luyện.
+      </div>
+      <div style="display:flex; gap:.6rem;">
+        <button class="btn btn-cyan" onclick="if (typeof detectionInst !== 'undefined' &amp;&amp; detectionInst) { detectionInst.refreshAll(); }">⟳ Tính lại toàn bộ</button>
+        <button class="btn btn-secondary" onclick="if (typeof detectionInst !== 'undefined' &amp;&amp; detectionInst) { detectionInst.resetAll(); }">↺ Khôi phục mặc định</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Object Detection Lab • IoU/NMS (14.L1–14.L2) · Anchor offset (14.L3) · Focal loss (14.L4) · Chương 14 §3.1–3.4</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/detection_simulator.js"></script>
+</body>
+</html>

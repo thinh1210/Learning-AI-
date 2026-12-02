@@ -1,0 +1,52 @@
+CHAPTER: 4. Linear Neural Networks for Classification
+SECTION: 4.6. Generalization in Classification
+URL: https://d2l.ai/chapter_linear-classification/generalization-classification.html
+HEADINGS:
+  - 4.6.Generalization in Classification¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 4.6.1.The Test Set¶
+  - 4.6.2.Test Set Reuse¶
+  - 4.6.3.Statistical Learning Theory¶
+  - 4.6.4.Summary¶
+  - 4.6.5.Exercises¶
+MATH COUNT: 119
+  [Math 1]: \(\epsilon\)
+  [Math 2]: \(n\)
+  [Math 3]: \(n\)
+  [Math 4]: \(\epsilon\)
+  [Math 5]: \(f\)
+  [Math 6]: \(\mathcal{D} = {(\mathbf{x}^{(i)},y^{(i)})}_{i=1}^n\)
+  [Math 7]: \(f\)
+  [Math 8]: \(f\)
+  [Math 9]: \(\mathcal{D}\)
+  [Math 10]: \(f(\mathbf{x}^{(i)})\)
+  [Math 11]: \(y^{(i)}\)
+  [Math 12]: (4.6.1)¶\[\epsilon_\mathcal{D}(f) = \frac{1}{n}\sum_{i=1}^n \mathbf{1}(f(\mathbf{x}^{(i)}) \neq y^{(i)}).\]
+  [Math 13]: \(P(X,Y)\)
+  [Math 14]: \(p(\mathbf{x},y)\)
+  [Math 15]: (4.6.2)¶\[\epsilon(f) =  E_{(\mathbf{x}, y) \sim P} \mathbf{1}(f(\mathbf{x}) \neq y) =
+\int\int \mathbf{1}(f(\mathbf{x}) \neq y) p(\mathbf{x}, y) \;d\mathbf{x} dy.\]
+  [Math 16]: \(\epsilon(f)\)
+  [Math 17]: \(\mathcal{D}\)
+  [Math 18]: \(\epsilon_\mathcal{D}(f)\)
+  [Math 19]: \(\epsilon(f)\)
+  [Math 20]: \(\epsilon(f)\)
+  [Math 21]: \(\mathbf{1}(f(X) \neq Y)\)
+  [Math 22]: \(\epsilon_\mathcal{D}(f)\)
+  [Math 23]: \(n\)
+  [Math 24]: \(a_1, ..., a_n\)
+  [Math 25]: \(\mu\)
+  [Math 26]: \(\sigma\)
+  [Math 27]: \(n\)
+  [Math 28]: \(\hat{\mu}\)
+  [Math 29]: \(\sigma/\sqrt{n}\)
+  [Math 30]: \(\epsilon_\mathcal{D}(f)\)
+  [Math 31]: \(\epsilon(f)\)
+  [Math 32]: \(\mathcal{O}(1/\sqrt{n})\)
+  [Math 33]: \(\mathcal{O}(1/\sqrt{n})\)
+  [Math 34]: \(\epsilon_\mathcal{D}(f)\)
+  [Math 35]: \(\epsilon(f)\)
+  [Math 36]: \(\mathbf{1}(f(X) \neq Y)\)
+  [Math 37]: \(0\)
+  [Math 38]: \(1\)
+  [Math 39]: \(1\)
+  [Math 40]: \(1\)

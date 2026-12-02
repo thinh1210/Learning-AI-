@@ -1,0 +1,50 @@
+CHAPTER: 7. Convolutional Neural Networks
+SECTION: 7.3. Padding and Stride
+URL: https://d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html
+HEADINGS:
+  - 7.3.Padding and Stride¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 7.3.1.Padding¶
+  - 7.3.2.Stride¶
+  - 7.3.3.Summary and Discussion¶
+  - 7.3.4.Exercises¶
+MATH COUNT: 49
+  [Math 1]: \(2\times2\)
+  [Math 2]: \(n_\textrm{h}\times n_\textrm{w}\)
+  [Math 3]: \(k_\textrm{h}\times k_\textrm{w}\)
+  [Math 4]: \((n_\textrm{h}-k_\textrm{h}+1) \times (n_\textrm{w}-k_\textrm{w}+1)\)
+  [Math 5]: \(1\)
+  [Math 6]: \(240 \times 240\)
+  [Math 7]: \(5 \times 5\)
+  [Math 8]: \(200 \times 200\)
+  [Math 9]: \(30 \%\)
+  [Math 10]: \(1 \times 1\)
+  [Math 11]: \(2 \times 2\)
+  [Math 12]: \(3 \times 3\)
+  [Math 13]: \(3 \times 3\)
+  [Math 14]: \(5 \times 5\)
+  [Math 15]: \(4 \times 4\)
+  [Math 16]: \(0\times0+0\times1+0\times2+0\times3=0\)
+  [Math 17]: \(p_\textrm{h}\)
+  [Math 18]: \(p_\textrm{w}\)
+  [Math 19]: (7.3.1)¶\[(n_\textrm{h}-k_\textrm{h}+p_\textrm{h}+1)\times(n_\textrm{w}-k_\textrm{w}+p_\textrm{w}+1).\]
+  [Math 20]: \(p_\textrm{h}\)
+  [Math 21]: \(p_\textrm{w}\)
+  [Math 22]: \(p_\textrm{h}=k_\textrm{h}-1\)
+  [Math 23]: \(p_\textrm{w}=k_\textrm{w}-1\)
+  [Math 24]: \(k_\textrm{h}\)
+  [Math 25]: \(p_\textrm{h}/2\)
+  [Math 26]: \(k_\textrm{h}\)
+  [Math 27]: \(\lceil p_\textrm{h}/2\rceil\)
+  [Math 28]: \(\lfloor p_\textrm{h}/2\rfloor\)
+  [Math 29]: \(0\times0+0\times1+1\times2+2\times3=8\)
+  [Math 30]: \(0\times0+6\times1+0\times2+0\times3=6\)
+  [Math 31]: \(s_\textrm{h}\)
+  [Math 32]: \(s_\textrm{w}\)
+  [Math 33]: (7.3.2)¶\[\lfloor(n_\textrm{h}-k_\textrm{h}+p_\textrm{h}+s_\textrm{h})/s_\textrm{h}\rfloor \times \lfloor(n_\textrm{w}-k_\textrm{w}+p_\textrm{w}+s_\textrm{w})/s_\textrm{w}\rfloor.\]
+  [Math 34]: \(p_\textrm{h}=k_\textrm{h}-1\)
+  [Math 35]: \(p_\textrm{w}=k_\textrm{w}-1\)
+  [Math 36]: \(\lfloor(n_\textrm{h}+s_\textrm{h}-1)/s_\textrm{h}\rfloor \times \lfloor(n_\textrm{w}+s_\textrm{w}-1)/s_\textrm{w}\rfloor\)
+  [Math 37]: \((n_\textrm{h}/s_\textrm{h}) \times (n_\textrm{w}/s_\textrm{w})\)
+  [Math 38]: \((p_\textrm{h}, p_\textrm{w})\)
+  [Math 39]: \(p_\textrm{h} = p_\textrm{w}\)
+  [Math 40]: \(p\)

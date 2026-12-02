@@ -1,0 +1,59 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.2. Gated Recurrent Units (GRU)
+URL: https://d2l.ai/chapter_recurrent-modern/gru.html
+HEADINGS:
+  - 10.2.Gated Recurrent Units (GRU)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.2.1.Reset Gate and Update Gate¶
+  - 10.2.2.Candidate Hidden State¶
+  - 10.2.3.Hidden State¶
+  - 10.2.4.Implementation from Scratch¶
+  - 10.2.4.1.Initializing Model Parameters¶
+  - 10.2.4.2.Defining the Model¶
+  - 10.2.4.3.Training¶
+  - 10.2.5.Concise Implementation¶
+  - 10.2.6.Summary¶
+  - 10.2.7.Exercises¶
+MATH COUNT: 42
+  [Math 1]: \((0, 1)\)
+  [Math 2]: \(t\)
+  [Math 3]: \(\mathbf{X}_t \in \mathbb{R}^{n \times d}\)
+  [Math 4]: \(=n\)
+  [Math 5]: \(=d\)
+  [Math 6]: \(\mathbf{H}_{t-1} \in \mathbb{R}^{n \times h}\)
+  [Math 7]: \(=h\)
+  [Math 8]: \(\mathbf{R}_t \in \mathbb{R}^{n \times h}\)
+  [Math 9]: \(\mathbf{Z}_t \in \mathbb{R}^{n \times h}\)
+  [Math 10]: (10.2.1)¶\[\begin{split}\begin{aligned}
+\mathbf{R}_t = \sigma(\mathbf{X}_t \mathbf{W}_{\textrm{xr}} + \mathbf{H}_{t-1} \mathbf{W}_{\textrm{hr}} + \mathbf{b}_\textrm{r}),\\
+\mathbf{Z}_t = \sigma(\mathbf{X}_t \mathbf{W}_{\textrm{xz}} + \mathbf{H}_{t-1} \mathbf{W}_{\textrm{hz}} + \mathbf{b}_\textrm{z}),
+\end{aligned}\end{split}\]
+  [Math 11]: \(\mathbf{W}_{\textrm{xr}}, \mathbf{W}_{\textrm{xz}} \in \mathbb{R}^{d \times h}\)
+  [Math 12]: \(\mathbf{W}_{\textrm{hr}}, \mathbf{W}_{\textrm{hz}} \in \mathbb{R}^{h \times h}\)
+  [Math 13]: \(\mathbf{b}_\textrm{r}, \mathbf{b}_\textrm{z} \in \mathbb{R}^{1 \times h}\)
+  [Math 14]: \(\mathbf{R}_t\)
+  [Math 15]: \(\tilde{\mathbf{H}}_t \in \mathbb{R}^{n \times h}\)
+  [Math 16]: \(t\)
+  [Math 17]: (10.2.2)¶\[\tilde{\mathbf{H}}_t = \tanh(\mathbf{X}_t \mathbf{W}_{\textrm{xh}} + \left(\mathbf{R}_t \odot \mathbf{H}_{t-1}\right) \mathbf{W}_{\textrm{hh}} + \mathbf{b}_\textrm{h}),\]
+  [Math 18]: \(\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}\)
+  [Math 19]: \(\mathbf{W}_{\textrm{hh}} \in \mathbb{R}^{h \times h}\)
+  [Math 20]: \(\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}\)
+  [Math 21]: \(\odot\)
+  [Math 22]: \(\mathbf{R}_t\)
+  [Math 23]: \(\mathbf{H}_{t-1}\)
+  [Math 24]: \(\mathbf{R}_t\)
+  [Math 25]: \(\mathbf{R}_t\)
+  [Math 26]: \(\mathbf{X}_t\)
+  [Math 27]: \(\mathbf{Z}_t\)
+  [Math 28]: \(\mathbf{H}_t \in \mathbb{R}^{n \times h}\)
+  [Math 29]: \(\mathbf{H}_{t-1}\)
+  [Math 30]: \(\tilde{\mathbf{H}}_t\)
+  [Math 31]: \(\mathbf{Z}_t\)
+  [Math 32]: \(\mathbf{H}_{t-1}\)
+  [Math 33]: \(\tilde{\mathbf{H}}_t\)
+  [Math 34]: (10.2.3)¶\[\mathbf{H}_t = \mathbf{Z}_t \odot \mathbf{H}_{t-1}  + (1 - \mathbf{Z}_t) \odot \tilde{\mathbf{H}}_t.\]
+  [Math 35]: \(\mathbf{Z}_t\)
+  [Math 36]: \(\mathbf{X}_t\)
+  [Math 37]: \(t\)
+  [Math 38]: \(\mathbf{Z}_t\)
+  [Math 39]: \(\mathbf{H}_t\)
+  [Math 40]: \(\tilde{\mathbf{H}}_t\)

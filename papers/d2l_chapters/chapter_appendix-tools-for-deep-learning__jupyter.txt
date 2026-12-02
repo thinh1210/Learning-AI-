@@ -1,0 +1,19 @@
+CHAPTER: 23. Appendix: Tools for Deep Learning
+SECTION: 23.1. Using Jupyter Notebooks
+URL: https://d2l.ai/chapter_appendix-tools-for-deep-learning/jupyter.html
+HEADINGS:
+  - 23.1.Using Jupyter Notebooks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 23.1.1.Editing and Running the Code Locally¶
+  - 23.1.2.Advanced Options¶
+  - 23.1.2.1.Markdown Files in Jupyter¶
+  - 23.1.2.2.Running Jupyter Notebooks on a Remote Server¶
+  - 23.1.2.3.Timing¶
+  - 23.1.3.Summary¶
+  - 23.1.4.Exercises¶
+MATH COUNT: 6
+  [Math 1]: \(\rightarrow\)
+  [Math 2]: \(\rightarrow\)
+  [Math 3]: \(\rightarrow\)
+  [Math 4]: \(\mathbf{A}^\top \mathbf{B}\)
+  [Math 5]: \(\mathbf{A} \mathbf{B}\)
+  [Math 6]: \(\mathbb{R}^{1024 \times 1024}\)

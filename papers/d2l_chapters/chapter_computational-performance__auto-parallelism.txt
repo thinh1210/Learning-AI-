@@ -1,0 +1,10 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.3. Automatic Parallelism
+URL: https://d2l.ai/chapter_computational-performance/auto-parallelism.html
+HEADINGS:
+  - 13.3.Automatic Parallelism¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.3.1.Parallel Computation on GPUs¶
+  - 13.3.2.Parallel Computation and Communication¶
+  - 13.3.3.Summary¶
+  - 13.3.4.Exercises¶
+MATH COUNT: 0

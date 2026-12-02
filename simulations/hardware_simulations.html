@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Acceleration, CUDA, ROCm & NPU Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: linear-gradient(135deg, var(--accent-pink), #e11d48);">HW</div>
+      <div class="brand-title">
+        <h1>Hardware & Deployment Lab</h1>
+        <span>TỐI ƯU HÓA PHẦN CỨNG: CUDA, ROCm, NPU & RUNTIMES</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link active">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3);">
+        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 04 • SYSTEMS ENGINEERING
+      </span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Kỹ Nghệ Tăng Tốc Phần Cứng: GPU (CUDA/ROCm) & NPU Systolic Arrays
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: 950px;">
+        Khám phá nguyên lý toán học định lượng giới hạn hiệu năng qua <strong>Mô hình Roofline</strong>, 
+        cơ chế phân mảnh bộ nhớ của <strong>PagedAttention (vLLM / lfm25-inference)</strong>, 
+        và cấu trúc phần cứng <strong>Mảng Tâm Thu (Systolic Array)</strong> trên các chip NPU di động.
+      </p>
+    </div>
+
+    <!-- Tabs for Switching Simulations -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-roofline">📊 1. Phân Tích Mô Hình Roofline</button>
+        <button class="tab-btn" data-target="tab-paged">🧩 2. PagedAttention</button>
+        <button class="tab-btn" data-target="tab-systolic">⚙️ 3. Mảng Tâm Thu NPU</button>
+        <button class="tab-btn" data-target="tab-case-study">🚀 4. Case Study: lfm25 & ROCm</button>
+        <button class="tab-btn" data-target="tab-pipeline">⚡ 5. CUDA Streams Timeline</button>
+        <button class="tab-btn" data-target="tab-radix-tree">🌳 6. Radix Tree Caching</button>
+        <button class="tab-btn" data-target="tab-rocm-hip">🔴 7. AMD ROCm & HIP (ENCCS)</button>
+        <button class="tab-btn" data-target="tab-gpu-middleware">🏗️ 8. Kiến Trúc Middleware GPU (TheRock &amp; rocm-libraries)</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: ROOFLINE MODEL ANALYZER -->
+      <!-- ========================================== -->
+      <div id="tab-roofline" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Phân Tích Nút Thắt Cổ Chai Qua Mô Hình Roofline
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 13 §3.2 — Áp mô hình roofline cho từng thao tác ·
+            <a href="../docs/book/part6_performance/ch13_computational_performance.html" style="color: var(--accent-indigo);">lý thuyết (ch13)</a> &nbsp;·&nbsp; <a href="book_reader.html#mono06" style="color: var(--text-dim);">bổ đề nền &amp; ENCCS ROCm</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ T\ \ge\ \max\!\left(\frac{W}{P_{\text{peak}}},\ \frac{Q}{B_{\text{peak}}}\right),\qquad P(I)\le\min\!\big(P_{\text{peak}},\ I\,B_{\text{peak}}\big),\qquad I_{crit}=\frac{P_{\text{peak}}}{B_{\text{peak}}} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: RTX 5060 (110 TFLOPS, 288 GB/s) cho I_crit = 110 000/288 = <strong>381,9 FLOPs/byte</strong>; H100 cho <strong>295,2</strong> và A100 cho <strong>153,0</strong> — khớp đúng cột I★ trong bảng ch13 §3.7. Decode có I = 0,65 ≪ I_crit nên chỉ đạt min(P, I·B) = <strong>0,19 TFLOPS</strong> = 0,17% đỉnh.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Mô hình toán học: \(P(I) = \min(P_{max}, \; I \times B_{max})\), với Cường độ Số học \(I = \frac{\text{FLOPs}}{\text{Bytes}}\). 
+            Điểm gãy \(I_{crit} = P_{max} / B_{max}\) phân chia ranh giới giữa <strong>Nghẽn Băng Thông Bộ Nhớ (Memory-Bound)</strong> và <strong>Nghẽn Năng Lực Tính Toán (Compute-Bound)</strong>.
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 240px;">
+              <label for="roofline-hw-select">Thiết Bị Phần Cứng (Hardware Target):</label>
+              <select id="roofline-hw-select">
+                <option value="rtx5060" selected>NVIDIA RTX 5060 Laptop (lfm25 target)</option>
+                <option value="h100">NVIDIA H100 SXM5 (989 TFLOPS, 3.35 TB/s)</option>
+                <option value="mi300x">AMD Instinct MI300X (1307 TFLOPS, 5.3 TB/s)</option>
+                <option value="mi250x">AMD Instinct MI250X 1-GCD gfx90a (191.5 TF BF16, 1.6 TB/s)</option>
+                <option value="mi210">AMD Instinct MI210 gfx90a (181 TF BF16, 1.6 TB/s)</option>
+                <option value="rtx4090">NVIDIA RTX 4090 (330 TFLOPS, 1.0 TB/s)</option>
+                <option value="m4max">Apple M4 Max UMA (50 TFLOPS, 546 GB/s)</option>
+                <option value="snapdragon">Qualcomm Snapdragon X Elite NPU (45 TOPS)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 240px;">
+              <label for="roofline-wl-select">Tác Vụ Mô Hình AI (Workload):</label>
+              <select id="roofline-wl-select">
+                <option value="llm-decode" selected>LLM Decode (GEMV M=1, Memory-Bound)</option>
+                <option value="llm-prefill">LLM Prefill (GEMM M=2048, Compute-Bound)</option>
+                <option value="flash-attn">FlashAttention-2 (Fused SRAM Tiling)</option>
+                <option value="conv2d">Standard 2D Convolution</option>
+                <option value="layernorm">LayerNorm / RMSNorm (Element-wise)</option>
+                <option value="stream-triad">ENCCS ROCm STREAM Triad (I = 0.083 FLOP/B)</option>
+                <option value="custom">Tùy biến Cường độ Số học...</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 200px;">
+              <label for="roofline-intensity-slider">Cường Độ \(I\) (FLOPs/Byte): <span id="roofline-intensity-val" style="color:var(--accent-cyan); font-weight:700;">1.00</span></label>
+              <input type="range" id="roofline-intensity-slider" min="-1" max="4" step="0.05" value="0">
+            </div>
+          </div>
+
+          <!-- Canvas Display -->
+          <div class="canvas-stage">
+            <canvas id="roofline-canvas" style="width: 100%; height: 360px; display: block;"></canvas>
+          </div>
+
+          <!-- Diagnosis Display -->
+          <div id="roofline-diagnosis">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: PAGEDATTENTION SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-paged" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Mô Phỏng Trực Quan PagedAttention (vLLM / lfm25-inference)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 23 §3.4 — PagedAttention và phân mảnh KV-cache ·
+            <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" style="color: var(--accent-indigo);">lý thuyết (ch23)</a> &nbsp;·&nbsp; <a href="book_reader.html#ch23" style="color: var(--text-dim);">bổ đề nền (23.L4: KV-cache)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \text{blocks}=\left\lceil\frac{T}{B_{\text{size}}}\right\rceil,\qquad \text{lãng phí nội bộ}\le B_{\text{size}}-1=15\ \text{token},\qquad \text{truyền thống: } T_{\text{reserved}}=T_{\max} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: một request 30 token cần ⌈30/16⌉ = <strong>2 block</strong> = 32 token (lãng phí 2 token = <strong>6,3%</strong>), trong khi cấp phát liên tục giữ chỗ 96 token (lãng phí <strong>68,8%</strong>) → tiết kiệm <strong>66,7%</strong> VRAM, đúng dải lãng phí 62–80% mà ch23 §3.4 trích từ Paper 26.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            So sánh cách cấp phát bộ nhớ KV-Cache: Phương pháp truyền thống đặt trước không gian bộ đệm cố định liên tục gây lãng phí 60-80% VRAM. 
+            <strong>PagedAttention</strong> chia nhỏ bộ nhớ thành các trang vật lý (16 tokens/block) và cấp phát động thông qua Block Table, triệt tiêu phân mảnh!
+          </p>
+
+          <!-- Interactive Action Controls -->
+          <div class="sim-controls">
+            <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+              <button class="btn" onclick="pagedInst.addRequest(30)">+ Thêm Request Ngắn (30 tokens)</button>
+              <button class="btn btn-cyan" onclick="pagedInst.addRequest(85)">+ Thêm Request Vừa (85 tokens)</button>
+              <button class="btn btn-secondary" onclick="pagedInst.removeRandomRequest()">- Hoàn Thành 1 Request (Giải Phóng)</button>
+              <button class="btn btn-outline" onclick="pagedInst.reset()">↺ Khởi Tạo Lại</button>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Memory Display -->
+          <div class="grid-2" style="margin-bottom: 1.5rem;">
+            
+            <!-- Naive Grid -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.25rem;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-rose); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                1. TRUYỀN THỐNG (CẤP PHÁT LIÊN TỤC TRÊN VRAM):
+              </div>
+              <div id="naive-memory-grid" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+              <div style="font-size: 0.72rem; color: var(--accent-rose); margin-top: 0.5rem;">
+                Các ô sọc đỏ là vùng đệm dự phòng rỗng bị giữ chỗ lãng phí (Internal Fragmentation).
+              </div>
+            </div>
+
+            <!-- PagedAttention Grid -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.25rem;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                2. PAGEDATTENTION (CẤP PHÁT PHÂN TRANG ĐỘNG):
+              </div>
+              <div id="paged-memory-grid" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+              <div style="font-size: 0.72rem; color: var(--accent-emerald); margin-top: 0.5rem;">
+                Các block được cấp phát vừa khít theo nhu cầu, các ô xám hoàn toàn tự do nhận thêm request mới.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Stats -->
+          <div id="paged-stats-display">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: NPU SYSTOLIC ARRAY SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-systolic" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> Nguyên Lý Hoạt Động Của Mảng Tâm Thu NPU (Systolic Array)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 13 §3.7 — Đọc bảng phần cứng: mảng tâm thu và điểm gãy I★ ·
+            <a href="../docs/book/part6_performance/ch13_computational_performance.html" style="color: var(--accent-indigo);">lý thuyết (ch13)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \mathbf{C}=\mathbf{A}\mathbf{W},\qquad C_{ij}=\sum_{k=1}^{3}A_{ik}\,W_{kj},\qquad P_{\text{out}}^{[i,j]}=P_{\text{in}}^{[i,j]}+A_{\text{in}}^{[i]}\cdot W_{i,j} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: với A, W mặc định của tab, mảng cho C = A·W = [[<strong>10, 10, 11</strong>], [<strong>7, 6, 6</strong>], [<strong>10, 10, 9</strong>]] sau <strong>9 chu kỳ</strong> (27 phép MAC ⇒ 3 MAC/chu kỳ, đúng bằng 9 PE) — mỗi trọng số W_ij chỉ nạp một lần (weight-stationary), ch13 §3.7.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Khác với GPU phải liên tục đọc/ghi toán hạng từ thanh ghi hoặc SRAM cho mỗi phép nhân, 
+            <strong>Mảng tâm thu NPU (Google TPU, Qualcomm NPU)</strong> giữ cố định trọng số bên trong thanh ghi từng ô PE (Weight-Stationary). 
+            Vector kích hoạt trôi ngang qua các PE, nhân dồn kết quả tích lũy theo nhịp xung nhịp (Clock Cycle), tiết kiệm 90% điện năng!
+          </p>
+
+          <!-- Stepper Controls -->
+          <div class="sim-controls">
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+              <button class="btn btn-cyan" onclick="systolicInst.stepClock()">▶ Bước Nhịp Xung Nhịp Tiếp (Clock Tick)</button>
+              <button class="btn btn-secondary" onclick="systolicInst.reset()">↺ Khởi Tạo Lại Mảng</button>
+              <span class="badge-tag" style="margin: 0;">Chu Kỳ Hiện Tại: <span id="systolic-cycle-val">0</span></span>
+            </div>
+          </div>
+
+          <!-- Array Visualizer Stage -->
+          <div style="display: flex; justify-content: center; align-items: center; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem;">
+            <div id="systolic-grid-container"></div>
+          </div>
+
+          <!-- Explanation -->
+          <div id="systolic-step-desc" class="card" style="background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 1.25rem;">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: CASE STUDY & ECOSYSTEM -->
+      <!-- ========================================== -->
+      <div id="tab-case-study" class="tab-content">
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 13 §3.7 — So sánh phần cứng, điểm gãy I★ và cách đọc bảng ·
+            <a href="../docs/book/part6_performance/ch13_computational_performance.html" style="color: var(--accent-indigo);">lý thuyết (ch13)</a> &nbsp;·&nbsp;
+            <a href="book_reader.html#mono06" style="color: var(--accent-rose);">ENCCS AMD ROCm Handbook</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ I_{crit}=\frac{P_{\text{peak}}}{B_{\text{peak}}},\qquad T_{\text{decode/step}}\ \ge\ \frac{2N\cdot\text{bytes}}{B_{\text{peak}}},\qquad I_{\text{decode}}\approx 1\ \text{FLOP/byte} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: trên RTX 5060 (288 GB/s) I_crit = <strong>381,9 FLOPs/byte</strong> còn decode GEMV có I ≈ <strong>1</strong> ⇒ luôn nghẽn băng thông; vì vậy prefix-cache (radix tree) và CUDA Graph chỉ rút ngắn prefill và overhead phát lệnh, không thể vượt cận 2N·bytes/B_peak (ch13 §3.7).</p>
+        <div class="grid-2">
+          
+          <!-- lfm25-inference Deep Dive -->
+          <div class="card" style="border-top: 4px solid var(--accent-pink);">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-pink); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: 0.4rem;">
+              BARE-METAL INFERENCE ARCHITECTURE
+            </div>
+            <h3 style="color: var(--text-bright); font-size: 1.35rem; margin-bottom: 0.85rem;">Phân Tích `nguyentuongbachhy/lfm25-inference`</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem;">
+              Runtime phục vụ suy luận viết hoàn toàn bằng <strong>Rust + Raw CUDA Kernels</strong> cho `LFM2.5-1.2B-Instruct`, loại bỏ 100% PyTorch/ONNX/Candle để đạt 817+ tok/s trên GPU laptop RTX 5060:
+            </p>
+
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.7; display: flex; flex-direction: column; gap: 0.5rem; list-style: none;">
+              <li>🚀 <strong>Radix Tree Prefix Caching:</strong> Tự động phát hiện tiền tố hội thoại lịch sử nhiều lượt, tái sử dụng khối KV có sẵn mà không cần tính lại Prefill ➔ Giảm <strong>6.20x TTFT</strong>.</li>
+              <li>⚡ <strong>CUDA Graphs Decode:</strong> Thu thập toàn bộ chuỗi kernel decode thành 1 đồ thị cố định, phát lệnh từ CPU chỉ tốn 1 lệnh gọi ➔ Triệt tiêu <strong>9.3x Host Launch Overhead</strong>.</li>
+              <li>🎯 <strong>Scratchless Atomic Greedy Argmax:</strong> Thực hiện reduction tìm token có xác suất cao nhất trực tiếp trong Shared Memory GPU, không sao chép vector logits khổng lồ qua PCIe.</li>
+              <li>📉 <strong>Selective FP8 E4M3 Decode:</strong> Lượng tử hóa chọn lọc các tầng MLP nặng nề, tăng tốc 1.22x TPOT mà suy hao độ chính xác NLL chỉ +0.226%.</li>
+            </ul>
+
+            <div style="margin-top: 1.25rem;">
+              <a href="https://github.com/nguyentuongbachhy/lfm25-inference" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                Xem Kho Mã Nguồn nguyentuongbachhy/lfm25-inference ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- AMD ROCm Ecosystem -->
+          <div class="card" style="border-top: 4px solid var(--accent-rose);">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-rose); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: 0.4rem;">
+              OPEN-SOURCE GPU ECOSYSTEM
+            </div>
+            <h3 style="color: var(--text-bright); font-size: 1.35rem; margin-bottom: 0.85rem;">Hệ Sinh Thái AMD ROCm & HIP</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem;">
+              Đối trọng mã nguồn mở toàn diện với NVIDIA CUDA, cho phép chạy trực tiếp các mô hình LLM lớn nhất thế giới trên dòng chip <strong>AMD Instinct MI300X</strong> (192GB HBM3, băng thông 5.3 TB/s):
+            </p>
+
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.7; display: flex; flex-direction: column; gap: 0.5rem; list-style: none;">
+              <li>🔄 <strong>HIP (C++ Portability):</strong> Viết mã nguồn một lần duy nhất, biên dịch ra mã máy NVIDIA PTX bằng `nvcc` hoặc mã AMDGCN bằng `hipcc`. Chuyển đổi mã CUDA sang HIP tự động bằng `hipify-clang`.</li>
+              <li>⚡ <strong>hipBLASLt & Composable Kernel (CK):</strong> Thư viện nhân ma trận cấp thấp và tối ưu hóa hợp nhất nhân (Kernel Fusion) trực tiếp trên kiến trúc AMD Matrix Cores.</li>
+              <li>🧠 <strong>vLLM Native ROCm Support:</strong> Chạy vLLM trực tiếp trên MI300X, phục vụ mô hình LLaMA-3 70B nguyên bản trên duy nhất 1 GPU mà không cần cắt mảnh phân tán.</li>
+            </ul>
+
+            <div style="margin-top: 1.25rem;">
+              <a href="https://github.com/ROCm" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                Xem Tổ Chức GitHub AMD ROCm Ecosystem ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: PIPELINE TIMELINE SIMULATOR -->
+      <!-- ========================================== -->
+      <div id="tab-pipeline" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-rose);">▍</span> Mô Phỏng Trực Quan Dòng Thời Gian Pipeline GPU (CUDA Streams & Double Buffering)
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 13 §3.3 — Tính toán bất đồng bộ, CUDA Streams và cái bẫy đo thời gian ·
+            <a href="../docs/book/part6_performance/ch13_computational_performance.html" style="color: var(--accent-indigo);">lý thuyết (ch13)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ T_{\text{blocking}}=n\,(t_i+t_c),\qquad T_{\text{async}}\approx t_i+n\max\{t_i,t_c\}+t_{\text{sync}} \]
+            \[ U=\frac{\sum_k t^{(k)}_{\text{compute}}}{T_{\text{timeline}}} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: với 4 batch (nạp 55 + 4×75 đơn vị thời gian), đệm kép trên hai CUDA stream che 100% thời gian PCIe nên U = 300/355 = <strong>84,5%</strong>, còn tuần tự đồng bộ chỉ đạt 312/666 = <strong>46,9%</strong> — đúng mô hình T_async ≈ t_i + n·max{t_i, t_c} ở ch13 §3.3.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Khám phá lý do tại sao các pipeline AI truyền thống bị giật lag và đói dữ liệu (GPU Utilization chỉ đạt 46,9%), 
+            và cách kỹ thuật <strong>Đệm Kép (Double Buffering)</strong> với <strong>CUDA Streams</strong> che giấu phần lớn thời gian truyền tải PCIe, 
+            đưa hiệu suất GPU lên 84,5% (và tới 99,5% khi tách riêng prefill/decode)!
+          </p>
+
+          <!-- Mode Select Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 300px;">
+              <label for="pipeline-mode-select">Chế Độ Kiến Trúc Pipeline (Pipeline Architecture):</label>
+              <select id="pipeline-mode-select">
+                <option value="double-buffering" selected>✅ Đệm Kép Đa Luồng (Double Buffering + CUDA Streams) - Siêu Mượt</option>
+                <option value="sync">❌ Truyền Thống Tuần Tự Đồng Bộ (Blocking cudaMemcpy) - Giật Lag</option>
+                <option value="disaggregated">🚀 Phân Tách Prefill & Decode (Disaggregated Serving) - Không Trễ</option>
+              </select>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); padding-top: 1.2rem;">
+              Chuyển đổi giữa các chế độ để quan sát sự thay đổi trên thanh thời gian thực thi của GPU.
+            </div>
+          </div>
+
+          <!-- Timeline Canvas -->
+          <div class="canvas-stage">
+            <canvas id="pipeline-timeline-canvas" style="width: 100%; height: 320px; display: block;"></canvas>
+          </div>
+
+          <!-- Stats Display -->
+          <div id="pipeline-stats-display">
+            <!-- Populated by JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 6: RADIX TREE PREFIX CACHING -->
+      <!-- ========================================== -->
+      <div id="tab-radix-tree" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Cây Tiền Tố Radix Tree: Tái Sử Dụng KV-Cache Đa Lượt & Tối Ưu TTFT
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 23 §3.4 — Chia sẻ tiền tố (prefix caching) và bảng trang KV ·
+            <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" style="color: var(--accent-indigo);">lý thuyết (ch23)</a> &nbsp;·&nbsp; <a href="book_reader.html#ch23" style="color: var(--text-dim);">bổ đề nền (23.L4: KV-cache)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ C_{\text{no cache}}=2PT+2Ld_{\text{model}}T^{2},\qquad C_{\text{cached}}=2PT_{\text{new}}+2Ld_{\text{model}}\big(2T_{\text{cached}}T_{\text{new}}+T_{\text{new}}^{2}\big) \]
+            \[ H=\frac{\sum_{\text{req}}T_{\text{cached}}}{\sum_{\text{req}}T_{\text{total}}} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: thêm Request 1 và Request 2 (mỗi phiên 96 token, dùng chung system prompt 64 token) cho tổng 256 token với 128 token lấy từ cache ⇒ H = <strong>50,0%</strong>; thêm lượt 2 của Request 1 (144 token, 96 cached) thì H = 224/400 = <strong>56,0%</strong> (ch23 §3.4).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trong các runtime suy luận LLM cao cấp (như <strong>lfm25-inference</strong> viết bằng Rust hoặc <strong>vLLM</strong>), 
+            các lượt hội thoại nhiều vòng (multi-turn) và các prompt có chung chỉ dẫn hệ thống (system prompt) đều mang tiền tố trùng khớp. 
+            Cấu trúc <strong>Radix Tree</strong> lập chỉ mục các khối KV Cache theo dạng cây phân nhánh, giúp tìm kiếm tiền tố trong thời gian \(O(L_{prefix})\) và bỏ qua pha Prefill tính toán lặp lại!
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="radix-reset-btn">↺ Khởi Tạo Lại Cây</button>
+              <button class="btn btn-cyan" id="radix-add-req1-btn">+ Thêm Request 1 (QuickSort Rust)</button>
+              <button class="btn" id="radix-add-req2-btn" style="background: var(--accent-amber); border-color: var(--accent-amber); color: #ffffff; font-weight: 700;">+ Thêm Request 2 (MergeSort Python)</button>
+              <button class="btn" id="radix-add-req3-btn" style="background: var(--accent-emerald); border-color: var(--accent-emerald); color: #ffffff;">+ Thêm Turn 2 vào Request 1 (Benchmark)</button>
+            </div>
+          </div>
+
+          <!-- Tree Display Stage -->
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 1rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CẤU TRÚC PHÂN NHÁNH CÂY TIỀN TỐ TRONG BỘ NHỚ GPU VRAM (RADIX TREE NODES):
+            </div>
+            <div id="radix-tree-container"></div>
+          </div>
+
+          <!-- Stats readout -->
+          <div id="radix-tree-stats"></div>
+
+          <!-- Mathematical details -->
+          <div id="radix-tree-math" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 7: ENCCS AMD ROCm & HIP PORTING LAB -->
+      <!-- ========================================== -->
+      <div id="tab-rocm-hip" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="lecture-meta-bar">
+            <span class="lecture-pill pill-rocm">ENCCS AMD ROCm Development</span>
+            <span class="lecture-pill">gfx90a (MI250X/MI210) · gfx942 (MI300X)</span>
+            <span class="lecture-pill">HIP / hipify / OpenMP Offload</span>
+          </div>
+          <h3 style="font-size: 1.35rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-rose);">▍</span> Thực Hành GPU AMD ROCm, HIP Porting &amp; STREAM Benchmark (ENCCS Exercises-1)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chuyên đề GPU §B.3 &amp; Chương 13 §3.7 ·
+            <a href="../docs/06_hardware_acceleration_cuda_rocm_npu.html" style="color: var(--accent-indigo);">tài liệu GPU ROCm/CUDA</a> &nbsp;·&nbsp;
+            <a href="book_reader.html#mono06" style="color: var(--text-dim);">đọc trong Giáo trình Web</a> &nbsp;·&nbsp;
+            <a href="https://enccs.github.io/amd-rocm-development/exercises-1/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-rose);">ENCCS ROCm Exercises-1 ↗</a>
+          </p>
+
+          <div class="lecture-callout callout-rocm">
+            <div class="callout-title">🔥 Quy trình Thực Chiến ENCCS Trên Cụm AMD Instinct (`salloc`, `rocminfo`, `hipify`, `STREAM`, `OpenMP`)</div>
+            <div>
+              Bộ bài tập ENCCS gồm 4 bước cốt lõi: <strong>(1)</strong> Xin tài nguyên Slurm &amp; đặt <code>HCC_AMDGPU_TARGET=gfx90a</code> tránh lỗi <code>rocm_agent_enumerator</code>; <strong>(2)</strong> Biên dịch <code>HIP-Examples/vectorAdd</code> &amp; benchmark HBM qua <code>cuda-stream</code> (STREAM Triad \(I = 1/12\) FLOP/byte); <strong>(3)</strong> Port mã <code>mini-nbody/cuda/nbody-orig.cu</code> sang HIP bằng <code>hipify-perl -inplace -print-stats</code> (kiểm tra wavefront 64); <strong>(4)</strong> Chạy OpenMP Target Offload (<code>amdclang</code>), bật <code>HSA_XNACK=1</code> Unified Shared Memory và đo nhân qua <code>rocprof --stats</code>.
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 240px;">
+              <label for="rocm-exercise-select">Bài Tập Thực Hành (ENCCS Module):</label>
+              <select id="rocm-exercise-select">
+                <option value="cuda-stream" selected>2. cuda-stream (McCalpin STREAM HBM Benchmark)</option>
+                <option value="vectoradd">1. HIP-Examples/vectorAdd (Kernel &amp; rocminfo)</option>
+                <option value="hipify-nbody">3. mini-nbody CUDA → HIP (hipify-perl &amp; Wavefront-64)</option>
+                <option value="omp-offload">4. OpenMP Target Offload &amp; Unified Memory (XNACK)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 230px;">
+              <label for="rocm-arch-select">Kiến Trúc AMD Instinct:</label>
+              <select id="rocm-arch-select">
+                <option value="mi250x-1gcd" selected>MI250X (1 GCD · gfx90a · 1.6 TB/s HBM2e)</option>
+                <option value="mi210">MI210 (gfx90a · 1.6 TB/s HBM2e)</option>
+                <option value="mi300x">MI300X (gfx942 · 5.3 TB/s HBM3)</option>
+                <option value="mi300a">MI300A APU (gfx942 · Unified CPU-GPU HBM3)</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex: 1; min-width: 190px;">
+              <label for="rocm-array-slider">Kích Thước Mỗi Vector STREAM: <span id="rocm-array-val" style="color: var(--accent-cyan); font-weight: 700;">512 MiB</span></label>
+              <input type="range" id="rocm-array-slider" min="64" max="2048" step="64" value="512">
+            </div>
+            <div class="control-group" style="min-width: 170px; justify-content: center;">
+              <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+                <input type="checkbox" id="rocm-xnack-toggle" checked>
+                <span>Bật <code>HSA_XNACK=1</code> (USM)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="rocm-stream-canvas" style="width: 100%; height: 260px; display: block;"></canvas>
+          </div>
+
+          <div id="rocm-stats-display" style="margin-bottom: 1.25rem;"></div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="code-lang-badge">bash · Slurm / rocminfo / hipcc / rocprof Output</span>
+              <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép lệnh</button>
+            </div>
+            <pre id="rocm-terminal-output" class="code-pre"></pre>
+          </div>
+
+          <!-- Code Comparison Tabs (vectorAdd HIP vs hipify mini-nbody vs OpenMP Target Offload) -->
+          <div class="code-tabs-group" style="margin-top: 1.25rem;">
+            <div class="code-tabs">
+              <button type="button" class="code-tab-btn active" data-code-target="rocm-code-vecadd">HIP vectoradd_hip.cpp</button>
+              <button type="button" class="code-tab-btn" data-code-target="rocm-code-stream">CUDA/HIP STREAM Triad</button>
+              <button type="button" class="code-tab-btn" data-code-target="rocm-code-omp">OpenMP Target Offload + XNACK</button>
+            </div>
+
+            <div id="rocm-code-vecadd" class="code-tab-pane active">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cpp · HIP-Examples/vectorAdd</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">__global__ void vectoradd_float(float* __restrict__ a, const float* __restrict__ b,
+                                const float* __restrict__ c, int width, int height) {
+  int x = hipBlockDim_x * hipBlockIdx_x + hipThreadIdx_x;
+  int y = hipBlockDim_y * hipBlockIdx_y + hipThreadIdx_y;
+  int i = y * width + x;
+  if (i &lt; (width * height)) a[i] = b[i] + c[i];
+}
+// Launch trên AMD Instinct:
+hipLaunchKernelGGL(vectoradd_float, dim3(WIDTH/16, HEIGHT/16), dim3(16, 16), 0, 0, dA, dB, dC, WIDTH, HEIGHT);</pre>
+              </div>
+            </div>
+
+            <div id="rocm-code-stream" class="code-tab-pane">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cpp · ENCCS cuda-stream (McCalpin Triad)</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">template &lt;typename T&gt;
+__global__ void STREAM_Triad(T *a, const T *b, const T *c, T scalar, size_t len) {
+  int idx = threadIdx.x + blockIdx.x * blockDim.x;
+  if (idx &lt; len) a[idx] = b[idx] + scalar * c[idx]; // 2 FLOPs / 24 bytes (FP64) =&gt; I = 0.0833 FLOP/B
+}
+// Biên dịch trực tiếp bằng hipcc (tự chuyển __global__, threadIdx, hipLaunch):
+// hipcc -O3 --offload-arch=gfx90a main.cu -o stream-hip</pre>
+              </div>
+            </div>
+
+            <div id="rocm-code-omp" class="code-tab-pane">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cpp · OpenMP 5.x Target Offload</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">// Bật Unified Shared Memory khi export HSA_XNACK=1 (không cần map(to:/from:) thủ công)
+#pragma omp requires unified_shared_memory
+
+void saxpy_gpu(int n, float a, float *x, float *y, float *z) {
+  #pragma omp target teams distribute parallel for simd
+  for (int i = 0; i &lt; n; ++i) {
+    z[i] = a * x[i] + y[i];
+  }
+}
+// amdclang++ -O3 -fopenmp --offload-arch=gfx90a saxpy_omp.cpp -o saxpy_omp</pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="rocm-math-details" style="margin-top: 1.25rem;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 8: GPU MIDDLEWARE ARCHITECTURE (TheRock & rocm-libraries) -->
+      <!-- ========================================== -->
+      <div id="tab-gpu-middleware" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="lecture-meta-bar">
+            <span class="lecture-pill pill-rocm">ROCm/TheRock Superbuild</span>
+            <span class="lecture-pill">ROCm/rocm-libraries Monorepo</span>
+            <span class="lecture-pill pill-train">Senior Middleware Engineering</span>
+          </div>
+          <h3 style="font-size: 1.35rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Cách Senior Developer Xây Dựng Lớp Middleware GPU (HSA AQL, C-ABI, Plugin SDK &amp; Origami)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 <a href="../docs/13_gpu_middleware_architecture_therock_rocm_libraries.html" style="color: var(--accent-indigo);">Chuyên khảo Middleware GPU &amp; TheRock</a> &nbsp;·&nbsp;
+            <a href="book_reader.html#mono13" style="color: var(--text-dim);">đọc trong Giáo trình Web</a> &nbsp;·&nbsp;
+            <a href="https://github.com/ROCm/TheRock" target="_blank" rel="noopener noreferrer" style="color: var(--accent-rose);">ROCm/TheRock ↗</a> &nbsp;·&nbsp;
+            <a href="https://github.com/ROCm/rocm-libraries" target="_blank" rel="noopener noreferrer" style="color: var(--accent-rose);">ROCm/rocm-libraries ↗</a>
+          </p>
+
+          <div class="lecture-callout callout-theorem">
+            <div class="callout-title">🧱 Kiến Trúc Thực Tế Để Tự Xây Dựng Middleware GPU (Creation Blueprint)</div>
+            <div>
+              <strong>1. Superbuild (`ROCm/TheRock`):</strong> Đọc <code>BUILD_TOPOLOGY.toml</code> sinh DAG 4 pha (<code>configure</code> → <code>build</code> → <code>stage</code> → <code>dist</code>), dùng <code>_init.cmake</code> Dependency Provider cô lập <code>find_package</code> và tách <code>target-neutral</code> vs <code>target-specific</code>.<br>
+              <strong>2. Library Stack (`ROCm/rocm-libraries`):</strong> Tách <code>projects/</code> (<code>hipdnn</code>, <code>hipblaslt</code>, <code>composablekernel</code>) khỏi <code>shared/</code> (<code>origami</code>, <code>rocroller</code>, <code>tensile</code>). Frontend C++ header-only (<code>-fno-rtti</code>) nói chuyện qua FlatBuffers + ranh giới <code>extern "C"</code> bọc <code>try/catch</code> + <code>dlopen</code> Plugin SDK + <strong>Caller-Owned Workspace</strong> (0 allocation trong <code>Execute</code>).
+            </div>
+          </div>
+
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ N_{\text{tiles}} = \left\lceil\frac{M}{M_T}\right\rceil \left\lceil\frac{N}{N_T}\right\rceil, \qquad W_{\text{waves}} = \left\lceil\frac{N_{\text{tiles}}}{N_{\text{CU}} \cdot O}\right\rceil, \qquad \eta_{\text{wave}} = \frac{N_{\text{tiles}}}{W_{\text{waves}} \cdot N_{\text{CU}} \cdot O}, \qquad M_{\text{LDS}} = 2(M_T K_T + N_T K_T)\cdot b \le 64\text{ KiB} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 230px;">
+              <label for="mw-gpu-select">Phần Cứng Đích (Origami Hardware Profile):</label>
+              <select id="mw-gpu-select">
+                <option value="mi300x" selected>AMD Instinct MI300X (304 CUs · gfx942)</option>
+                <option value="mi250x">AMD Instinct MI250X (1 GCD · 110 CUs · gfx90a)</option>
+                <option value="mi210">AMD Instinct MI210 (104 CUs · gfx90a)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="mw-m-slider">GEMM M: <span id="mw-m-val" style="color: var(--accent-cyan);">4096</span></label>
+              <input type="range" id="mw-m-slider" min="512" max="8192" step="512" value="4096">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="mw-n-slider">GEMM N: <span id="mw-n-val" style="color: var(--accent-cyan);">4096</span></label>
+              <input type="range" id="mw-n-slider" min="512" max="8192" step="512" value="4096">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="mw-k-slider">GEMM K: <span id="mw-k-val" style="color: var(--accent-indigo-light);">2048</span></label>
+              <input type="range" id="mw-k-slider" min="512" max="8192" step="512" value="2048">
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="mw-origami-canvas" style="width: 100%; height: 240px; display: block;"></canvas>
+          </div>
+          <div id="mw-stats-display" style="margin-bottom: 1.25rem;"></div>
+
+          <div class="code-tabs-group">
+            <div class="code-tabs">
+              <button type="button" class="code-tab-btn active" data-code-target="mw-code-abi">1. C ABI &amp; Plugin SDK (Kiểu hipDNN)</button>
+              <button type="button" class="code-tab-btn" data-code-target="mw-code-aql">2. HSA AQL Ring Buffer &amp; Doorbell</button>
+              <button type="button" class="code-tab-btn" data-code-target="mw-code-therock">3. TheRock BUILD_TOPOLOGY &amp; _init.cmake</button>
+            </div>
+
+            <div id="mw-code-abi" class="code-tab-pane active">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cpp · gpumw_abi.h + Error Firewall (Zero-Alloc Execute)</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">extern "C" {
+  gpumwStatus_t gpumwBuildPlan(gpumwHandle_t h, const gpumwGemmDesc_t* desc,
+                               gpumwPlan_t* out_plan, size_t* out_workspace_bytes);
+  gpumwStatus_t gpumwExecute(gpumwHandle_t h, gpumwPlan_t plan, const gpumwVariantPack_t* pack);
+}
+// Tại ranh giới .so: mọi ngoại lệ C++ bị chặn vào thread_local g_last_error, không bao giờ lọt ra C ABI!
+// Hàm Execute chỉ kiểm tra pack-&gt;workspace_bytes &gt;= plan-&gt;ws và phóng thẳng lên h-&gt;stream (an toàn cho hipGraph).</pre>
+              </div>
+            </div>
+
+            <div id="mw-code-aql" class="code-tab-pane">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cpp · User-Mode Queue Dispatch (Zero OS Syscall)</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">uint64_t idx = hsa_queue_add_write_index_relaxed(queue, 1);
+auto* pkt = &amp;ring_buffer[idx &amp; (queue-&gt;size - 1)];
+pkt-&gt;workgroup_size_x = 256; pkt-&gt;grid_size_x = grid_x;
+pkt-&gt;kernel_object = hsaco_entry_va;
+pkt-&gt;kernarg_address = lockfree_kernarg_bump_alloc(args_bytes);
+// BẮT BUỘC release store header cuối cùng trước khi gõ doorbell MMIO!
+std::atomic_store_explicit(&amp;pkt-&gt;header, kDispatchHeader, std::memory_order_release);
+hsa_signal_store_screlease(queue-&gt;doorbell_signal, idx);</pre>
+              </div>
+            </div>
+
+            <div id="mw-code-therock" class="code-tab-pane">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">toml · ROCm/TheRock Superbuild Topology</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">[artifacts.hipblaslt]
+artifact_group = "math-libs"
+type = "target-specific"             # Build sharded theo từng gfx90a / gfx942 / gfx11xx
+split_databases = ["hipblaslt"]      # Tách kernel db qua kpack
+source_paths = ["hipblaslt", "origami", "tensile"]  # Partial CI cache với rocm-libraries
+# Vòng đời mỗi component: +configure (_init.cmake find_package override) -&gt; +build -&gt; stage -&gt; dist</pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Hardware Acceleration & Deployment Lab • Tích hợp từ Dive into Deep Learning & Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/hardware_simulator.js"></script>
+</body>
+</html>

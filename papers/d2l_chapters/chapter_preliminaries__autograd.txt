@@ -1,0 +1,52 @@
+CHAPTER: 2. Preliminaries
+SECTION: 2.5. Automatic Differentiation
+URL: https://d2l.ai/chapter_preliminaries/autograd.html
+HEADINGS:
+  - 2.5.Automatic Differentiation¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 2.5.1.A Simple Function¶
+  - 2.5.2.Backward for Non-Scalar Variables¶
+  - 2.5.3.Detaching Computation¶
+  - 2.5.4.Gradients and Python Control Flow¶
+  - 2.5.5.Discussion¶
+  - 2.5.6.Exercises¶
+MATH COUNT: 41
+  [Math 1]: \(y = 2\mathbf{x}^{\top}\mathbf{x}\)
+  [Math 2]: \(\mathbf{x}\)
+  [Math 3]: \(y\)
+  [Math 4]: \(\mathbf{x}\)
+  [Math 5]: \(\mathbf{x}\)
+  [Math 6]: \(\mathbf{x}\)
+  [Math 7]: \(y\)
+  [Math 8]: \(\mathbf{x}\)
+  [Math 9]: \(\mathbf{x}\)
+  [Math 10]: \(\mathbf{x}\)
+  [Math 11]: \(y\)
+  [Math 12]: \(\mathbf{x}\)
+  [Math 13]: \(\mathbf{x}\)
+  [Math 14]: \(\mathbf{x}\)
+  [Math 15]: \(y = 2\mathbf{x}^{\top}\mathbf{x}\)
+  [Math 16]: \(\mathbf{x}\)
+  [Math 17]: \(4\mathbf{x}\)
+  [Math 18]: \(\mathbf{v}\)
+  [Math 19]: \(\mathbf{v}^\top \partial_{\mathbf{x}} \mathbf{y}\)
+  [Math 20]: \(\partial_{\mathbf{x}} \mathbf{y}\)
+  [Math 21]: \(\mathbf{v}\)
+  [Math 22]: \(\partial_{\mathbf{x}} \mathbf{y}\)
+  [Math 23]: \(\partial_{\mathbf{x}} \sum_i y_i\)
+  [Math 24]: \(\partial_{\mathbf{x}} \mathbf{y}\)
+  [Math 25]: \(\partial_{\mathbf{x}} \sum_i y_i\)
+  [Math 26]: \(f(x) = \sin(x)\)
+  [Math 27]: \(f\)
+  [Math 28]: \(f'\)
+  [Math 29]: \(f'(x) = \cos(x)\)
+  [Math 30]: \(f(x) = ((\log x^2) \cdot \sin x) + x^{-1}\)
+  [Math 31]: \(x\)
+  [Math 32]: \(f(x)\)
+  [Math 33]: \(\frac{df}{dx}\)
+  [Math 34]: \(x\)
+  [Math 35]: \(f\)
+  [Math 36]: \(f\)
+  [Math 37]: \(x\)
+  [Math 38]: \(x\)
+  [Math 39]: \(f\)
+  [Math 40]: \(f\)

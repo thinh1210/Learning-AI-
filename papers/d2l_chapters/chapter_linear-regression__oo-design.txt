@@ -1,0 +1,14 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.2. Object-Oriented Design for Implementation
+URL: https://d2l.ai/chapter_linear-regression/oo-design.html
+HEADINGS:
+  - 3.2.Object-Oriented Design for Implementation¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.2.1.Utilities¶
+  - 3.2.2.Models¶
+  - 3.2.3.Data¶
+  - 3.2.4.Training¶
+  - 3.2.5.Summary¶
+  - 3.2.6.Exercises¶
+MATH COUNT: 2
+  [Math 1]: \(1/n\)
+  [Math 2]: \(n\)

@@ -1,0 +1,23 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.2. Networks Using Blocks (VGG)
+URL: https://d2l.ai/chapter_convolutional-modern/vgg.html
+HEADINGS:
+  - 8.2.Networks Using Blocks (VGG)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.2.1.VGG Blocks¶
+  - 8.2.2.VGG Network¶
+  - 8.2.3.Training¶
+  - 8.2.4.Summary¶
+  - 8.2.5.Exercises¶
+MATH COUNT: 12
+  [Math 1]: \(\log_2 d\)
+  [Math 2]: \(d\)
+  [Math 3]: \(3 \times 3\)
+  [Math 4]: \(5 \times 5\)
+  [Math 5]: \(25 \cdot c^2\)
+  [Math 6]: \(3 \times 3\)
+  [Math 7]: \(3 \cdot 9 \cdot c^2\)
+  [Math 8]: \(3 \times 3\)
+  [Math 9]: \(3\times3\)
+  [Math 10]: \(2 \times 2\)
+  [Math 11]: \(28 \times 28\)
+  [Math 12]: \(224 \times 224\)

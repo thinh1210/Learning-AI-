@@ -1,0 +1,63 @@
+CHAPTER: 9. Recurrent Neural Networks
+SECTION: 9.3. Language Models
+URL: https://d2l.ai/chapter_recurrent-neural-networks/language-model.html
+HEADINGS:
+  - 9.3.Language Models¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 9.3.1.Learning Language Models¶
+  - 9.3.1.1.Markov Models and\(n\)-grams¶
+  - 9.3.1.2.Word Frequency¶
+  - 9.3.1.3.Laplace Smoothing¶
+  - 9.3.2.Perplexity¶
+  - 9.3.3.Partitioning Sequences¶
+  - 9.3.4.Summary and Discussion¶
+  - 9.3.5.Exercises¶
+MATH COUNT: 49
+  [Math 1]: \(T\)
+  [Math 2]: \(x_1, x_2, \ldots, x_T\)
+  [Math 3]: (9.3.1)¶\[P(x_1, x_2, \ldots, x_T),\]
+  [Math 4]: \(x_t \sim P(x_t \mid x_{t-1}, \ldots, x_1)\)
+  [Math 5]: (9.3.2)¶\[P(x_1, x_2, \ldots, x_T) = \prod_{t=1}^T P(x_t  \mid  x_1, \ldots, x_{t-1}).\]
+  [Math 6]: (9.3.3)¶\[\begin{split}\begin{aligned}&P(\textrm{deep}, \textrm{learning}, \textrm{is}, \textrm{fun}) \\
+=&P(\textrm{deep}) P(\textrm{learning}  \mid  \textrm{deep}) P(\textrm{is}  \mid  \textrm{deep}, \textrm{learning}) P(\textrm{fun}  \mid  \textrm{deep}, \textrm{learning}, \textrm{is}).\end{aligned}\end{split}\]
+  [Math 7]: \(n\)
+  [Math 8]: \(P(x_{t+1} \mid x_t, \ldots, x_1) = P(x_{t+1} \mid x_t)\)
+  [Math 9]: (9.3.4)¶\[\begin{split}\begin{aligned}
+P(x_1, x_2, x_3, x_4) &=  P(x_1) P(x_2) P(x_3) P(x_4),\\
+P(x_1, x_2, x_3, x_4) &=  P(x_1) P(x_2  \mid  x_1) P(x_3  \mid  x_2) P(x_4  \mid  x_3),\\
+P(x_1, x_2, x_3, x_4) &=  P(x_1) P(x_2  \mid  x_1) P(x_3  \mid  x_1, x_2) P(x_4  \mid  x_2, x_3).
+\end{aligned}\end{split}\]
+  [Math 10]: \(\hat{P}(\textrm{deep})\)
+  [Math 11]: (9.3.5)¶\[\hat{P}(\textrm{learning} \mid \textrm{deep}) = \frac{n(\textrm{deep, learning})}{n(\textrm{deep})},\]
+  [Math 12]: \(n(x)\)
+  [Math 13]: \(n(x, x')\)
+  [Math 14]: \(n\)
+  [Math 15]: \(m\)
+  [Math 16]: (9.3.6)¶\[\begin{split}\begin{aligned}
+    \hat{P}(x) & = \frac{n(x) + \epsilon_1/m}{n + \epsilon_1}, \\
+    \hat{P}(x' \mid x) & = \frac{n(x, x') + \epsilon_2 \hat{P}(x')}{n(x) + \epsilon_2}, \\
+    \hat{P}(x'' \mid x,x') & = \frac{n(x, x',x'') + \epsilon_3 \hat{P}(x'')}{n(x, x') + \epsilon_3}.
+\end{aligned}\end{split}\]
+  [Math 17]: \(\epsilon_1,\epsilon_2\)
+  [Math 18]: \(\epsilon_3\)
+  [Math 19]: \(\epsilon_1\)
+  [Math 20]: \(\epsilon_1 = 0\)
+  [Math 21]: \(\epsilon_1\)
+  [Math 22]: \(\hat{P}(x)\)
+  [Math 23]: \(1/m\)
+  [Math 24]: \(n\)
+  [Math 25]: \(n\)
+  [Math 26]: (9.3.7)¶\[\frac{1}{n} \sum_{t=1}^n -\log P(x_t \mid x_{t-1}, \ldots, x_1),\]
+  [Math 27]: \(P\)
+  [Math 28]: \(x_t\)
+  [Math 29]: \(t\)
+  [Math 30]: (9.3.8)¶\[\exp\left(-\frac{1}{n} \sum_{t=1}^n \log P(x_t \mid x_{t-1}, \ldots, x_1)\right).\]
+  [Math 31]: \(T\)
+  [Math 32]: \(n\)
+  [Math 33]: \(n\)
+  [Math 34]: \(d\)
+  [Math 35]: \(d\in [0,n)\)
+  [Math 36]: \(m=\lfloor (T-d)/n \rfloor\)
+  [Math 37]: \(\mathbf x_t = [x_t, \ldots, x_{t+n-1}]\)
+  [Math 38]: \(n\)
+  [Math 39]: \(x_t\)
+  [Math 40]: \(t\)

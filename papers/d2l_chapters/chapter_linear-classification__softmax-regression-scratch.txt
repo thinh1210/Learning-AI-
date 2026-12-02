@@ -1,0 +1,25 @@
+CHAPTER: 4. Linear Neural Networks for Classification
+SECTION: 4.4. Softmax Regression Implementation from Scratch
+URL: https://d2l.ai/chapter_linear-classification/softmax-regression-scratch.html
+HEADINGS:
+  - 4.4.Softmax Regression Implementation from Scratch¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 4.4.1.The Softmax¶
+  - 4.4.2.The Model¶
+  - 4.4.3.The Cross-Entropy Loss¶
+  - 4.4.4.Training¶
+  - 4.4.5.Prediction¶
+  - 4.4.6.Summary¶
+  - 4.4.7.Exercises¶
+MATH COUNT: 12
+  [Math 1]: (4.4.1)¶\[\mathrm{softmax}(\mathbf{X})_{ij} = \frac{\exp(\mathbf{X}_{ij})}{\sum_k \exp(\mathbf{X}_{ik})}.\]
+  [Math 2]: \(28 \times 28\)
+  [Math 3]: \(784 \times 10\)
+  [Math 4]: \(1 \times 10\)
+  [Math 5]: \(28 \times 28\)
+  [Math 6]: \(\mathbf{y}\)
+  [Math 7]: \(\hat{\mathbf{y}}\)
+  [Math 8]: \(0\)
+  [Math 9]: \(2\)
+  [Math 10]: \(100\)
+  [Math 11]: \(-100\)
+  [Math 12]: \(\sum_i y_i \log \hat{y}_i\)

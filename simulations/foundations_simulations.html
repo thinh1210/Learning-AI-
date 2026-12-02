@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundations Lab — Linear Regression, Classification &amp; MLP — AI Simulation Suite</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body);"></script>
+  <style>
+    .fs-canvas-wrap { background: var(--bg-stage); border: 1px solid #2b3445; border-radius: 6px; padding: .75rem; }
+    .fs-canvas-wrap canvas { display: block; max-width: 100%; height: auto; border-radius: 4px; }
+    .fs-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-top: 1rem; }
+    .fs-stat { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 4px; padding: .8rem; }
+    .fs-stat .k { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; }
+    .fs-stat .v { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 1.12rem; font-weight: 700; margin: .15rem 0; color: var(--text-bright); }
+    .fs-stat .s { font-size: .72rem; color: var(--text-dim); }
+    .fs-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: .82rem; }
+    .fs-table th, .fs-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--border-color); text-align: right; color: var(--text-main); }
+    .fs-table th:first-child, .fs-table td:first-child { text-align: left; }
+    .fs-table th { color: var(--accent-indigo); font-size: .72rem; text-transform: uppercase; }
+    .fs-bar-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; font-size: .8rem; }
+    .fs-bar-label { width: 112px; color: var(--text-muted); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    .fs-bar-track { flex: 1; height: 16px; background: var(--bg-tertiary); border-radius: 3px; overflow: hidden; }
+    .fs-bar-fill { height: 100%; border-radius: 3px; }
+    .fs-bar-val { width: 104px; text-align: right; font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-bright); }
+    .fs-note { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-top: .85rem; }
+    .fs-pill { display: inline-block; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: .75rem; padding: .12rem .45rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo">AI</div>
+      <div class="brand-title">
+        <h1>AI Knowledge &amp; Simulation Suite</h1>
+        <span>D2L.AI &amp; LEARN-AI-ENGINEERING SYNTHESIS</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link active">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero-section">
+      <span class="badge-tag">📐 PHÒNG THÍ NGHIỆM NỀN TẢNG — CHƯƠNG 03, 04, 05</span>
+      <h1 class="hero-title">Foundations Lab: Từ Bình Phương Tối Thiểu đến MLP</h1>
+      <p class="hero-subtitle">
+        Sáu mô phỏng chứng minh <strong>đúng những đẳng thức</strong> trong ba chương nền tảng:
+        nghiệm dạng đóng = hình chiếu trực giao, gradient <strong>ŷ − y</strong> của softmax + cross-entropy,
+        đạo hàm hàm kích hoạt và hiện tượng ReLU chết, XOR không tách được bằng đường thẳng,
+        phương sai kích hoạt qua <strong>L</strong> tầng (naive / Xavier / He) và phân rã
+        <strong>Bias² + Variance + σ²</strong> đo bằng thực nghiệm.
+      </p>
+    </section>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-least-squares">📉 1. Bình Phương Tối Thiểu = Hình Chiếu Trực Giao</button>
+        <button class="tab-btn" data-target="tab-softmax-ce">🎯 2. Softmax, Cross-Entropy &amp; Gradient ŷ − y</button>
+        <button class="tab-btn" data-target="tab-activations">🌀 3. Hàm Kích Hoạt &amp; Đạo Hàm (ReLU Chết)</button>
+        <button class="tab-btn" data-target="tab-xor-boundary">✖️ 4. XOR: Tuyến Tính Thất Bại, 2 Unit Ẩn Thành Công</button>
+        <button class="tab-btn" data-target="tab-init-variance">📊 5. Phương Sai Kích Hoạt: Naive vs Xavier vs He</button>
+        <button class="tab-btn" data-target="tab-bias-variance">⚖️ 6. Phân Rã Độ Chệch–Phương Sai</button>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 1: LEAST SQUARES = ORTHOGONAL PROJECTION                  -->
+      <!-- ============================================================ -->
+      <div id="tab-least-squares" class="tab-content active">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem; color: var(--text-bright); margin-bottom:.4rem;">
+            <span style="color:var(--accent-cyan);">▍</span> Nghiệm Dạng Đóng = Hình Chiếu Trực Giao (và SGD bò về cùng điểm)
+          </h3>
+          <p style="color:var(--accent-cyan); font-size:.85rem; margin-bottom:.9rem;">
+            📖 Chương 03 §3.1–3.4 — Mô hình tuyến tính, hàm mất mát, nghiệm dạng đóng &amp; hạ độ dốc ngẫu nhiên ·
+            <a href="../docs/book/part2_mlp/ch03_linear_regression.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted); font-size:.92rem; margin-bottom:1rem;">
+            Kéo trực tiếp một điểm trên canvas (hoặc bấm <em>Ngẫu nhiên</em>) rồi quan sát: đường hồi quy là
+            <strong>hình chiếu trực giao</strong> của véctơ \(\mathbf{y}\) lên không gian cột của
+            \(\tilde{\mathbf{X}}=[\mathbf{x},\mathbf{1}]\). Phần dư luôn vuông góc với <em>mọi</em> cột, nên
+            \(\tilde{\mathbf{X}}^\top(\mathbf{y}-\hat{\mathbf{y}})\approx\mathbf{0}\) và góc giữa phần dư với cột
+            \(\mathbf{x}\) đúng bằng \(90^\circ\). Bấm <em>chạy SGD</em> để thấy đường đi mò (minibatch) hội tụ về
+            <strong>cùng</strong> điểm mà đại số tuyến tính cho không mất một bước lặp.
+          </p>
+
+          <div class="math-box">
+            \[
+            \tilde{\mathbf{w}}^{\star}=\big(\tilde{\mathbf{X}}^{\top}\tilde{\mathbf{X}}\big)^{-1}\tilde{\mathbf{X}}^{\top}\mathbf{y},
+            \qquad
+            \tilde{\mathbf{X}}^{\top}\big(\mathbf{y}-\tilde{\mathbf{X}}\tilde{\mathbf{w}}^{\star}\big)=\mathbf{0}
+            \;\Longleftrightarrow\;
+            \cos\angle\big(\mathbf{x},\ \mathbf{y}-\hat{\mathbf{y}}\big)=0
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <label for="ls-n-slider">Số điểm dữ liệu \(n\): <span id="ls-n-val" style="color:var(--accent-cyan);font-weight:700;">8</span></label>
+              <input type="range" id="ls-n-slider" min="5" max="12" step="1" value="8">
+            </div>
+            <div style="display:flex; gap:.6rem; align-items:flex-end; flex-wrap:wrap;">
+              <button class="btn" id="ls-btn-random">🎲 Ngẫu nhiên dữ liệu</button>
+              <button class="btn btn-cyan" id="ls-btn-sgd">🏃 Chạy SGD</button>
+              <button class="btn btn-secondary" id="ls-btn-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem;">
+            <div>
+              <div style="font-size:.8rem;font-weight:700;color:var(--accent-cyan);text-transform:uppercase;font-family: var(--font-sans); font-variant-numeric: tabular-nums;margin-bottom:.4rem;">
+                Dữ liệu · đường hồi quy · phần dư
+              </div>
+              <div class="fs-canvas-wrap">
+                <canvas id="ls-canvas" width="800" height="400"></canvas>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:.8rem;font-weight:700;color:var(--accent-amber);text-transform:uppercase;font-family: var(--font-sans); font-variant-numeric: tabular-nums;margin-bottom:.4rem;">
+                Mặt phẳng tham số \((w,b)\): quỹ đạo SGD
+              </div>
+              <div class="fs-canvas-wrap">
+                <canvas id="ls-wb-canvas" width="800" height="400"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div id="ls-stats"></div>
+
+          <div id="ls-sgd-out" style="margin-top:1rem;background: var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:.9rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;font-size:.85rem;color: var(--accent-indigo);">
+            Bấm <strong>🏃 Chạy SGD</strong> để chạy 8000 bước minibatch (B = 4) và so sánh với nghiệm dạng đóng.
+          </div>
+
+          <p class="fs-note">
+            💡 <strong>Đọc hình:</strong> phần dư (nét đứt hồng) vuông góc với cột \(\mathbf{x}\) nghĩa là
+            \(\sum_i x_i r_i=0\); đồng thời \(\sum_i r_i=0\) nghĩa là nó cũng vuông góc với cột \(1\) (bias).
+            Thanh ngang dưới cùng hiển thị \(\tilde{\mathbf{X}}^\top\mathbf{r}\) — hai số hạng này phải xấp xỉ \(0\)
+            (sai số chỉ còn do dấu phẩy động). Đây là Bổ đề 3.L1 + §3.3 [Bước 4]: <em>hồi quy tuyến tính = chiếu
+            \(\mathbf{y}\) xuống mặt phẳng "biểu diễn được"</em>.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 2: SOFTMAX + CROSS-ENTROPY                                -->
+      <!-- ============================================================ -->
+      <div id="tab-softmax-ce" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem; color: var(--text-bright); margin-bottom:.4rem;">
+            <span style="color:var(--accent-emerald);">▍</span> Softmax, Cross-Entropy và Gradient \(\hat{\mathbf{y}}-\mathbf{y}\)
+          </h3>
+          <p style="color:var(--accent-cyan); font-size:.85rem; margin-bottom:.9rem;">
+            📖 Chương 04 §3.2–3.4 — Softmax, lý thuyết thông tin, gradient của cross-entropy ·
+            <a href="../docs/book/part2_mlp/ch04_linear_classification.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted); font-size:.92rem; margin-bottom:1rem;">
+            Chỉnh logit \(\mathbf{o}\), chọn lớp đúng. Mô phỏng tính đúng công thức của chương: mất lưu giữ
+            \(\ell=-\log\hat{y}_{c}\) và gradient \(\partial\ell/\partial o_i=\hat{y}_i-y_i\) (tổng bằng \(0\)).
+            Tắt công tắc <em>trừ max</em> rồi đặt logit \(=1000\) để thấy \(e^{1000}\) tràn thành
+            <code>Infinity</code> \(\Rightarrow\) <code>Infinity/Infinity = NaN</code> — đúng §3.2 [Bước 4].
+            Khi mọi logit bằng nhau, \(\ell=\log q\) — đây là phép kiểm tra #1 của §3.4 [Bước 9].
+          </p>
+
+          <div class="math-box">
+            \[
+            \hat{y}_i=\frac{e^{o_i}}{\sum_{k=1}^{q}e^{o_k}},\qquad
+            \ell=-\sum_{j=1}^{q}y_j\log\hat{y}_j=\operatorname{lse}(\mathbf{o})-\mathbf{y}^{\top}\mathbf{o},
+            \qquad
+            \frac{\partial\ell}{\partial o_i}=\hat{y}_i-y_i
+            \]
+            \[
+            \operatorname{softmax}(\mathbf{o})=\operatorname{softmax}(\mathbf{o}-c\mathbf{1}),\qquad
+            \log\sum_i e^{o_i}=c+\log\sum_i e^{o_i-c},\quad c=\max_k o_k
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:120px;">
+              <label for="sm-q-select">Số lớp \(q\):</label>
+              <select id="sm-q-select">
+                <option value="3" selected>3 lớp</option>
+                <option value="4">4 lớp</option>
+                <option value="5">5 lớp</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width:130px;">
+              <label for="sm-target-select">Lớp đúng \(c\):</label>
+              <select id="sm-target-select">
+                <option value="0" selected>Lớp 1</option>
+                <option value="1">Lớp 2</option>
+                <option value="2">Lớp 3</option>
+                <option value="3">Lớp 4</option>
+                <option value="4">Lớp 5</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="sm-o1">\(o_1\)</label>
+              <input type="number" id="sm-o1" min="-1000" max="1000" step="1" value="1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="sm-o2">\(o_2\)</label>
+              <input type="number" id="sm-o2" min="-1000" max="1000" step="1" value="2">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="sm-o3">\(o_3\)</label>
+              <input type="number" id="sm-o3" min="-1000" max="1000" step="1" value="3">
+            </div>
+            <div class="control-group" id="sm-row-o4" style="min-width:150px; display:none;">
+              <label for="sm-o4">\(o_4\)</label>
+              <input type="number" id="sm-o4" min="-1000" max="1000" step="1" value="0">
+            </div>
+            <div class="control-group" id="sm-row-o5" style="min-width:150px; display:none;">
+              <label for="sm-o5">\(o_5\)</label>
+              <input type="number" id="sm-o5" min="-1000" max="1000" step="1" value="0">
+            </div>
+            <div class="control-group" style="min-width:220px;">
+              <label style="display:flex;align-items:center;gap:.45rem;cursor:pointer;">
+                <input type="checkbox" id="sm-usesub-check" checked>
+                <span>Trừ max trước khi mũ (ổn định số học)</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.75rem;">
+            <button class="btn btn-cyan" id="sm-btn-example">📖 Ví dụ số ch04 §3.4: \(\mathbf{o}=(1,2,3)\), \(c=2\)</button>
+            <button class="btn" id="sm-btn-gd">⬇ 1 bước GD với \(\eta=1\)</button>
+            <button class="btn btn-secondary" id="sm-btn-overflow">⚡ Đặt \(\mathbf{o}=(1000,999,998)\)</button>
+            <button class="btn btn-secondary" id="sm-btn-equal">= Mọi logit bằng nhau</button>
+            <button class="btn btn-secondary" id="sm-btn-reset">↺ Đặt lại</button>
+          </div>
+
+          <div style="margin-top:1rem;" class="fs-canvas-wrap">
+            <canvas id="sm-canvas" width="800" height="400"></canvas>
+          </div>
+
+          <div style="margin-top:1rem; overflow-x:auto;">
+            <table class="fs-table">
+              <thead>
+                <tr>
+                  <th>Lớp \(j\)</th>
+                  <th>\(o_j\)</th>
+                  <th>\(e^{o_j-o_c^{\max}}\)</th>
+                  <th>\(\hat{y}_j\)</th>
+                  <th>\(y_j\)</th>
+                  <th>\(\hat{y}_j-y_j\)</th>
+                </tr>
+              </thead>
+              <tbody id="sm-rows"></tbody>
+            </table>
+          </div>
+
+          <div id="sm-stats"></div>
+
+          <p class="fs-note" id="sm-logq"></p>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 3: ACTIVATIONS                                            -->
+      <!-- ============================================================ -->
+      <div id="tab-activations" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem; color: var(--text-bright); margin-bottom:.4rem;">
+            <span style="color:var(--accent-purple);">▍</span> Hàm Kích Hoạt và Đạo Hàm — Bão Hoà, và Cái Chết của ReLU
+          </h3>
+          <p style="color:var(--accent-cyan); font-size:.85rem; margin-bottom:.9rem;">
+            📖 Chương 05 §3.2 — Hàm kích hoạt: họ hàm, đạo hàm và cái giá ·
+            <a href="../docs/book/part2_mlp/ch05_multilayer_perceptrons.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted); font-size:.92rem; margin-bottom:1rem;">
+            Đạo hàm \(\phi'\) chính là <strong>thừa số</strong> mà gradient phải nhân qua ở mỗi tầng. Vì
+            \(\prod_{l\ge2}\phi'\le(\max\phi')^{L-1}\), với sigmoid (\(\max\sigma'=0.25\)) thì \(L=11\) tầng
+            đã cho \((1/4)^{10}=9.5367\times10^{-7}\). ReLU không bị ép nhỏ ở nửa trục dương, nhưng trả giá bằng
+            <strong>unit chết</strong>: \(\operatorname{ReLU}'(z)=0\) khi \(z<0\) \(\Rightarrow\) gradient của hàng đó
+            bằng \(0\) vĩnh viễn (§3.2 [Bước 4]).
+          </p>
+
+          <div class="math-box">
+            \[
+            \sigma(z)=\frac{1}{1+e^{-z}},\quad \sigma'(z)=\sigma(z)\big(1-\sigma(z)\big)\in\Big(0,\tfrac14\Big];
+            \qquad \tanh'(z)=1-\tanh^{2}(z)
+            \]
+            \[
+            \operatorname{ReLU}(z)=\max(0,z),\quad \operatorname{ReLU}'(z)=\mathbb{1}[z>0];
+            \qquad
+            \operatorname{GELU}(z)=z\Phi(z),\quad \operatorname{SiLU}(z)=z\sigma(z),\quad \operatorname{SiLU}'(z)=\sigma(z)+z\sigma'(z)
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:210px;">
+              <label for="act-fn-select">Hàm kích hoạt \(\phi\):</label>
+              <select id="act-fn-select">
+                <option value="sigmoid" selected>sigmoid \(\sigma\)</option>
+                <option value="tanh">tanh</option>
+                <option value="relu">ReLU</option>
+                <option value="leaky">LeakyReLU (\(\alpha=0.01\))</option>
+                <option value="gelu">GELU (xấp xỉ tanh)</option>
+                <option value="silu">Swish / SiLU</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex:1; min-width:260px;">
+              <label for="act-z-slider">Điểm đọc \(z\): <span id="act-z-val" style="color:var(--accent-purple);font-weight:700;">0.00</span></label>
+              <input type="range" id="act-z-slider" min="-6" max="6" step="0.01" value="0">
+            </div>
+          </div>
+
+          <div class="fs-canvas-wrap" style="margin-top:.75rem;">
+            <canvas id="act-canvas" width="800" height="400"></canvas>
+          </div>
+
+          <div id="act-stats"></div>
+
+          <div style="margin-top:1.5rem; background:rgba(244,63,94,.07); border:1px solid rgba(244,63,94,.3); border-radius:10px; padding:1.1rem;">
+            <div style="font-size:.88rem; font-weight:700; color: var(--accent-rose); text-transform:uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              ☠️ Chế độ "ReLU chết" — một bước quá đà giết unit vĩnh viễn
+            </div>
+            <p style="color:var(--text-muted); font-size:.85rem; margin:.5rem 0;">
+              Unit đơn: \(z=b\) (đầu vào \(x=1\)), \(o=\operatorname{ReLU}(z)\), mất lưu \(\ell=\tfrac12(o-y)^2\).
+              Trên mẫu A (\(y=0\)) đang "mở", cập nhật \(b\leftarrow b-\eta\,\ell'(z)\) cho
+              \(b_{t+1}=b_t(1-\eta)\). Nếu \(\eta>1\) thì \(b\) <strong>đổi dấu</strong> trong một bước
+              \(\Rightarrow z<0\Rightarrow \operatorname{ReLU}'(z)=0\Rightarrow\) mọi gradient bằng đúng \(0\).
+              Sau đó mẫu B (\(y=1\)) không thể kéo unit sống lại: \(z\) đứng yên ở giá trị âm mãi mãi.
+            </p>
+            <div class="sim-controls" style="margin-bottom:.5rem;">
+              <div class="control-group" style="min-width:230px;">
+                <label for="act-lr-slider">Tốc độ học \(\eta\): <span id="act-lr-val" style="color:var(--accent-rose);font-weight:700;">2.0</span></label>
+                <input type="range" id="act-lr-slider" min="0.2" max="5" step="0.1" value="2">
+              </div>
+              <div style="display:flex; gap:.6rem; align-items:flex-end;">
+                <button class="btn" id="act-btn-dead">▶ Mô phỏng 4 bước mẫu A rồi 4 bước mẫu B</button>
+                <button class="btn btn-secondary" id="act-btn-deadreset">↺ Đặt lại \(b=0.5\)</button>
+              </div>
+            </div>
+            <div id="act-dead-out" style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size:.82rem; color: var(--text-main);"></div>
+          </div>
+
+          <p class="fs-note">
+            ⚠️ Ghi chú trung thực: GELU ở đây dùng <strong>xấp xỉ tanh</strong> của \(\Phi(z)\)
+            (\(\Phi(z)\approx\tfrac12\big[1+\tanh(\sqrt{2/\pi}(z+0.044715z^3))\big]\)), sai khác cỡ \(10^{-3}\) so với
+            GELU chính xác — Đạo hàm được lấy giải tích từ chính xấp xỉ đó, nên \(\phi\) và \(\phi'\) trong hình
+            <em>nhất quán với nhau</em>, không phải hai công thức rời rạc.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 4: XOR BOUNDARY                                           -->
+      <!-- ============================================================ -->
+      <div id="tab-xor-boundary" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem; color: var(--text-bright); margin-bottom:.4rem;">
+            <span style="color:var(--accent-amber);">▍</span> XOR: Không Đường Thẳng Nào Tách Được, Hai Unit Ẩn Thì Được
+          </h3>
+          <p style="color:var(--accent-cyan); font-size:.85rem; margin-bottom:.9rem;">
+            📖 Chương 05 §3.1 — Vì sao cần tầng ẩn: sụp đổ tuyến tính và XOR (Bổ đề 5.L2) ·
+            <a href="../docs/book/part2_mlp/ch05_multilayer_perceptrons.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted); font-size:.92rem; margin-bottom:1rem;">
+            Bốn điểm \((0,0),(0,1),(1,0),(1,1)\) với nhãn \(y(0,0)=y(1,1)=0\), \(y(0,1)=y(1,0)=1\).
+            Chế độ 1 khớp đúng mô hình affine của ch03/ch04 bằng bình phương tối thiểu: vì XOR không tương quan
+            với từng đầu vào, nghiệm là \(w_1=w_2=0\), \(b=\bar y=0.5\) — <strong>mọi điểm nhận cùng một điểm số</strong>,
+            nên bộ phân loại tuyến tính <strong>luôn sai 2/4</strong> (50%, đúng mức ngẫu nhiên). Quét thêm
+            <strong>900 đường thẳng</strong> (180 góc × 5 ngưỡng) cho thấy ngay cả đường tốt nhất cũng còn
+            <strong>1/4</strong> lỗi: <em>không có</em> đường thẳng nào đạt 0 lỗi — đúng Bổ đề 5.L2(i), “không tồn tại”,
+            không phải “khó tìm”.
+            Chế độ 2 dùng đúng bộ trọng số của chương:
+            \(\mathbf{W}^{(1)}=\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\), \(\mathbf{W}^{(2)}=(1\ \ 1)\),
+            cho \(o(\mathbf{x})=\lvert x_1-x_2\rvert\) — ranh giới quyết định là hai nhát cắt gấp khúc.
+          </p>
+
+          <div class="math-box">
+            \[
+            \mathbf{z}^{(1)}=\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\mathbf{x},\quad
+            \mathbf{h}=\operatorname{ReLU}\big(\mathbf{z}^{(1)}\big),\quad
+            o=\begin{pmatrix}1&amp;1\end{pmatrix}\mathbf{h}=\lvert x_1-x_2\rvert
+            \]
+            \[
+            \mathbf{h}^{(L)}=\Big(\prod_{l=L}^{1}\mathbf{W}^{(l)}\Big)\mathbf{x}+\mathbf{b}
+            \quad\text{(không phi tuyến } \Rightarrow \text{ sụp đổ về một tầng affine)}
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:280px;">
+              <label for="xor-mode-select">Chế độ:</label>
+              <select id="xor-mode-select">
+                <option value="1" selected>1 — Bộ phân loại tuyến tính (1 tầng affine)</option>
+                <option value="2">2 — MLP 2-2-1 với ReLU (2 unit ẩn)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-w11">\(W^{(1)}_{11}\)</label>
+              <input type="range" id="xor-w11" min="-3" max="3" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-w12">\(W^{(1)}_{12}\)</label>
+              <input type="range" id="xor-w12" min="-3" max="3" step="0.1" value="-1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-w21">\(W^{(1)}_{21}\)</label>
+              <input type="range" id="xor-w21" min="-3" max="3" step="0.1" value="-1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-w22">\(W^{(1)}_{22}\)</label>
+              <input type="range" id="xor-w22" min="-3" max="3" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-b11">\(b^{(1)}_{1}\)</label>
+              <input type="range" id="xor-b11" min="-3" max="3" step="0.1" value="0">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-b12">\(b^{(1)}_{2}\)</label>
+              <input type="range" id="xor-b12" min="-3" max="3" step="0.1" value="0">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-w2a">\(W^{(2)}_{1}\)</label>
+              <input type="range" id="xor-w2a" min="-3" max="3" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-w2b">\(W^{(2)}_{2}\)</label>
+              <input type="range" id="xor-w2b" min="-3" max="3" step="0.1" value="1">
+            </div>
+            <div class="control-group" style="min-width:150px;">
+              <label for="xor-b2">\(b^{(2)}\)</label>
+              <input type="range" id="xor-b2" min="-3" max="3" step="0.1" value="0">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.75rem;">
+            <button class="btn btn-cyan" id="xor-btn-reset">↺ Trọng số chương 05</button>
+            <button class="btn btn-secondary" id="xor-btn-random">🎲 Trọng số ngẫu nhiên</button>
+          </div>
+
+          <div class="fs-canvas-wrap" style="margin-top:1rem;">
+            <canvas id="xor-canvas" width="800" height="400"></canvas>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin-top:1rem;">
+            <div style="overflow-x:auto;">
+              <table class="fs-table">
+                <thead>
+                  <tr>
+                    <th>\(\mathbf{x}\)</th>
+                    <th>\(\mathbf{z}^{(1)}\)</th>
+                    <th>\(\mathbf{h}\)</th>
+                    <th>\(o\)</th>
+                    <th>dự đoán</th>
+                    <th>nhãn</th>
+                  </tr>
+                </thead>
+                <tbody id="xor-rows"></tbody>
+              </table>
+            </div>
+            <div id="xor-stats"></div>
+          </div>
+
+          <p class="fs-note">
+            💡 Ranh giới quyết định vẽ bằng cách <strong>quét lưới</strong> và tô màu theo dấu của
+            \(o(\mathbf{x})-0.5\): vùng "gấp khúc" chỉ xuất hiện khi có \(\operatorname{ReLU}\); nếu bỏ ReLU
+            (thay bằng hàm đồng nhất) bạn sẽ thấy hai nhát cắt gộp lại thành <em>một</em> đường thẳng — Bổ đề 5.L1.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 5: INIT VARIANCE + DROPOUT                                -->
+      <!-- ============================================================ -->
+      <div id="tab-init-variance" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem; color: var(--text-bright); margin-bottom:.4rem;">
+            <span style="color:var(--accent-blue);">▍</span> Phương Sai Kích Hoạt Qua \(L\) Tầng: Naive vs Xavier vs He
+          </h3>
+          <p style="color:var(--accent-cyan); font-size:.85rem; margin-bottom:.9rem;">
+            📖 Chương 05 §3.4 (và Bổ đề 5.L3, 5.L4) — Khởi tạo, ổn định số học, dropout nghịch đảo ·
+            <a href="../docs/book/part2_mlp/ch05_multilayer_perceptrons.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted); font-size:.92rem; margin-bottom:1rem;">
+            Bổ đề 5.L3: một tầng tuyến tính biến phương sai \(\gamma^2\) thành \(n_{\text{in}}\sigma^2\gamma^2\).
+            Mô phỏng Monte-Carlo \(n_{\text{in}}=256\), \(L\) tầng, <strong>300 lần lặp</strong> trên đồ thị
+            phương sai theo tầng (thang \(\log_{10}\)). Với \(\sigma=1\) (naive) phương sai nhân \(256\) mỗi tầng:
+            \(256^{8}=1.8447\times10^{19}\). Xavier giữ hệ số \(n_{\text{in}}\sigma^2=\tfrac{2n_{\text{in}}}{n_{\text{in}}+n_{\text{out}}}=1\)
+            khi \(n_{\text{in}}=n_{\text{out}}\); He cần \(\sigma^2=2/n_{\text{in}}\) <em>vì ReLU giết một nửa</em>.
+          </p>
+
+          <div class="math-box">
+            \[
+            \operatorname{Var}\big(z_i\big)=n_{\text{in}}\,\sigma^{2}\gamma^{2},\qquad
+            \sigma^{2}_{\text{Xavier}}=\frac{2}{n_{\text{in}}+n_{\text{out}}},\qquad
+            \sigma^{2}_{\text{He}}=\frac{2}{n_{\text{in}}}\ \ \text{(cho ReLU)}
+            \]
+            \[
+            h_i'=\frac{m_i h_i}{1-p},\quad m_i\sim\operatorname{Bernoulli}(1-p)
+            \;\Longrightarrow\;
+            \mathbb{E}[h_i']=h_i,\quad \operatorname{Var}(h_i')=\frac{p}{1-p}h_i^{2}
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width:220px;">
+              <label for="iv-l-slider">Số tầng \(L\): <span id="iv-l-val" style="color:var(--accent-blue);font-weight:700;">8</span></label>
+              <input type="range" id="iv-l-slider" min="4" max="12" step="1" value="8">
+            </div>
+            <div class="control-group" style="min-width:220px;">
+              <label for="iv-act-select">Kích hoạt giữa các tầng:</label>
+              <select id="iv-act-select">
+                <option value="linear" selected>Không có (tuyến tính thuần)</option>
+                <option value="relu">ReLU</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width:180px;">
+              <label>Ngân sách mô phỏng:</label>
+              <div style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size:.82rem; color: var(--accent-indigo); padding-top:.4rem;">
+                \(n_{\text{in}}=256\) · 300 lần lặp · 4 chế độ
+              </div>
+            </div>
+            <div style="display:flex; gap:.6rem; align-items:flex-end;">
+              <button class="btn" id="iv-btn-run">🎲 Lấy mẫu lại</button>
+            </div>
+          </div>
+
+          <div class="fs-canvas-wrap" style="margin-top:.75rem;">
+            <canvas id="iv-canvas" width="800" height="400"></canvas>
+          </div>
+
+          <div id="iv-stats"></div>
+
+          <div style="margin-top:1.5rem; background:rgba(16,185,129,.07); border:1px solid rgba(16,185,129,.3); border-radius:10px; padding:1.1rem;">
+            <div style="font-size:.88rem; font-weight:700; color:#10b981; text-transform:uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              🎲 Sub-panel: Dropout nghịch đảo là ước lượng KHÔNG CHỆCH (Bổ đề 5.L4)
+            </div>
+            <p style="color:var(--text-muted); font-size:.85rem; margin:.5rem 0;">
+              Với \(h\) cố định, lấy mẫu mặt nạ 5000 lần và tính trung bình mẫu của
+              \(h'=mh/(1-p)\). Trung bình mẫu phải xấp xỉ \(h\) (sai khác chỉ là nhiễu Monte-Carlo
+              cỡ \(\sqrt{p/(1-p)}\,h/\sqrt{5000}\)), và phương sai mẫu phải xấp xỉ \(\tfrac{p}{1-p}h^2\).
+            </p>
+            <div class="sim-controls" style="margin-bottom:.5rem;">
+              <div class="control-group" style="min-width:180px;">
+                <label for="dp-h-input">Kích hoạt \(h\):</label>
+                <input type="number" id="dp-h-input" min="0.1" max="10" step="0.1" value="1">
+              </div>
+              <div class="control-group" style="min-width:200px;">
+                <label for="dp-p-slider">Tỉ lệ tắt \(p\): <span id="dp-p-val" style="color:var(--accent-emerald);font-weight:700;">0.50</span></label>
+                <input type="range" id="dp-p-slider" min="0" max="0.9" step="0.01" value="0.5">
+              </div>
+              <div style="display:flex; gap:.6rem; align-items:flex-end;">
+                <button class="btn btn-cyan" id="dp-btn-run">▶ Chạy 5000 lần lấy mẫu</button>
+              </div>
+            </div>
+            <div id="dp-out" style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size:.85rem; color: var(--text-main);"></div>
+          </div>
+
+          <p class="fs-note">
+            ⚠️ Ghi chú trung thực về cách mô phỏng: với \(\mathbf{W}\) Gauss iid, mỗi
+            \(z_i=\sum_j w_{ij}h_j\) có phân phối \(\mathcal{N}\!\left(0,\ \sigma^2\lVert\mathbf{h}\rVert^2\right)\)
+            <em>chính xác</em> (Bổ đề 5.L3). Mô phỏng vì thế rút trực tiếp \(z_i\) từ phân phối đó thay vì nhân ma
+            trận \(256\times256\) — cùng một luật xác suất, nhưng đủ nhanh để chạy \(4\times300\times L\) lần lặp
+            trong trình duyệt. Đại lượng vẽ trên đồ thị là \(\operatorname{Var}(h^{(l)})=\mathbb{E}[h^2]-\mathbb{E}[h]^2\).
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 6: BIAS-VARIANCE                                          -->
+      <!-- ============================================================ -->
+      <div id="tab-bias-variance" class="tab-content">
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.3rem; color: var(--text-bright); margin-bottom:.4rem;">
+            <span style="color:var(--accent-pink);">▍</span> Phân Rã Độ Chệch–Phương Sai Bằng Thực Nghiệm
+          </h3>
+          <p style="color:var(--accent-cyan); font-size:.85rem; margin-bottom:.9rem;">
+            📖 Chương 03 §3.6 (và Bổ đề 3.L4) — Khái quát hóa: độ chệch–phương sai và khoảng cách tổng quát hóa ·
+            <a href="../docs/book/part2_mlp/ch03_linear_regression.html">lý thuyết</a>
+          </p>
+          <p style="color:var(--text-muted); font-size:.92rem; margin-bottom:1rem;">
+            Hàm thật \(f^{\star}(x)=\sin(2\pi x)\) trên \([0,1]\), nhiễu \(\epsilon\sim\mathcal{N}(0,\sigma^{2})\).
+            Với mỗi bậc đa thức \(d\), huấn luyện <strong>200</strong> tập (mỗi tập \(n=25\) mẫu, bình phương tối
+            thiểu giải bằng QR) rồi tách sai số kỳ vọng thành ba số hạng của Bổ đề 3.L4. Tổng ba số hạng phải
+            khớp MSE đo trực tiếp trên lưới dày 101 điểm — đó là phép kiểm tra định lượng của mô phỏng này.
+          </p>
+
+          <div class="math-box">
+            \[
+            \mathbb{E}_{\mathcal{D},\epsilon}\big[(y-\hat{f}(x))^{2}\big]
+            =\underbrace{\big(f^{\star}(x)-\mathbb{E}_{\mathcal{D}}[\hat{f}(x)]\big)^{2}}_{\text{Bias}^{2}}
+            +\underbrace{\mathbb{E}_{\mathcal{D}}\big[(\hat{f}(x)-\mathbb{E}_{\mathcal{D}}[\hat{f}])^{2}\big]}_{\text{Variance}}
+            +\underbrace{\sigma^{2}}_{\text{nhiễu không giảm được}}
+            \]
+            \[
+            \bar{f}(x)=\frac{1}{M}\sum_{m=1}^{M}\hat{f}_{m}(x),\qquad
+            \widehat{\text{Bias}^{2}}=\frac{1}{G}\sum_{g}\big(f^{\star}(x_g)-\bar{f}(x_g)\big)^{2},\qquad
+            \widehat{\text{Var}}=\frac{1}{G}\sum_{g}\frac{1}{M}\sum_{m}\big(\hat{f}_{m}(x_g)-\bar{f}(x_g)\big)^{2}
+            \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="flex:1; min-width:250px;">
+              <label for="bv-d-slider">Bậc đa thức \(d\): <span id="bv-d-val" style="color:var(--accent-pink);font-weight:700;">3</span></label>
+              <input type="range" id="bv-d-slider" min="0" max="12" step="1" value="3">
+            </div>
+            <div class="control-group" style="flex:1; min-width:250px;">
+              <label for="bv-sigma-slider">Độ lệch nhiễu \(\sigma\): <span id="bv-sigma-val" style="color:var(--accent-amber);font-weight:700;">0.15</span></label>
+              <input type="range" id="bv-sigma-slider" min="0" max="0.4" step="0.01" value="0.15">
+            </div>
+            <div class="control-group" style="min-width:190px;">
+              <label>Ngân sách:</label>
+              <div style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size:.82rem; color: var(--accent-indigo); padding-top:.4rem;">
+                \(M=200\) tập · \(n=25\) mẫu · lưới 101 điểm
+              </div>
+            </div>
+            <div style="display:flex; gap:.6rem; align-items:flex-end;">
+              <button class="btn" id="bv-btn-run">🎲 Lấy mẫu lại</button>
+            </div>
+          </div>
+
+          <div class="fs-canvas-wrap" style="margin-top:.75rem;">
+            <canvas id="bv-canvas" width="800" height="400"></canvas>
+          </div>
+
+          <div style="margin-top:1rem; background: var(--bg-subtle); border:1px solid var(--border-color); border-radius:10px; padding:1rem;">
+            <div id="bv-bars"></div>
+          </div>
+
+          <div id="bv-stats"></div>
+
+          <p class="fs-note">
+            💡 <strong>Đọc hình:</strong> các đường mảnh là 8 mẫu \(\hat{f}_m\) khác nhau — chúng <em>dao động</em>
+            quanh đường trung bình \(\bar{f}\) (nét trắng đứt). Với \(d\) nhỏ, \(\bar{f}\) lệch xa \(f^{\star}\) (Bias lớn);
+            với \(d\) lớn, các đường mẫu bung ra hai đầu (Variance lớn, hiện tượng Runge). Đường cong vàng là
+            \(f^{\star}\), không bao giờ fit được hoàn hảo vì còn \(\sigma^2\).
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Foundations Lab • Tích hợp từ Dive into Deep Learning (ch03–ch05) &amp; Learn AI Engineering</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/foundations_simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.2. Approximate Training
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/approx-training.html
+HEADINGS:
+  - 15.2.Approximate Training¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.2.1.Negative Sampling¶
+  - 15.2.2.Hierarchical Softmax¶
+  - 15.2.3.Summary¶
+  - 15.2.4.Exercises¶
+MATH COUNT: 62
+  [Math 1]: \(w_o\)
+  [Math 2]: \(w_c\)
+  [Math 3]: \(\mathcal{V}\)
+  [Math 4]: \(w_c\)
+  [Math 5]: \(w_o\)
+  [Math 6]: (15.2.1)¶\[P(D=1\mid w_c, w_o) = \sigma(\mathbf{u}_o^\top \mathbf{v}_c),\]
+  [Math 7]: \(\sigma\)
+  [Math 8]: (15.2.2)¶\[\sigma(x) = \frac{1}{1+\exp(-x)}.\]
+  [Math 9]: \(T\)
+  [Math 10]: \(w^{(t)}\)
+  [Math 11]: \(t\)
+  [Math 12]: \(m\)
+  [Math 13]: (15.2.3)¶\[\prod_{t=1}^{T} \prod_{-m \leq j \leq m,\ j \neq 0} P(D=1\mid w^{(t)}, w^{(t+j)}).\]
+  [Math 14]: \(S\)
+  [Math 15]: \(w_o\)
+  [Math 16]: \(w_c\)
+  [Math 17]: \(w_o\)
+  [Math 18]: \(P(w)\)
+  [Math 19]: \(K\)
+  [Math 20]: \(N_k\)
+  [Math 21]: \(w_k\)
+  [Math 22]: \(k=1, \ldots, K\)
+  [Math 23]: \(w_c\)
+  [Math 24]: \(S, N_1, \ldots, N_K\)
+  [Math 25]: (15.2.4)¶\[\prod_{t=1}^{T} \prod_{-m \leq j \leq m,\ j \neq 0} P(w^{(t+j)} \mid w^{(t)}),\]
+  [Math 26]: \(S, N_1, \ldots, N_K\)
+  [Math 27]: (15.2.5)¶\[P(w^{(t+j)} \mid w^{(t)}) =P(D=1\mid w^{(t)}, w^{(t+j)})\prod_{k=1,\ w_k \sim P(w)}^K P(D=0\mid w^{(t)}, w_k).\]
+  [Math 28]: \(i_t\)
+  [Math 29]: \(h_k\)
+  [Math 30]: \(w^{(t)}\)
+  [Math 31]: \(t\)
+  [Math 32]: \(w_k\)
+  [Math 33]: (15.2.6)¶\[\begin{split}\begin{aligned}
+-\log P(w^{(t+j)} \mid w^{(t)})
+=& -\log P(D=1\mid w^{(t)}, w^{(t+j)}) - \sum_{k=1,\ w_k \sim P(w)}^K \log P(D=0\mid w^{(t)}, w_k)\\
+=&-  \log\, \sigma\left(\mathbf{u}_{i_{t+j}}^\top \mathbf{v}_{i_t}\right) - \sum_{k=1,\ w_k \sim P(w)}^K \log\left(1-\sigma\left(\mathbf{u}_{h_k}^\top \mathbf{v}_{i_t}\right)\right)\\
+=&-  \log\, \sigma\left(\mathbf{u}_{i_{t+j}}^\top \mathbf{v}_{i_t}\right) - \sum_{k=1,\ w_k \sim P(w)}^K \log\sigma\left(-\mathbf{u}_{h_k}^\top \mathbf{v}_{i_t}\right).
+\end{aligned}\end{split}\]
+  [Math 34]: \(K\)
+  [Math 35]: \(K\)
+  [Math 36]: \(\mathcal{V}\)
+  [Math 37]: \(L(w)\)
+  [Math 38]: \(w\)
+  [Math 39]: \(n(w,j)\)
+  [Math 40]: \(j^\textrm{th}\)

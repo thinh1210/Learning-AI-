@@ -1,0 +1,18 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.6. The Object Detection Dataset
+URL: https://d2l.ai/chapter_computer-vision/object-detection-dataset.html
+HEADINGS:
+  - 14.6.The Object Detection Dataset¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.6.1.Downloading the Dataset¶
+  - 14.6.2.Reading the Dataset¶
+  - 14.6.3.Demonstration¶
+  - 14.6.4.Summary¶
+  - 14.6.5.Exercises¶
+MATH COUNT: 7
+  [Math 1]: \(m\)
+  [Math 2]: \(m\)
+  [Math 3]: \(m\)
+  [Math 4]: \(m\)
+  [Math 5]: \(x\)
+  [Math 6]: \(y\)
+  [Math 7]: \(m=1\)

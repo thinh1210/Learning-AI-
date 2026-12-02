@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Learning Optimization, Backpropagation & VRAM Budgeting Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: linear-gradient(135deg, var(--accent-amber), var(--accent-rose));">OPT</div>
+      <div class="brand-title">
+        <h1>Optimization & Computational Lab</h1>
+        <span>TỐI ƯU HÓA HỌC SÂU & KỸ NGHỆ BỘ NHỚ VRAM (D2L.AI & LEARN-AI-ENGINEERING)</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link active">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Header Intro -->
+    <div style="margin-bottom: 2rem;">
+      <span class="badge-tag" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">
+        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 00 • D2L.AI & MATHEMATICAL SYNTHESIS
+      </span>
+      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Tối Ưu Hóa Học Sâu, Đồ Thị Tính Toán & Ngân Sách GPU VRAM
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1rem; max-width: 950px;">
+        Trải nghiệm trực quan sự khác biệt giữa <strong>SGD, Momentum, RMSprop và Adam</strong> trên các bề mặt hàm mất mát phi lồi, 
+        dòng chảy gradient của <strong>quy tắc chuỗi (Chain Rule)</strong> trong đồ thị tính toán vi phân tự động, 
+        và mô hình toán học tính toán ngân sách <strong>VRAM $16P$ & Định luật mở rộng Chinchilla</strong> cho các LLM hiện đại.
+      </p>
+    </div>
+
+    <!-- Tabs for Switching Simulations -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-surface">📉 1. Bề Mặt Mất Mát & So Sánh Thuật Toán Tối Ưu</button>
+        <button class="tab-btn" data-target="tab-backprop">🔄 2. Đồ Thị Tính Toán & Lan Truyền Ngược (Chain Rule)</button>
+        <button class="tab-btn" data-target="tab-vram">💾 3. Máy Tính Ngân Sách VRAM GPU & Chinchilla Scaling</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: LOSS SURFACES & OPTIMIZER COMPARISON -->
+      <!-- ========================================== -->
+      <div id="tab-surface" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-amber);">▍</span> Quỹ Đạo Hội Tụ Của Các Thuật Toán Tối Ưu Trên Bề Mặt 2D
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 12 §3.3–3.6 — GD, Momentum, RMSprop &amp; Adam trên bề mặt mất mát ·
+            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (12.L2, 12.L4)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \begin{aligned}
+            \text{Bề mặt mặc định: } & L(x,y)=\tfrac{1}{2}\left(x^{2}+16y^{2}\right),\quad \nabla L=(x,\;16y) \\
+            \text{SGD: } & \mathbf{w}_{t+1}=\mathbf{w}_t-\eta\,\mathbf{g}_t \\
+            \text{Momentum: } & \mathbf{v}_{t+1}=\beta\mathbf{v}_t+\mathbf{g}_t,\qquad \mathbf{w}_{t+1}=\mathbf{w}_t-\eta\,\mathbf{v}_{t+1} \\
+            \text{RMSprop: } & \mathbf{s}_{t+1}=\gamma\mathbf{s}_t+(1-\gamma)\mathbf{g}_t^{2},\qquad \mathbf{w}_{t+1}=\mathbf{w}_t-\frac{\eta}{\sqrt{\mathbf{s}_{t+1}}+\epsilon}\odot\mathbf{g}_t \\
+            \text{Adam: } & \hat{\mathbf{m}}_t=\frac{\mathbf{m}_t}{1-\beta_1^{t}},\;\hat{\mathbf{v}}_t=\frac{\mathbf{v}_t}{1-\beta_2^{t}},\qquad \mathbf{w}_{t+1}=\mathbf{w}_t-\eta\,\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t}+\epsilon}
+            \end{aligned} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: hẻm núi mặc định có <strong>L = 16</strong> (độ cong trục y) nên điều kiện để một bước giảm là η &lt; 2/L = 0,125. Với η = 0,05, toạ độ y bị nhân bởi (1 − 16η) = 0,2 nên (−3,5; 1,5) → <strong>(−3,325; 0,300)</strong> và L giảm 24,125 → <strong>6,2478</strong> — khớp ch12 §3.3.</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trong học sâu, hàm mất mát thường chứa các hẻm núi dốc hẹp (ravines), điểm yên ngựa (saddle points) và cao nguyên phẳng. 
+            Thuật toán SGD thuần túy dễ dao động hoặc tắc nghẽn, trong khi Momentum tích lũy vận tốc, RMSprop chuẩn hóa theo phương sai, và Adam kết hợp cả hai.
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 230px;">
+              <label for="opt-surface-select">Bề Mặt Mất Mát (Loss Landscape):</label>
+              <select id="opt-surface-select">
+                <option value="ravine" selected>Anisotropic Ravine (Hẻm núi dốc)</option>
+                <option value="saddle">Saddle Point (Điểm yên ngựa)</option>
+                <option value="rosenbrock">Rosenbrock Banana Valley (Thung lũng cong)</option>
+                <option value="beale">Beale Surface (Cao nguyên phẳng)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 220px;">
+              <label for="opt-optimizer-select">Thuật Toán Tối Ưu:</label>
+              <select id="opt-optimizer-select">
+                <option value="all" selected>So Sánh Tất Cả 4 Thuật Toán (All 4)</option>
+                <option value="sgd">1. SGD (Stochastic Gradient Descent)</option>
+                <option value="momentum">2. SGD + Momentum (β=0.9)</option>
+                <option value="rmsprop">3. RMSprop (β=0.99, ε=1e-8)</option>
+                <option value="adam">4. Adam (β1=0.9, β2=0.999)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 180px;">
+              <label for="opt-lr-slider">Tốc Độ Học (Learning Rate η): <span id="opt-lr-val" style="color:var(--accent-amber); font-weight:700;">0.050</span></label>
+              <input type="range" id="opt-lr-slider" min="0.005" max="0.25" step="0.005" value="0.05">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="opt-reset-btn">↺ Đặt Lại</button>
+              <button class="btn" id="opt-step-btn">Bước Tiếp ▶</button>
+              <button class="btn btn-cyan" id="opt-play-btn">▶ Chạy Tự Động</button>
+            </div>
+          </div>
+
+          <!-- Canvas Visualizer -->
+          <div class="visualizer-stage" style="padding: 0; min-height: 420px;">
+            <canvas id="loss-surface-canvas" width="800" height="420" style="width: 100%; height: 420px; display: block; cursor: crosshair;"></canvas>
+          </div>
+
+          <!-- Stats readout -->
+          <div id="opt-stats-display"></div>
+
+          <!-- Mathematical Formulations -->
+          <div id="opt-math-formula" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: BACKPROPAGATION COMPUTATIONAL GRAPH -->
+      <!-- ========================================== -->
+      <div id="tab-backprop" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> Đồ Thị Tính Toán & Quy Tắc Chuỗi (Chain Rule) Trong Tự Động Vi Phân
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 02 §3.3 + Chương 05 §3.3 — Autograd và lan truyền ngược cho một nơ-ron ·
+            <a href="" style="color: var(--accent-indigo);">ch02 — autograd</a> &nbsp;·&nbsp; <a href="" style="color: var(--accent-indigo);">ch05 — lan truyền ngược</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (2.L2: chain rule)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ z=\mathbf{w}^{\top}\mathbf{x}+b,\qquad a=\sigma(z),\qquad L=\tfrac{1}{2}(a-y)^{2} \]
+            \[ \frac{\partial L}{\partial w_i}=\underbrace{(a-y)}_{\partial L/\partial a}\cdot\underbrace{a(1-a)}_{\sigma^{\prime}(z)}\cdot x_i,\qquad \frac{\partial L}{\partial b}=(a-y)\,a(1-a) \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: mặc định (x₁, x₂, w₁, w₂, b, y) = (0,8; 0,5; 1,2; −0,7; 0,3; 1) cho z = 1,2·0,8 − 0,7·0,5 + 0,3 = <strong>0,9100</strong> → a = σ(z) = <strong>0,7130</strong> → L = <strong>0,0412</strong> và ∂L/∂w₁ = (a−y)·a(1−a)·x₁ = <strong>−0,0470</strong> (ch02 §3.3, ch05 §3.3).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Một nơ-ron với tổ hợp tuyến tính \(z = w_1 x_1 + w_2 x_2 + b\), kích hoạt Sigmoid \(a = \sigma(z)\) và hàm mất mát bình phương sai số \(L = \frac{1}{2}(a - y)^2\). 
+            Quy tắc chuỗi cho phép tính đạo hàm riêng \(\frac{\partial L}{\partial w_i}\) thông qua phép nhân các đạo hàm thành phần.
+          </p>
+
+          <!-- Input Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-x1-input">Đầu vào x1:</label>
+              <input type="number" id="bp-x1-input" value="0.8" step="0.1" style="width: 90px;">
+            </div>
+
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-x2-input">Đầu vào x2:</label>
+              <input type="number" id="bp-x2-input" value="0.5" step="0.1" style="width: 90px;">
+            </div>
+
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-ytarget-input">Mục tiêu y:</label>
+              <input type="number" id="bp-ytarget-input" value="1.0" step="0.1" style="width: 90px;">
+            </div>
+
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-w1-input">Trọng số w1:</label>
+              <input type="number" id="bp-w1-input" value="1.2" step="0.1" style="width: 90px;">
+            </div>
+
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-w2-input">Trọng số w2:</label>
+              <input type="number" id="bp-w2-input" value="-0.7" step="0.1" style="width: 90px;">
+            </div>
+
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-b-input">Độ chệch b:</label>
+              <input type="number" id="bp-b-input" value="0.3" step="0.1" style="width: 90px;">
+            </div>
+
+            <div class="control-group" style="min-width: 100px;">
+              <label for="bp-lr-input">Tốc độ học η:</label>
+              <input type="number" id="bp-lr-input" value="0.25" step="0.05" style="width: 90px;">
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="bp-reset-btn">↺ Mặc Định</button>
+              <button class="btn btn-cyan" id="bp-forward-btn">Lan Truyền Thuận ▶</button>
+              <button class="btn" id="bp-backward-btn" style="background: var(--accent-rose); border-color: var(--accent-rose); color: #ffffff;">Lan Truyền Ngược ◀</button>
+              <button class="btn" id="bp-update-btn" style="background: var(--accent-emerald); border-color: var(--accent-emerald); color: #ffffff;">Cập Nhật Trọng Số (SGD) ⚡</button>
+            </div>
+          </div>
+
+          <!-- Computational Graph Container -->
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <div id="bp-graph-container"></div>
+          </div>
+
+          <!-- Chain Rule Step-by-Step Breakdown -->
+          <div id="bp-chainrule-details" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: GPU VRAM & CHINCHILLA SCALING -->
+      <!-- ========================================== -->
+      <div id="tab-vram" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Máy Tính Phân Bổ Ngân Sách Bộ Nhớ GPU VRAM & Định Luật Chinchilla
+          </h3>
+          <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chương 13 §3.5 + Chương 23 §3.2 — Ngân sách bộ nhớ GPU và định luật mở rộng quy mô ·
+            <a href="" style="color: var(--accent-indigo);">ch13 — ngân sách bộ nhớ</a> &nbsp;·&nbsp; <a href="" style="color: var(--accent-indigo);">ch23 — scaling law</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (13.L5: 16 byte mỗi tham số)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \underbrace{M_{\text{weights}}=bP}_{\text{suy luận}},\qquad M_{\text{KV}}=2\,b\,B\,L\,T\,h_{kv}\,d_k,\qquad \underbrace{M_{\text{train}}=16P}_{\text{Adam, độ chính xác hỗn hợp}} \]
+            \[ D\approx 20P,\qquad C\approx 6PD=120P^{2} \]
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-dim);">Kiểm chứng: LLaMA-3 8B ở BF16 cho trọng số <strong>bP = 16 GB</strong>; KV-cache mặc định = 2·2·1·32·8192·8·128 = <strong>1,0737×10⁹ B = 1,00 GiB</strong>; Chinchilla cho D = 20P = <strong>160 tỷ token</strong> và C = 120P² = <strong>7,68×10²¹ FLOPs</strong> (ch13 §3.5, ch23 §3.2).</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Phân bổ bộ nhớ GPU là yếu tố sống còn trong kỹ nghệ LLM: 
+            Trong huấn luyện, trạng thái mô hình đòi hỏi \(16P\) bytes với tối ưu hóa Adam độ chính xác hỗn hợp (\(2P\) weights, \(2P\) gradients, \(12P\) Adam states). 
+            Trong suy luận, bộ nhớ KV-Cache tăng tuyến tính theo chiều dài ngữ cảnh \(T\) và kích thước batch \(B\).
+          </p>
+
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 220px;">
+              <label for="vram-preset-select">Kiến Trúc Mô Hình (Model Preset):</label>
+              <select id="vram-preset-select">
+                <option value="llama3-8b" selected>LLaMA-3 8B (32 layers, GQA 8:1)</option>
+                <option value="llama3-70b">LLaMA-3 70B (80 layers, GQA 8:1)</option>
+                <option value="deepseek-v3">DeepSeek-V3 671B (MoE Active 37B)</option>
+                <option value="gpt3-175b">GPT-3 175B (96 layers, MHA)</option>
+                <option value="custom">Tùy Biến Thông Số (Custom)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 170px;">
+              <label for="vram-precision-select">Độ Chính Xác Số Học:</label>
+              <select id="vram-precision-select">
+                <option value="2" selected>FP16 / BF16 (2 Bytes)</option>
+                <option value="4">FP32 Master (4 Bytes)</option>
+                <option value="1">INT8 / FP8 E4M3 (1 Byte)</option>
+                <option value="0.5">INT4 / AWQ / GPTQ (0.5 Bytes)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 170px;">
+              <label for="vram-mode-select">Chế Độ Tính Toán:</label>
+              <select id="vram-mode-select">
+                <option value="inference" selected>Suy Luận (Inference + KV Cache)</option>
+                <option value="training">Huấn Luyện (Training: Adam 16P + Grads)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="min-width: 180px;">
+              <label for="vram-act-checkpoint-select">Activation Checkpointing:</label>
+              <select id="vram-act-checkpoint-select">
+                <option value="selective" selected>Selective (Khuyến nghị)</option>
+                <option value="full">Full Activation Recompute</option>
+                <option value="none">Không dùng (Lưu toàn bộ)</option>
+              </select>
+            </div>
+
+            <div class="control-group" style="flex: 1; min-width: 220px;">
+              <label for="vram-context-slider">Độ Dài Ngữ Cảnh (Context T): <span id="vram-context-val" style="color:var(--accent-cyan); font-weight:700;">8,192</span> tokens</label>
+              <input type="range" id="vram-context-slider" min="2048" max="131072" step="2048" value="8192">
+            </div>
+
+            <div class="control-group" style="min-width: 110px;">
+              <label for="vram-batch-input">Batch Size B:</label>
+              <input type="number" id="vram-batch-input" value="1" min="1" max="128" style="width: 90px;">
+            </div>
+          </div>
+
+          <!-- Dynamic Output Section -->
+          <div id="vram-results-container"></div>
+
+          <!-- Chinchilla Scaling Law Panel -->
+          <div id="vram-chinchilla-container" style="margin-top: 1.5rem;"></div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Optimization, Backpropagation & Systems Budgeting Lab • AI Knowledge System</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/optimization_simulator.js"></script>
+</body>
+</html>

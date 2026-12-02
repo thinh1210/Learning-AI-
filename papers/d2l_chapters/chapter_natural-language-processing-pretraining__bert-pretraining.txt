@@ -1,0 +1,13 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.10. Pretraining BERT
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/bert-pretraining.html
+HEADINGS:
+  - 15.10.Pretraining BERT¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.10.1.Pretraining BERT¶
+  - 15.10.2.Representing Text with BERT¶
+  - 15.10.3.Summary¶
+  - 15.10.4.Exercises¶
+MATH COUNT: 3
+  [Math 1]: \(\textrm{BERT}_{\textrm{BASE}}\)
+  [Math 2]: \(\textrm{BERT}_{\textrm{LARGE}}\)
+  [Math 3]: \(\textrm{BERT}_{\textrm{LARGE}}\)

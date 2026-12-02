@@ -1,0 +1,63 @@
+CHAPTER: 4. Linear Neural Networks for Classification
+SECTION: 4.1. Softmax Regression
+URL: https://d2l.ai/chapter_linear-classification/softmax-regression.html
+HEADINGS:
+  - 4.1.Softmax Regression¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 4.1.1.Classification¶
+  - 4.1.1.1.Linear Model¶
+  - 4.1.1.2.The Softmax¶
+  - 4.1.1.3.Vectorization¶
+  - 4.1.2.Loss Function¶
+  - 4.1.2.1.Log-Likelihood¶
+  - 4.1.2.2.Softmax and Cross-Entropy Loss¶
+  - 4.1.3.Information Theory Basics¶
+  - 4.1.3.1.Entropy¶
+  - 4.1.3.2.Surprisal¶
+  - 4.1.3.3.Cross-Entropy Revisited¶
+  - 4.1.4.Summary and Discussion¶
+  - 4.1.5.Exercises¶
+MATH COUNT: 156
+  [Math 1]: \(2\times2\)
+  [Math 2]: \(x_1, x_2, x_3, x_4\)
+  [Math 3]: \(y \in \{1, 2, 3\}\)
+  [Math 4]: \(\{\textrm{dog}, \textrm{cat}, \textrm{chicken}\}\)
+  [Math 5]: \(\{\textrm{baby}, \textrm{toddler}, \textrm{adolescent}, \textrm{young adult}, \textrm{adult}, \textrm{geriatric}\}\)
+  [Math 6]: \(y\)
+  [Math 7]: \((1, 0, 0)\)
+  [Math 8]: \((0, 1, 0)\)
+  [Math 9]: \((0, 0, 1)\)
+  [Math 10]: (4.1.1)¶\[y \in \{(1, 0, 0), (0, 1, 0), (0, 0, 1)\}.\]
+  [Math 11]: \(1\)
+  [Math 12]: \(w\)
+  [Math 13]: \(b\)
+  [Math 14]: (4.1.2)¶\[\begin{split}\begin{aligned}
+o_1 &= x_1 w_{11} + x_2 w_{12} + x_3 w_{13} + x_4 w_{14} + b_1,\\
+o_2 &= x_1 w_{21} + x_2 w_{22} + x_3 w_{23} + x_4 w_{24} + b_2,\\
+o_3 &= x_1 w_{31} + x_2 w_{32} + x_3 w_{33} + x_4 w_{34} + b_3.
+\end{aligned}\end{split}\]
+  [Math 15]: \(o_1, o_2\)
+  [Math 16]: \(o_3\)
+  [Math 17]: \(x_1\)
+  [Math 18]: \(x_2\)
+  [Math 19]: \(x_3\)
+  [Math 20]: \(x_4\)
+  [Math 21]: \(\mathbf{o} = \mathbf{W} \mathbf{x} + \mathbf{b}\)
+  [Math 22]: \(3 \times 4\)
+  [Math 23]: \(\mathbf{b} \in \mathbb{R}^3\)
+  [Math 24]: \(\mathbf{o}\)
+  [Math 25]: \(\mathbf{y}\)
+  [Math 26]: \(o_i\)
+  [Math 27]: \(1\)
+  [Math 28]: \(o_i\)
+  [Math 29]: \(1\)
+  [Math 30]: \(1\)
+  [Math 31]: \(1\)
+  [Math 32]: \(\mathbf{o}\)
+  [Math 33]: \(\mathbf{y}\)
+  [Math 34]: \(\boldsymbol{\epsilon}\)
+  [Math 35]: \(\mathbf{y} = \mathbf{o} + \boldsymbol{\epsilon}\)
+  [Math 36]: \(\epsilon_i \sim \mathcal{N}(0, \sigma^2)\)
+  [Math 37]: \(P(y = i) \propto \exp o_i\)
+  [Math 38]: \(o_i\)
+  [Math 39]: \(1\)
+  [Math 40]: (4.1.3)¶\[\hat{\mathbf{y}} = \mathrm{softmax}(\mathbf{o}) \quad \textrm{where}\quad \hat{y}_i = \frac{\exp(o_i)}{\sum_j \exp(o_j)}.\]

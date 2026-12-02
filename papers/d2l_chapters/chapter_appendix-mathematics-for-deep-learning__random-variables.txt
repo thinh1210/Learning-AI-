@@ -1,0 +1,60 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.6. Random Variables
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/random-variables.html
+HEADINGS:
+  - 22.6.Random Variables¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.6.1.Continuous Random Variables¶
+  - 22.6.1.1.From Discrete to Continuous¶
+  - 22.6.1.2.Probability Density Functions¶
+  - 22.6.1.3.Cumulative Distribution Functions¶
+  - 22.6.1.4.Means¶
+  - 22.6.1.5.Variances¶
+  - 22.6.1.6.Standard Deviations¶
+  - 22.6.1.7.Means and Variances in the Continuum¶
+  - 22.6.1.8.Joint Density Functions¶
+  - 22.6.1.9.Marginal Distributions¶
+  - 22.6.1.10.Covariance¶
+  - 22.6.1.11.Correlation¶
+  - 22.6.2.Summary¶
+  - 22.6.3.Exercises¶
+MATH COUNT: 348
+  [Math 1]: \(2 \textrm{cm}\)
+  [Math 2]: \(0 \textrm{cm}\)
+  [Math 3]: \(1 \textrm{cm}\)
+  [Math 4]: \(2 \textrm{cm}\)
+  [Math 5]: \(100\)
+  [Math 6]: \(20\)
+  [Math 7]: \(2\textrm{cm}\)
+  [Math 8]: \(20\%\)
+  [Math 9]: \(2 \textrm{cm}\)
+  [Math 10]: \(1.5\textrm{cm}\)
+  [Math 11]: \(2.5\textrm{cm}\)
+  [Math 12]: \(1.9\textrm{cm}\)
+  [Math 13]: \(2.0\textrm{cm}\)
+  [Math 14]: \(2.1\textrm{cm}\)
+  [Math 15]: \(3\)
+  [Math 16]: \(100\)
+  [Math 17]: \(2.0\textrm{cm}\)
+  [Math 18]: \(3\%\)
+  [Math 19]: \(k\)
+  [Math 20]: \(2.00000\ldots\)
+  [Math 21]: \(k+1\)
+  [Math 22]: \({k+1}^{\textrm{th}}\)
+  [Math 23]: \(\{0, 1, 2, \ldots, 9\}\)
+  [Math 24]: \(7\)
+  [Math 25]: \(3\)
+  [Math 26]: \(10\)
+  [Math 27]: (22.6.1)¶\[P(\textrm{distance is}\; 2.00\ldots, \;\textrm{to}\; k \;\textrm{digits} ) \approx p\cdot10^{-k}.\]
+  [Math 28]: \(p\)
+  [Math 29]: \(10^{-k}\)
+  [Math 30]: \(k=4\)
+  [Math 31]: \([1.99995,2.00005]\)
+  [Math 32]: \(2.00005-1.99995 = 10^{-4}\)
+  [Math 33]: \(\epsilon\)
+  [Math 34]: (22.6.2)¶\[P(\textrm{distance is in an}\; \epsilon\textrm{-sized interval around}\; 2 ) \approx \epsilon \cdot p.\]
+  [Math 35]: \(2\)
+  [Math 36]: \(p\)
+  [Math 37]: \(2\textrm{cm}\)
+  [Math 38]: \(20\textrm{cm}\)
+  [Math 39]: \(p\)
+  [Math 40]: \(x\)

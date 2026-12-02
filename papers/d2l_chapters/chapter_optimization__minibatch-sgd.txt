@@ -1,0 +1,47 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.5. Minibatch Stochastic Gradient Descent
+URL: https://d2l.ai/chapter_optimization/minibatch-sgd.html
+HEADINGS:
+  - 12.5.Minibatch Stochastic Gradient Descent¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.5.1.Vectorization and Caches¶
+  - 12.5.2.Minibatches¶
+  - 12.5.3.Reading the Dataset¶
+  - 12.5.4.Implementation from Scratch¶
+  - 12.5.5.Concise Implementation¶
+  - 12.5.6.Summary¶
+  - 12.5.7.Exercises¶
+MATH COUNT: 34
+  [Math 1]: \(2 \cdot 10^9 \cdot 16 \cdot 32 = 10^{12}\)
+  [Math 2]: \(\mathbf{A} = \mathbf{B}\mathbf{C}\)
+  [Math 3]: \(\mathbf{A}\)
+  [Math 4]: \(\mathbf{A}_{ij} = \mathbf{B}_{i,:} \mathbf{C}_{:,j}\)
+  [Math 5]: \(\mathbf{A}_{:,j} = \mathbf{B} \mathbf{C}_{:,j}\)
+  [Math 6]: \(\mathbf{A}\)
+  [Math 7]: \(\mathbf{A}_{i,:}\)
+  [Math 8]: \(\mathbf{A} = \mathbf{B} \mathbf{C}\)
+  [Math 9]: \(\mathbf{B}\)
+  [Math 10]: \(\mathbf{C}\)
+  [Math 11]: \(\mathbf{A}\)
+  [Math 12]: \(\mathbf{A}_{ij}\)
+  [Math 13]: \(\mathbf{C}_{:,j}\)
+  [Math 14]: \(\mathbf{B}\)
+  [Math 15]: \(\mathbf{B}\)
+  [Math 16]: \(\mathbf{C}\)
+  [Math 17]: \(\mathbf{A}\)
+  [Math 18]: \(\mathbf{B} \in \mathbb{R}^{m \times n}\)
+  [Math 19]: \(\mathbf{C} \in \mathbb{R}^{n \times p}\)
+  [Math 20]: \(2mnp\)
+  [Math 21]: \(256 \times 256\)
+  [Math 22]: \(0.03\)
+  [Math 23]: \(\mathbf{w} \leftarrow \mathbf{w} - \eta_t \mathbf{g}_t\)
+  [Math 24]: (12.5.1)¶\[\mathbf{g}_t = \partial_{\mathbf{w}} f(\mathbf{x}_{t}, \mathbf{w})\]
+  [Math 25]: \(\mathbf{g}_t\)
+  [Math 26]: (12.5.2)¶\[\mathbf{g}_t = \partial_{\mathbf{w}} \frac{1}{|\mathcal{B}_t|} \sum_{i \in \mathcal{B}_t} f(\mathbf{x}_{i}, \mathbf{w})\]
+  [Math 27]: \(\mathbf{g}_t\)
+  [Math 28]: \(\mathbf{x}_t\)
+  [Math 29]: \(\mathcal{B}_t\)
+  [Math 30]: \(b \stackrel{\textrm{def}}{=} |\mathcal{B}_t|\)
+  [Math 31]: \(b^{-\frac{1}{2}}\)
+  [Math 32]: \(\mathcal{B}_t\)
+  [Math 33]: \(1,500\)
+  [Math 34]: \(1\)

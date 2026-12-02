@@ -1,0 +1,18 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.2. Asynchronous Computation
+URL: https://d2l.ai/chapter_computational-performance/async-computation.html
+HEADINGS:
+  - 13.2.Asynchronous Computation¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.2.1.Asynchrony via Backend¶
+  - 13.2.2.Barriers and Blockers¶
+  - 13.2.3.Improving Computation¶
+  - 13.2.4.Summary¶
+  - 13.2.5.Exercises¶
+MATH COUNT: 7
+  [Math 1]: \(t_1, t_2\)
+  [Math 2]: \(t_3\)
+  [Math 3]: \(10000 (t_1+ t_2 + t_3)\)
+  [Math 4]: \(t_1 + 10000 t_2 + t_3\)
+  [Math 5]: \(10000 t_2 > 9999t_1\)
+  [Math 6]: \(t_1 + 10000 t_2 + t_3\)
+  [Math 7]: \(10000 t_2 > 9999 t_1\)

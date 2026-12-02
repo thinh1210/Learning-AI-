@@ -1,0 +1,8 @@
+CHAPTER: 2. Preliminaries
+SECTION: 2.7. Documentation
+URL: https://d2l.ai/chapter_preliminaries/lookup-api.html
+HEADINGS:
+  - 2.7.Documentation¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 2.7.1.Functions and Classes in a Module¶
+  - 2.7.2.Specific Functions and Classes¶
+MATH COUNT: 0

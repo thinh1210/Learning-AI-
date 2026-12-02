@@ -1,0 +1,31 @@
+CHAPTER: 16. Natural Language Processing: Applications
+SECTION: 16.3. Sentiment Analysis: Using Convolutional Neural Networks
+URL: https://d2l.ai/chapter_natural-language-processing-applications/sentiment-analysis-cnn.html
+HEADINGS:
+  - 16.3.Sentiment Analysis: Using Convolutional Neural Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 16.3.1.One-Dimensional Convolutions¶
+  - 16.3.2.Max-Over-Time Pooling¶
+  - 16.3.3.The textCNN Model¶
+  - 16.3.3.1.Defining the Model¶
+  - 16.3.3.2.Loading Pretrained Word Vectors¶
+  - 16.3.3.3.Training and Evaluating the Model¶
+  - 16.3.4.Summary¶
+  - 16.3.5.Exercises¶
+MATH COUNT: 17
+  [Math 1]: \(n\)
+  [Math 2]: \(0\times1+1\times2=2\)
+  [Math 3]: \(0\)
+  [Math 4]: \(1\)
+  [Math 5]: \(1\)
+  [Math 6]: \(2\)
+  [Math 7]: \(0\times1+1\times2=2\)
+  [Math 8]: \(0\times1+1\times2+1\times3+2\times4+2\times(-1)+3\times(-3)=2\)
+  [Math 9]: \(2\times(-1)+3\times(-3)+1\times3+2\times4+0\times1+1\times2=2\)
+  [Math 10]: \(n\)
+  [Math 11]: \(d\)
+  [Math 12]: \(n\)
+  [Math 13]: \(1\)
+  [Math 14]: \(d\)
+  [Math 15]: \(11-2+1=10\)
+  [Math 16]: \(11-4+1=8\)
+  [Math 17]: \(n\)

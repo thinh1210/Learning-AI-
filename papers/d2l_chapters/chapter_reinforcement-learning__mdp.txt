@@ -1,0 +1,51 @@
+CHAPTER: 17. Reinforcement Learning
+SECTION: 17.1. Markov Decision Process (MDP)
+URL: https://d2l.ai/chapter_reinforcement-learning/mdp.html
+HEADINGS:
+  - 17.1.Markov Decision Process (MDP)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 17.1.1.Definition of an MDP¶
+  - 17.1.2.Return and Discount Factor¶
+  - 17.1.3.Discussion of the Markov Assumption¶
+  - 17.1.4.Summary¶
+  - 17.1.5.Exercises¶
+MATH COUNT: 61
+  [Math 1]: \(\mathcal{S}\)
+  [Math 2]: \(\mathcal{S}\)
+  [Math 3]: \(\mathcal{A}\)
+  [Math 4]: \(\mathcal{S}\)
+  [Math 5]: \(T: \mathcal{S} \times \mathcal{A} \times \mathcal{S} \to [0,1]\)
+  [Math 6]: \(T(s, a, s') = P(s' \mid s, a)\)
+  [Math 7]: \(s'\)
+  [Math 8]: \(s\)
+  [Math 9]: \(a\)
+  [Math 10]: \(\sum_{s' \in \mathcal{S}} T(s, a, s') = 1\)
+  [Math 11]: \(s \in \mathcal{S}\)
+  [Math 12]: \(a \in \mathcal{A}\)
+  [Math 13]: \(r: \mathcal{S} \times \mathcal{A} \to \mathbb{R}\)
+  [Math 14]: \(r(s,a)\)
+  [Math 15]: \(a\)
+  [Math 16]: \(s\)
+  [Math 17]: \(r(s, a)\)
+  [Math 18]: \(a\)
+  [Math 19]: \(s\)
+  [Math 20]: \(r(s, a)\)
+  [Math 21]: \(a\)
+  [Math 22]: (17.1.1)¶\[\textrm{MDP}: (\mathcal{S}, \mathcal{A}, T, r).\]
+  [Math 23]: \(s_0 \in \mathcal{S}\)
+  [Math 24]: (17.1.2)¶\[\tau = (s_0, a_0, r_0, s_1, a_1, r_1, s_2, a_2, r_2, \ldots).\]
+  [Math 25]: \(t\)
+  [Math 26]: \(s_t\)
+  [Math 27]: \(a_t\)
+  [Math 28]: \(r_t = r(s_t, a_t)\)
+  [Math 29]: (17.1.3)¶\[R(\tau) = r_0 + r_1 + r_2 + \cdots.\]
+  [Math 30]: \(\gamma < 1\)
+  [Math 31]: (17.1.4)¶\[R(\tau) = r_0 + \gamma r_1 + \gamma^2 r_2 + \cdots = \sum_{t=0}^\infty \gamma^t r_t.\]
+  [Math 32]: \(\gamma\)
+  [Math 33]: \(t = 1000\)
+  [Math 34]: \(\gamma^{1000}\)
+  [Math 35]: \(\gamma = 0.99\)
+  [Math 36]: \(s_t\)
+  [Math 37]: \(a_t\)
+  [Math 38]: \(s_t\)
+  [Math 39]: \(s_{t+1}\)
+  [Math 40]: \(s_t\)

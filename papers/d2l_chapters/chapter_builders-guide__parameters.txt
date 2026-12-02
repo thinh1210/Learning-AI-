@@ -1,0 +1,12 @@
+CHAPTER: 6. Builders’ Guide
+SECTION: 6.2. Parameter Management
+URL: https://d2l.ai/chapter_builders-guide/parameters.html
+HEADINGS:
+  - 6.2.Parameter Management¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 6.2.1.Parameter Access¶
+  - 6.2.1.1.Targeted Parameters¶
+  - 6.2.1.2.All Parameters at Once¶
+  - 6.2.2.Tied Parameters¶
+  - 6.2.3.Summary¶
+  - 6.2.4.Exercises¶
+MATH COUNT: 0

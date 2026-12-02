@@ -1,0 +1,10 @@
+CHAPTER: 6. Builders’ Guide
+SECTION: 6.6. File I/O
+URL: https://d2l.ai/chapter_builders-guide/read-write.html
+HEADINGS:
+  - 6.6.File I/O¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 6.6.1.Loading and Saving Tensors¶
+  - 6.6.2.Loading and Saving Model Parameters¶
+  - 6.6.3.Summary¶
+  - 6.6.4.Exercises¶
+MATH COUNT: 0

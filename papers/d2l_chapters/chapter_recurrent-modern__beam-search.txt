@@ -1,0 +1,51 @@
+CHAPTER: 10. Modern Recurrent Neural Networks
+SECTION: 10.8. Beam Search
+URL: https://d2l.ai/chapter_recurrent-modern/beam-search.html
+HEADINGS:
+  - 10.8.Beam Search¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 10.8.1.Greedy Search¶
+  - 10.8.2.Exhaustive Search¶
+  - 10.8.3.Beam Search¶
+  - 10.8.4.Summary¶
+  - 10.8.5.Exercises¶
+MATH COUNT: 65
+  [Math 1]: \(t'\)
+  [Math 2]: \(y_{t'+1}\)
+  [Math 3]: \(y_1, \ldots, y_{t'}\)
+  [Math 4]: \(\mathbf{c}\)
+  [Math 5]: \(\mathcal{Y}\)
+  [Math 6]: \(T'\)
+  [Math 7]: \(\mathcal{O}(\left|\mathcal{Y}\right|^{T'})\)
+  [Math 8]: \(t'\)
+  [Math 9]: \(\mathcal{Y}\)
+  [Math 10]: (10.8.1)¶\[y_{t'} = \operatorname*{argmax}_{y \in \mathcal{Y}} P(y \mid y_1, \ldots, y_{t'-1}, \mathbf{c}).\]
+  [Math 11]: \(T'\)
+  [Math 12]: \(\prod_{t'=1}^{T'} P(y_{t'} \mid y_1, \ldots, y_{t'-1}, \mathbf{c})\)
+  [Math 13]: \(0.5\times0.4\times0.4\times0.6 = 0.048\)
+  [Math 14]: \(0.5\times0.3 \times0.6\times0.6=0.054\)
+  [Math 15]: \(\mathcal{O}(\left|\mathcal{Y}\right|^{T'})\)
+  [Math 16]: \(|\mathcal{Y}|=10000\)
+  [Math 17]: \(T'=10\)
+  [Math 18]: \(10000^{10} = 10^{40}\)
+  [Math 19]: \(\mathcal{O}(\left|\mathcal{Y}\right|T')\)
+  [Math 20]: \(|\mathcal{Y}|=10000\)
+  [Math 21]: \(T'=10\)
+  [Math 22]: \(10000\times10=10^5\)
+  [Math 23]: \(k\)
+  [Math 24]: \(k\)
+  [Math 25]: \(k\)
+  [Math 26]: \(k\)
+  [Math 27]: \(k\)
+  [Math 28]: \(k\left|\mathcal{Y}\right|\)
+  [Math 29]: \(=2\)
+  [Math 30]: \(=3\)
+  [Math 31]: \(\mathit{A}\)
+  [Math 32]: \(\mathit{C}\)
+  [Math 33]: \(\mathit{AB}\)
+  [Math 34]: \(\mathit{CE}\)
+  [Math 35]: \(\mathit{ABD}\)
+  [Math 36]: \(\mathit{CED}\)
+  [Math 37]: \(\mathcal{Y} = \{A, B, C, D, E\}\)
+  [Math 38]: \(P(y_1 \mid \mathbf{c})\)
+  [Math 39]: \(A\)
+  [Math 40]: \(C\)

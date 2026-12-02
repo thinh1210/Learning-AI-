@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sequence Model Lab — BPTT · LSTM · Perplexity · word2vec · Seq2Seq</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: var(--accent-purple); color: #ffffff, var(--accent-cyan));">SEQ</div>
+      <div class="brand-title">
+        <h1>Sequence Model Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC MÔ HÌNH CHUỖI — BPTT · LSTM · PERPLEXITY · WORD2VEC · SEQ2SEQ</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link active">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero-section" style="margin-bottom: 2rem;">
+      <div class="badge-tag">🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC — MÔ HÌNH CHUỖI (ch09 · ch10 · ch15)</div>
+      <h1 class="hero-title">Giải tích của trí nhớ: vì sao RNN quên, LSTM giữ, và cái giá phải trả</h1>
+      <p class="hero-subtitle">
+        Năm tab dưới đây lần lượt <strong>chứng minh bằng số</strong> năm điều: (1) BPTT là tổng các tích Jacobian
+        nên tín hiệu dài bị nhân bởi γ<sup>t−s</sup>; (2) LSTM <em>đổi nhân tử</em> của tích đó thành một cổng học được;
+        (3) perplexity chỉ là cross-entropy đổi đơn vị sang "số lựa chọn"; (4) vì sao softmax đầy đủ bất khả ở
+        |V| = 10<sup>5</sup> và negative sampling thay bằng cái gì; (5) nút thắt encoder–decoder là
+        <strong>gán tín dụng</strong>, không phải dung lượng.
+      </p>
+    </section>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-rnn-bptt">🪜 1. BPTT &amp; Tiêu Biến/Bùng Nổ Gradient</button>
+        <button class="tab-btn" data-target="tab-lstm-gates">🚪 2. Cổng LSTM &amp; Xa Lộ Gradient</button>
+        <button class="tab-btn" data-target="tab-perplexity">📉 3. Cross-Entropy ↔ Perplexity</button>
+        <button class="tab-btn" data-target="tab-word2vec">🔗 4. Skip-gram &amp; Negative Sampling</button>
+        <button class="tab-btn" data-target="tab-seq2seq">🧷 5. Nút Thắt Vector Ngữ Cảnh</button>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 1 — BPTT                                                         -->
+      <!-- ==================================================================== -->
+      <div id="tab-rnn-bptt" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> BPTT: tích Jacobian và hai thảm hoạ của γ
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: .9rem;">
+            📖 Chương 09 §3.4 — BPTT: tiêu biến &amp; bùng nổ gradient (Bổ đề 9.L4) ·
+            <a href="../docs/book/part4_rnn/ch09_recurrent_neural_networks.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Gradient của mất mát theo <strong>W<sub>hh</sub></strong> là <em>tổng</em> của T đường đi, và mỗi đường dài
+            chứa một <em>tích</em> các Jacobian. Mỗi lần lùi một bước, tín hiệu bị nhân bởi một hệ số có chuẩn tối đa
+            γ = ‖W<sub>hh</sub>‖·max|φ′|. γ &lt; 1 ⇒ tín hiệu tắt theo cấp số mũ; γ &gt; 1 ⇒ tràn số.
+          </p>
+
+          <div class="math-box">
+            \[ \mathbf{h}_t=\phi\big(\mathbf{W}_{hh}\mathbf{h}_{t-1}+\mathbf{W}_{xh}\mathbf{x}_t\big),\qquad \phi=\tanh \]
+            \[ \frac{\partial\mathbf{h}_j}{\partial\mathbf{h}_{j-1}}=\operatorname{diag}\big(\phi'(\mathbf{z}_j)\big)\mathbf{W}_{hh} \]
+            \[ \left\lVert\prod_{j=s+1}^{t}\frac{\partial\mathbf{h}_j}{\partial\mathbf{h}_{j-1}}\right\rVert \;\le\; \prod_{j=s+1}^{t}\lVert\mathbf{W}_{hh}\rVert\,\max_z\lvert\phi'(z)\rvert \;=\;\gamma^{\,t-s},\qquad \gamma:=\lVert\mathbf{W}_{hh}\rVert\,\phi'_{\max} \]
+            \[ \tau_{1/e}=\frac{1}{\lvert\log\gamma\rvert},\qquad L_{\max}=\left\lceil\frac{6\ln 10}{\lvert\log\gamma\rvert}\right\rceil \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 190px;">
+              <label for="bptt-wnorm">Chuẩn phổ ‖W<sub>hh</sub>‖: <span id="bptt-wnorm-val" style="color:var(--accent-indigo);font-weight:700;">1.5</span></label>
+              <input type="range" id="bptt-wnorm" min="0.1" max="2.0" step="0.01" value="1.5">
+            </div>
+            <div class="control-group" style="min-width: 180px;">
+              <label for="bptt-seqlen">Độ dài chuỗi T: <span id="bptt-seqlen-val" style="color:var(--accent-cyan);font-weight:700;">100</span></label>
+              <input type="range" id="bptt-seqlen" min="5" max="100" step="1" value="100">
+            </div>
+            <div class="control-group" style="min-width: 190px;">
+              <label for="bptt-phimax">max|φ′| (tanh = 1, σ = 0.25): <span id="bptt-phimax-val" style="color:var(--accent-purple);font-weight:700;">1</span></label>
+              <input type="range" id="bptt-phimax" min="0.05" max="1.0" step="0.05" value="1">
+            </div>
+            <div style="display: flex; gap: .6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="bptt-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="bptt-summary" style="margin: 1.1rem 0;"></div>
+
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: .8rem; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+                ĐỘ LỚN GRADIENT TẠI KHOẢNG CÁCH τ
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr><th>τ = t − s</th><th>γ<sup>τ</sup> (cận trên)</th><th>giá trị</th><th>chẩn đoán</th></tr>
+                  </thead>
+                  <tbody id="bptt-table"></tbody>
+                </table>
+              </div>
+            </div>
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: .8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+                BẢNG ĐỐI CHIẾU CỦA CHƯƠNG (T = 100)
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr><th>‖W<sub>hh</sub>‖</th><th>γ</th><th>γ<sup>100</sup></th><th>hệ quả</th></tr>
+                  </thead>
+                  <tbody id="bptt-ref-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: .75rem; margin-bottom: 1rem;">
+            <canvas id="bptt-canvas" width="760" height="360" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+          </div>
+
+          <div id="bptt-check" style="margin-bottom: 1rem;"></div>
+
+          <div class="math-box" style="border-left-color: var(--accent-amber);">
+            <strong>⚠️ Đây là MÔ HÌNH TUYẾN TÍNH HOÁ — cận trên có thể rất lỏng.</strong>
+            Phép thay φ′(z) bằng cận max|φ′| là một bất đẳng thức (B-24 áp liên tiếp), không phải đẳng thức.
+            Khi ‖W<sub>hh</sub>‖ &gt; 1, tích thật vẫn có thể <em>nhỏ</em> vì các hướng co và giãn triệt tiêu nhau;
+            ngược lại khi ‖W<sub>hh</sub>‖ = 1 mà W <strong>không trực giao</strong>, tích vẫn có thể tiêu biến
+            (chuẩn phổ = 1 không bảo toàn chuẩn của mọi vector) — đó là lý do khởi tạo trực giao giúp ích.
+            Đại lượng đúng về mặt tiệm cận là <em>số mũ Lyapunov</em>
+            \(\lambda=\lim_{N\to\infty}\frac1N\log\lVert\prod_{j=1}^{N}\operatorname{diag}(\phi')\mathbf{W}_{hh}\rVert\),
+            và 9.L4(d) chỉ là cận thô dùng \(\lambda\le\log\gamma\).
+            Cuối cùng: <strong>cái KHÔNG tiêu biến là tổng</strong> — gradient tổng thể vẫn hữu hạn và mô hình vẫn học
+            phụ thuộc ngắn hạn; chỉ tín hiệu cho phụ thuộc dài bị chôn dưới nhiễu.
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 2 — LSTM GATES                                                   -->
+      <!-- ==================================================================== -->
+      <div id="tab-lstm-gates" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Sáu phương trình LSTM: cổng thay nhân tử ma trận bằng một số vô hướng
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: .9rem;">
+            📖 Chương 10 §3.1 — Cổng LSTM &amp; xa lộ gradient (Bổ đề 10.L1) ·
+            <a href="../docs/book/part4_rnn/ch10_modern_rnn.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trên "đường ray" của trạng thái ô <strong>không có phép nhân ma trận nào</strong>: chỉ có phép cộng và phép
+            nhân với một số vô hướng cho mỗi toạ độ, do chính cổng quên quyết định. Vì vậy nhân tử của tích gradient
+            đổi từ ‖W<sub>hh</sub>‖ sang f<sub>j,i</sub> ∈ (0,1) — <em>học được trực tiếp</em>, và <strong>không thể bùng nổ</strong>.
+          </p>
+
+          <div class="math-box">
+            \[ \mathbf{i}_t=\sigma\big(\mathbf{x}_t\mathbf{W}_{xi}+\mathbf{h}_{t-1}\mathbf{W}_{hi}+\mathbf{b}_i\big),\qquad \mathbf{f}_t=\sigma\big(\mathbf{x}_t\mathbf{W}_{xf}+\mathbf{h}_{t-1}\mathbf{W}_{hf}+\mathbf{b}_f\big) \]
+            \[ \mathbf{o}_t=\sigma\big(\mathbf{x}_t\mathbf{W}_{xo}+\mathbf{h}_{t-1}\mathbf{W}_{ho}+\mathbf{b}_o\big),\qquad \tilde{\mathbf{c}}_t=\tanh\big(\mathbf{x}_t\mathbf{W}_{xc}+\mathbf{h}_{t-1}\mathbf{W}_{hc}+\mathbf{b}_c\big) \]
+            \[ \mathbf{c}_t=\mathbf{f}_t\odot\mathbf{c}_{t-1}+\mathbf{i}_t\odot\tilde{\mathbf{c}}_t,\qquad \mathbf{h}_t=\mathbf{o}_t\odot\tanh(\mathbf{c}_t) \]
+            \[ \frac{\partial\mathbf{c}_t}{\partial\mathbf{c}_{s}}=\prod_{j=s+1}^{t}\Big(\operatorname{diag}(\mathbf{f}_j)+\mathbf{E}_j\Big)\;\supseteq\;\prod_{j=s+1}^{t}\operatorname{diag}(\mathbf{f}_j)=\operatorname{diag}\Big(\prod_{j=s+1}^{t}\mathbf{f}_j\Big)\;\Longrightarrow\; f^{\,t-s} \]
+            \[ \tau_{1/e}=\frac{1}{\lvert\log f\rvert},\qquad \tau_{50\%}=\frac{\ln 0.5}{\ln f},\qquad \mathbf{c}_t=\underbrace{\frac{i\tilde{c}\,(1-f^{t})}{1-f}}_{\text{const. gates}} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 165px;">
+              <label for="lstm-f">f<sub>t</sub> (cổng quên): <span id="lstm-f-val" style="color:var(--accent-emerald);font-weight:700;">0.7311</span></label>
+              <input type="range" id="lstm-f" min="0.05" max="0.999" step="0.0001" value="0.7311">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="lstm-i">i<sub>t</sub>: <span id="lstm-i-val" style="color:var(--accent-indigo);font-weight:700;">0.6</span></label>
+              <input type="range" id="lstm-i" min="0.05" max="0.999" step="0.001" value="0.6">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="lstm-o">o<sub>t</sub>: <span id="lstm-o-val" style="color:var(--accent-cyan);font-weight:700;">0.8</span></label>
+              <input type="range" id="lstm-o" min="0.05" max="0.999" step="0.001" value="0.8">
+            </div>
+            <div class="control-group" style="min-width: 165px;">
+              <label for="lstm-ct">c̃<sub>t</sub> (nội dung ghi): <span id="lstm-ct-val" style="color:var(--accent-amber);font-weight:700;">0.7</span></label>
+              <input type="range" id="lstm-ct" min="-1" max="1" step="0.05" value="0.7">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="lstm-T">T (bước): <span id="lstm-T-val" style="color:var(--accent-purple);font-weight:700;">20</span></label>
+              <input type="range" id="lstm-T" min="5" max="100" step="1" value="20">
+            </div>
+            <div style="display: flex; gap: .6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="lstm-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="lstm-summary" style="margin: 1.1rem 0;"></div>
+
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: .8rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+                GIÁ TRỊ SỐ QUA 8 BƯỚC (cổng hằng, c<sub>0</sub> = 0)
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr><th>t</th><th>∏f<sub>j</sub> = f<sup>t</sup></th><th>c<sub>t</sub></th><th>h<sub>t</sub> = o·tanh(c<sub>t</sub>)</th></tr>
+                  </thead>
+                  <tbody id="lstm-step-table"></tbody>
+                </table>
+              </div>
+            </div>
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: .8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+                KHỞI TẠO bias CỔNG QUÊN b<sub>f</sub>: f = σ(b<sub>f</sub>)
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr><th>b<sub>f</sub></th><th>f</th><th>1/|log f|</th><th>f<sup>10</sup></th><th>f<sup>100</sup></th></tr>
+                  </thead>
+                  <tbody id="lstm-bf-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: .75rem; margin-bottom: 1rem;">
+            <canvas id="lstm-canvas" width="760" height="360" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+          </div>
+
+          <div id="lstm-check" style="margin-bottom: 1rem;"></div>
+          <div id="lstm-honest"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 3 — PERPLEXITY                                                   -->
+      <!-- ==================================================================== -->
+      <div id="tab-perplexity" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-amber);">▍</span> Perplexity chỉ là cross-entropy được đổi đơn vị sang "số lựa chọn"
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: .9rem;">
+            📖 Chương 09 §3.2 — Cross-entropy ↔ Perplexity (Bổ đề 9.L5) ·
+            <a href="../docs/book/part4_rnn/ch09_recurrent_neural_networks.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Con người không đọc được "6,6 nat/token" nhưng đọc được "740 lựa chọn". Perplexity là phép đổi đơn vị
+            bằng hàm e<sup>(·)</sup>, cho nên nó <strong>không mang thông tin mới</strong> — nhưng chính vì "trông như"
+            số lựa chọn mà người ta hay quên rằng đơn vị của nó là <em>token của từ vựng đang dùng</em>.
+          </p>
+
+          <div class="math-box">
+            \[ \text{CE}:=-\frac1T\sum_{t=1}^{T}\log\hat p_t,\qquad \text{PPL}:=\exp(\text{CE})=\Big(\prod_{t=1}^{T}\hat p_t\Big)^{-1/T} \]
+            \[ \hat p_t=\frac1k\ \forall t\;\Longrightarrow\;\text{PPL}=k;\qquad \hat p_t=\frac{1}{\lvert\mathcal{V}\rvert}\;\Longrightarrow\;\text{CE}=\log\lvert\mathcal{V}\rvert,\ \text{PPL}=\lvert\mathcal{V}\rvert \]
+            \[ \text{BPC}=\frac{\text{CE}}{\ln 2}\ \ (\text{bit/token}),\qquad p_{\tau}(w)=\frac{p(w)^{1/\tau}}{\sum_{w'}p(w')^{1/\tau}},\qquad \text{PPL}_{\tau}=\exp\!\big(-\log p_\tau(w_\star)\big) \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 210px;">
+              <label for="ppl-vocab">Kích thước từ vựng |V|: <span id="ppl-vocab-val" style="color:var(--accent-indigo);font-weight:700;">10000</span></label>
+              <input type="range" id="ppl-vocab" min="10" max="50000" step="1" value="10000">
+            </div>
+            <div class="control-group" style="min-width: 210px;">
+              <label for="ppl-ce">Chất lượng mô hình — CE (nat/token): <span id="ppl-ce-val" style="color:var(--accent-amber);font-weight:700;">2.3026</span></label>
+              <input type="range" id="ppl-ce" min="0.1" max="12" step="0.0001" value="2.3026">
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="ppl-temp">Nhiệt độ τ: <span id="ppl-temp-val" style="color:var(--accent-cyan);font-weight:700;">1</span></label>
+              <input type="range" id="ppl-temp" min="0.1" max="3" step="0.01" value="1">
+            </div>
+            <div style="display: flex; gap: .6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="ppl-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="ppl-summary" style="margin: 1.1rem 0;"></div>
+          <div id="ppl-temp-note" style="margin-bottom: 1.1rem;"></div>
+
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
+              <canvas id="ppl-canvas-vocab" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+            </div>
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
+              <canvas id="ppl-canvas-ce" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.1rem;">
+            <div style="font-size: .8rem; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+              CÁC MỐC KIỂM TRA: CE → PPL → BPC
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>mốc CE</th><th>CE (nat)</th><th>PPL = e<sup>CE</sup></th><th>BPC = CE/ln 2</th></tr>
+                </thead>
+                <tbody id="ppl-ref-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="ppl-honest"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 4 — WORD2VEC                                                     -->
+      <!-- ==================================================================== -->
+      <div id="tab-word2vec" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-purple);">▍</span> Skip-gram: gradient của log-softmax và ba cách xấp xỉ vì chi phí
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: .9rem;">
+            📖 Chương 15 §3.2–3.3 — Skip-gram &amp; Negative sampling (Bổ đề 15.L1–15.L3, 15.L7) ·
+            <a href="../docs/book/part8_nlp/ch15_nlp_pretraining.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Softmax trên 10<sup>5</sup> lớp nghĩa là mỗi cặp (tâm, ngữ cảnh) cần |V|·d phép nhân <em>chỉ để chuẩn hoá</em>.
+            Gradient có dạng "vector đúng trừ trung bình có trọng số của mọi vector" — một tổ hợp lồi, nên
+            <strong>bị chặn</strong>; nhưng chi phí thì không. Bấm vào từ để chọn tâm/ngữ cảnh.
+          </p>
+
+          <div class="math-box">
+            \[ p(w_O\mid w_c)=\frac{\exp\!\big(\mathbf{u}_O^\top\mathbf{v}_c\big)}{\sum_{w\in\mathcal{V}}\exp\!\big(\mathbf{u}_{w}^\top\mathbf{v}_c\big)} \]
+            \[ \frac{\partial\big(-\log p(w_O\mid w_c)\big)}{\partial\mathbf{v}_c}=\sum_{w\in\mathcal{V}}p(w\mid w_c)\,\mathbf{u}_w-\mathbf{u}_O,\qquad \big\lVert\nabla\big\rVert\le 2\max_w\lVert\mathbf{u}_w\rVert \]
+            \[ \mathcal{L}_{\text{NS}}=-\log\sigma\big(\mathbf{u}_O^\top\mathbf{v}_c\big)-\sum_{k=1}^{K}\log\sigma\big(-\mathbf{u}_{w_k}^\top\mathbf{v}_c\big),\qquad s^{\star}=\log\frac{p(w_O\mid w_c)}{K\,p_n(w_O)} \]
+            \[ p_n(w)=\frac{\mathrm{freq}(w)^{3/4}}{\sum_{w'}\mathrm{freq}(w')^{3/4}},\qquad \frac{p_n(w_1)}{p_n(w_2)}=\rho^{3/4}<\rho=\frac{f_1}{f_2} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 170px;">
+              <label for="w2v-center">Từ tâm w<sub>C</sub>:</label>
+              <select id="w2v-center">
+                <option value="0">con</option>
+                <option value="1" selected>mèo</option>
+                <option value="2">ngồi</option>
+                <option value="3">trên</option>
+                <option value="4">chiếu</option>
+                <option value="5">cá</option>
+                <option value="6">chó</option>
+                <option value="7">thích</option>
+                <option value="8">xương</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="w2v-context">Từ ngữ cảnh w<sub>O</sub>:</label>
+              <select id="w2v-context">
+                <option value="0" selected>con</option>
+                <option value="1">mèo</option>
+                <option value="2">ngồi</option>
+                <option value="3">trên</option>
+                <option value="4">chiếu</option>
+                <option value="5">cá</option>
+                <option value="6">chó</option>
+                <option value="7">thích</option>
+                <option value="8">xương</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 130px;">
+              <label for="w2v-k">Số mẫu âm K:</label>
+              <select id="w2v-k">
+                <option value="1">K = 1</option>
+                <option value="2">K = 2</option>
+                <option value="5" selected>K = 5</option>
+                <option value="10">K = 10</option>
+              </select>
+            </div>
+            <div style="display: flex; gap: .6rem; align-items: flex-end; flex-wrap: wrap;">
+              <button class="btn" id="w2v-mode-c">Chế độ: chọn w<sub>C</sub></button>
+              <button class="btn btn-secondary" id="w2v-mode-o">Chế độ: chọn w<sub>O</sub></button>
+              <button class="btn btn-secondary" id="w2v-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div style="margin: .9rem 0 1.1rem;">
+            <div style="font-size: .78rem; font-weight: 700; color: var(--accent-indigo); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .35rem;">
+              CORPUS CỐ ĐỊNH (13 token) — bấm để chọn theo chế độ đang bật
+            </div>
+            <div id="w2v-chips" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;"></div>
+          </div>
+
+          <div id="w2v-summary" style="margin-bottom: 1.1rem;"></div>
+
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: .8rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+                SOFTMAX ĐẦY ĐỦ TRÊN TỪ VỰNG NHỎ
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr><th>w</th><th>s<sub>w</sub></th><th>p(w|w<sub>C</sub>)</th><th></th><th>u<sub>w</sub> (d=4)</th></tr>
+                  </thead>
+                  <tbody id="w2v-prob-table"></tbody>
+                </table>
+              </div>
+            </div>
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: .8rem; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+                PHÂN PHỐI NHIỄU: freq THÔ vs freq<sup>3/4</sup>
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="heatmap-table" style="width: 100%;">
+                  <thead>
+                    <tr><th>w</th><th>freq</th><th>freq<sup>3/4</sup></th><th>p<sub>n</sub> thô</th><th>p<sub>n</sub> 3/4</th><th>tỉ lệ 3/4 ÷ thô</th></tr>
+                  </thead>
+                  <tbody id="w2v-pn-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.1rem;">
+            <div style="font-size: .8rem; font-weight: 700; color: var(--accent-rose); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+              NEGATIVE SAMPLING — MỤC TIÊU &amp; HỆ SỐ LỆCH
+            </div>
+            <div id="w2v-neg"></div>
+          </div>
+
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.1rem;">
+            <div style="font-size: .8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+              CHI PHÍ MỘT BƯỚC VỚI |V| = 10<sup>5</sup>, d = 300
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>phương pháp</th><th>chi phí tiệm cận</th><th>3 lượt (fwd + 2 bwd)</th><th>một lượt</th><th>hàng tham số cập nhật</th><th>chuẩn hoá đúng?</th></tr>
+                </thead>
+                <tbody id="w2v-cost-table"></tbody>
+              </table>
+            </div>
+            <div id="w2v-cost-note" style="margin-top: .9rem;"></div>
+          </div>
+
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+            <div style="font-size: .8rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+              15.L3 — NÉN BIÊN ĐỘ: ρ → ρ<sup>3/4</sup>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>ρ = f<sub>1</sub>/f<sub>2</sub></th><th>tần suất thô</th><th>p<sub>n</sub> ∝ f<sup>3/4</sup></th><th>ρ<sup>3/4</sup>/ρ</th></tr>
+                </thead>
+                <tbody id="w2v-rho-table"></tbody>
+              </table>
+            </div>
+            <p style="color: var(--text-muted); font-size: .82rem; margin-top: .7rem; line-height: 1.6;">
+              Với ρ = 10⁴ thì tần suất thô cho 10⁴ còn f<sup>3/4</sup> cho 10³ — mức ưu tiên cho từ phổ biến
+              <strong>giảm đúng 10 lần</strong> (ch15 15.L3). Số mũ 3/4 là lựa chọn <em>thực nghiệm</em> của Mikolov và
+              cộng sự, <strong>không có định lý</strong> nào nói nó tối ưu: điều chứng minh được chỉ là mọi số mũ
+              α ∈ (0,1) đều giữ thứ hạng và nén biên độ.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 5 — SEQ2SEQ BOTTLENECK                                           -->
+      <!-- ==================================================================== -->
+      <div id="tab-seq2seq" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-pink);">▍</span> Nút thắt của một vector ngữ cảnh: chặn thông tin (lỏng) vs chặn gán tín dụng (chặt)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: .85rem; margin-bottom: .9rem;">
+            📖 Chương 10 §3.3 — Nút thắt vector ngữ cảnh encoder–decoder (Bổ đề 10.L6) ·
+            <a href="../docs/book/part4_rnn/ch10_modern_rnn.html">lý thuyết</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Trực giác thường nói "câu dài không vừa một vector h chiều". Tab này cho thấy trực giác đó
+            <strong>hầu như sai về mặt thông tin</strong> nhưng <strong>đúng về mặt tối ưu</strong>: chặn 32h bit
+            không hề hoạt động, còn nút thắt thật là <em>định vị</em> — gradient tới vị trí s bị nhân bởi f̄<sup>T−s</sup>.
+          </p>
+
+          <div class="math-box">
+            \[ \mathbf{x}_{1:T}\to\mathbf{c}\to y_{1:T'}\ \text{(Markov)}\;\Longrightarrow\; I(\mathbf{x}_{1:T};y_{1:T'})\le I(\mathbf{x}_{1:T};\mathbf{c})\le H(\mathbf{c})\le b\,h=32h \]
+            \[ \Big\lVert\frac{\partial\mathbf{c}}{\partial\mathbf{x}_s}\Big\rVert\le\Big\lVert\frac{\partial\mathbf{c}}{\partial(\mathbf{i}_s\odot\tilde{\mathbf{c}}_s)}\Big\rVert\prod_{j=s+1}^{T}\max_i f_{j,i}\le\bar f^{\,T-s} \]
+            \[ \#\{\text{visible positions}\}\approx\frac{1}{\lvert\log\bar f\rvert}\quad(\text{independent of } h),\qquad \text{bits needed}\approx\log_2\lvert\mathcal{V}\rvert\cdot T \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 280px;">
+              <label for="seq2seq-sent">Câu nguồn mẫu:</label>
+              <select id="seq2seq-sent">
+                <option value="0" selected>Câu 1 — 34 token: "những sinh viên nghiên cứu học sâu…"</option>
+                <option value="1">Câu 2 — 34 token: "một hệ thống truy hồi tăng cường…"</option>
+                <option value="2">Câu 3 — 35 token: "khi huấn luyện mô hình dịch máy…"</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 190px;">
+              <label for="seq2seq-h">Kích thước trạng thái h: <span id="seq2seq-h-val" style="color:var(--accent-cyan);font-weight:700;">512</span></label>
+              <input type="range" id="seq2seq-h" min="16" max="1024" step="16" value="512">
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="seq2seq-fbar">f̄ (cổng quên TB / hệ số gán tín dụng): <span id="seq2seq-fbar-val" style="color:var(--accent-emerald);font-weight:700;">0.9</span></label>
+              <input type="range" id="seq2seq-fbar" min="0.5" max="0.999" step="0.001" value="0.9">
+            </div>
+            <div style="display: flex; gap: .6rem; align-items: flex-end;">
+              <button class="btn btn-secondary" id="seq2seq-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div style="margin: .9rem 0 1.1rem;">
+            <div style="font-size: .78rem; font-weight: 700; color: var(--accent-pink); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .35rem;">
+              CÂU NGUỒN — ĐỘ MỜ = TRỌNG SỐ GÁN TÍN DỤNG f̄<sup>(T−s)</sup> TỚI VECTOR NGỮ CẢNH
+            </div>
+            <div id="seq2seq-chips" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem; line-height: 2;"></div>
+          </div>
+
+          <div id="seq2seq-summary" style="margin-bottom: 1.1rem;"></div>
+
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
+              <canvas id="seq2seq-canvas-a" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+            </div>
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
+              <canvas id="seq2seq-canvas-b" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.1rem;">
+            <div style="font-size: .8rem; font-weight: 700; color: var(--accent-pink); text-transform: uppercase; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-bottom: .5rem;">
+              TĂNG h LÀM (a) TĂNG NHƯNG (b) KHÔNG ĐỔI ⇒ "TĂNG h VÔ ÍCH"
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="heatmap-table" style="width: 100%;">
+                <thead>
+                  <tr><th>h</th><th>(a) chặn 32h (bit)</th><th>(a) 32h ÷ nhu cầu</th><th>(b) số vị trí còn ảnh hưởng</th><th>(b) trọng số vị trí đầu</th></tr>
+                </thead>
+                <tbody id="seq2seq-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="seq2seq-check" style="margin-bottom: 1rem;"></div>
+          <div id="seq2seq-honest"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Sequence Model Lab • BPTT (9.L4) · LSTM (10.L1) · Perplexity (9.L5) · Skip-gram (15.L1–L3) · Nút thắt ngữ cảnh (10.L6)</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/sequence_simulator.js"></script>
+</body>
+</html>

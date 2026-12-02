@@ -1,0 +1,17 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.2. Fine-Tuning
+URL: https://d2l.ai/chapter_computer-vision/fine-tuning.html
+HEADINGS:
+  - 14.2.Fine-Tuning¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.2.1.Steps¶
+  - 14.2.2.Hot Dog Recognition¶
+  - 14.2.2.1.Reading the Dataset¶
+  - 14.2.2.2.Defining and Initializing the Model¶
+  - 14.2.2.3.Fine-Tuning the Model¶
+  - 14.2.3.Summary¶
+  - 14.2.4.Exercises¶
+MATH COUNT: 4
+  [Math 1]: \(224 \times 224\)
+  [Math 2]: \(224 \times 224\)
+  [Math 3]: \(\eta\)
+  [Math 4]: \(10\eta\)

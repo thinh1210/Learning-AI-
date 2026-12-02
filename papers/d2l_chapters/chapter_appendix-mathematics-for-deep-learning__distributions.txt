@@ -1,0 +1,55 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.8. Distributions
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/distributions.html
+HEADINGS:
+  - 22.8.Distributions¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.8.1.Bernoulli¶
+  - 22.8.2.Discrete Uniform¶
+  - 22.8.3.Continuous Uniform¶
+  - 22.8.4.Binomial¶
+  - 22.8.5.Poisson¶
+  - 22.8.6.Gaussian¶
+  - 22.8.7.Exponential Family¶
+  - 22.8.8.Summary¶
+  - 22.8.9.Exercises¶
+MATH COUNT: 117
+  [Math 1]: \(1\)
+  [Math 2]: \(p\)
+  [Math 3]: \(0\)
+  [Math 4]: \(1-p\)
+  [Math 5]: \(X\)
+  [Math 6]: (22.8.1)¶\[X \sim \textrm{Bernoulli}(p).\]
+  [Math 7]: (22.8.2)¶\[\begin{split}F(x) = \begin{cases} 0 & x < 0, \\ 1-p & 0 \le x < 1, \\ 1 & x >= 1 . \end{cases}\end{split}\]
+  [Math 8]: \(X \sim \textrm{Bernoulli}(p)\)
+  [Math 9]: \(\mu_X = p\)
+  [Math 10]: \(\sigma_X^2 = p(1-p)\)
+  [Math 11]: \(\{1, 2, \ldots, n\}\)
+  [Math 12]: \(i \in \{1, 2, 3, \ldots, n\}\)
+  [Math 13]: \(p_i = \frac{1}{n}\)
+  [Math 14]: \(X\)
+  [Math 15]: (22.8.3)¶\[X \sim U(n).\]
+  [Math 16]: (22.8.4)¶\[\begin{split}F(x) = \begin{cases} 0 & x < 1, \\ \frac{k}{n} & k \le x < k+1 \textrm{ with } 1 \le k < n, \\ 1 & x >= n . \end{cases}\end{split}\]
+  [Math 17]: \(X \sim U(n)\)
+  [Math 18]: \(\mu_X = \frac{1+n}{2}\)
+  [Math 19]: \(\sigma_X^2 = \frac{n^2-1}{12}\)
+  [Math 20]: \(n\)
+  [Math 21]: \([a, b]\)
+  [Math 22]: \([a, b]\)
+  [Math 23]: (22.8.5)¶\[X \sim U(a, b).\]
+  [Math 24]: (22.8.6)¶\[\begin{split}p(x) = \begin{cases} \frac{1}{b-a} & x \in [a, b], \\ 0 & x \not\in [a, b].\end{cases}\end{split}\]
+  [Math 25]: (22.8.7)¶\[\begin{split}F(x) = \begin{cases} 0 & x < a, \\ \frac{x-a}{b-a} & x \in [a, b], \\ 1 & x >= b . \end{cases}\end{split}\]
+  [Math 26]: \(X \sim U(a, b)\)
+  [Math 27]: \(\mu_X = \frac{a+b}{2}\)
+  [Math 28]: \(\sigma_X^2 = \frac{(b-a)^2}{12}\)
+  [Math 29]: \(U(0,1)\)
+  [Math 30]: \(n\)
+  [Math 31]: \(p\)
+  [Math 32]: \(X_i\)
+  [Math 33]: \(1\)
+  [Math 34]: \(0\)
+  [Math 35]: \(p\)
+  [Math 36]: \(X_i \sim \textrm{Bernoulli}(p)\)
+  [Math 37]: (22.8.8)¶\[X = \sum_{i=1}^n X_i.\]
+  [Math 38]: (22.8.9)¶\[X \sim \textrm{Binomial}(n, p).\]
+  [Math 39]: \(k\)
+  [Math 40]: \(\binom{n}{k} = \frac{n!}{k!(n-k)!}\)

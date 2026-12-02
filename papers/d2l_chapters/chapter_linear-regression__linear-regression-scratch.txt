@@ -1,0 +1,32 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.4. Linear Regression Implementation from Scratch
+URL: https://d2l.ai/chapter_linear-regression/linear-regression-scratch.html
+HEADINGS:
+  - 3.4.Linear Regression Implementation from Scratch¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.4.1.Defining the Model¶
+  - 3.4.2.Defining the Loss Function¶
+  - 3.4.3.Defining the Optimization Algorithm¶
+  - 3.4.4.Training¶
+  - 3.4.5.Summary¶
+  - 3.4.6.Exercises¶
+MATH COUNT: 20
+  [Math 1]: \(\mathbf{X}\)
+  [Math 2]: \(\mathbf{w}\)
+  [Math 3]: \(b\)
+  [Math 4]: \(\mathbf{Xw}\)
+  [Math 5]: \(b\)
+  [Math 6]: \((\mathbf{w}, b)\)
+  [Math 7]: \(\mathbf{g} \leftarrow \partial_{(\mathbf{w},b)} \frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} l(\mathbf{x}^{(i)}, y^{(i)}, \mathbf{w}, b)\)
+  [Math 8]: \((\mathbf{w}, b) \leftarrow (\mathbf{w}, b) - \eta \mathbf{g}\)
+  [Math 9]: \(1000\)
+  [Math 10]: \(0.01\)
+  [Math 11]: \(B\)
+  [Math 12]: \(B(\lambda, T) = \frac{2 hc^2}{\lambda^5} \cdot \left(\exp \frac{h c}{\lambda k T} - 1\right)^{-1}\)
+  [Math 13]: \(\lambda\)
+  [Math 14]: \(T\)
+  [Math 15]: \(c\)
+  [Math 16]: \(h\)
+  [Math 17]: \(k\)
+  [Math 18]: \(\lambda\)
+  [Math 19]: \(y_5 = 10000\)
+  [Math 20]: \(\mathbf{y}\)

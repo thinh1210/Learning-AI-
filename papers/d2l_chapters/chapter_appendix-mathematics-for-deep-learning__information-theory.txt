@@ -1,0 +1,70 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.11. Information Theory
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+HEADINGS:
+  - 22.11.Information Theory¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.11.1.Information¶
+  - 22.11.1.1.Self-information¶
+  - 22.11.2.Entropy¶
+  - 22.11.2.1.Motivating Entropy¶
+  - 22.11.2.2.Definition¶
+  - 22.11.2.3.Interpretations¶
+  - 22.11.2.4.Properties of Entropy¶
+  - 22.11.3.Mutual Information¶
+  - 22.11.3.1.Joint Entropy¶
+  - 22.11.3.2.Conditional Entropy¶
+  - 22.11.3.3.Mutual Information¶
+  - 22.11.3.4.Properties of Mutual Information¶
+  - 22.11.3.5.Pointwise Mutual Information¶
+  - 22.11.3.6.Applications of Mutual Information¶
+  - 22.11.4.Kullback–Leibler Divergence¶
+  - 22.11.4.1.Definition¶
+  - 22.11.4.2.KL Divergence Properties¶
+  - 22.11.4.3.Example¶
+  - 22.11.5.Cross-Entropy¶
+  - 22.11.5.1.Formal Definition¶
+  - 22.11.5.2.Properties¶
+  - 22.11.5.3.Cross-Entropy as An Objective Function of Multi-class Classification¶
+  - 22.11.6.Summary¶
+  - 22.11.7.Exercises¶
+MATH COUNT: 308
+  [Math 1]: \(4\)
+  [Math 2]: \(3\)
+  [Math 3]: \(52\)
+  [Math 4]: \(52!\)
+  [Math 5]: \(0\textrm{ bits}\)
+  [Math 6]: \(2\textrm{ bits}\)
+  [Math 7]: \(~5.7\textrm{ bits}\)
+  [Math 8]: \(~225.6\textrm{ bits}\)
+  [Math 9]: \(0\)
+  [Math 10]: \(1\)
+  [Math 11]: \(0\)
+  [Math 12]: \(1\)
+  [Math 13]: \(n\)
+  [Math 14]: \(n\)
+  [Math 15]: \(0\)
+  [Math 16]: \(1\)
+  [Math 17]: \(\frac{1}{2}\)
+  [Math 18]: \(X\)
+  [Math 19]: \(n\)
+  [Math 20]: \(\frac{1}{2^n}\)
+  [Math 21]: \(n\)
+  [Math 22]: \(p\)
+  [Math 23]: (22.11.1)¶\[I(X) = - \log_2 (p),\]
+  [Math 24]: \(X\)
+  [Math 25]: \(\log(.)\)
+  [Math 26]: \(\log_2(.)\)
+  [Math 27]: (22.11.2)¶\[I(\textrm{"0010"}) = - \log (p(\textrm{"0010"})) = - \log \left( \frac{1}{2^4} \right) = 4 \textrm{ bits}.\]
+  [Math 28]: \(X\)
+  [Math 29]: \(P\)
+  [Math 30]: \(p(x)\)
+  [Math 31]: (22.11.3)¶\[H(X) = - E_{x \sim P} [\log p(x)].\]
+  [Math 32]: \(X\)
+  [Math 33]: (22.11.4)¶\[H(X) = - \sum_i p_i \log p_i \textrm{, where } p_i = P(X_i).\]
+  [Math 34]: \(X\)
+  [Math 35]: (22.11.5)¶\[H(X) = - \int_x p(x) \log p(x) \; dx.\]
+  [Math 36]: \(\log\)
+  [Math 37]: \(p(x) = f_1(x) f_2(x) \ldots, f_n(x)\)
+  [Math 38]: \(f_i(x)\)
+  [Math 39]: \(f_i(x)\)
+  [Math 40]: \(p(x)\)

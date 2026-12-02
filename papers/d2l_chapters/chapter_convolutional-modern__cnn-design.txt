@@ -1,0 +1,52 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.8. Designing Convolution Network Architectures
+URL: https://d2l.ai/chapter_convolutional-modern/cnn-design.html
+HEADINGS:
+  - 8.8.Designing Convolution Network Architectures¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.8.1.The AnyNet Design Space¶
+  - 8.8.2.Distributions and Parameters of Design Spaces¶
+  - 8.8.3.RegNet¶
+  - 8.8.4.Training¶
+  - 8.8.5.Discussion¶
+  - 8.8.6.Exercises¶
+MATH COUNT: 79
+  [Math 1]: \(3 \times 3\)
+  [Math 2]: \(1 \times 1\)
+  [Math 3]: \(f(x) = 0\)
+  [Math 4]: \((\mathit{c}, \mathit{r})\)
+  [Math 5]: \(c\)
+  [Math 6]: \(\mathit{r} \times \mathit{r}\)
+  [Math 7]: \(\mathit{d_i}\)
+  [Math 8]: \(\mathit{c_i}\)
+  [Math 9]: \(\mathit{g_i}\)
+  [Math 10]: \(\mathit{k_i}\)
+  [Math 11]: \(\mathit{i}\)
+  [Math 12]: \(3 \times 3\)
+  [Math 13]: \(2\)
+  [Math 14]: \(r \times r\)
+  [Math 15]: \(r/2 \times r/2\)
+  [Math 16]: \(c_0\)
+  [Math 17]: \(224 \times 224 \times 3\)
+  [Math 18]: \(7 \times 7 \times c_4\)
+  [Math 19]: \(224 / 2^{1+4} = 7\)
+  [Math 20]: \(2\)
+  [Math 21]: \(n\)
+  [Math 22]: \(n\)
+  [Math 23]: \(2\)
+  [Math 24]: \(1 \times 1\)
+  [Math 25]: \(k_i \geq 1\)
+  [Math 26]: \(c_i/k_i\)
+  [Math 27]: \(i\)
+  [Math 28]: \(g_i\)
+  [Math 29]: \(i\)
+  [Math 30]: \(c_0, \ldots c_4\)
+  [Math 31]: \(d_1, \ldots d_4\)
+  [Math 32]: \(k_1, \ldots k_4\)
+  [Math 33]: \(g_1, \ldots g_4\)
+  [Math 34]: \(2^{17} = 131072\)
+  [Math 35]: \(F(e)\)
+  [Math 36]: \(p\)
+  [Math 37]: (8.8.1)¶\[F(e, p) \stackrel{\textrm{def}}{=} P_{\textrm{net} \sim p} \{e(\textrm{net}) \leq e\}.\]
+  [Math 38]: \(p\)
+  [Math 39]: \(p\)
+  [Math 40]: \(\mathcal{Z} \stackrel{\textrm{def}}{=} \{\textrm{net}_1, \ldots \textrm{net}_n\}\)

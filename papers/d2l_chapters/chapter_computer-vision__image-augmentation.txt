@@ -1,0 +1,22 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.1. Image Augmentation
+URL: https://d2l.ai/chapter_computer-vision/image-augmentation.html
+HEADINGS:
+  - 14.1.Image Augmentation¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.1.1.Common Image Augmentation Methods¶
+  - 14.1.1.1.Flipping and Cropping¶
+  - 14.1.1.2.Changing Colors¶
+  - 14.1.1.3.Combining Multiple Image Augmentation Methods¶
+  - 14.1.2.Training with Image Augmentation¶
+  - 14.1.2.1.Multi-GPU Training¶
+  - 14.1.3.Summary¶
+  - 14.1.4.Exercises¶
+MATH COUNT: 8
+  [Math 1]: \(400\times 500\)
+  [Math 2]: \(10\% \sim 100\%\)
+  [Math 3]: \(0.5 \sim 2\)
+  [Math 4]: \(a\)
+  [Math 5]: \(b\)
+  [Math 6]: \([a, b]\)
+  [Math 7]: \(1-0.5\)
+  [Math 8]: \(1+0.5\)

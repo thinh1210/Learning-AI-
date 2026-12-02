@@ -1,0 +1,11 @@
+CHAPTER: 16. Natural Language Processing: Applications
+SECTION: 16.7. Natural Language Inference: Fine-Tuning BERT
+URL: https://d2l.ai/chapter_natural-language-processing-applications/natural-language-inference-bert.html
+HEADINGS:
+  - 16.7.Natural Language Inference: Fine-Tuning BERT¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 16.7.1.Loading Pretrained BERT¶
+  - 16.7.2.The Dataset for Fine-Tuning BERT¶
+  - 16.7.3.Fine-Tuning BERT¶
+  - 16.7.4.Summary¶
+  - 16.7.5.Exercises¶
+MATH COUNT: 0

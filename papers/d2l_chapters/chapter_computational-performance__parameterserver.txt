@@ -1,0 +1,37 @@
+CHAPTER: 13. Computational Performance
+SECTION: 13.7. Parameter Servers
+URL: https://d2l.ai/chapter_computational-performance/parameterserver.html
+HEADINGS:
+  - 13.7.Parameter Servers¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 13.7.1.Data-Parallel Training¶
+  - 13.7.2.Ring Synchronization¶
+  - 13.7.3.Multi-Machine Training¶
+  - 13.7.4.Key–Value Stores¶
+  - 13.7.5.Summary¶
+  - 13.7.6.Exercises¶
+MATH COUNT: 25
+  [Math 1]: \(\mathbf{g}_1, \ldots, \mathbf{g}_4\)
+  [Math 2]: \(\mathbf{g}_i\)
+  [Math 3]: \(i = 1, \ldots, 4\)
+  [Math 4]: \(n\)
+  [Math 5]: \(n-1\)
+  [Math 6]: \(n\)
+  [Math 7]: \(i\)
+  [Math 8]: \(i\)
+  [Math 9]: \(1/n\)
+  [Math 10]: \((n-1)/n \approx 1\)
+  [Math 11]: \(n=4\)
+  [Math 12]: \(2 \cdot 160 \textrm{MB} / (3 \cdot 18 \textrm{GB/s}) \approx 6 \textrm{ms}\)
+  [Math 13]: \(m\)
+  [Math 14]: \(\mathcal{O}(m)\)
+  [Math 15]: \(n\)
+  [Math 16]: \(\mathcal{O}(1/n)\)
+  [Math 17]: \(\mathcal{O}(m/n)\)
+  [Math 18]: \(i\)
+  [Math 19]: (13.7.1)¶\[\mathbf{g}_{i} = \sum_{k \in \textrm{workers}} \sum_{j \in \textrm{GPUs}} \mathbf{g}_{ijk},\]
+  [Math 20]: \(\mathbf{g}_{ijk}\)
+  [Math 21]: \(i\)
+  [Math 22]: \(j\)
+  [Math 23]: \(k\)
+  [Math 24]: \(i\)
+  [Math 25]: \(i\)

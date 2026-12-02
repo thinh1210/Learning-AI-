@@ -1,0 +1,16 @@
+CHAPTER: 23. Appendix: Tools for Deep Learning
+SECTION: 23.6. Contributing to This Book
+URL: https://d2l.ai/chapter_appendix-tools-for-deep-learning/contributing.html
+HEADINGS:
+  - 23.6.Contributing to This Book¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 23.6.1.Submitting Minor Changes¶
+  - 23.6.2.Proposing Major Changes¶
+  - 23.6.3.Submitting Major Changes¶
+  - 23.6.3.1.Installing Git¶
+  - 23.6.3.2.Logging in to GitHub¶
+  - 23.6.3.3.Cloning the Repository¶
+  - 23.6.3.4.Editing and Pushing¶
+  - 23.6.3.5.Submitting Pull Requests¶
+  - 23.6.4.Summary¶
+  - 23.6.5.Exercises¶
+MATH COUNT: 0

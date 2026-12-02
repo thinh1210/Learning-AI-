@@ -1,0 +1,57 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.7. Maximum Likelihood
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/maximum-likelihood.html
+HEADINGS:
+  - 22.7.Maximum Likelihood¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.7.1.The Maximum Likelihood Principle¶
+  - 22.7.1.1.A Concrete Example¶
+  - 22.7.2.Numerical Optimization and the Negative Log-Likelihood¶
+  - 22.7.3.Maximum Likelihood for Continuous Variables¶
+  - 22.7.4.Summary¶
+  - 22.7.5.Exercises¶
+MATH COUNT: 74
+  [Math 1]: \(\boldsymbol{\theta}\)
+  [Math 2]: \(X\)
+  [Math 3]: \(\boldsymbol{\theta}\)
+  [Math 4]: \(X\)
+  [Math 5]: (22.7.1)¶\[\mathop{\mathrm{argmax}} P(\boldsymbol{\theta}\mid X).\]
+  [Math 6]: (22.7.2)¶\[\mathop{\mathrm{argmax}} \frac{P(X \mid \boldsymbol{\theta})P(\boldsymbol{\theta})}{P(X)}.\]
+  [Math 7]: \(P(X)\)
+  [Math 8]: \(\boldsymbol{\theta}\)
+  [Math 9]: \(\boldsymbol{\theta}\)
+  [Math 10]: \(P(\boldsymbol{\theta})\)
+  [Math 11]: \([0,1]\)
+  [Math 12]: \(\boldsymbol{\theta}\)
+  [Math 13]: \(\boldsymbol{\theta}\)
+  [Math 14]: (22.7.3)¶\[\hat{\boldsymbol{\theta}} = \mathop{\mathrm{argmax}} _ {\boldsymbol{\theta}} P(X \mid \boldsymbol{\theta}).\]
+  [Math 15]: \(P(X \mid \boldsymbol{\theta})\)
+  [Math 16]: \(\theta\)
+  [Math 17]: \(1-\theta\)
+  [Math 18]: \(X\)
+  [Math 19]: \(n_H\)
+  [Math 20]: \(n_T\)
+  [Math 21]: (22.7.4)¶\[P(X \mid \theta) = \theta^{n_H}(1-\theta)^{n_T}.\]
+  [Math 22]: \(13\)
+  [Math 23]: \(n_H = 9\)
+  [Math 24]: \(n_T = 4\)
+  [Math 25]: (22.7.5)¶\[P(X \mid \theta) = \theta^9(1-\theta)^4.\]
+  [Math 26]: \(9/13\)
+  [Math 27]: \(P(X \mid \theta)\)
+  [Math 28]: \(9/13 \approx 0.7\ldots\)
+  [Math 29]: \(\theta\)
+  [Math 30]: (22.7.6)¶\[\begin{split}\begin{aligned}
+0 & = \frac{d}{d\theta} P(X \mid \theta) \\
+& = \frac{d}{d\theta} \theta^9(1-\theta)^4 \\
+& = 9\theta^8(1-\theta)^4 - 4\theta^9(1-\theta)^3 \\
+& = \theta^8(1-\theta)^3(9-13\theta).
+\end{aligned}\end{split}\]
+  [Math 31]: \(0\)
+  [Math 32]: \(1\)
+  [Math 33]: \(9/13\)
+  [Math 34]: \(0\)
+  [Math 35]: \(\hat \theta = 9/13\)
+  [Math 36]: \([0,1]\)
+  [Math 37]: \(1/2\)
+  [Math 38]: \((1/2)^{1000000000}\)
+  [Math 39]: (22.7.7)¶\[\log((1/2)^{1000000000}) = 1000000000\cdot\log(1/2) \approx -301029995.6\ldots\]
+  [Math 40]: \(32\)

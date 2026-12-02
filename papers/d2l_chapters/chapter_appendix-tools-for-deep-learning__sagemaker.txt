@@ -1,0 +1,12 @@
+CHAPTER: 23. Appendix: Tools for Deep Learning
+SECTION: 23.2. Using Amazon SageMaker
+URL: https://d2l.ai/chapter_appendix-tools-for-deep-learning/sagemaker.html
+HEADINGS:
+  - 23.2.Using Amazon SageMaker¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 23.2.1.Signing Up¶
+  - 23.2.2.Creating a SageMaker Instance¶
+  - 23.2.3.Running and Stopping an Instance¶
+  - 23.2.4.Updating Notebooks¶
+  - 23.2.5.Summary¶
+  - 23.2.6.Exercises¶
+MATH COUNT: 0

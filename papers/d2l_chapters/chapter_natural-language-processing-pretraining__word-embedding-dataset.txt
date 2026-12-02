@@ -1,0 +1,33 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.3. The Dataset for Pretraining Word Embeddings
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/word-embedding-dataset.html
+HEADINGS:
+  - 15.3.The Dataset for Pretraining Word Embeddings¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.3.1.Reading the Dataset¶
+  - 15.3.2.Subsampling¶
+  - 15.3.3.Extracting Center Words and Context Words¶
+  - 15.3.4.Negative Sampling¶
+  - 15.3.5.Loading Training Examples in Minibatches¶
+  - 15.3.6.Putting It All Together¶
+  - 15.3.7.Summary¶
+  - 15.3.8.Exercises¶
+MATH COUNT: 19
+  [Math 1]: \(w_i\)
+  [Math 2]: (15.3.1)¶\[P(w_i) = \max\left(1 - \sqrt{\frac{t}{f(w_i)}}, 0\right),\]
+  [Math 3]: \(f(w_i)\)
+  [Math 4]: \(w_i\)
+  [Math 5]: \(t\)
+  [Math 6]: \(10^{-4}\)
+  [Math 7]: \(f(w_i) > t\)
+  [Math 8]: \(w_i\)
+  [Math 9]: \(X\)
+  [Math 10]: \(P(X=1)=2/9, P(X=2)=3/9\)
+  [Math 11]: \(P(X=3)=4/9\)
+  [Math 12]: \(P(w)\)
+  [Math 13]: \(w\)
+  [Math 14]: \(i^\textrm{th}\)
+  [Math 15]: \(n_i\)
+  [Math 16]: \(m_i\)
+  [Math 17]: \(n_i+m_i\)
+  [Math 18]: \(i\)
+  [Math 19]: \(\max_i n_i+m_i\)

@@ -1,0 +1,30 @@
+CHAPTER: 5. Multilayer Perceptrons
+SECTION: 5.5. Generalization in Deep Learning
+URL: https://d2l.ai/chapter_multilayer-perceptrons/generalization-deep.html
+HEADINGS:
+  - 5.5.Generalization in Deep Learning¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 5.5.1.Revisiting Overfitting and Regularization¶
+  - 5.5.2.Inspiration from Nonparametrics¶
+  - 5.5.3.Early Stopping¶
+  - 5.5.4.Classical Regularization Methods for Deep Networks¶
+  - 5.5.5.Summary¶
+  - 5.5.6.Exercises¶
+MATH COUNT: 18
+  [Math 1]: \(\ell_2\)
+  [Math 2]: \(k\)
+  [Math 3]: \(\mathbf{x}\)
+  [Math 4]: \(k\)
+  [Math 5]: \(k\)
+  [Math 6]: \(\mathbf{x}_i'\)
+  [Math 7]: \(d(\mathbf{x}, \mathbf{x}_i')\)
+  [Math 8]: \(k=1\)
+  [Math 9]: \(1\)
+  [Math 10]: \(1\)
+  [Math 11]: \(d\)
+  [Math 12]: \(\phi(\mathbf{x})\)
+  [Math 13]: \(d\)
+  [Math 14]: \(d\)
+  [Math 15]: \(\epsilon\)
+  [Math 16]: \(\ell_2\)
+  [Math 17]: \(\ell_1\)
+  [Math 18]: \(\ell_2\)

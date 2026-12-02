@@ -1,0 +1,51 @@
+CHAPTER: 9. Recurrent Neural Networks
+SECTION: 9.4. Recurrent Neural Networks
+URL: https://d2l.ai/chapter_recurrent-neural-networks/rnn.html
+HEADINGS:
+  - 9.4.Recurrent Neural Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 9.4.1.Neural Networks without Hidden States¶
+  - 9.4.2.Recurrent Neural Networks with Hidden States¶
+  - 9.4.3.RNN-Based Character-Level Language Models¶
+  - 9.4.4.Summary¶
+  - 9.4.5.Exercises¶
+MATH COUNT: 82
+  [Math 1]: \(n\)
+  [Math 2]: \(x_t\)
+  [Math 3]: \(t\)
+  [Math 4]: \(n-1\)
+  [Math 5]: \(t-(n-1)\)
+  [Math 6]: \(x_t\)
+  [Math 7]: \(n\)
+  [Math 8]: \(|\mathcal{V}|^n\)
+  [Math 9]: \(\mathcal{V}\)
+  [Math 10]: \(P(x_t \mid x_{t-1}, \ldots, x_{t-n+1})\)
+  [Math 11]: (9.4.1)¶\[P(x_t \mid x_{t-1}, \ldots, x_1) \approx P(x_t \mid h_{t-1}),\]
+  [Math 12]: \(h_{t-1}\)
+  [Math 13]: \(t-1\)
+  [Math 14]: \(t\)
+  [Math 15]: \(x_{t}\)
+  [Math 16]: \(h_{t-1}\)
+  [Math 17]: (9.4.2)¶\[h_t = f(x_{t}, h_{t-1}).\]
+  [Math 18]: \(f\)
+  [Math 19]: \(h_t\)
+  [Math 20]: \(\phi\)
+  [Math 21]: \(\mathbf{X} \in \mathbb{R}^{n \times d}\)
+  [Math 22]: \(n\)
+  [Math 23]: \(d\)
+  [Math 24]: \(\mathbf{H} \in \mathbb{R}^{n \times h}\)
+  [Math 25]: (9.4.3)¶\[\mathbf{H} = \phi(\mathbf{X} \mathbf{W}_{\textrm{xh}} + \mathbf{b}_\textrm{h}).\]
+  [Math 26]: \(\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}\)
+  [Math 27]: \(\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}\)
+  [Math 28]: \(h\)
+  [Math 29]: \(\mathbf{H}\)
+  [Math 30]: (9.4.4)¶\[\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} + \mathbf{b}_\textrm{q},\]
+  [Math 31]: \(\mathbf{O} \in \mathbb{R}^{n \times q}\)
+  [Math 32]: \(\mathbf{W}_{\textrm{hq}} \in \mathbb{R}^{h \times q}\)
+  [Math 33]: \(\mathbf{b}_\textrm{q} \in \mathbb{R}^{1 \times q}\)
+  [Math 34]: \(\mathrm{softmax}(\mathbf{O})\)
+  [Math 35]: \(\mathbf{X}_t \in \mathbb{R}^{n \times d}\)
+  [Math 36]: \(t\)
+  [Math 37]: \(n\)
+  [Math 38]: \(\mathbf{X}_t\)
+  [Math 39]: \(t\)
+  [Math 40]: \(\mathbf{H}_t \in \mathbb{R}^{n \times h}\)

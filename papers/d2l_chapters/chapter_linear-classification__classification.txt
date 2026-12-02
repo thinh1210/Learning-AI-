@@ -1,0 +1,26 @@
+CHAPTER: 4. Linear Neural Networks for Classification
+SECTION: 4.3. The Base Classification Model
+URL: https://d2l.ai/chapter_linear-classification/classification.html
+HEADINGS:
+  - 4.3.The Base Classification Model¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 4.3.1.TheClassifierClass¶
+  - 4.3.2.Accuracy¶
+  - 4.3.3.Summary¶
+  - 4.3.4.Exercises¶
+MATH COUNT: 16
+  [Math 1]: \(L_\textrm{v}\)
+  [Math 2]: \(L_\textrm{v}^\textrm{q}\)
+  [Math 3]: \(l_\textrm{v}^\textrm{b}\)
+  [Math 4]: \(L_\textrm{v}\)
+  [Math 5]: \(L_\textrm{v}^\textrm{q}\)
+  [Math 6]: \(l_\textrm{v}^\textrm{b}\)
+  [Math 7]: \(L_\textrm{v}^\textrm{q}\)
+  [Math 8]: \(E[L_\textrm{v}] = E[L_\textrm{v}^\textrm{q}]\)
+  [Math 9]: \(L_\textrm{v}\)
+  [Math 10]: \(l(y,y')\)
+  [Math 11]: \(y'\)
+  [Math 12]: \(y\)
+  [Math 13]: \(p(y \mid x)\)
+  [Math 14]: \(y'\)
+  [Math 15]: \(l\)
+  [Math 16]: \(p(y \mid x)\)

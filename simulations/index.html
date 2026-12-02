@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Knowledge & Interactive Simulation Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- KaTeX for high-fidelity Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo">AI</div>
+      <div class="brand-title">
+        <h1>AI Knowledge & Simulation Suite</h1>
+        <span>D2L.AI & LEARN-AI-ENGINEERING SYNTHESIS</span>
+      </div>
+    </a>
+                <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link active">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Editorial Hero Section -->
+    <section class="hero-section">
+      <div>
+        <div class="badge-tag">HỆ THỐNG GIÁO TRÌNH &amp; PHÒNG THÍ NGHIỆM TOÁN HỌC AI</div>
+        <h1 class="hero-title">Kiến Trúc, Toán Học &amp; Kỹ Nghệ Trí Tuệ Nhân Tạo</h1>
+        <p class="hero-subtitle">
+          Tài liệu học thuật tổng hợp từ nền tảng giải tích của <strong>Dive into Deep Learning (d2l.ai)</strong>,
+          ngăn xếp kỹ nghệ của <strong>learn-ai-engineering</strong>, đến thực hành <strong>ROCm / TheRock / rocm-libraries</strong>.
+          Mỗi chương đều có <strong>bản Markdown + trang HTML lý thuyết độc lập</strong> kèm nút chuyển nhanh tới mô phỏng tương tác.
+        </p>
+
+        <div class="ref-badges">
+          <a href="../docs/index.html" class="ref-badge">Thư viện Lý thuyết HTML (48 trang)</a>
+          <a href="book_reader.html" class="ref-badge">Trình đọc Giáo trình hợp nhất</a>
+          <a href="https://d2l.ai/" target="_blank" class="ref-badge">Dive into Deep Learning (d2l.ai) ↗</a>
+          <a href="https://github.com/ashishps1/learn-ai-engineering" target="_blank" class="ref-badge">Learn AI Engineering ↗</a>
+        </div>
+
+        <div style="margin-top: 1.35rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="../docs/index.html" class="btn">
+            Mở Thư Viện Lý Thuyết (HTML) ➔
+          </a>
+          <a href="book_reader.html" class="btn btn-cyan">
+            Đọc Giáo Trình Tích Hợp (32 Bài Giảng)
+          </a>
+          <a href="ai_training_simulations.html" class="btn btn-secondary">
+            AI Training Lab (Vision · Small LLM · Fine-Tuning)
+          </a>
+          <a href="#lab-grid-section" class="btn btn-outline">
+            Xem Danh Mục 13 Lab Mô Phỏng (62 Tab) ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics / Overview Bar -->
+    <section class="grid-4" style="margin-bottom: 2.5rem;">
+      <div class="card" style="padding: 1.25rem; text-align: center;">
+        <div style="color: var(--accent-indigo); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">5</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">KỶ NGUYÊN TIẾN HÓA</div>
+        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">1950s ➔ 2026 (Reasoning/Agents)</div>
+      </div>
+      <div class="card" style="padding: 1.25rem; text-align: center;">
+        <div style="color: var(--accent-cyan); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">2+</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">PHÂN NHÁNH TRỤ CỘT</div>
+        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">NLP & Computer Vision Đa tầng</div>
+      </div>
+      <div class="card" style="padding: 1.25rem; text-align: center;">
+        <div style="color: var(--accent-emerald); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">45</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">LANDMARK & CITED PAPERS</div>
+        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">PDF gốc, TXT, đồ thị trích dẫn & mô hình toán</div>
+      </div>
+      <div class="card" style="padding: 1.25rem; text-align: center;">
+        <div style="color: var(--accent-pink); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">13</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">LAB MÔ PHỎNG · 62 TAB</div>
+        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">Phủ 29/29 chương + ENCCS ROCm &amp; AI Training</div>
+      </div>
+    </section>
+
+    <!-- Two Pillars: NLP vs Computer Vision Section -->
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem;">
+        <span style="color: var(--accent-cyan);">▍</span> Hai Trụ Cột Tri Thức Chuyên Sâu
+      </h2>
+
+      <div class="grid-2">
+        <!-- Optimization & Foundations Pillar Card -->
+        <div class="card" style="border-top: 4px solid var(--accent-amber);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div>
+              <span class="badge-tag" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">
+                PILLAR 00 • D2L.AI & OPTIMIZATION
+              </span>
+              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">Tối Ưu Hóa & Đồ Thị Tính Toán</h3>
+            </div>
+            <a href="optimization_simulations.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+              Vào Lab Mô Phỏng ➔
+            </a>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Nền tảng giải tích của học sâu từ nguyên lý gốc (d2l.ai): Bề mặt hàm mất mát phi lồi, so sánh quỹ đạo SGD vs Momentum vs RMSprop vs Adam, vi phân tự động quy tắc chuỗi, và dự toán ngân sách VRAM $16P$.
+          </p>
+
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CÁC PHÂN NHÁNH CỐT LÕI (GENERAL ➔ CHI TIẾT):
+            </div>
+            <ul style="list-style: none; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.4rem;">
+              <li>🔹 <strong>Loss Landscapes:</strong> Hàm lồi/phi lồi, Hẻm núi dốc (Ravine), Điểm yên ngựa (Saddle Point).</li>
+              <li>🔹 <strong>Optimization Algorithms:</strong> SGD, Polyak Momentum, Nesterov, AdaGrad, RMSprop, Adam, AdamW.</li>
+              <li>🔹 <strong>Computational Graph:</strong> Forward tensor graph, Reverse-mode Autograd, Vector-Jacobian Product.</li>
+              <li>🔹 <strong>VRAM Budgeting:</strong> Phân bổ bộ nhớ $16P$ bytes trong huấn luyện mixed-precision và KV Cache suy luận.</li>
+              <li>🔹 <strong>Chinchilla Scaling:</strong> Tỷ lệ tối ưu tham số/token $D \approx 20P$, FLOPs $C \approx 6PD \approx 120P^2$.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <a href="optimization_simulations.html" class="btn" style="width: 100%; justify-content: center; background: var(--accent-amber); border-color: var(--accent-amber); color: #ffffff; font-weight: 700;">
+              📈 Trải nghiệm Loss Surface Arena & VRAM Budgeting Simulator
+            </a>
+          </div>
+        </div>
+
+        <!-- NLP Pillar Card -->
+        <div class="card" style="border-top: 4px solid var(--accent-indigo);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div>
+              <span class="badge-tag" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-indigo); border-color: rgba(99, 102, 241, 0.3);">
+                PILLAR 01 • NLP & LLMS
+              </span>
+              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">Xử Lý Ngôn Ngữ Tự Nhiên & LLM</h3>
+            </div>
+            <a href="nlp_simulations.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+              Vào Lab Mô Phỏng ➔
+            </a>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Từ biểu diễn ký hiệu rời rạc đến mô hình ngôn ngữ lớn tự hồi quy có khả năng tự suy luận sâu (Reasoning Models) và giao thức tác tử tự hành (MCP).
+          </p>
+
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-indigo); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CÁC PHÂN NHÁNH CỐT LÕI (GENERAL ➔ CHI TIẾT):
+            </div>
+            <ul style="list-style: none; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.4rem;">
+              <li>🔹 <strong>Tokenization:</strong> Character, Word, Subword, Byte-Pair Encoding (BPE), TikToken.</li>
+              <li>🔹 <strong>Static Embeddings:</strong> One-hot, N-gram Language Modeling, Word2Vec, GloVe.</li>
+              <li>🔹 <strong>Recurrent & Seq2Seq:</strong> RNN, BPTT, Vanishing Gradients, LSTM, GRU, Attention.</li>
+              <li>🔹 <strong>Transformers:</strong> Scaled Dot-Product Attention, MHA, Sinusoidal & RoPE Embeddings.</li>
+              <li>🔹 <strong>Pretrained Paradigms:</strong> Encoder-only (BERT), Decoder-only (GPT), Enc-Dec (T5).</li>
+              <li>🔹 <strong>Modern Architecture:</strong> SwiGLU, RMSNorm, GQA, Multi-Head Latent Attention (MLA), MoE.</li>
+              <li>🔹 <strong>Alignment & PEFT:</strong> SFT, LoRA, QLoRA, RLHF (PPO), Direct Preference Optimization (DPO).</li>
+              <li>🔹 <strong>Reasoning & Agents:</strong> Chain-of-Thought, Test-time Compute (o1, DeepSeek-R1), RAG, MCP.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="nlp_simulations.html" class="btn" style="width: 100%; justify-content: center;">
+              🔬 Trải nghiệm BPE Tokenizer & Multi-Head Attention Simulator
+            </a>
+          </div>
+        </div>
+
+        <!-- Vision Pillar Card -->
+        <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div>
+              <span class="badge-tag" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.3);">
+                PILLAR 02 • COMPUTER VISION
+              </span>
+              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">Thị Giác Máy Tính & Đa Phương Thức</h3>
+            </div>
+            <a href="vision_simulations.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+              Vào Lab Mô Phỏng ➔
+            </a>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Từ phép toán tích chập và bất biến tịnh tiến không gian đến mô hình phân đoạn vạn năng (SAM), khuếch tán tạo sinh (Diffusion, DiT) và thị giác đa phương thức (CLIP, LLaVA).
+          </p>
+
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CÁC PHÂN NHÁNH CỐT LÕI (GENERAL ➔ CHI TIẾT):
+            </div>
+            <ul style="list-style: none; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.4rem;">
+              <li>🔹 <strong>Spatial Foundations:</strong> 2D Discrete Convolution, Kernel, Stride, Padding, Receptive Field.</li>
+              <li>🔹 <strong>ConvNets Evolution:</strong> LeNet, AlexNet (ReLU/Dropout), VGG (3x3 stack), ResNet (Skip), ConvNeXt.</li>
+              <li>🔹 <strong>Object Detection:</strong> IoU, NMS, Two-Stage (Faster R-CNN) vs One-Stage (YOLOv1-v11) vs DETR.</li>
+              <li>🔹 <strong>Segmentation:</strong> FCN, U-Net, Mask R-CNN, Foundation Models: SAM & SAM 2.</li>
+              <li>🔹 <strong>Vision Transformers:</strong> Patchify ($P \times P$), ViT, Swin (Shifted Windows), Self-Supervised MAE, DINOv2.</li>
+              <li>🔹 <strong>Generative Vision:</strong> GAN (Minimax), VAE (ELBO), DDPM (Gaussian Markov), Latent Diffusion, DiT & Sora.</li>
+              <li>🔹 <strong>Vision-Language:</strong> Contrastive Language-Image Pretraining (CLIP), LLaVA, Gemini/GPT-4o Omnimodels.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="vision_simulations.html" class="btn btn-cyan" style="width: 100%; justify-content: center;">
+              🔬 Trải nghiệm 2D Convolution, ResNet Gradient & Diffusion Simulator
+            </a>
+          </div>
+        </div>
+
+        <!-- RL Pillar Card -->
+        <div class="card" style="border-top: 4px solid var(--accent-emerald);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div>
+              <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
+                PILLAR 03 • REINFORCEMENT LEARNING
+              </span>
+              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">Học Tăng Cường & Mô Hình Suy Luận</h3>
+            </div>
+            <a href="rl_simulations.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+              Vào Lab Mô Phỏng ➔
+            </a>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Từ nền tảng toán học của quá trình quyết định Markov (MDP) và định lý co Banach đến căn chỉnh DPO và đột phá mở rộng tính toán suy luận (GRPO / DeepSeek-R1).
+          </p>
+
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CÁC PHÂN NHÁNH CỐT LÕI (GENERAL ➔ CHI TIẾT):
+            </div>
+            <ul style="list-style: none; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.4rem;">
+              <li>🔹 <strong>MDP Foundations:</strong> Bộ ngũ (S, A, P, R, gamma), Biến Return G_t, Giả định Markov.</li>
+              <li>🔹 <strong>Bellman Equations:</strong> Chứng minh V(s), Q(s,a), Định lý Điểm Bất Động Banach.</li>
+              <li>🔹 <strong>Model-Free RL:</strong> TD Error, Q-Learning, Deep Q-Networks (Experience Replay).</li>
+              <li>🔹 <strong>Policy Gradients:</strong> Chứng minh Định lý Policy Gradient, Log-Derivative Trick.</li>
+              <li>🔹 <strong>Alignment:</strong> PPO Clipped Objective, Reward Model Bradley-Terry, SFT + RLHF.</li>
+              <li>🔹 <strong>Direct Preference:</strong> Chứng minh giải tích đóng của DPO triệt tiêu Reward Model.</li>
+              <li>🔹 <strong>Reasoning RL (2024-2025):</strong> GRPO không cần Critic, DeepSeek-R1, Emergent CoT.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <a href="rl_simulations.html" class="btn" style="width: 100%; justify-content: center; background: var(--accent-emerald); border-color: var(--accent-emerald); color: #ffffff;">
+              🎯 Trải nghiệm GridWorld Bellman & DeepSeek GRPO Simulator
+            </a>
+          </div>
+        </div>
+
+        <!-- Hardware Pillar Card -->
+        <div class="card" style="border-top: 4px solid var(--accent-rose);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div>
+              <span class="badge-tag" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3);">
+                PILLAR 04 • HARDWARE & SYSTEMS
+              </span>
+              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">Tối Ưu Phần Cứng, CUDA, ROCm & NPU</h3>
+            </div>
+            <a href="hardware_simulations.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+              Vào Lab Mô Phỏng ➔
+            </a>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Bản chất điện toán GPU/NPU: Mô hình Roofline, Kernel Fusion, PagedAttention, và phân tích thực chiến runtime <strong>lfm25-inference</strong> (Rust+CUDA) & AMD ROCm.
+          </p>
+
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-rose); text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+              CÁC PHÂN NHÁNH CỐT LÕI (GENERAL ➔ CHI TIẾT):
+            </div>
+            <ul style="list-style: none; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.4rem;">
+              <li>🔹 <strong>Roofline Model:</strong> Arithmetic Intensity I = FLOPs/Byte, Memory-bound vs Compute-bound.</li>
+              <li>🔹 <strong>CUDA Optimization:</strong> Coalesced 128B Memory, Shared Memory Bank Conflicts, Kernel Fusion.</li>
+              <li>🔹 <strong>AMD ROCm & HIP:</strong> Kiến trúc Instinct MI300X (192GB HBM3), hipBLASLt, Composable Kernel.</li>
+              <li>🔹 <strong>NPU Systolic Arrays:</strong> Mảng tâm thu Weight-Stationary, TPU, Qualcomm Hexagon, Apple ANE.</li>
+              <li>🔹 <strong>Inference Engines:</strong> lfm25-inference (Radix Tree + CUDA Graphs), vLLM, llama.cpp, TensorRT-LLM.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <a href="hardware_simulations.html" class="btn" style="width: 100%; justify-content: center;">
+              Trải nghiệm Roofline Analyzer, ROCm &amp; Middleware Simulator
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quick Access to Documents & Notations -->
+    <!-- ===== 12 LABS GRID ===== -->
+    <section id="lab-grid-section" style="margin-bottom: 3rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+          <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem;">
+            13 Lab Mô Phỏng — 62 Tab Tương Tác
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0; max-width: none;">
+            Mỗi lab phủ một nhóm chương của bộ sách <code>docs/book/</code>. Bấm vào một thẻ <code>#tab-…</code> để mở
+            <strong>đúng mô phỏng</strong> (deep-link), hoặc mở cả lab để xem toàn bộ tab.
+            Bản đồ đầy đủ: <a href="SIMULATION_MAP.html" style="color: var(--accent-indigo);">SIMULATION_MAP.html</a> ·
+            Đặc tả kỹ thuật: <a href="AUTHORING_GUIDE.html" style="color: var(--accent-indigo);">AUTHORING_GUIDE.html</a>.
+          </p>
+        </div>
+        <div style="min-width: 280px;">
+          <input type="text" id="lab-filter-input" placeholder="🔍 Lọc nhanh theo chủ đề hoặc tab..." 
+                 style="width: 100%; padding: 0.55rem 0.9rem; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-bright); font-size: 0.88rem; outline: none;">
+        </div>
+      </div>
+
+      <div class="grid-3" id="lab-cards-container">
+        <div class="card" style="border-top: 3px solid var(--accent-amber); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">📐</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Foundations Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch02–ch06</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Bình phương tối thiểu = hình chiếu; softmax &amp; cross-entropy; hàm kích hoạt; XOR; khởi tạo Xavier/He; độ chệch–phương sai</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="foundations_simulations.html#tab-least-squares" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#least-squares</a> <a href="foundations_simulations.html#tab-softmax-ce" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#softmax-ce</a> <a href="foundations_simulations.html#tab-activations" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#activations</a> <a href="foundations_simulations.html#tab-xor-boundary" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#xor-boundary</a> <a href="foundations_simulations.html#tab-init-variance" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#init-variance</a> <a href="foundations_simulations.html#tab-bias-variance" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#bias-variance</a></div>
+          <a href="foundations_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-amber); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">📈</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Optimization Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch02, ch06, ch12, ch13</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Bề mặt mất mát &amp; so sánh 7 optimizer; đồ thị tính toán &amp; lan truyền ngược; ngân sách VRAM 16Ψ</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="optimization_simulations.html#tab-surface" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#surface</a> <a href="optimization_simulations.html#tab-backprop" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#backprop</a> <a href="optimization_simulations.html#tab-vram" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#vram</a></div>
+          <a href="optimization_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-indigo); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">💬</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">NLP Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch11, ch15, ch23</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">BPE; scaled dot-product attention; KV-cache; RoPE; FlashAttention tiling</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="nlp_simulations.html#tab-bpe" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#bpe</a> <a href="nlp_simulations.html#tab-attention" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#attention</a> <a href="nlp_simulations.html#tab-kvcache" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#kvcache</a> <a href="nlp_simulations.html#tab-rope" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#rope</a> <a href="nlp_simulations.html#tab-flash-attn" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#flash-attn</a></div>
+          <a href="nlp_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-blue); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🔁</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Sequence Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch09, ch10, ch15</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">BPTT &amp; tiêu biến gradient; cổng LSTM &amp; xa lộ gradient; perplexity; skip-gram; nút thắt encoder–decoder</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="sequence_simulations.html#tab-rnn-bptt" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#rnn-bptt</a> <a href="sequence_simulations.html#tab-lstm-gates" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#lstm-gates</a> <a href="sequence_simulations.html#tab-perplexity" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#perplexity</a> <a href="sequence_simulations.html#tab-word2vec" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#word2vec</a> <a href="sequence_simulations.html#tab-seq2seq" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#seq2seq</a></div>
+          <a href="sequence_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-cyan); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">👁️</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Vision Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch07, ch08, ch11, ch20</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Tích chập 2D; dòng gradient ResNet; DDPM; ViT patchify; trường tiếp nhận</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="vision_simulations.html#tab-conv" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#conv</a> <a href="vision_simulations.html#tab-resnet" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#resnet</a> <a href="vision_simulations.html#tab-diffusion" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#diffusion</a> <a href="vision_simulations.html#tab-vit" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#vit</a> <a href="vision_simulations.html#tab-receptive-field" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#receptive-field</a></div>
+          <a href="vision_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-rose); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🎯</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Detection Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch14</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">IoU &amp; NMS (kèm đính chính “IoU không phải metric”); anchor &amp; offset bất biến tỉ lệ; focal loss</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="detection_simulations.html#tab-iou-nms" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#iou-nms</a> <a href="detection_simulations.html#tab-anchor" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#anchor</a> <a href="detection_simulations.html#tab-focal" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#focal</a></div>
+          <a href="detection_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-emerald); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🎯</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">RL &amp; Reasoning Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch17, ch23, ch26</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Value iteration; PPO clipped; DPO; GRPO</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="rl_simulations.html#tab-bellman" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#bellman</a> <a href="rl_simulations.html#tab-ppo-clip" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#ppo-clip</a> <a href="rl_simulations.html#tab-dpo" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#dpo</a> <a href="rl_simulations.html#tab-grpo" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#grpo</a></div>
+          <a href="rl_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-purple); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🧮</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Math &amp; Prob Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch02, ch04, ch18–ch22</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Trị riêng/SVD; entropy–KL–JS–MI; hậu nghiệm GP; random vs grid &amp; successive halving; GAN minimax; phân rã ma trận</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="math_simulations.html#tab-eigen-svd" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#eigen-svd</a> <a href="math_simulations.html#tab-information" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#information</a> <a href="math_simulations.html#tab-gp-posterior" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#gp-posterior</a> <a href="math_simulations.html#tab-hpo-search" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#hpo-search</a> <a href="math_simulations.html#tab-gan-minimax" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#gan-minimax</a> <a href="math_simulations.html#tab-recsys-mf" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#recsys-mf</a></div>
+          <a href="math_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-blue); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">📏</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Metrics &amp; Ops Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch16, ch25, ch28, ch29</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Confusion matrix &amp; F1; khoảng tin cậy; recall@k/NDCG/chunking; p99 &amp; Little’s law; phát hiện trôi</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="metrics_simulations.html#tab-confusion" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#confusion</a> <a href="metrics_simulations.html#tab-uncertainty" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#uncertainty</a> <a href="metrics_simulations.html#tab-retrieval" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#retrieval</a> <a href="metrics_simulations.html#tab-tail-latency" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#tail-latency</a> <a href="metrics_simulations.html#tab-drift" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#drift</a></div>
+          <a href="metrics_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-emerald); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🏋️</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">AI Training Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">Vision, LLM, FT</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Huấn luyện Vision (AMP/compile/Mixup); Pretraining Small LLM (NanoGPT/SmolLM); Fine-tuning (SFT, LoRA, QLoRA, DPO) trên CUDA &amp; ROCm</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="ai_training_simulations.html#tab-vision-train" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#vision-train</a> <a href="ai_training_simulations.html#tab-small-llm" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#small-llm</a> <a href="ai_training_simulations.html#tab-lora-qlora" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#lora-qlora</a> <a href="ai_training_simulations.html#tab-gpu-rocm-recipes" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#gpu-rocm-recipes</a></div>
+          <a href="ai_training_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-indigo); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🤖</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">LLM Engineering Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch23–ch27</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Lượng tử hoá; KV-cache &amp; GQA; temperature/top-p; giải mã ràng buộc JSON; pipeline RAG; chi phí agent &amp; MCP</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="llm_engineering_simulations.html#tab-quantization" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#quantization</a> <a href="llm_engineering_simulations.html#tab-kv-cache" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#kv-cache</a> <a href="llm_engineering_simulations.html#tab-sampling" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#sampling</a> <a href="llm_engineering_simulations.html#tab-constrained" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#constrained</a> <a href="llm_engineering_simulations.html#tab-rag-pipeline" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#rag-pipeline</a> <a href="llm_engineering_simulations.html#tab-agent-cost" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#agent-cost</a></div>
+          <a href="llm_engineering_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-amber); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">⚡</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Hardware Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch13, ch23</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Roofline; PagedAttention; systolic array; pipeline đệm kép; radix prefix caching; ENCCS ROCm/HIP; Middleware TheRock &amp; Origami</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="hardware_simulations.html#tab-roofline" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#roofline</a> <a href="hardware_simulations.html#tab-paged" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#paged</a> <a href="hardware_simulations.html#tab-systolic" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#systolic</a> <a href="hardware_simulations.html#tab-pipeline" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#pipeline</a> <a href="hardware_simulations.html#tab-radix-tree" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#radix-tree</a> <a href="hardware_simulations.html#tab-rocm-hip" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#rocm-hip</a> <a href="hardware_simulations.html#tab-gpu-middleware" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#gpu-middleware</a></div>
+          <a href="hardware_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-emerald); display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem;">
+            <div>
+              <div style="font-size:1.5rem; line-height:1;">🌳</div>
+              <h3 style="font-size:1.05rem; color: var(--text-bright); margin-top:.35rem;">Evolution Lab</h3>
+            </div>
+            <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch01</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">45 bài báo &amp; đồ thị trích dẫn; cây phân cấp kiến trúc</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="evolution_tree.html#tab-timeline" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#timeline</a> <a href="evolution_tree.html#tab-tree" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#tree</a></div>
+          <a href="evolution_tree.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 3rem; background: var(--bg-subtle);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
+            📖 TÀI LIỆU CHUẨN HÓA, SỔ TAY TOÁN HỌC D2L & KHO 45 BÀI BÁO GỐC
+          </span>
+          <h3 style="font-size: 1.35rem; color: var(--text-bright); margin-top: 0.4rem;">Hệ Thống Chuyên Khảo Toán Học & Danh Mục 45 Papers Đầy Đủ</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; max-width: none; margin-top: 0.3rem;">
+            Đã đồng bộ hóa toàn bộ ký hiệu giữa trường phái giải tích của <em>d2l.ai</em> (Chương 1–22) và 45 bài báo gốc được lưu trữ cục bộ.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary" onclick="ModalManager.open('Ký hiệu Viết Tắt & Toán Học', document.getElementById('quick-notations-summary').innerHTML)">
+            🔍 Xem Bảng Ký Hiệu Nhanh
+          </button>
+          <a href="evolution_tree.html" class="btn">
+            📜 Xem 45 Landmark Papers ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Direct Links to New Manuals & Paper Index (click opens inline HTML view below) -->
+      <div style="margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--border-color); display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem;">
+        <a href="../docs/09_d2l_chapters_01_to_11_mathematical_manual.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
+          📘 D2L Chapters 01–11 Manual (<code>docs/09_...html</code>)
+        </a>
+        <a href="../docs/10_d2l_chapters_12_to_22_mathematical_manual.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
+          📗 D2L Chapters 12–22 Manual (<code>docs/10_...html</code>)
+        </a>
+        <a href="../docs/11_downloaded_papers_citation_lineage_and_math_models.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
+          📙 45 Papers Citation Lineage & Math (<code>docs/11_...html</code>)
+        </a>
+        <a href="../papers/INDEX.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
+          🗂️ Kho Lưu Trữ 45 PDF & TXT (<code>papers/INDEX.html</code>)
+        </a>
+      </div>
+    </section>
+
+    <!-- Hidden quick reference content for modal -->
+    <div id="quick-notations-summary" style="display: none;">
+      <h4 style="color: var(--accent-cyan); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">1. KÝ HIỆU KÍCH THƯỚC TENSOR & MỤC ĐÍCH KỸ THUẬT:</h4>
+      <ul style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--text-main); line-height: 1.8; margin-bottom: 1.25rem;">
+        <li><strong style="color: var(--accent-cyan);">$B$ (Batch Size):</strong> Kích thước lô mẫu xử lý đồng thời $\implies$ Tận dụng Tensor Cores GPU và ổn định gradient ước lượng.</li>
+        <li><strong style="color: var(--accent-cyan);">$T$ (Sequence Length):</strong> Độ dài chuỗi tokens ngữ cảnh $\implies$ Quyết định chi phí tính toán Attention ($O(T^2)$) và bộ đệm KV Cache ($O(T)$).</li>
+        <li><strong style="color: var(--accent-cyan);">$D$ ($d_{model}$):</strong> Chiều không gian biểu diễn ẩn của token (ví dụ LLaMA-7B có $D=4096$) $\implies$ Thước đo dung lượng biểu diễn ngữ nghĩa.</li>
+        <li><strong style="color: var(--accent-cyan);">$H$ &amp; $d_k$:</strong> Số lượng đầu chú ý ($H$) và số chiều mỗi đầu ($d_k = D/H$) $\implies$ Cho phép mô hình phân rã sự chú ý vào nhiều khía cạnh độc lập.</li>
+        <li><strong style="color: var(--accent-cyan);">$P$ &amp; $N_{patch}$:</strong> Kích thước patch ($P \times P$) và số lượng patchs $HW/P^2$ trong ViT $\implies$ Rời rạc hóa ảnh 2D thành chuỗi tokens cho Transformer.</li>
+      </ul>
+
+      <h4 style="color: var(--accent-indigo-light); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">2. TOÁN TỬ CỐT LÕI &amp; BẢN CHẤT HÌNH HỌC:</h4>
+      <ul style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--text-main); line-height: 1.8; margin-bottom: 1.25rem;">
+        <li><strong style="color: var(--accent-indigo);">$\mathbf{x}^T \mathbf{y}$ (Tích vô hướng):</strong> Đo độ tương đồng định hướng và hình chiếu $\implies$ Tính Attention Logits ($\mathbf{Q}\mathbf{K}^T$) và phân loại tuyến tính.</li>
+        <li><strong style="color: var(--accent-indigo);">$\mathbf{A} \odot \mathbf{B}$ (Tích Hadamard):</strong> Nhân phần tử tương ứng $\implies$ Cơ chế đóng/mở cổng (Gating) trong LSTM/GRU/SwiGLU và áp dụng Dropout mask.</li>
+        <li><strong style="color: var(--accent-indigo);">$\operatorname{sg}[\mathbf{x}]$ (Stop-gradient):</strong> Chặn đạo hàm $\implies$ Đóng băng target network trong DQN, mô hình tham chiếu trong DPO, và VQ-VAE.</li>
+      </ul>
+
+      <h4 style="color: var(--accent-emerald); margin-bottom: 0.6rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">3. CÔNG THỨC BẢN LỀ &amp; GIẢI NGHĨA Ý NGHĨA KỸ THUẬT:</h4>
+      <div class="math-box">
+        $$\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Softmax}\left(\frac{\mathbf{Q} \mathbf{K}^T}{\sqrt{d_k}}\right) \mathbf{V}$$
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem;">
+          • $\frac{1}{\sqrt{d_k}}$: Co giãn phương sai của tích vô hướng từ $d_k$ về 1 $\implies$ Ngăn Softmax bị bão hòa triệt tiêu gradient.
+        </div>
+      </div>
+      <div class="math-box">
+        $$\text{RMSNorm}(\mathbf{x}) = \frac{\mathbf{x}}{\sqrt{\frac{1}{d}\sum_{i=1}^d x_i^2 + \epsilon}} \odot \boldsymbol{\gamma}$$
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem;">
+          • Bỏ phép tính trung bình $\mu$ $\implies$ Giảm số lần đọc/ghi DRAM VRAM, tăng tốc độ 10–50% trên GPU NVIDIA Hopper/Blackwell.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <p>
+      Phát triển dựa trên tổng hợp tri thức từ 
+      <a href="https://d2l.ai/" target="_blank">Dive into Deep Learning (d2l.ai)</a> và 
+      <a href="https://github.com/ashishps1/learn-ai-engineering" target="_blank">learn-ai-engineering</a>.
+    </p>
+    <p style="margin-top: 0.4rem; color: var(--text-dim); font-size: 0.8rem;">
+      Tài liệu và mã mô phỏng lưu trữ cục bộ tại <code>/home/thinh/ai-knowledge-system/</code>.
+    </p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterInput = document.getElementById('lab-filter-input');
+      const container = document.getElementById('lab-cards-container');
+      if (filterInput && container) {
+        filterInput.addEventListener('input', e => {
+          const val = (e.target.value || '').toLowerCase().trim();
+          const cards = container.querySelectorAll('.card');
+          cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (!val || text.includes(val)) {
+              card.style.display = 'flex';
+              if (val) {
+                card.style.borderColor = 'var(--accent-cyan)';
+                card.style.boxShadow = '0 0 15px rgba(6, 182, 212, 0.35)';
+              } else {
+                card.style.borderColor = '';
+                card.style.boxShadow = '';
+              }
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

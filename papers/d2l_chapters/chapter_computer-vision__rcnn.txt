@@ -1,0 +1,41 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.8. Region-based CNNs (R-CNNs)
+URL: https://d2l.ai/chapter_computer-vision/rcnn.html
+HEADINGS:
+  - 14.8.Region-based CNNs (R-CNNs)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.8.1.R-CNNs¶
+  - 14.8.2.Fast R-CNN¶
+  - 14.8.3.Faster R-CNN¶
+  - 14.8.4.Mask R-CNN¶
+  - 14.8.5.Summary¶
+  - 14.8.6.Exercises¶
+MATH COUNT: 29
+  [Math 1]: \(1 \times c \times h_1 \times w_1\)
+  [Math 2]: \(n\)
+  [Math 3]: \(h_2\)
+  [Math 4]: \(w_2\)
+  [Math 5]: \(n \times c \times h_2 \times w_2\)
+  [Math 6]: \(n \times d\)
+  [Math 7]: \(d\)
+  [Math 8]: \(n\)
+  [Math 9]: \(n \times q\)
+  [Math 10]: \(q\)
+  [Math 11]: \(n \times 4\)
+  [Math 12]: \(h_2\)
+  [Math 13]: \(w_2\)
+  [Math 14]: \(h \times w\)
+  [Math 15]: \(h_2 \times w_2\)
+  [Math 16]: \((h/h_2) \times (w/w_2)\)
+  [Math 17]: \(3\times 3\)
+  [Math 18]: \(4 \times 4\)
+  [Math 19]: \(2\times 2\)
+  [Math 20]: \(2\times 2\)
+  [Math 21]: \(2\times 2\)
+  [Math 22]: \((x, y)\)
+  [Math 23]: \(1/10\)
+  [Math 24]: \(2\times 2\)
+  [Math 25]: \(2\times 2\)
+  [Math 26]: \(3\times 3\)
+  [Math 27]: \(c\)
+  [Math 28]: \(c\)
+  [Math 29]: \(c\)

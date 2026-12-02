@@ -1,0 +1,31 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.5. Multi-Head Attention
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/multihead-attention.html
+HEADINGS:
+  - 11.5.Multi-Head Attention¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.5.1.Model¶
+  - 11.5.2.Implementation¶
+  - 11.5.3.Summary¶
+  - 11.5.4.Exercises¶
+MATH COUNT: 21
+  [Math 1]: \(h\)
+  [Math 2]: \(h\)
+  [Math 3]: \(h\)
+  [Math 4]: \(h\)
+  [Math 5]: \(\mathbf{q} \in \mathbb{R}^{d_q}\)
+  [Math 6]: \(\mathbf{k} \in \mathbb{R}^{d_k}\)
+  [Math 7]: \(\mathbf{v} \in \mathbb{R}^{d_v}\)
+  [Math 8]: \(\mathbf{h}_i\)
+  [Math 9]: \(i = 1, \ldots, h\)
+  [Math 10]: (11.5.1)¶\[\mathbf{h}_i = f(\mathbf W_i^{(q)}\mathbf q, \mathbf W_i^{(k)}\mathbf k,\mathbf W_i^{(v)}\mathbf v) \in \mathbb R^{p_v},\]
+  [Math 11]: \(\mathbf W_i^{(q)}\in\mathbb R^{p_q\times d_q}\)
+  [Math 12]: \(\mathbf W_i^{(k)}\in\mathbb R^{p_k\times d_k}\)
+  [Math 13]: \(\mathbf W_i^{(v)}\in\mathbb R^{p_v\times d_v}\)
+  [Math 14]: \(f\)
+  [Math 15]: \(\mathbf W_o\in\mathbb R^{p_o\times h p_v}\)
+  [Math 16]: \(h\)
+  [Math 17]: (11.5.2)¶\[\begin{split}\mathbf W_o \begin{bmatrix}\mathbf h_1\\\vdots\\\mathbf h_h\end{bmatrix} \in \mathbb{R}^{p_o}.\end{split}\]
+  [Math 18]: \(p_q = p_k = p_v = p_o / h\)
+  [Math 19]: \(h\)
+  [Math 20]: \(p_q h = p_k h = p_v h = p_o\)
+  [Math 21]: \(p_o\)

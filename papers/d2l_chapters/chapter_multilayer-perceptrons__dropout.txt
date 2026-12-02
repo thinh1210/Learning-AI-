@@ -1,0 +1,43 @@
+CHAPTER: 5. Multilayer Perceptrons
+SECTION: 5.6. Dropout
+URL: https://d2l.ai/chapter_multilayer-perceptrons/dropout.html
+HEADINGS:
+  - 5.6.Dropout¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 5.6.1.Dropout in Practice¶
+  - 5.6.2.Implementation from Scratch¶
+  - 5.6.2.1.Defining the Model¶
+  - 5.6.2.2.Training¶
+  - 5.6.3.Concise Implementation¶
+  - 5.6.4.Summary¶
+  - 5.6.5.Exercises¶
+MATH COUNT: 24
+  [Math 1]: \(\ell_2\)
+  [Math 2]: \(\epsilon \sim \mathcal{N}(0,\sigma^2)\)
+  [Math 3]: \(\mathbf{x}\)
+  [Math 4]: \(\mathbf{x}' = \mathbf{x} + \epsilon\)
+  [Math 5]: \(E[\mathbf{x}'] = \mathbf{x}\)
+  [Math 6]: \(p\)
+  [Math 7]: \(h\)
+  [Math 8]: \(h'\)
+  [Math 9]: (5.6.1)¶\[\begin{split}\begin{aligned}
+h' =
+\begin{cases}
+    0 & \textrm{ with probability } p \\
+    \frac{h}{1-p} & \textrm{ otherwise}
+\end{cases}
+\end{aligned}\end{split}\]
+  [Math 10]: \(E[h'] = h\)
+  [Math 11]: \(p\)
+  [Math 12]: \(h_2\)
+  [Math 13]: \(h_5\)
+  [Math 14]: \(h_2\)
+  [Math 15]: \(h_5\)
+  [Math 16]: \(h_1, \ldots, h_5\)
+  [Math 17]: \(1\)
+  [Math 18]: \(1-p\)
+  [Math 19]: \(0\)
+  [Math 20]: \(p\)
+  [Math 21]: \(U[0, 1]\)
+  [Math 22]: \(p\)
+  [Math 23]: \(h\)
+  [Math 24]: \(h\)

@@ -1,0 +1,31 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.1. Deep Convolutional Neural Networks (AlexNet)
+URL: https://d2l.ai/chapter_convolutional-modern/alexnet.html
+HEADINGS:
+  - 8.1.Deep Convolutional Neural Networks (AlexNet)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.1.1.Representation Learning¶
+  - 8.1.1.1.Missing Ingredient: Data¶
+  - 8.1.1.2.Missing Ingredient: Hardware¶
+  - 8.1.2.AlexNet¶
+  - 8.1.2.1.Architecture¶
+  - 8.1.2.2.Activation Functions¶
+  - 8.1.2.3.Capacity Control and Preprocessing¶
+  - 8.1.3.Training¶
+  - 8.1.4.Discussion¶
+  - 8.1.5.Exercises¶
+MATH COUNT: 15
+  [Math 1]: \(28 \times 28\)
+  [Math 2]: \(224 \times 224\)
+  [Math 3]: \(32 \times 32\)
+  [Math 4]: \(4 \times 4\)
+  [Math 5]: \(\frac{1}{4}\)
+  [Math 6]: \(16 \times \frac{1}{4} = 4\)
+  [Math 7]: \(11\times11\)
+  [Math 8]: \(5\times5\)
+  [Math 9]: \(3\times3\)
+  [Math 10]: \(3\times3\)
+  [Math 11]: \(28 \times 28\)
+  [Math 12]: \(224 \times 224\)
+  [Math 13]: \(6400 \times 4096\)
+  [Math 14]: \(4096 \times 4096\)
+  [Math 15]: \(28 \times 28\)

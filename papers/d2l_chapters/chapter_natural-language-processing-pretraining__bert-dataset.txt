@@ -1,0 +1,14 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.9. The Dataset for Pretraining BERT
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/bert-dataset.html
+HEADINGS:
+  - 15.9.The Dataset for Pretraining BERT¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.9.1.Defining Helper Functions for Pretraining Tasks¶
+  - 15.9.1.1.Generating the Next Sentence Prediction Task¶
+  - 15.9.1.2.Generating the Masked Language Modeling Task¶
+  - 15.9.2.Transforming Text into the Pretraining Dataset¶
+  - 15.9.3.Summary¶
+  - 15.9.4.Exercises¶
+MATH COUNT: 2
+  [Math 1]: \(10\)
+  [Math 2]: \(64 \times 0.15\)

@@ -1,0 +1,45 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.8. RMSProp
+URL: https://d2l.ai/chapter_optimization/rmsprop.html
+HEADINGS:
+  - 12.8.RMSProp¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.8.1.The Algorithm¶
+  - 12.8.2.Implementation from Scratch¶
+  - 12.8.3.Concise Implementation¶
+  - 12.8.4.Summary¶
+  - 12.8.5.Exercises¶
+MATH COUNT: 28
+  [Math 1]: \(\mathcal{O}(t^{-\frac{1}{2}})\)
+  [Math 2]: \(\mathbf{g}_t\)
+  [Math 3]: \(\mathbf{s}_t = \mathbf{s}_{t-1} + \mathbf{g}_t^2\)
+  [Math 4]: \(\mathbf{s}_t\)
+  [Math 5]: \(\mathbf{s}_t / t\)
+  [Math 6]: \(\mathbf{g}_t\)
+  [Math 7]: \(\mathbf{s}_t \leftarrow \gamma \mathbf{s}_{t-1} + (1-\gamma) \mathbf{g}_t^2\)
+  [Math 8]: \(\gamma > 0\)
+  [Math 9]: (12.8.1)¶\[\begin{split}\begin{aligned}
+    \mathbf{s}_t & \leftarrow \gamma \mathbf{s}_{t-1} + (1 - \gamma) \mathbf{g}_t^2, \\
+    \mathbf{x}_t & \leftarrow \mathbf{x}_{t-1} - \frac{\eta}{\sqrt{\mathbf{s}_t + \epsilon}} \odot \mathbf{g}_t.
+\end{aligned}\end{split}\]
+  [Math 10]: \(\epsilon > 0\)
+  [Math 11]: \(10^{-6}\)
+  [Math 12]: \(\eta\)
+  [Math 13]: \(\mathbf{s}_t\)
+  [Math 14]: (12.8.2)¶\[\begin{split}\begin{aligned}
+\mathbf{s}_t & = (1 - \gamma) \mathbf{g}_t^2 + \gamma \mathbf{s}_{t-1} \\
+& = (1 - \gamma) \left(\mathbf{g}_t^2 + \gamma \mathbf{g}_{t-1}^2 + \gamma^2 \mathbf{g}_{t-2} + \ldots, \right).
+\end{aligned}\end{split}\]
+  [Math 15]: \(1 + \gamma + \gamma^2 + \ldots, = \frac{1}{1-\gamma}\)
+  [Math 16]: \(1\)
+  [Math 17]: \(\gamma^{-1}\)
+  [Math 18]: \(\gamma\)
+  [Math 19]: \(f(\mathbf{x})=0.1x_1^2+2x_2^2\)
+  [Math 20]: \(\eta\)
+  [Math 21]: \(\gamma\)
+  [Math 22]: \(\mathbf{s}\)
+  [Math 23]: \(1/(1-\gamma) = 10\)
+  [Math 24]: \(\gamma\)
+  [Math 25]: \(\gamma\)
+  [Math 26]: \(\gamma = 1\)
+  [Math 27]: \(f(\mathbf{x}) = 0.1 (x_1 + x_2)^2 + 2 (x_1 - x_2)^2\)
+  [Math 28]: \(\gamma\)

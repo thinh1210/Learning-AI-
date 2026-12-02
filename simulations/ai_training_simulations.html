@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng Thí Nghiệm AI Training: Vision, Small LLM &amp; Fine-Tuning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <a href="index.html" class="brand-container">
+      <div class="brand-logo" style="background: linear-gradient(135deg, #10b981, #06b6d4);">TR</div>
+      <div class="brand-title">
+        <h1>AI Knowledge System</h1>
+        <span>AI TRAINING: VISION · SMALL LLM · FINE-TUNING</span>
+      </div>
+    </a>
+            <nav class="main-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
+        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
+        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Nền tảng & Toán học</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Kiến trúc Học sâu</div>
+        <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
+        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
+        <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
+        <a href="ai_training_simulations.html" class="nav-link active">09 · AI Training</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
+        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
+        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom: 1.5rem;">
+      <div class="lecture-meta-bar">
+        <span class="lecture-pill pill-train">CONSOLIDATED AI TRAINING LAB</span>
+        <span class="lecture-pill">CUDA &amp; AMD ROCm Unified PyTorch</span>
+      </div>
+      <h2 style="font-size: 2.15rem; font-weight: 800; color: var(--text-bright); margin-top: 0.35rem;">
+        Huấn Luyện AI Thực Chiến: Vision, Small LLM &amp; Fine-Tuning (SFT / LoRA / QLoRA / DPO)
+      </h2>
+      <p style="color: var(--text-muted); font-size: 0.98rem; max-width: none;">
+        Gom trọn vẹn các ví dụ, công thức tính toán VRAM/FLOPs và mã nguồn PyTorch 2.x chuẩn công nghiệp cho 3 nhánh huấn luyện:
+        <strong>Thị giác máy tính (ResNet / ConvNeXt / ViT)</strong>, <strong>Pretraining LLM nhỏ (NanoGPT / SmolLM 10M–360M)</strong> và <strong>Fine-Tuning &amp; Căn chỉnh (Masked SFT, LoRA, 4-bit QLoRA, DPO)</strong>.
+      </p>
+      <div class="lecture-banner">
+        <div>
+          <strong style="color: var(--text-bright);">📘 Đọc Cẩm Nang Chi Tiết Toàn Tập (Mục 1–4 &amp; Code PyTorch Đầy Đủ):</strong>
+          <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Tài liệu lý thuyết HTML và mã nguồn đối chiếu cho phòng thí nghiệm này được nhúng trực tiếp trong từng tab bên dưới (bản chuẩn tại <code>docs/12_practical_ai_training_vision_llm_finetuning.html</code>).
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <a href="../docs/12_practical_ai_training_vision_llm_finetuning.html" class="btn btn-outline">📄 Mở Lý Thuyết HTML Tại Đây</a>
+          <a href="book_reader.html#mono12" class="btn btn-cyan">📖 Đọc Trong Giáo Trình Web ➔</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-target="tab-vision-train">👁️ 1. Vision Training (ResNet / ViT)</button>
+        <button class="tab-btn" data-target="tab-small-llm">🧠 2. Small LLM Pretraining (NanoGPT / SmolLM)</button>
+        <button class="tab-btn" data-target="tab-lora-qlora">🧩 3. Fine-Tuning (SFT, LoRA, QLoRA, DPO)</button>
+        <button class="tab-btn" data-target="tab-gpu-rocm-recipes">⚡ 4. Cookbook Mã Nguồn CUDA &amp; AMD ROCm</button>
+      </div>
+
+      <!-- TAB 1: VISION TRAINING -->
+      <div id="tab-vision-train" class="tab-content active">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Huấn Luyện Thị Giác Máy Tính: AMP BF16, <code>channels_last</code>, Mixup &amp; Cosine Warmup
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.15rem 0 0.9rem;">
+            📖 <a href="../docs/12_practical_ai_training_vision_llm_finetuning.html" style="color: var(--accent-indigo);">Cẩm nang AI Training §2</a> &nbsp;·&nbsp;
+            <a href="../docs/book/part3_cnn/ch08_modern_cnn.html" style="color: var(--text-dim);">Chương 08 (ResNet &amp; BatchNorm)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \tilde{\mathbf{x}} = \lambda \mathbf{x}_i + (1-\lambda)\mathbf{x}_j, \qquad \tilde{\mathbf{y}} = (1-\varepsilon)\big(\lambda \mathbf{y}_i + (1-\lambda)\mathbf{y}_j\big) + \frac{\varepsilon}{C}\mathbf{1}_C, \qquad \eta_t = \eta_{\min} + \frac{1}{2}(\eta_{\max}-\eta_{\min})\left(1+\cos\!\left(\pi\frac{t-T_w}{T_{\max}-T_w}\right)\right) \]
+          </div>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 220px;">
+              <label for="vis-arch-select">Kiến Trúc Thị Giác:</label>
+              <select id="vis-arch-select">
+                <option value="resnet50" selected>ResNet-50 (25.6M params)</option>
+                <option value="convnext">ConvNeXt-Tiny (28.6M params)</option>
+                <option value="vit-tiny">ViT-Tiny/16 (5.7M params)</option>
+                <option value="vit-base">ViT-Base/16 (86.6M params)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 260px;">
+              <label for="vis-prec-select">Độ Chính Xác &amp; Compiler Stack:</label>
+              <select id="vis-prec-select">
+                <option value="fp32">FP32 Eager (Chuẩn nền)</option>
+                <option value="amp-fp16">AMP FP16 + GradScaler</option>
+                <option value="amp-bf16-cl">AMP BF16 + torch.channels_last (NHWC)</option>
+                <option value="amp-compile" selected>AMP BF16 + channels_last + torch.compile</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="vis-bs-slider">Batch Size: <span id="vis-bs-val" style="color: var(--accent-cyan); font-weight: 700;">128</span></label>
+              <input type="range" id="vis-bs-slider" min="32" max="512" step="32" value="128">
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="vis-mixup-slider">Mixup α: <span id="vis-mixup-val" style="color: var(--accent-emerald); font-weight: 700;">0.2</span></label>
+              <input type="range" id="vis-mixup-slider" min="0" max="1" step="0.1" value="0.2">
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="vis-train-canvas" style="width: 100%; height: 260px; display: block;"></canvas>
+          </div>
+          <div id="vis-stats-display"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SMALL LLM PRETRAINING -->
+      <div id="tab-small-llm" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> Tiền Huấn Luyện LLM Cỡ Nhỏ Từ Đầu (NanoGPT / SmolLM 10M–360M)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.15rem 0 0.9rem;">
+            📖 <a href="../docs/12_practical_ai_training_vision_llm_finetuning.html" style="color: var(--accent-indigo);">Cẩm nang AI Training §3</a> &nbsp;·&nbsp;
+            <a href="../docs/book/part6_performance/ch13_computational_performance.html" style="color: var(--text-dim);">Chương 13 (16N Byte &amp; FLOPs)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ D^\star \approx 20N, \qquad C_{\text{train}} \approx 6ND, \qquad M_{\text{state}} = 16N\text{ bytes} = \underbrace{2N}_{\text{w BF16}} + \underbrace{2N}_{\text{grad}} + \underbrace{4N}_{\text{master FP32}} + \underbrace{8N}_{m,v\text{ AdamW}} \]
+          </div>
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 230px;">
+              <label for="llm-preset-select">Cấu Hình Small LLM:</label>
+              <select id="llm-preset-select">
+                <option value="nanogpt-10m">NanoGPT-10M (L=6, d=384, TinyStories)</option>
+                <option value="minigpt-45m" selected>MiniGPT-45M (L=12, d=512, SwiGLU)</option>
+                <option value="smollm-135m">SmolLM-135M (L=30, d=576, FineWeb)</option>
+                <option value="smollm-360m">SmolLM-360M (L=32, d=960, GQA)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 230px;">
+              <label for="llm-gpu-select">Phần Cứng Huấn Luyện:</label>
+              <select id="llm-gpu-select">
+                <option value="rtx4090" selected>NVIDIA RTX 4090 (24 GiB · 330 TF)</option>
+                <option value="a100">NVIDIA A100 SXM (80 GiB · 312 TF)</option>
+                <option value="h100">NVIDIA H100 SXM (80 GiB · 989 TF)</option>
+                <option value="mi250x">AMD MI250X 1-GCD ROCm (64 GiB · 191.5 TF)</option>
+                <option value="mi300x">AMD MI300X ROCm (192 GiB · 1307 TF)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="llm-micro-slider">Micro-Batch: <span id="llm-micro-val" style="color: var(--accent-cyan); font-weight: 700;">16</span></label>
+              <input type="range" id="llm-micro-slider" min="2" max="64" step="2" value="16">
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label for="llm-accum-slider">Grad Accum (K): <span id="llm-accum-val" style="color: var(--accent-indigo-light); font-weight: 700;">8</span></label>
+              <input type="range" id="llm-accum-slider" min="1" max="32" step="1" value="8">
+            </div>
+            <div class="control-group" style="justify-content: center;">
+              <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+                <input type="checkbox" id="llm-ckpt-toggle">
+                <span>Activation Checkpointing</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="small-llm-canvas" style="width: 100%; height: 230px; display: block;"></canvas>
+          </div>
+          <div id="small-llm-stats"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FINE-TUNING (SFT, LORA, QLORA, DPO) -->
+      <div id="tab-lora-qlora" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+            <span style="color: var(--accent-indigo-light);">▍</span> Tinh Chỉnh &amp; Căn Chỉnh: Masked SFT, LoRA, 4-bit QLoRA &amp; DPO
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.15rem 0 0.9rem;">
+            📖 <a href="../docs/12_practical_ai_training_vision_llm_finetuning.html" style="color: var(--accent-indigo);">Cẩm nang AI Training §4</a> &nbsp;·&nbsp;
+            <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" style="color: var(--text-dim);">Chương 23 (SFT, LoRA, DPO)</a>
+          </p>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \mathbf{W}' = \mathbf{W}_0 + \frac{\alpha}{r}\mathbf{B}\mathbf{A}, \qquad \rho = \frac{r(d_{\text{in}}+d_{\text{out}})}{d_{\text{in}}d_{\text{out}}}, \qquad \mathcal{L}_{\text{DPO}}(\boldsymbol{\theta}) = -\mathbb{E}\!\left[\log\sigma\!\left(\beta\log\frac{\pi_{\boldsymbol{\theta}}(\mathbf{y}_w|\mathbf{x})}{\pi_{\text{ref}}(\mathbf{y}_w|\mathbf{x})} - \beta\log\frac{\pi_{\boldsymbol{\theta}}(\mathbf{y}_l|\mathbf{x})}{\pi_{\text{ref}}(\mathbf{y}_l|\mathbf{x})}\right)\right] \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 200px;">
+              <label for="ft-model-select">Mô Hình Nền:</label>
+              <select id="ft-model-select">
+                <option value="smollm-135m">SmolLM2-135M</option>
+                <option value="qwen-0.5b">Qwen2.5-0.5B</option>
+                <option value="llama-1b" selected>Llama-3.2-1B</option>
+                <option value="qwen-3b">Qwen2.5-3B</option>
+                <option value="llama-8b">Llama-3.1-8B</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 210px;">
+              <label for="ft-method-select">Chiến Lược Fine-Tuning:</label>
+              <select id="ft-method-select">
+                <option value="qlora" selected>QLoRA (4-bit NF4 + BF16 Adapters)</option>
+                <option value="lora">LoRA (BF16 Base + Adapters)</option>
+                <option value="dpo">DPO + QLoRA (ref_model=None)</option>
+                <option value="full">Full Fine-Tuning (BF16 + AdamW)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 120px;">
+              <label for="ft-rank-select">LoRA Rank (r):</label>
+              <select id="ft-rank-select">
+                <option value="8">r = 8</option>
+                <option value="16" selected>r = 16</option>
+                <option value="32">r = 32</option>
+                <option value="64">r = 64</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 190px;">
+              <label for="ft-target-select">Target Modules:</label>
+              <select id="ft-target-select">
+                <option value="qv">Chỉ q_proj, v_proj</option>
+                <option value="all" selected>All Linear (QKVOGUD)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="ft-dpo-beta">DPO β: <span id="ft-dpo-beta-val" style="color: var(--accent-cyan);">0.10</span></label>
+              <input type="range" id="ft-dpo-beta" min="0.05" max="0.5" step="0.05" value="0.1">
+            </div>
+            <div class="control-group" style="min-width: 150px;">
+              <label for="ft-dpo-margin">Biên Δr: <span id="ft-dpo-margin-val" style="color: var(--accent-emerald);">1.50</span></label>
+              <input type="range" id="ft-dpo-margin" min="-2" max="5" step="0.25" value="1.5">
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="ft-vram-canvas" style="width: 100%; height: 230px; display: block;"></canvas>
+          </div>
+          <div id="ft-stats-display" style="margin-bottom: 1.25rem;"></div>
+
+          <div class="lecture-callout callout-tip">
+            <div class="callout-title">🎯 Minh Họa Mặt Nạ Nhãn SFT (<code>labels[:prompt_len] = -100</code>)</div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+              Token màu xám thuộc prompt bị bỏ qua hoàn toàn trong Cross-Entropy Loss (<code>ignore_index=-100</code>); mô hình chỉ tính gradient trên phần trả lời của trợ lý (màu xanh):
+            </p>
+            <div id="ft-sft-mask-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: COOKBOOK CODE & ROCm/CUDA LAUNCH -->
+      <div id="tab-gpu-rocm-recipes" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+            <span style="color: var(--accent-rose);">▍</span> Cookbook Mã Nguồn &amp; Lệnh Chạy Trên CUDA / AMD ROCm Slurm
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.15rem 0 0.7rem;">
+            📖 <a href="../docs/12_practical_ai_training_vision_llm_finetuning.html" style="color: var(--accent-indigo);">Cẩm nang AI Training §1–§4</a> &nbsp;·&nbsp;
+            <a href="../docs/06_hardware_acceleration_cuda_rocm_npu.html" style="color: var(--text-dim);">Chuyên đề GPU CUDA &amp; AMD ROCm</a>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.15rem;">
+            Chọn bài toán huấn luyện và hạ tầng GPU để lấy ngay mẫu PyTorch 2.x chuẩn kèm lệnh khởi chạy trên NVIDIA CUDA hoặc cụm AMD Instinct ROCm (MI250X/MI300X).
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 240px;">
+              <label for="cb-task-select">Bài Toán Huấn Luyện:</label>
+              <select id="cb-task-select">
+                <option value="vision" selected>1. Vision Training (ResNet-50 / ViT)</option>
+                <option value="small-llm">2. Small LLM Pretraining (MiniGPT / SmolLM)</option>
+                <option value="qlora">3. SFT + QLoRA 4-bit Fine-Tuning (TRL)</option>
+                <option value="dpo">4. Direct Preference Optimization (DPO)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 240px;">
+              <label for="cb-backend-select">Môi Trường GPU Mục Tiêu:</label>
+              <select id="cb-backend-select">
+                <option value="rocm-slurm" selected>AMD ROCm Slurm Cluster (MI250X / MI300X)</option>
+                <option value="cuda-single">Single NVIDIA GPU (CUDA / RTX 4090)</option>
+                <option value="cuda-ddp">Multi-GPU DDP (torchrun 4–8 GPUs)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="code-lang-badge">bash · Lệnh Khởi Chạy (Launch Script)</span>
+              <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép lệnh</button>
+            </div>
+            <pre id="cb-launch-code" class="code-pre"></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="code-lang-badge">python · Vòng Lặp Huấn Luyện Cốt Lõi (PyTorch 2.x)</span>
+              <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+            </div>
+            <pre id="cb-python-code" class="code-pre"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>AI Training Lab • Tổng hợp thực hành Vision, Small LLM &amp; Fine-Tuning trên CUDA / AMD ROCm</p>
+  </footer>
+
+  <script src="scripts/theory_html_bundle.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="scripts/ai_training_simulator.js"></script>
+</body>
+</html>

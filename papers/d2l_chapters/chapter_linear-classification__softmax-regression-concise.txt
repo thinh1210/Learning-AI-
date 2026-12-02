@@ -1,0 +1,36 @@
+CHAPTER: 4. Linear Neural Networks for Classification
+SECTION: 4.5. Concise Implementation of Softmax Regression
+URL: https://d2l.ai/chapter_linear-classification/softmax-regression-concise.html
+HEADINGS:
+  - 4.5.Concise Implementation of Softmax Regression¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 4.5.1.Defining the Model¶
+  - 4.5.2.Softmax Revisited¶
+  - 4.5.3.Training¶
+  - 4.5.4.Summary¶
+  - 4.5.5.Exercises¶
+MATH COUNT: 21
+  [Math 1]: \(\hat y_j = \frac{\exp(o_j)}{\sum_k \exp(o_k)}\)
+  [Math 2]: \(o_k\)
+  [Math 3]: \(\exp(o_k)\)
+  [Math 4]: \(10^{-38}\)
+  [Math 5]: \(10^{38}\)
+  [Math 6]: \(\mathbf{o}\)
+  [Math 7]: \([-90, 90]\)
+  [Math 8]: \(\bar{o} \stackrel{\textrm{def}}{=} \max_k o_k\)
+  [Math 9]: (4.5.1)¶\[\hat y_j = \frac{\exp o_j}{\sum_k \exp o_k} =
+\frac{\exp(o_j - \bar{o}) \exp \bar{o}}{\sum_k \exp (o_k - \bar{o}) \exp \bar{o}} =
+\frac{\exp(o_j - \bar{o})}{\sum_k \exp (o_k - \bar{o})}.\]
+  [Math 10]: \(o_j - \bar{o} \leq 0\)
+  [Math 11]: \(j\)
+  [Math 12]: \(q\)
+  [Math 13]: \([1, q]\)
+  [Math 14]: \(1\)
+  [Math 15]: \(\exp(o_j - \bar{o})\)
+  [Math 16]: \(0\)
+  [Math 17]: \(\log \hat{y}_j\)
+  [Math 18]: \(\log 0\)
+  [Math 19]: (4.5.2)¶\[\log \hat{y}_j =
+\log \frac{\exp(o_j - \bar{o})}{\sum_k \exp (o_k - \bar{o})} =
+o_j - \bar{o} - \log \sum_k \exp (o_k - \bar{o}).\]
+  [Math 20]: \(1\)
+  [Math 21]: \(255\)

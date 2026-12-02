@@ -1,0 +1,21 @@
+CHAPTER: 11. Attention Mechanisms and Transformers
+SECTION: 11.7. The Transformer Architecture
+URL: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
+HEADINGS:
+  - 11.7.The Transformer Architecture¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 11.7.1.Model¶
+  - 11.7.2.Positionwise Feed-Forward Networks¶
+  - 11.7.3.Residual Connection and Layer Normalization¶
+  - 11.7.4.Encoder¶
+  - 11.7.5.Decoder¶
+  - 11.7.6.Training¶
+  - 11.7.7.Summary¶
+  - 11.7.8.Exercises¶
+MATH COUNT: 7
+  [Math 1]: \(\textrm{sublayer}\)
+  [Math 2]: \(\mathbf{x} \in \mathbb{R}^d\)
+  [Math 3]: \(\textrm{sublayer}(\mathbf{x}) \in \mathbb{R}^d\)
+  [Math 4]: \(\mathbf{x} + \textrm{sublayer}(\mathbf{x}) \in \mathbb{R}^d\)
+  [Math 5]: \(d\)
+  [Math 6]: \(-1\)
+  [Math 7]: \(1\)

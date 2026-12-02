@@ -1,0 +1,53 @@
+CHAPTER: 18. Gaussian Processes
+SECTION: 18.2. Gaussian Process Priors
+URL: https://d2l.ai/chapter_gaussian-processes/gp-priors.html
+HEADINGS:
+  - 18.2.Gaussian Process Priors¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 18.2.1.Definition¶
+  - 18.2.2.A Simple Gaussian Process¶
+  - 18.2.3.From Weight Space to Function Space¶
+  - 18.2.4.The Radial Basis Function (RBF) Kernel¶
+  - 18.2.5.The Neural Network Kernel¶
+  - 18.2.6.Summary¶
+  - 18.2.7.Exercises¶
+MATH COUNT: 114
+  [Math 1]: \(f(x)\)
+  [Math 2]: \(m(x)\)
+  [Math 3]: \(k(x,x')\)
+  [Math 4]: \(f(x) \sim \mathcal{GP}(m, k)\)
+  [Math 5]: \(x\)
+  [Math 6]: \(\mu\)
+  [Math 7]: \(K\)
+  [Math 8]: \(f(x_1),\dots,f(x_n) \sim \mathcal{N}(\mu, K)\)
+  [Math 9]: \(\mu_i = E[f(x_i)] = m(x_i)\)
+  [Math 10]: \(K_{ij} = \textrm{Cov}(f(x_i),f(x_j)) = k(x_i,x_j)\)
+  [Math 11]: (18.2.1)¶\[f(x) = w^{\top} \phi(x) = \langle w, \phi(x) \rangle,\]
+  [Math 12]: \(w\)
+  [Math 13]: \(\phi\)
+  [Math 14]: \(\phi(x) = (1, x, x^2, ..., x^d)^{\top}\)
+  [Math 15]: \(f(x) = w_0 + w_1 x\)
+  [Math 16]: \(w_0, w_1 \sim \mathcal{N}(0,1)\)
+  [Math 17]: \(w_0, w_1, x\)
+  [Math 18]: \(f(x) = (w_0, w_1)(1, x)^{\top}\)
+  [Math 19]: \(w = (w_0, w_1)^{\top}\)
+  [Math 20]: \(\phi(x) = (1,x)^{\top}\)
+  [Math 21]: \(x\)
+  [Math 22]: \(f(x)\)
+  [Math 23]: \(f(x)\)
+  [Math 24]: \(x\)
+  [Math 25]: \(x\)
+  [Math 26]: \(f(x)\)
+  [Math 27]: \(\mathcal{N}(0,1+x^2)\)
+  [Math 28]: \((f(x_1),\dots,f(x_n))\)
+  [Math 29]: \(x_1,\dots,x_n\)
+  [Math 30]: \(f(x)\)
+  [Math 31]: \(f(x)\)
+  [Math 32]: \(w_0, w_1\)
+  [Math 33]: \(f(x)\)
+  [Math 34]: \(w_0\)
+  [Math 35]: \(w_1\)
+  [Math 36]: \(\mathcal{N}(0,\alpha^2)\)
+  [Math 37]: \(\alpha\)
+  [Math 38]: (18.2.2)¶\[m(x) = E[f(x)] = E[w_0 + w_1x] = E[w_0] + E[w_1]x = 0+0 = 0.\]
+  [Math 39]: (18.2.3)¶\[k(x,x') = \textrm{Cov}(f(x),f(x')) = E[f(x)f(x')]-E[f(x)]E[f(x')] = E[w_0^2 + w_0w_1x' + w_1w_0x + w_1^2xx'] = 1 + xx'.\]
+  [Math 40]: \(f(x)\)

@@ -1,0 +1,52 @@
+CHAPTER: 2. Preliminaries
+SECTION: 2.4. Calculus
+URL: https://d2l.ai/chapter_preliminaries/calculus.html
+HEADINGS:
+  - 2.4.Calculus¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 2.4.1.Derivatives and Differentiation¶
+  - 2.4.2.Visualization Utilities¶
+  - 2.4.3.Partial Derivatives and Gradients¶
+  - 2.4.4.Chain Rule¶
+  - 2.4.5.Discussion¶
+  - 2.4.6.Exercises¶
+MATH COUNT: 108
+  [Math 1]: \(n\)
+  [Math 2]: \(n\)
+  [Math 3]: \(r\)
+  [Math 4]: \(2 \pi r/n\)
+  [Math 5]: \(n \cdot r \cdot \frac{1}{2} (2 \pi r/n) = \pi r^2\)
+  [Math 6]: \(f: \mathbb{R} \rightarrow \mathbb{R}\)
+  [Math 7]: \(f\)
+  [Math 8]: \(x\)
+  [Math 9]: (2.4.1)¶\[f'(x) = \lim_{h \rightarrow 0} \frac{f(x+h) - f(x)}{h}.\]
+  [Math 10]: \(h\)
+  [Math 11]: \(f(x + h) - f(x)\)
+  [Math 12]: \(f'(x)\)
+  [Math 13]: \(f\)
+  [Math 14]: \(x\)
+  [Math 15]: \(f'(x)\)
+  [Math 16]: \(x\)
+  [Math 17]: \([a,b]\)
+  [Math 18]: \(f\)
+  [Math 19]: \(f'(x)\)
+  [Math 20]: \(f(x)\)
+  [Math 21]: \(x\)
+  [Math 22]: \(u = f(x) = 3x^2-4x\)
+  [Math 23]: \(x=1\)
+  [Math 24]: \(\frac{f(x+h) - f(x)}{h}\)
+  [Math 25]: \(2\)
+  [Math 26]: \(h\)
+  [Math 27]: \(0\)
+  [Math 28]: \(f'(1) = 2\)
+  [Math 29]: \(y = f(x)\)
+  [Math 30]: (2.4.2)¶\[f'(x) = y' = \frac{dy}{dx} = \frac{df}{dx} = \frac{d}{dx} f(x) = Df(x) = D_x f(x),\]
+  [Math 31]: \(\frac{d}{dx}\)
+  [Math 32]: \(D\)
+  [Math 33]: (2.4.3)¶\[\begin{split}\begin{aligned} \frac{d}{dx} C & = 0 && \textrm{for any constant $C$} \\ \frac{d}{dx} x^n & = n x^{n-1} && \textrm{for } n \neq 0 \\ \frac{d}{dx} e^x & = e^x \\ \frac{d}{dx} \ln x & = x^{-1}. \end{aligned}\end{split}\]
+  [Math 34]: \(f\)
+  [Math 35]: \(g\)
+  [Math 36]: \(C\)
+  [Math 37]: (2.4.4)¶\[\begin{split}\begin{aligned} \frac{d}{dx} [C f(x)] & = C \frac{d}{dx} f(x) && \textrm{Constant multiple rule} \\ \frac{d}{dx} [f(x) + g(x)] & = \frac{d}{dx} f(x) + \frac{d}{dx} g(x) && \textrm{Sum rule} \\ \frac{d}{dx} [f(x) g(x)] & = f(x) \frac{d}{dx} g(x) + g(x) \frac{d}{dx} f(x) && \textrm{Product rule} \\ \frac{d}{dx} \frac{f(x)}{g(x)} & = \frac{g(x) \frac{d}{dx} f(x) - f(x) \frac{d}{dx} g(x)}{g^2(x)} && \textrm{Quotient rule} \end{aligned}\end{split}\]
+  [Math 38]: \(3 x^2 - 4x\)
+  [Math 39]: (2.4.5)¶\[\frac{d}{dx} [3 x^2 - 4x] = 3 \frac{d}{dx} x^2 - 4 \frac{d}{dx} x = 6x - 4.\]
+  [Math 40]: \(x = 1\)

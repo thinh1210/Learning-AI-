@@ -1,0 +1,52 @@
+CHAPTER: 3. Linear Neural Networks for Regression
+SECTION: 3.6. Generalization
+URL: https://d2l.ai/chapter_linear-regression/generalization.html
+HEADINGS:
+  - 3.6.Generalization¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 3.6.1.Training Error and Generalization Error¶
+  - 3.6.1.1.Model Complexity¶
+  - 3.6.2.Underfitting or Overfitting?¶
+  - 3.6.2.1.Polynomial Curve Fitting¶
+  - 3.6.2.2.Dataset Size¶
+  - 3.6.3.Model Selection¶
+  - 3.6.3.1.Cross-Validation¶
+  - 3.6.4.Summary¶
+  - 3.6.5.Exercises¶
+MATH COUNT: 36
+  [Math 1]: \(P(X,Y)\)
+  [Math 2]: \(Q(X,Y)\)
+  [Math 3]: \(P\)
+  [Math 4]: \(Q\)
+  [Math 5]: \(P(\cdot) = Q(\cdot)\)
+  [Math 6]: \(R_\textrm{emp}\)
+  [Math 7]: \(R\)
+  [Math 8]: (3.6.1)¶\[R_\textrm{emp}[\mathbf{X}, \mathbf{y}, f] = \frac{1}{n} \sum_{i=1}^n l(\mathbf{x}^{(i)}, y^{(i)}, f(\mathbf{x}^{(i)})),\]
+  [Math 9]: (3.6.2)¶\[R[p, f] = E_{(\mathbf{x}, y) \sim P} [l(\mathbf{x}, y, f(\mathbf{x}))] =
+\int \int l(\mathbf{x}, y, f(\mathbf{x})) p(\mathbf{x}, y) \;d\mathbf{x} dy.\]
+  [Math 10]: \(R\)
+  [Math 11]: \(p(\mathbf{x}, y)\)
+  [Math 12]: \(\mathbf{X}'\)
+  [Math 13]: \(\mathbf{y}'\)
+  [Math 14]: \(\mathbf{X}', \mathbf{y}'\)
+  [Math 15]: \(n\)
+  [Math 16]: \(R_\textrm{emp} - R\)
+  [Math 17]: \(x\)
+  [Math 18]: \(y\)
+  [Math 19]: \(d\)
+  [Math 20]: (3.6.3)¶\[\hat{y}= \sum_{i=0}^d x^i w_i\]
+  [Math 21]: \(y\)
+  [Math 22]: \(x\)
+  [Math 23]: \(w_i\)
+  [Math 24]: \(w_0\)
+  [Math 25]: \(x^0 = 1\)
+  [Math 26]: \(x\)
+  [Math 27]: \(x\)
+  [Math 28]: \(K\)
+  [Math 29]: \(K\)
+  [Math 30]: \(K\)
+  [Math 31]: \(K-1\)
+  [Math 32]: \(K\)
+  [Math 33]: \(K\)
+  [Math 34]: \(K\)
+  [Math 35]: \(K\)
+  [Math 36]: \(\{\pm 1\}\)

@@ -1,0 +1,11 @@
+CHAPTER: 6. Builders’ Guide
+SECTION: 6.5. Custom Layers
+URL: https://d2l.ai/chapter_builders-guide/custom-layer.html
+HEADINGS:
+  - 6.5.Custom Layers¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 6.5.1.Layers without Parameters¶
+  - 6.5.2.Layers with Parameters¶
+  - 6.5.3.Summary¶
+  - 6.5.4.Exercises¶
+MATH COUNT: 1
+  [Math 1]: \(y_k = \sum_{i, j} W_{ijk} x_i x_j\)

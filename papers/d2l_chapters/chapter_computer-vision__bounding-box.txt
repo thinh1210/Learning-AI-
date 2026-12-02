@@ -1,0 +1,16 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.3. Object Detection and Bounding Boxes
+URL: https://d2l.ai/chapter_computer-vision/bounding-box.html
+HEADINGS:
+  - 14.3.Object Detection and Bounding Boxes¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.3.1.Bounding Boxes¶
+  - 14.3.2.Summary¶
+  - 14.3.3.Exercises¶
+MATH COUNT: 7
+  [Math 1]: \(x\)
+  [Math 2]: \(y\)
+  [Math 3]: \((x, y)\)
+  [Math 4]: \(n\)
+  [Math 5]: \(n\)
+  [Math 6]: \(x\)
+  [Math 7]: \(y\)

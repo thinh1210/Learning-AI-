@@ -1,0 +1,53 @@
+CHAPTER: 12. Optimization Algorithms
+SECTION: 12.7. Adagrad
+URL: https://d2l.ai/chapter_optimization/adagrad.html
+HEADINGS:
+  - 12.7.Adagrad¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 12.7.1.Sparse Features and Learning Rates¶
+  - 12.7.2.Preconditioning¶
+  - 12.7.3.The Algorithm¶
+  - 12.7.4.Implementation from Scratch¶
+  - 12.7.5.Concise Implementation¶
+  - 12.7.6.Summary¶
+  - 12.7.7.Exercises¶
+MATH COUNT: 80
+  [Math 1]: \(\mathcal{O}(t^{-\frac{1}{2}})\)
+  [Math 2]: \(\eta = \frac{\eta_0}{\sqrt{t + c}}\)
+  [Math 3]: \(\eta_i = \frac{\eta_0}{\sqrt{s(i, t) + c}}\)
+  [Math 4]: \(s(i, t)\)
+  [Math 5]: \(i\)
+  [Math 6]: \(t\)
+  [Math 7]: \(s(i, t)\)
+  [Math 8]: \(s(i, t+1) = s(i, t) + \left(\partial_i f(\mathbf{x})\right)^2\)
+  [Math 9]: \(f(\mathbf{x}) = \frac{1}{2} \mathbf{x}^\top \mathbf{Q} \mathbf{x} + \mathbf{c}^\top \mathbf{x} + b\)
+  [Math 10]: \(\mathbf{Q} = \mathbf{U}^\top \boldsymbol{\Lambda} \mathbf{U}\)
+  [Math 11]: (12.7.1)¶\[f(\mathbf{x}) = \bar{f}(\bar{\mathbf{x}}) = \frac{1}{2} \bar{\mathbf{x}}^\top \boldsymbol{\Lambda} \bar{\mathbf{x}} + \bar{\mathbf{c}}^\top \bar{\mathbf{x}} + b.\]
+  [Math 12]: \(\bar{\mathbf{x}} = \mathbf{U} \mathbf{x}\)
+  [Math 13]: \(\bar{\mathbf{c}} = \mathbf{U} \mathbf{c}\)
+  [Math 14]: \(\bar{\mathbf{x}} = -\boldsymbol{\Lambda}^{-1} \bar{\mathbf{c}}\)
+  [Math 15]: \(-\frac{1}{2} \bar{\mathbf{c}}^\top \boldsymbol{\Lambda}^{-1} \bar{\mathbf{c}} + b\)
+  [Math 16]: \(\boldsymbol{\Lambda}\)
+  [Math 17]: \(\mathbf{Q}\)
+  [Math 18]: \(\mathbf{c}\)
+  [Math 19]: \(f\)
+  [Math 20]: \(\mathbf{c}\)
+  [Math 21]: \(\bar{\mathbf{c}}\)
+  [Math 22]: \(f\)
+  [Math 23]: \(\bar{f}\)
+  [Math 24]: \(\boldsymbol{\Lambda}_i\)
+  [Math 25]: \(\bar{x}_i\)
+  [Math 26]: \(\bar{f}\)
+  [Math 27]: \(\boldsymbol{\Lambda}_i\)
+  [Math 28]: \(\bar{x}_i\)
+  [Math 29]: (12.7.2)¶\[\kappa = \frac{\boldsymbol{\Lambda}_1}{\boldsymbol{\Lambda}_d}.\]
+  [Math 30]: \(\kappa\)
+  [Math 31]: \(1\)
+  [Math 32]: \(\mathbf{Q}\)
+  [Math 33]: \(\mathbf{x}\)
+  [Math 34]: \(\mathbf{z} \stackrel{\textrm{def}}{=} \boldsymbol{\Lambda}^{\frac{1}{2}} \mathbf{U} \mathbf{x}\)
+  [Math 35]: \(\mathbf{x}^\top \mathbf{Q} \mathbf{x}\)
+  [Math 36]: \(\|\mathbf{z}\|^2\)
+  [Math 37]: \(\mathbf{Q}\)
+  [Math 38]: (12.7.3)¶\[\tilde{\mathbf{Q}} = \textrm{diag}^{-\frac{1}{2}}(\mathbf{Q}) \mathbf{Q} \textrm{diag}^{-\frac{1}{2}}(\mathbf{Q}).\]
+  [Math 39]: \(\tilde{\mathbf{Q}}_{ij} = \mathbf{Q}_{ij} / \sqrt{\mathbf{Q}_{ii} \mathbf{Q}_{jj}}\)
+  [Math 40]: \(\tilde{\mathbf{Q}}_{ii} = 1\)

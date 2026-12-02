@@ -1,0 +1,55 @@
+CHAPTER: 20. Generative Adversarial Networks
+SECTION: 20.2. Deep Convolutional Generative Adversarial Networks
+URL: https://d2l.ai/chapter_generative-adversarial-networks/dcgan.html
+HEADINGS:
+  - 20.2.Deep Convolutional Generative Adversarial Networks¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 20.2.1.The Pokemon Dataset¶
+  - 20.2.2.The Generator¶
+  - 20.2.3.Discriminator¶
+  - 20.2.4.Training¶
+  - 20.2.5.Summary¶
+  - 20.2.6.Exercises¶
+MATH COUNT: 34
+  [Math 1]: \(64\times 64\)
+  [Math 2]: \([0, 1]\)
+  [Math 3]: \([-1, 1]\)
+  [Math 4]: \(0.5\)
+  [Math 5]: \(0.5\)
+  [Math 6]: \(\mathbf z\in\mathbb R^d\)
+  [Math 7]: \(d\)
+  [Math 8]: \(64\times 64\)
+  [Math 9]: \(k_h = k_w = 4\)
+  [Math 10]: \(s_h = s_w = 2\)
+  [Math 11]: \(p_h = p_w = 1\)
+  [Math 12]: \(n_h^{'} \times n_w^{'} = 16 \times 16\)
+  [Math 13]: (20.2.1)¶\[\begin{split}\begin{aligned}
+n_h^{'} \times n_w^{'} &= [(n_h k_h - (n_h-1)(k_h-s_h)- 2p_h] \times [(n_w k_w - (n_w-1)(k_w-s_w)- 2p_w]\\
+  &= [(k_h + s_h (n_h-1)- 2p_h] \times [(k_w + s_w (n_w-1)- 2p_w]\\
+  &= [(4 + 2 \times (16-1)- 2 \times 1] \times [(4 + 2 \times (16-1)- 2 \times 1]\\
+  &= 32 \times 32 .\\
+\end{aligned}\end{split}\]
+  [Math 14]: \(4\times 4\)
+  [Math 15]: \(1\times 1\)
+  [Math 16]: \(1 \times 1\)
+  [Math 17]: \(64\times 8\)
+  [Math 18]: \(64\times 64\)
+  [Math 19]: \(3\)
+  [Math 20]: \((-1, 1)\)
+  [Math 21]: \(\alpha \in[0, 1]\)
+  [Math 22]: (20.2.2)¶\[\begin{split}\textrm{leaky ReLU}(x) = \begin{cases}x & \textrm{if}\ x > 0\\ \alpha x &\textrm{otherwise}\end{cases}.\end{split}\]
+  [Math 23]: \(\alpha=0\)
+  [Math 24]: \(\alpha=1\)
+  [Math 25]: \(\alpha \in (0, 1)\)
+  [Math 26]: \(n_h = n_w = 16\)
+  [Math 27]: \(k_h = k_w = 4\)
+  [Math 28]: \(s_h = s_w = 2\)
+  [Math 29]: \(p_h = p_w = 1\)
+  [Math 30]: (20.2.3)¶\[\begin{split}\begin{aligned}
+n_h^{'} \times n_w^{'} &= \lfloor(n_h-k_h+2p_h+s_h)/s_h\rfloor \times \lfloor(n_w-k_w+2p_w+s_w)/s_w\rfloor\\
+  &= \lfloor(16-4+2\times 1+2)/2\rfloor \times \lfloor(16-4+2\times 1+2)/2\rfloor\\
+  &= 8 \times 8 .\\
+\end{aligned}\end{split}\]
+  [Math 31]: \(1\)
+  [Math 32]: \(\beta_1\)
+  [Math 33]: \(0.9\)
+  [Math 34]: \(0.5\)

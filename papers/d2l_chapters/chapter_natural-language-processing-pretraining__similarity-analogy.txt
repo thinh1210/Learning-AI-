@@ -1,0 +1,21 @@
+CHAPTER: 15. Natural Language Processing: Pretraining
+SECTION: 15.7. Word Similarity and Analogy
+URL: https://d2l.ai/chapter_natural-language-processing-pretraining/similarity-analogy.html
+HEADINGS:
+  - 15.7.Word Similarity and Analogy¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 15.7.1.Loading Pretrained Word Vectors¶
+  - 15.7.2.Applying Pretrained Word Vectors¶
+  - 15.7.2.1.Word Similarity¶
+  - 15.7.2.2.Word Analogy¶
+  - 15.7.3.Summary¶
+  - 15.7.4.Exercises¶
+MATH COUNT: 9
+  [Math 1]: \(k\)
+  [Math 2]: \(a : b :: c : d\)
+  [Math 3]: \(a\)
+  [Math 4]: \(b\)
+  [Math 5]: \(c\)
+  [Math 6]: \(d\)
+  [Math 7]: \(w\)
+  [Math 8]: \(\textrm{vec}(w)\)
+  [Math 9]: \(\textrm{vec}(c)+\textrm{vec}(b)-\textrm{vec}(a)\)

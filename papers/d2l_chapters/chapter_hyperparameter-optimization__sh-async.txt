@@ -1,0 +1,22 @@
+CHAPTER: 19. Hyperparameter Optimization
+SECTION: 19.5. Asynchronous Successive Halving
+URL: https://d2l.ai/chapter_hyperparameter-optimization/sh-async.html
+HEADINGS:
+  - 19.5.Asynchronous Successive Halving¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 19.5.1.Objective Function¶
+  - 19.5.2.Asynchronous Scheduler¶
+  - 19.5.3.Visualize the Optimization Process¶
+  - 19.5.4.Summary¶
+MATH COUNT: 12
+  [Math 1]: \(r_{\mathrm{min}}\)
+  [Math 2]: \(N = \eta^K\)
+  [Math 3]: \(\frac{1}{\eta}\)
+  [Math 4]: \(\eta=2\)
+  [Math 5]: \(\eta\)
+  [Math 6]: \(r = r_{\mathrm{min}}\)
+  [Math 7]: \(\eta=2\)
+  [Math 8]: \(r_{\mathrm{max}}\)
+  [Math 9]: \(r_{\mathrm{min}}\)
+  [Math 10]: \(\eta\)
+  [Math 11]: \(r_{\mathrm{min}}\)
+  [Math 12]: \(\eta * r_{\mathrm{min}}\)

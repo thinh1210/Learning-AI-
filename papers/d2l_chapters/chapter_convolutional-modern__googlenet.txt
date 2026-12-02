@@ -1,0 +1,47 @@
+CHAPTER: 8. Modern Convolutional Neural Networks
+SECTION: 8.4. Multi-Branch Networks (GoogLeNet)
+URL: https://d2l.ai/chapter_convolutional-modern/googlenet.html
+HEADINGS:
+  - 8.4.Multi-Branch Networks (GoogLeNet)¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 8.4.1.Inception Blocks¶
+  - 8.4.2.GoogLeNet Model¶
+  - 8.4.3.Training¶
+  - 8.4.4.Discussion¶
+  - 8.4.5.Exercises¶
+MATH COUNT: 36
+  [Math 1]: \(1 \times 1\)
+  [Math 2]: \(11 \times 11\)
+  [Math 3]: \(1\times 1\)
+  [Math 4]: \(3\times 3\)
+  [Math 5]: \(5\times 5\)
+  [Math 6]: \(1\times 1\)
+  [Math 7]: \(3\times 3\)
+  [Math 8]: \(1\times 1\)
+  [Math 9]: \(7\times 7\)
+  [Math 10]: \(1\times 1\)
+  [Math 11]: \(3\times 3\)
+  [Math 12]: \(64+128+32+32=256\)
+  [Math 13]: \(2:4:1:1\)
+  [Math 14]: \(\frac{1}{2}\)
+  [Math 15]: \(\frac{1}{12}\)
+  [Math 16]: \(96 = 192/2\)
+  [Math 17]: \(16 = 192/12\)
+  [Math 18]: \(128+192+96+64=480\)
+  [Math 19]: \(128:192:96:64 = 4:6:3:2\)
+  [Math 20]: \(\frac{1}{2}\)
+  [Math 21]: \(\frac{1}{8}\)
+  [Math 22]: \(128\)
+  [Math 23]: \(32\)
+  [Math 24]: \(192+208+48+64=512\)
+  [Math 25]: \(160+224+64+64=512\)
+  [Math 26]: \(128+256+64+64=512\)
+  [Math 27]: \(112+288+64+64=528\)
+  [Math 28]: \(256+320+128+128=832\)
+  [Math 29]: \(3\times 3\)
+  [Math 30]: \(1\times 1\)
+  [Math 31]: \(5\times 5\)
+  [Math 32]: \(3\times 3\)
+  [Math 33]: \(256+320+128+128=832\)
+  [Math 34]: \(384+384+128+128=1024\)
+  [Math 35]: \(96 \times 96\)
+  [Math 36]: \(28 \times 28\)

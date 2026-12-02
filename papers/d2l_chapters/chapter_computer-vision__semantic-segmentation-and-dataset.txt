@@ -1,0 +1,15 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.9. Semantic Segmentation and the Dataset
+URL: https://d2l.ai/chapter_computer-vision/semantic-segmentation-and-dataset.html
+HEADINGS:
+  - 14.9.Semantic Segmentation and the Dataset¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.9.1.Image Segmentation and Instance Segmentation¶
+  - 14.9.2.The Pascal VOC2012 Semantic Segmentation Dataset¶
+  - 14.9.2.1.Data Preprocessing¶
+  - 14.9.2.2.Custom Semantic Segmentation Dataset Class¶
+  - 14.9.2.3.Reading the Dataset¶
+  - 14.9.2.4.Putting It All Together¶
+  - 14.9.3.Summary¶
+  - 14.9.4.Exercises¶
+MATH COUNT: 1
+  [Math 1]: \(320\times 480\)

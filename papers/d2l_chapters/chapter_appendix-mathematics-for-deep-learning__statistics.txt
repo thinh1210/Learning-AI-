@@ -1,0 +1,72 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.10. Statistics
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/statistics.html
+HEADINGS:
+  - 22.10.Statistics¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.10.1.Evaluating and Comparing Estimators¶
+  - 22.10.1.1.Mean Squared Error¶
+  - 22.10.1.2.Statistical Bias¶
+  - 22.10.1.3.Variance and Standard Deviation¶
+  - 22.10.1.4.The Bias-Variance Trade-off¶
+  - 22.10.1.5.Evaluating Estimators in Code¶
+  - 22.10.2.Conducting Hypothesis Tests¶
+  - 22.10.2.1.Statistical Significance¶
+  - 22.10.2.2.Statistical Power¶
+  - 22.10.2.3.Test Statistic¶
+  - 22.10.2.4.\(p\)-value¶
+  - 22.10.2.5.One-side Test and Two-sided Test¶
+  - 22.10.2.6.General Steps of Hypothesis Testing¶
+  - 22.10.3.Constructing Confidence Intervals¶
+  - 22.10.3.1.Definition¶
+  - 22.10.3.2.Interpretation¶
+  - 22.10.3.3.A Gaussian Example¶
+  - 22.10.4.Summary¶
+  - 22.10.5.Exercises¶
+MATH COUNT: 127
+  [Math 1]: \(9^{\textrm{th}}\)
+  [Math 2]: \(\theta\)
+  [Math 3]: \(\theta\)
+  [Math 4]: \(\theta\)
+  [Math 5]: \(\theta\)
+  [Math 6]: \(\hat{\theta}_n = \hat{f}(x_1, \ldots, x_n)\)
+  [Math 7]: \(\theta\)
+  [Math 8]: \(x_1, x_2, \ldots, x_n\)
+  [Math 9]: \(y\)
+  [Math 10]: \(\hat{\theta}_n\)
+  [Math 11]: \(l_2\)
+  [Math 12]: (22.10.1)¶\[\textrm{MSE} (\hat{\theta}_n, \theta) = E[(\hat{\theta}_n - \theta)^2].\]
+  [Math 13]: \(\theta\)
+  [Math 14]: \(\hat{\theta}_n\)
+  [Math 15]: (22.10.2)¶\[\textrm{bias}(\hat{\theta}_n) = E(\hat{\theta}_n - \theta) = E(\hat{\theta}_n) - \theta.\]
+  [Math 16]: \(\textrm{bias}(\hat{\theta}_n) = 0\)
+  [Math 17]: \(\hat{\theta}_n\)
+  [Math 18]: \(\hat{\theta}_n\)
+  [Math 19]: \(\lim_{n \rightarrow \infty} \textrm{bias}(\hat{\theta}_n) = 0\)
+  [Math 20]: (22.10.3)¶\[\sigma_{\hat{\theta}_n} = \sqrt{\textrm{Var} (\hat{\theta}_n )} = \sqrt{E[(\hat{\theta}_n - E(\hat{\theta}_n))^2]}.\]
+  [Math 21]: \(\theta\)
+  [Math 22]: \(E(\hat{\theta}_n)\)
+  [Math 23]: (22.10.4)¶\[\begin{split}\begin{aligned}
+\textrm{MSE} (\hat{\theta}_n, \theta) &= E[(\hat{\theta}_n - \theta)^2] \\
+ &= E[(\hat{\theta}_n)^2] + E[\theta^2] - 2E[\hat{\theta}_n\theta] \\
+ &= \textrm{Var} [\hat{\theta}_n] + E[\hat{\theta}_n]^2 + \textrm{Var} [\theta] + E[\theta]^2 - 2E[\hat{\theta}_n]E[\theta] \\
+ &= (E[\hat{\theta}_n] - E[\theta])^2 + \textrm{Var} [\hat{\theta}_n] + \textrm{Var} [\theta] \\
+ &= (E[\hat{\theta}_n - \theta])^2 + \textrm{Var} [\hat{\theta}_n] + \textrm{Var} [\theta] \\
+ &= (\textrm{bias} [\hat{\theta}_n])^2 + \textrm{Var} (\hat{\theta}_n) + \textrm{Var} [\theta].\\
+\end{aligned}\end{split}\]
+  [Math 24]: \(\theta\)
+  [Math 25]: \(\mathcal{N}(\theta, \sigma^2)\)
+  [Math 26]: \(10,000\)
+  [Math 27]: \(\theta = 1\)
+  [Math 28]: \(\sigma = 4\)
+  [Math 29]: \(\theta\)
+  [Math 30]: \(\mathcal{N}(\theta, \sigma^2)\)
+  [Math 31]: \(\textrm{Var} (\hat{\theta}_n) + [\textrm{bias} (\hat{\theta}_n)]^2\)
+  [Math 32]: \(p\)
+  [Math 33]: \(H_0\)
+  [Math 34]: \(H_0\)
+  [Math 35]: \(H_A\)
+  [Math 36]: \(H_1\)
+  [Math 37]: \(H_0\)
+  [Math 38]: (22.10.5)¶\[\textrm{statistical significance }= 1 - \alpha = 1 - P(\textrm{reject } H_0 \mid H_0 \textrm{ is true} ).\]
+  [Math 39]: \(\alpha\)
+  [Math 40]: \(5\%\)

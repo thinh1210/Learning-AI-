@@ -1,0 +1,17 @@
+CHAPTER: 14. Computer Vision
+SECTION: 14.14. Dog Breed Identification (ImageNet Dogs) on Kaggle
+URL: https://d2l.ai/chapter_computer-vision/kaggle-dog.html
+HEADINGS:
+  - 14.14.Dog Breed Identification (ImageNet Dogs) on Kaggle¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 14.14.1.Obtaining and Organizing the Dataset¶
+  - 14.14.1.1.Downloading the Dataset¶
+  - 14.14.1.2.Organizing the Dataset¶
+  - 14.14.2.Image Augmentation¶
+  - 14.14.3.Reading the Dataset¶
+  - 14.14.4.Fine-Tuning a Pretrained Model¶
+  - 14.14.5.Defining the Training Function¶
+  - 14.14.6.Training and Validating the Model¶
+  - 14.14.7.Classifying the Testing Set and Submitting Results on Kaggle¶
+  - 14.14.8.Summary¶
+  - 14.14.9.Exercises¶
+MATH COUNT: 0

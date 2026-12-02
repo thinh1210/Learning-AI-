@@ -1,0 +1,55 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.3. Single Variable Calculus
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/single-variable-calculus.html
+HEADINGS:
+  - 22.3.Single Variable Calculus¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.3.1.Differential Calculus¶
+  - 22.3.2.Rules of Calculus¶
+  - 22.3.2.1.Common Derivatives¶
+  - 22.3.2.2.Derivative Rules¶
+  - 22.3.2.3.Linear Approximation¶
+  - 22.3.2.4.Higher Order Derivatives¶
+  - 22.3.2.5.Taylor Series¶
+  - 22.3.3.Summary¶
+  - 22.3.4.Exercises¶
+MATH COUNT: 147
+  [Math 1]: \(\mathbf{w} = (w_1, \ldots, w_n)\)
+  [Math 2]: \(\mathcal{L}(\mathbf{w})\)
+  [Math 3]: \(\mathbf{w}\)
+  [Math 4]: \(L(\mathbf{w}) = L(x)\)
+  [Math 5]: \(x\)
+  [Math 6]: \(x\)
+  [Math 7]: \(x + \epsilon\)
+  [Math 8]: \(\epsilon = 0.0000001\)
+  [Math 9]: \(f(x) = \sin(x^x)\)
+  [Math 10]: \([0, 3]\)
+  [Math 11]: \([1.75,2.25]\)
+  [Math 12]: \(x\)
+  [Math 13]: \(f(x)\)
+  [Math 14]: (22.3.1)¶\[\frac{L(x+\epsilon) - L(x)}{(x+\epsilon) - x} = \frac{L(x+\epsilon) - L(x)}{\epsilon}.\]
+  [Math 15]: \(L(x) = x^{2} + 1701(x-4)^3\)
+  [Math 16]: \(x = 4\)
+  [Math 17]: \(8\)
+  [Math 18]: \(\epsilon\)
+  [Math 19]: \(8\)
+  [Math 20]: \(8\)
+  [Math 21]: \(x=4\)
+  [Math 22]: (22.3.2)¶\[\lim_{\epsilon \rightarrow 0}\frac{L(4+\epsilon) - L(4)}{\epsilon} = 8.\]
+  [Math 23]: \(8\)
+  [Math 24]: \(x\)
+  [Math 25]: \(x\)
+  [Math 26]: (22.3.3)¶\[\frac{df}{dx}(x) = \lim_{\epsilon \rightarrow 0}\frac{f(x+\epsilon) - f(x)}{\epsilon}.\]
+  [Math 27]: (22.3.4)¶\[\frac{df}{dx} = \frac{d}{dx}f = f' = \nabla_xf = D_xf = f_x.\]
+  [Math 28]: \(\frac{df}{dx}\)
+  [Math 29]: \(\frac{d}{dx}f\)
+  [Math 30]: (22.3.5)¶\[\frac{d}{dx}\left[x^4+\cos\left(\frac{x^2+1}{2x-1}\right)\right].\]
+  [Math 31]: \(x\)
+  [Math 32]: (22.3.6)¶\[\begin{split}\begin{aligned} \frac{df}{dx}(x) = \lim_{\epsilon \rightarrow 0}\frac{f(x+\epsilon) - f(x)}{\epsilon} & \implies \frac{df}{dx}(x) \approx \frac{f(x+\epsilon) - f(x)}{\epsilon} \\ & \implies \epsilon \frac{df}{dx}(x) \approx f(x+\epsilon) - f(x) \\ & \implies f(x+\epsilon) \approx f(x) + \epsilon \frac{df}{dx}(x). \end{aligned}\end{split}\]
+  [Math 33]: \(\frac{d}{dx}c = 0\)
+  [Math 34]: \(\frac{d}{dx}(ax) = a\)
+  [Math 35]: \(\frac{d}{dx}x^n = nx^{n-1}\)
+  [Math 36]: \(\frac{d}{dx}e^x = e^x\)
+  [Math 37]: \(\frac{d}{dx}\log(x) = \frac{1}{x}\)
+  [Math 38]: \(f(x) = \log\left(1+(x-1)^{10}\right)\)
+  [Math 39]: \(\frac{d}{dx}\left(g(x) + h(x)\right) = \frac{dg}{dx}(x) + \frac{dh}{dx}(x)\)
+  [Math 40]: \(\frac{d}{dx}\left(g(x)\cdot h(x)\right) = g(x)\frac{dh}{dx}(x) + \frac{dg}{dx}(x)h(x)\)

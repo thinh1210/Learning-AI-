@@ -1,0 +1,50 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.7. Sequence-Aware Recommender Systems
+URL: https://d2l.ai/chapter_recommender-systems/seqrec.html
+HEADINGS:
+  - 21.7.Sequence-Aware Recommender Systems¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.7.1.Model Architectures¶
+  - 21.7.2.Model Implementation¶
+  - 21.7.3.Sequential Dataset with Negative Sampling¶
+  - 21.7.4.Load the MovieLens 100K dataset¶
+  - 21.7.5.Train the Model¶
+  - 21.7.6.Summary¶
+  - 21.7.7.Exercises¶
+MATH COUNT: 36
+  [Math 1]: \(S^u = (S_1^u, ... S_{|S_u|}^u)\)
+  [Math 2]: \(L\)
+  [Math 3]: \(t\)
+  [Math 4]: (21.7.1)¶\[\mathbf{E}^{(u, t)} = [ \mathbf{q}_{S_{t-L}^u} , ..., \mathbf{q}_{S_{t-2}^u}, \mathbf{q}_{S_{t-1}^u} ]^\top,\]
+  [Math 5]: \(\mathbf{Q} \in \mathbb{R}^{n \times k}\)
+  [Math 6]: \(\mathbf{q}_i\)
+  [Math 7]: \(i^\textrm{th}\)
+  [Math 8]: \(\mathbf{E}^{(u, t)} \in \mathbb{R}^{L \times k}\)
+  [Math 9]: \(u\)
+  [Math 10]: \(t\)
+  [Math 11]: \(\mathbf{E}^{(u, t)}\)
+  [Math 12]: \(d\)
+  [Math 13]: \(\mathbf{F}^j \in \mathbb{R}^{h \times k}, 1 \leq j \leq d, h = \{1, ..., L\}\)
+  [Math 14]: \(d'\)
+  [Math 15]: \(\mathbf{G}^j \in \mathbb{R}^{ L \times 1}, 1 \leq j \leq d'\)
+  [Math 16]: (21.7.2)¶\[\begin{split}\mathbf{o} = \textrm{HConv}(\mathbf{E}^{(u, t)}, \mathbf{F}) \\
+\mathbf{o}'= \textrm{VConv}(\mathbf{E}^{(u, t)}, \mathbf{G}) ,\end{split}\]
+  [Math 17]: \(\mathbf{o} \in \mathbb{R}^d\)
+  [Math 18]: \(\mathbf{o}' \in \mathbb{R}^{kd'}\)
+  [Math 19]: (21.7.3)¶\[\mathbf{z} = \phi(\mathbf{W}[\mathbf{o}, \mathbf{o}']^\top + \mathbf{b}),\]
+  [Math 20]: \(\mathbf{W} \in \mathbb{R}^{k \times (d + kd')}\)
+  [Math 21]: \(\mathbf{b} \in \mathbb{R}^k\)
+  [Math 22]: \(\mathbf{z} \in \mathbb{R}^k\)
+  [Math 23]: (21.7.4)¶\[\hat{y}_{uit} = \mathbf{v}_i \cdot [\mathbf{z}, \mathbf{p}_u]^\top + \mathbf{b}'_i,\]
+  [Math 24]: \(\mathbf{V} \in \mathbb{R}^{n \times 2k}\)
+  [Math 25]: \(\mathbf{b}' \in \mathbb{R}^n\)
+  [Math 26]: \(\mathbf{P} \in \mathbb{R}^{m \times k}\)
+  [Math 27]: \(\mathbf{p}_u \in \mathbb{R}^{ k}\)
+  [Math 28]: \(u^\textrm{th}\)
+  [Math 29]: \(P\)
+  [Math 30]: \(\mathbf{v}_i \in \mathbb{R}^{2k}\)
+  [Math 31]: \(i^\textrm{th}\)
+  [Math 32]: \(\mathbf{V}\)
+  [Math 33]: \(L\)
+  [Math 34]: \(L=5\)
+  [Math 35]: \(k\)
+  [Math 36]: \(L\)

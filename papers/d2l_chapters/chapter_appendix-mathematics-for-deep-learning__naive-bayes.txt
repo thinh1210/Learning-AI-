@@ -1,0 +1,52 @@
+CHAPTER: 22. Appendix: Mathematics for Deep Learning
+SECTION: 22.9. Naive Bayes
+URL: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/naive-bayes.html
+HEADINGS:
+  - 22.9.Naive Bayes¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 22.9.1.Optical Character Recognition¶
+  - 22.9.2.The Probabilistic Model for Classification¶
+  - 22.9.3.The Naive Bayes Classifier¶
+  - 22.9.4.Training¶
+  - 22.9.5.Summary¶
+  - 22.9.6.Exercises¶
+MATH COUNT: 91
+  [Math 1]: \(28\)
+  [Math 2]: \(28\)
+  [Math 3]: \(28\)
+  [Math 4]: \(1\)
+  [Math 5]: \(8\)
+  [Math 6]: \(28\)
+  [Math 7]: \(32\)
+  [Math 8]: \(28\times 28\)
+  [Math 9]: \(\mathbf x\in\mathbb R^d\)
+  [Math 10]: \(y\in\mathbb R\)
+  [Math 11]: \(2\)
+  [Math 12]: \(d=28^2=784\)
+  [Math 13]: \(p(y \mid \mathbf{x})\)
+  [Math 14]: \(p(y \mid \mathbf{x})\)
+  [Math 15]: \(y=0, \ldots,9\)
+  [Math 16]: \(\hat{y}\)
+  [Math 17]: (22.9.1)¶\[\hat{y} = \mathrm{argmax} \> p(y  \mid  \mathbf{x}).\]
+  [Math 18]: \(p(y \mid \mathbf{x})\)
+  [Math 19]: \(\mathbf{x} = x_1, ..., x_d\)
+  [Math 20]: \(2\)
+  [Math 21]: \(x_1 = 1\)
+  [Math 22]: \(x_1 = 0\)
+  [Math 23]: \(30\)
+  [Math 24]: \(2^{30}\)
+  [Math 25]: \(\mathbf{x}\)
+  [Math 26]: (22.9.2)¶\[\hat{y} = \mathrm{argmax}_y \> p(y  \mid  \mathbf{x}) = \mathrm{argmax}_y \> \frac{p( \mathbf{x}  \mid  y) p(y)}{p(\mathbf{x})}.\]
+  [Math 27]: \(p(\mathbf{x})\)
+  [Math 28]: \(y\)
+  [Math 29]: \(y\)
+  [Math 30]: \(\sum_y p(y \mid \mathbf{x}) = 1\)
+  [Math 31]: \(p( \mathbf{x} \mid y)\)
+  [Math 32]: \(p( \mathbf{x} \mid y)\)
+  [Math 33]: (22.9.3)¶\[p(x_1  \mid y) \cdot p(x_2  \mid  x_1, y) \cdot ... \cdot p( x_d  \mid  x_1, ..., x_{d-1}, y).\]
+  [Math 34]: \(2^d\)
+  [Math 35]: \(\prod_i p(x_i \mid y)\)
+  [Math 36]: (22.9.4)¶\[\hat{y} = \mathrm{argmax}_y \> \prod_{i=1}^d p(x_i  \mid  y) p(y).\]
+  [Math 37]: \(p(x_i=1 \mid y)\)
+  [Math 38]: \(i\)
+  [Math 39]: \(y\)
+  [Math 40]: \(P_{xy}[i, y]\)

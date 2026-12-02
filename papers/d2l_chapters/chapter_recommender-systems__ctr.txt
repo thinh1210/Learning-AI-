@@ -1,0 +1,12 @@
+CHAPTER: 21. Recommender Systems
+SECTION: 21.8. Feature-Rich Recommender Systems
+URL: https://d2l.ai/chapter_recommender-systems/ctr.html
+HEADINGS:
+  - 21.8.Feature-Rich Recommender Systems¶Colab [pytorch]Open the notebook in ColabColab [mxnet]Open the notebook in ColabColab [jax]Open the notebook in ColabColab [tensorflow]Open the notebook in ColabSageMaker Studio LabOpen the notebook in SageMaker Studio Lab
+  - 21.8.1.An Online Advertising Dataset¶
+  - 21.8.2.Dataset Wrapper¶
+  - 21.8.3.Summary¶
+  - 21.8.4.Exercises¶
+MATH COUNT: 2
+  [Math 1]: (21.8.1)¶\[\textrm{CTR} = \frac{\#\textrm{Clicks}} {\#\textrm{Impressions}} \times 100 \% .\]
+  [Math 2]: \(0\)
