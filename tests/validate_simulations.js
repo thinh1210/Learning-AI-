@@ -108,7 +108,8 @@ const EXPECTED_GLOBALS = {
     ['systolicInst', 'systolicInstance'],
     ['timelineInst', 'pipelineTimelineInst', 'pipelineTimelineInstance'],
     ['rocmHipInst'],
-    ['middlewareSimInst']
+    ['middlewareSimInst'],
+    ['modelGpuMapInst']
   ],
   'ai_training_simulations.html': [
     ['visionTrainInst'],

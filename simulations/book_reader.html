@@ -232,7 +232,7 @@
           <span id="ch26"></span><span id="ch27"></span><span id="ch28"></span><span id="ch29"></span>
           <span id="mono00"></span><span id="mono01"></span><span id="mono02"></span><span id="mono03"></span><span id="mono04"></span>
           <span id="mono05"></span><span id="mono06"></span><span id="mono07"></span><span id="mono08"></span><span id="mono09"></span>
-          <span id="mono10"></span><span id="mono11"></span><span id="mono12"></span><span id="mono13"></span>
+          <span id="mono10"></span><span id="mono11"></span><span id="mono12"></span><span id="mono13"></span><span id="mono14"></span><span id="mono15"></span>
         </div>
 
         <!-- Top Simulation Deep-Link Action Banner -->
@@ -417,7 +417,7 @@
           let href = url.trim();
           let extraAttr = '';
           const chMatch = href.match(/(ch\d+)_[^/#]+\.(?:html|md)/i);
-          const docMatch = href.match(/(06_hardware_acceleration|12_practical_ai_training|13_gpu_middleware)[^/#]*\.(?:html|md)/i);
+          const docMatch = href.match(/(06_hardware_acceleration|12_practical_ai_training|13_gpu_middleware|14_model_to_gpu|15_math_fundamentals)[^/#]*\.(?:html|md)/i);
           if (href.includes('simulations/')) {
             href = href.replace(/^(\.\.\/)+simulations\//, '');
           } else if (chMatch) {
@@ -426,7 +426,7 @@
             href = '#' + targetId;
           } else if (docMatch) {
             const targetId = docMatch[1].startsWith('06_') ? 'mono06'
-              : (docMatch[1].startsWith('12_') ? 'mono12' : 'mono13');
+              : (docMatch[1].startsWith('12_') ? 'mono12' : (docMatch[1].startsWith('13_') ? 'mono13' : (docMatch[1].startsWith('14_') ? 'mono14' : 'mono15')));
             extraAttr = ` onclick="window.openChapterById && window.openChapterById('${targetId}'); return false;"`;
             href = '#' + targetId;
           } else if (href.startsWith('http')) {
@@ -689,6 +689,9 @@
             throwOnError: false
           });
         } catch (e) { /* ignore KaTeX mock errors */ }
+      }
+      if (typeof MathGlossary !== 'undefined' && MathGlossary.init) {
+        MathGlossary.init();
       }
     }
 

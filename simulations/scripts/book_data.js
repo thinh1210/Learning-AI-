@@ -494,6 +494,22 @@ const BOOK_HIERARCHY = [
         summary: 'Giải mã ROCm/TheRock superbuild DAG, monorepo ROCm/rocm-libraries, và cách Senior Developer xây dựng hàng đợi AQL, C-ABI, Plugin SDK, Caller-Owned Workspace & Origami selector.'
       },
       {
+        id: 'mono14',
+        title: 'Chuyên Đề 14: Ánh Xạ Mô Hình AI Xuống Code GPU (ANN → U-Net → Attention)',
+        file: '../docs/14_model_to_gpu_kernel_mapping_ann_unet_attention.html',
+        simLink: 'hardware_simulations.html#tab-model-gpu-map',
+        simLabel: 'Hardware Lab · Model → GPU Mapping (#tab-model-gpu-map)',
+        summary: 'Giải phẫu từng ma trận qua Forward & Backward xuống CUDA/HIP Kernel: Tiled GEMM, Epilogue Fusion, Split-K, Implicit Conv2D, GroupNorm+SiLU, Standard MHA vs FlashAttention-2.'
+      },
+      {
+        id: 'mono15',
+        title: 'Chuyên Đề 15: Cẩm Nang Bản Chất Toán Học Nền Tảng — Từ Con Số 0 Đến AI & GPU',
+        file: '../docs/15_math_fundamentals_intuition_properties_and_applications.html',
+        simLink: 'math_simulations.html#tab-eigen-svd',
+        simLabel: 'Math Lab (#tab-eigen-svd)',
+        summary: 'Giải thích bản chất trực quan, các tính chất cơ bản, ví dụ số tính tay và cách áp dụng AI cho Vết/Định thức (Tích trị riêng), SVD & Eckart-Young, Cholesky, Gradient/Hessian, KL/JS/MI, GP, HPO, GAN và Online Softmax.'
+      },
+      {
         id: 'papers_index',
         title: 'Kho Lưu Trữ 45 Papers (PDF & Extracted TXT Index)',
         file: '../papers/INDEX.html',

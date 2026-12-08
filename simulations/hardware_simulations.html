@@ -80,6 +80,7 @@
         <button class="tab-btn" data-target="tab-radix-tree">🌳 6. Radix Tree Caching</button>
         <button class="tab-btn" data-target="tab-rocm-hip">🔴 7. AMD ROCm & HIP (ENCCS)</button>
         <button class="tab-btn" data-target="tab-gpu-middleware">🏗️ 8. Kiến Trúc Middleware GPU (TheRock &amp; rocm-libraries)</button>
+        <button class="tab-btn" data-target="tab-model-gpu-map">🧬 9. Model → GPU Mapping (ANN / U-Net / Attention)</button>
       </div>
 
       <!-- ========================================== -->
@@ -683,6 +684,192 @@ type = "target-specific"             # Build sharded theo từng gfx90a / gfx942
 split_databases = ["hipblaslt"]      # Tách kernel db qua kpack
 source_paths = ["hipblaslt", "origami", "tensile"]  # Partial CI cache với rocm-libraries
 # Vòng đời mỗi component: +configure (_init.cmake find_package override) -&gt; +build -&gt; stage -&gt; dist</pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 9: MODEL -> GPU KERNEL & MATRIX MAPPING -->
+      <!-- ========================================== -->
+      <div id="tab-model-gpu-map" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="lecture-meta-bar">
+            <span class="lecture-pill">CUDA / ROCm HIP Matrix Mapping</span>
+            <span class="lecture-pill pill-train">ANN · U-Net · Standard MHA · FlashAttention-2</span>
+          </div>
+          <h3 style="font-size: 1.35rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+            <span style="color: var(--accent-indigo);">▍</span> Ánh Xạ Ma Trận Mô Hình Xuống Kernel GPU: Trục Song Song vs. Tuần Tự (Fwd &amp; Bwd)
+          </h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
+            📖 Chuyên khảo 14 ·
+            <a href="../docs/14_model_to_gpu_kernel_mapping_ann_unet_attention.html" style="color: var(--accent-indigo);">Lý thuyết &amp; Mã CUDA/HIP đầy đủ (Nhúng tại đây)</a> &nbsp;·&nbsp;
+            <a href="book_reader.html#mono14" style="color: var(--text-dim);">Mở trong Trình đọc sách Web</a>
+          </p>
+
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng GPU)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="tiled-implicit-gemm"><span class="math-kw-sym">B, D_in, D_out</span><span>cỡ lô (Batch) và số chiều vào/ra của tầng ANN</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="tiled-implicit-gemm"><span class="math-kw-sym">B_M, B_N</span><span>kích thước gạch (tile) chia lưới Grid song song trên SM/CU</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="tiled-implicit-gemm"><span class="math-kw-sym">M, K</span><span>chiều phẳng không gian H_out·W_out và chiều rút gọn C_in·K_h·K_w (Implicit GEMM)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="online-softmax"><span class="math-kw-sym">m_i, ℓ_i</span><span>giá trị max và mẫu số tích lũy Online Softmax giữ trong thanh ghi</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="attention-qkv"><span class="math-kw-sym">S_ij</span><span>gạch điểm chú ý B_r×B_c tính trong SRAM, không ghi ra HBM</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            \[ \text{ANN Tiled GEMM: Grid} = \left(\left\lceil\frac{D_{\text{out}}}{B_N}\right\rceil,\ \left\lceil\frac{B}{B_M}\right\rceil\right), \quad \text{U-Net Implicit GEMM: } M = B H_{\text{out}} W_{\text{out}},\ K = C_{\text{in}} K_h K_w, \quad \text{FlashAttn: } \ell_i^{\text{new}} = e^{m_i^{\text{old}}-m_i^{\text{new}}}\ell_i^{\text{old}} + \sum_c e^{S_{ij}-m_i^{\text{new}}} \]
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 240px;">
+              <label for="mgm-arch-select">Kiến Trúc Mô Hình:</label>
+              <select id="mgm-arch-select">
+                <option value="ann" selected>1. ANN / MLP (Linear + GELU + AdamW)</option>
+                <option value="unet">2. U-Net (Implicit Conv2D + GroupNorm + Skip)</option>
+                <option value="attn-naive">3. Standard Attention MHA (HBM O(BHT²))</option>
+                <option value="attn-flash">4. FlashAttention-2 (Online Softmax SRAM O(T))</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 190px;">
+              <label for="mgm-pass-select">Chiều Tính Toán (Pass):</label>
+              <select id="mgm-pass-select">
+                <option value="both" selected>Cả Forward + Backward</option>
+                <option value="forward">Chỉ Forward Pass</option>
+                <option value="backward">Chỉ Backward (+ Optimizer)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 260px;">
+              <label for="mgm-stage-select">Bước Kernel Đang Giải Phẫu:</label>
+              <select id="mgm-stage-select"></select>
+            </div>
+            <div class="control-group" style="justify-content: flex-end;">
+              <label>Điều Bước Kernel:</label>
+              <div style="display: flex; gap: 0.4rem;">
+                <button type="button" id="mgm-prev-stage" class="btn btn-outline">◀ Bước Trước</button>
+                <button type="button" id="mgm-next-stage" class="btn btn-cyan">Bước Tiếp ▶</button>
+              </div>
+            </div>
+            <div class="control-group" style="min-width: 210px;">
+              <label for="mgm-gpu-select">Phần Cứng GPU Mục Tiêu:</label>
+              <select id="mgm-gpu-select">
+                <option value="h100" selected>NVIDIA H100 SXM (132 SMs · 989 TF · 3.35 TB/s)</option>
+                <option value="mi300x">AMD MI300X ROCm (304 CUs · 1307 TF · 5.3 TB/s)</option>
+                <option value="rtx4090">NVIDIA RTX 4090 (128 SMs · 330 TF · 1.01 TB/s)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 190px; flex: 1;">
+              <label for="mgm-scale-slider">Hệ Số Quy Mô Batch / Độ phân giải: <span id="mgm-scale-val" style="color: var(--accent-indigo); font-weight: 700;">2×</span></label>
+              <input type="range" id="mgm-scale-slider" min="1" max="8" step="1" value="2">
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="mgm-canvas" width="860" height="340" style="display: block; width: 100%; max-width: 100%;"></canvas>
+          </div>
+
+          <div id="mgm-stats-display" style="margin-bottom: 1.25rem;"></div>
+          <div id="mgm-stage-table" style="margin-bottom: 1.25rem;"></div>
+
+          <div class="method-compare-box" style="margin-bottom: 1.35rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem;">
+              <div>
+                <div class="method-compare-title">⚖️ Cùng 1 Khúc Tính Toán — So Sánh Các Phương Pháp Thay Thế &amp; Use-Case Thực Tế</div>
+                <div class="method-compare-sub" style="margin-bottom:0;">Tại cùng một vị trí trong đồ thị mô hình, hãy chọn khúc tính toán để so sánh các kernel/thuật toán thay thế nhau, đặc tính phần cứng và trường hợp sử dụng chuẩn.</div>
+              </div>
+              <div class="control-group" style="min-width: 240px;">
+                <label for="mgm-compare-select">Chọn khúc tính toán cần so sánh:</label>
+                <select id="mgm-compare-select">
+                  <option value="conv2d" selected>1. Khúc Conv2D (U-Net / CNN)</option>
+                  <option value="norm">2. Khúc Normalization (BN vs GN vs LN vs RMS)</option>
+                  <option value="upsample">3. Khúc Upsampling (U-Net Decoder)</option>
+                  <option value="attention">4. Khúc Attention (MHA vs Flash vs Paged vs SSM)</option>
+                  <option value="optimizer">5. Khúc Optimizer &amp; Nén Ma trận (SGD vs AdamW vs QLoRA)</option>
+                </select>
+              </div>
+            </div>
+            <div id="mgm-compare-output"></div>
+          </div>
+
+          <div class="code-tabs-group">
+            <div class="code-tabs">
+              <button type="button" class="code-tab-btn active" data-code-target="mgm-code-ann">1. ANN: Tiled GEMM + Epilogue Fusion</button>
+              <button type="button" class="code-tab-btn" data-code-target="mgm-code-unet">2. U-Net: Implicit GEMM + GroupNorm SiLU</button>
+              <button type="button" class="code-tab-btn" data-code-target="mgm-code-flash">3. Attention: FlashAttention-2 Online Softmax</button>
+            </div>
+
+            <div id="mgm-code-ann" class="code-tab-pane active">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cuda/hip · tiled_mlp_fwd_epilogue_kernel (K-Loop Tiling + Fuse Bias &amp; GELU)</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">__global__ void tiled_mlp_fwd_epilogue_kernel(
+    const float* __restrict__ X, const float* __restrict__ W,
+    const float* __restrict__ b, float* __restrict__ Y, int B, int Din, int Dout) {
+  __shared__ float As[32][17], Bs[16][33]; // Padding +1 tranh bank conflict
+  int row = blockIdx.y * 32 + threadIdx.y; // SONG SONG theo Batch B
+  int col = blockIdx.x * 32 + threadIdx.x; // SONG SONG theo Output Dout
+  float acc = 0.0f;
+  for (int k0 = 0; k0 &lt; Din; k0 += 16) {   // Vong lap TUAN TU doc truc Din
+    As[threadIdx.y][threadIdx.x] = (row &lt; B &amp;&amp; k0 + threadIdx.x &lt; Din) ? X[row*Din + k0 + threadIdx.x] : 0.0f;
+    Bs[threadIdx.y][threadIdx.x] = (col &lt; Dout &amp;&amp; k0 + threadIdx.y &lt; Din) ? W[col*Din + k0 + threadIdx.y] : 0.0f;
+    __syncthreads();
+    for (int kk = 0; kk &lt; 16; ++kk) acc = fmaf(As[threadIdx.y][kk], Bs[kk][threadIdx.x], acc);
+    __syncthreads();
+  }
+  if (row &lt; B &amp;&amp; col &lt; Dout) { // EPILOGUE FUSION trong thanh ghi -> 1 lan ghi HBM!
+    float z = acc + b[col];
+    Y[row*Dout + col] = 0.5f * z * (1.0f + tanhf(0.79788456f * (z + 0.044715f * z * z * z)));
+  }
+}</pre>
+              </div>
+            </div>
+
+            <div id="mgm-code-unet" class="code-tab-pane">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cuda/hip · Implicit GEMM Conv2D (Zero im2col HBM) &amp; GroupNorm Reduction</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">// Conv2D NHWC khong tao ma tran im2col tren HBM: giai ma (b, oh, ow) trong thanh ghi!
+int m = blockIdx.y * blockDim.y + threadIdx.y; // M = B * H_out * W_out (SONG SONG)
+int n = blockIdx.x * blockDim.x + threadIdx.x; // N = C_out (SONG SONG)
+int b = m / (H_out * W_out), rem = m % (H_out * W_out), oh = rem / W_out, ow = rem % W_out;
+float acc = 0.0f;
+for (int kh = 0; kh &lt; Kh; ++kh) // TUAN TU theo cua so Kh x Kw x C_in
+  for (int kw = 0; kw &lt; Kw; ++kw) {
+    int ih = oh * stride - pad + kh, iw = ow * stride - pad + kw;
+    if (ih &gt;= 0 &amp;&amp; ih &lt; H &amp;&amp; iw &gt;= 0 &amp;&amp; iw &lt; W)
+      for (int ic = 0; ic &lt; C_in; ++ic)
+        acc = fmaf(X[((b*H + ih)*W + iw)*C_in + ic], F[((n*Kh + kh)*Kw + kw)*C_in + ic], acc);
+  }
+Y[m * C_out + n] = acc;</pre>
+              </div>
+            </div>
+
+            <div id="mgm-code-flash" class="code-tab-pane">
+              <div class="code-panel">
+                <div class="code-panel-header">
+                  <span class="code-lang-badge">cuda/hip · FlashAttention-2 Online Softmax Loop (Zero S/P HBM Writes)</span>
+                  <button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">📋 Chép mã</button>
+                </div>
+                <pre class="code-pre">// Grid = (ceil(T/Br), B*H): moi Block giu Q_i trong SRAM, lap TUAN TU qua K_j, V_j
+for (int kv_tile = 0; kv_tile &lt; max_kv_causal; ++kv_tile) {
+  load_tile_to_sram(Ks, Vs, kv_tile);
+  __syncthreads();
+  // 1. S_ij = scale * Q_i @ K_j^T trong SRAM (KHONG ghi ra HBM!)
+  // 2. Online Softmax recurence:
+  float m_new = fmaxf(m_i, row_max(S_ij));
+  float alpha = expf(m_i - m_new);
+  float l_new = alpha * l_i + row_sum(expf(S_ij - m_new));
+  o_acc = alpha * o_acc + matmul_sram(P_ij, Vs);
+  m_i = m_new; l_i = l_new;
+  __syncthreads();
+}
+O_i = o_acc / l_i; L_lse[row] = m_i + logf(l_i); // Chi ghi 1 lan O_i &amp; L_i ra HBM!</pre>
               </div>
             </div>
           </div>

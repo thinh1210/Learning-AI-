@@ -75,6 +75,8 @@ const DOC_PRIMARY_SIM = {
   doc11: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · Citation Lineage' },
   doc12: { file: 'ai_training_simulations.html#tab-vision-train', label: 'AI Training Lab · Vision, Small LLM & QLoRA/DPO' },
   doc13: { file: 'hardware_simulations.html#tab-gpu-middleware', label: 'Hardware Lab · Middleware TheRock & Origami' },
+  doc14: { file: 'hardware_simulations.html#tab-model-gpu-map', label: 'Hardware Lab · Model → GPU Mapping (ANN / U-Net / Attention)' },
+  doc15: { file: 'math_simulations.html#tab-eigen-svd', label: 'Math Lab · Cẩm nang Bản chất Toán học Nền tảng' },
   papers_index: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · Trình Duyệt 45 Papers' },
   sim_map: { file: 'index.html', label: 'Tổng quan 13 Phòng thí nghiệm (62 Tabs)' },
   authoring_guide: { file: 'math_simulations.html#tab-eigen-svd', label: 'Math Lab · Chuẩn Tác quyền Mô phỏng' },
@@ -86,6 +88,16 @@ const SECTION_SIM_RULES = [
   { re: /bất đồng bộ|cuda stream|double buffer|đệm kép|pinned memory|pipeline/i, sim: 'hardware_simulations.html#tab-pipeline', label: 'Mô phỏng Pipeline Streams & Đệm Kép' },
   { re: /rocm|hipify|cuda-stream|vectoradd|openmp.*offload|enccs|xnack/i, sim: 'hardware_simulations.html#tab-rocm-hip', label: 'Thực hành AMD ROCm & STREAM (ENCCS)' },
   { re: /therock|rocm-libraries|origami|middleware|aql|hipdnn|plugin sdk|caller-owned/i, sim: 'hardware_simulations.html#tab-gpu-middleware', label: 'Mô phỏng Middleware GPU & Origami' },
+  { re: /implicit gemm|u-net|groupnorm|online softmax|tiled gemm|split-k|mạng ann|cấp độ [123]|ánh xạ/i, docFilter: /^(doc14)$/, sim: 'hardware_simulations.html#tab-model-gpu-map', label: 'Mô phỏng Ánh xạ Ma trận Mô hình → GPU (ANN/U-Net/Attention)' },
+  { re: /vết.*định thức|trị riêng|svd|eckart|chuẩn.*cholesky/i, docFilter: /^(doc15)$/, sim: 'math_simulations.html#tab-eigen-svd', label: 'Math Lab · Trị riêng, SVD & Ellipsoid' },
+  { re: /gradient.*jacobian|hessian/i, docFilter: /^(doc15)$/, sim: 'optimization_simulations.html#tab-backprop', label: 'Optimization Lab · Autograd & Gradient' },
+  { re: /kích hoạt.*softmax|log-sum-exp/i, docFilter: /^(doc15)$/, sim: 'foundations_simulations.html#tab-softmax-ce', label: 'Foundations Lab · Softmax & Activations' },
+  { re: /entropy.*kl|mutual information/i, docFilter: /^(doc15)$/, sim: 'math_simulations.html#tab-information', label: 'Math Lab · Entropy, KL & Mutual Info' },
+  { re: /quá trình gauss|gaussian process/i, docFilter: /^(doc15)$/, sim: 'math_simulations.html#tab-gp-posterior', label: 'Math Lab · Hậu nghiệm GP' },
+  { re: /bias-variance.*hpo|tối ưu siêu tham số/i, docFilter: /^(doc15)$/, sim: 'math_simulations.html#tab-hpo-search', label: 'Math Lab · HPO & Bias-Variance' },
+  { re: /minimax.*gan/i, docFilter: /^(doc15)$/, sim: 'math_simulations.html#tab-gan-minimax', label: 'Math Lab · GAN Minimax & D_JS' },
+  { re: /phân rã ma trận gợi ý|ndcg/i, docFilter: /^(doc15)$/, sim: 'math_simulations.html#tab-recsys-mf', label: 'Math Lab · Matrix Factorization & NDCG' },
+  { re: /attention qkv|online softmax|tiled\/implicit gemm|roofline/i, docFilter: /^(doc15)$/, sim: 'hardware_simulations.html#tab-model-gpu-map', label: 'Hardware Lab · Attention & Model → GPU Map' },
   { re: /pagedattention|phân mảnh|radix tree|prefix cach/i, sim: 'hardware_simulations.html#tab-paged', label: 'Mô phỏng PagedAttention & Radix Cache' },
   { re: /systolic|mảng tâm thu|npu/i, sim: 'hardware_simulations.html#tab-systolic', label: 'Mô phỏng Systolic Array NPU' },
   { re: /chinchilla|16\s*n|ngân sách bộ nhớ|vram/i, sim: 'optimization_simulations.html#tab-vram', label: 'Tính toán Ngân sách VRAM & Chinchilla' },
@@ -201,6 +213,72 @@ function renderKatexSafe(formula, displayMode) {
   }
 }
 
+// Glossary explaining mathematical & GPU symbols directly above display equations in companion HTML pages
+// Tuple format: [regex, symbolLabel, shortVietnameseDesc, fundamentalGuideId]
+const MATH_SYMBOL_GLOSSARY = [
+  [/\\mathbf\{A\}/, 'A', 'ma trận biến đổi / ma trận đầu vào', 'eigen'],
+  [/\\mathbf\{Q\}|\\mathbf\{K\}|\\mathbf\{V\}/, 'Q, K, V', 'ma trận Truy vấn (Query), Khóa (Key), Giá trị (Value)', 'attention-qkv'],
+  [/\\mathbf\{U\}|\\boldsymbol\{\\Sigma\}|\\boldsymbol\\Sigma|\\mathbf\{V\}\^\\top/, 'U, Σ, Vᵀ', 'phân rã SVD: trực giao trái, ma trận giá trị kỳ dị, trực giao phải', 'svd'],
+  [/\\mathbf\{W\}|\\mathbf\{W\}_/, 'W', 'ma trận trọng số học được của tầng nơ-ron', 'loss-opt'],
+  [/\\mathbf\{X\}|\\mathsf\{X\}/, 'X', 'ma trận / ten-xơ đầu vào (hàng = mẫu hoặc token, cột = đặc trưng)', 'tiled-implicit-gemm'],
+  [/\\mathbf\{Y\}|\\mathsf\{Y\}/, 'Y', 'ma trận / ten-xơ đầu ra sau phép toán', 'tiled-implicit-gemm'],
+  [/\\mathbf\{Z\}|\\mathbf\{dZ\}/, 'Z, dZ', 'đầu ra trước kích hoạt (pre-activation) và gradient tương ứng', 'grad-hessian'],
+  [/\\mathbf\{b\}|\\mathbf\{db\}/, 'b, db', 'vector độ lệch (bias) cộng theo kênh và gradient của nó', 'loss-opt'],
+  [/\\mathbf\{dX\}|\\mathbf\{dW\}|\\mathbf\{dQ\}|\\mathbf\{dK\}|\\mathbf\{dV\}/, 'dX, dW', 'gradient truyền ngược về đầu vào (dgrad) và trọng số (wgrad)', 'grad-hessian'],
+  [/\\lambda_i|\\boldsymbol\{\\Lambda\}|\\mathbf\{\\Lambda\}/, 'λᵢ, Λ', 'trị riêng (eigenvalue — hệ số kéo giãn dọc hướng riêng)', 'eigen'],
+  [/\\mathbf\{q\}_i/, 'qᵢ', 'vector riêng đơn vị trực giao không bị đổi hướng qua A', 'eigen'],
+  [/\\mathbf\{u\}_i|\\mathbf\{v\}_i/, 'uᵢ, vᵢ', 'vector kỳ dị trái/phải trực giao trong phân rã SVD', 'svd'],
+  [/\\sigma_i|\\sigma_2/, 'σᵢ', 'giá trị kỳ dị (singular value) xếp giảm dần trong SVD', 'svd'],
+  [/\\operatorname\{tr\}/, 'tr(A)', 'vết ma trận (tổng đường chéo chính = tổng các trị riêng)', 'trace-det'],
+  [/\\det/, 'det(A)', 'định thức ma trận (tỉ lệ phóng đại thể tích = tích trị riêng)', 'trace-det'],
+  [/\\lVert.*\\rVert_F/, '‖·‖_F', 'chuẩn Frobenius (căn tổng bình phương mọi phần tử ma trận)', 'svd'],
+  [/\\lVert.*\\rVert_2|\\mathbf\{L\}\\mathbf\{L\}\^\\top/, '‖·‖₂, LLᵀ', 'chuẩn Euclid L₂ và phân rã Cholesky ma trận xác định dương', 'norms-cholesky'],
+  [/D_\{?\\mathrm\{KL\}\}?|D_\{?\\text\{KL\}\}?/, 'D_KL(P‖Q)', 'phân kỳ Kullback–Leibler (độ lệch thông tin bất đối xứng từ Q sang P)', 'kl-div'],
+  [/D_\{?\\mathrm\{JS\}\}?|D_\{?\\text\{JS\}\}?/, 'D_JS(P‖Q)', 'phân kỳ Jensen–Shannon (đối xứng hóa và chặn trên tại log 2)', 'js-div'],
+  [/H\(P,Q\)|H\(P\)/, 'H(P), H(P,Q)', 'Entropy của phân phối thực P và Cross-Entropy khi dự đoán bằng Q', 'entropy-ce'],
+  [/I\(X;Y\)/, 'I(X;Y)', 'thông tin tương hỗ (mức phụ thuộc lẫn nhau; = 0 khi và chỉ khi độc lập)', 'mutual-info'],
+  [/\\sigma_w\^2|\\ell\^2/, 'σ_w², ℓ', 'phương sai tiên nghiệm và độ dài đặc trưng (lengthscale) của hạt nhân GP', 'gp-kernel'],
+  [/k\(\\mathbf\{x\},\\mathbf\{x\}'\)|\\mathbf\{K\}_/, 'k(x,x′), K', 'hàm nhân hiệp phương sai đo độ tương đồng và ma trận Gram', 'gp-kernel'],
+  [/\\boldsymbol\\mu_\*|\\sigma_\*\^2/, 'μ*, σ*²', 'kỳ vọng và phương sai bất định hậu nghiệm tại điểm truy vấn x*', 'gp-kernel'],
+  [/N\^\{1\/d\}|N\^\{k\/d\}|R_\{\\max\}|r_\{\\min\}/, 'N, d, k, η', 'ngân sách thử N, số chiều d, chiều thật sự ảnh hưởng k, hệ số loại η', 'hpo-search'],
+  [/D\^\{\\star\}|C\(G\)|V\(D,G\)/, 'D*, V(D,G), C(G)', 'bộ phân biệt tối ưu, hàm mục tiêu minimax và giá trị minimax quy về D_JS', 'minimax-gan'],
+  [/p_\{\\text\{data\}\}|p_g/, 'p_data, p_g', 'phân phối dữ liệu thật và phân phối do mô hình Generator sinh ra', 'minimax-gan'],
+  [/\\operatorname\{NDCG\}|\\operatorname\{DCG\}|\\hat\s*r_\{ui\}|\\hat\{r\}_\{ui\}/, 'r̂_ui, NDCG@K', 'điểm dự đoán cặp (user u, item i) và chất lượng xếp hạng chuẩn hóa Top-K', 'mf-ndcg'],
+  [/\\mathbf\{p\}_u|\\mathbf\{q\}_i/, 'p_u, q_i', 'vector ẩn (latent embedding) k chiều của người dùng u và vật phẩm i', 'mf-ndcg'],
+  [/\\mathcal\{L\}|\\ell\b/, 'ℒ, ℓ', 'hàm mất mát (Loss) cần cực tiểu hóa khi huấn luyện', 'entropy-ce'],
+  [/\\nabla|\\partial|\\mathbf\{J\}|\\mathbf\{H\}/, '∇, ∂, J, H', 'Gradient, đạo hàm riêng, Jacobian và ma trận Hessian độ cong', 'grad-hessian'],
+  [/\\eta\b/, 'η', 'tốc độ học (learning rate) quyết định bước nhảy cập nhật tham số', 'loss-opt'],
+  [/\\mathbb\{E\}|\\operatorname\{Var\}/, '𝔼[·], Var', 'kỳ vọng toán học, phương sai và đánh đổi Bias–Variance', 'expectation-bv'],
+  [/\\operatorname\{Softmax\}|\\mathrm\{Softmax\}|\\operatorname\{LSE\}/, 'Softmax, LSE', 'chuẩn hóa vector điểm logits thành xác suất & thủ thuật Log-Sum-Exp', 'softmax-lse'],
+  [/\\operatorname\{SiLU\}|\\operatorname\{GELU\}|\\operatorname\{ReLU\}|\\phi\(/, 'φ, GELU, SiLU', 'hàm kích hoạt phi tuyến ánh xạ từng phần tử ngay trong thanh ghi', 'activations'],
+  [/\\pi_\{?\\theta\}?|\\pi_\{?\\text\{ref\}\}?/, 'π_θ, π_ref', 'chính sách (policy) đang tối ưu và mô hình tham chiếu giữ neo', 'rl-policy'],
+  [/\\gamma\b/, 'γ', 'hệ số chiết khấu phần thưởng tương lai (hoặc tham số scale chuẩn hóa)', 'rl-policy'],
+  [/B_M|B_N|K_T|B_r|B_c/, 'B_M, B_N, B_r, B_c', 'kích thước gạch (tile) cắt ma trận để giữ vừa bộ nhớ nhanh SRAM/LDS', 'tiled-implicit-gemm'],
+  [/H_\{\\text\{out\}\}|W_\{\\text\{out\}\}|C_\{\\text\{in\}\}|C_\{\\text\{out\}\}|K_h|K_w/, 'H_out, W_out, C_in/out', 'chiều không gian đầu ra, số kênh vào/ra và kích thước bộ lọc tích chập', 'tiled-implicit-gemm'],
+  [/\\mu_\{b,g\}|\\sigma\^2_\{b,g\}/, 'μ_bg, σ²_bg', 'trung bình và phương sai rút gọn trên nhóm kênh g của mẫu b (GroupNorm)', 'groupnorm'],
+  [/m_i\^\{\\text\{|\\\\ell_i\^\{\\text\{|L_i\s*=|\\tilde\{\\mathbf\{O\}\}_i|\\ell_i\^/, 'm_i, ℓ_i, L_i', 'max cục bộ, mẫu số tích lũy Online Softmax và log-sum-exp lưu cho Backward', 'online-softmax'],
+  [/\\operatorname\{diag\}|\\odot/, 'diag, ⊙', 'ma trận đường chéo co giãn và phép nhân từng phần tử (Hadamard)', 'grad-hessian'],
+  [/P_\{\\text\{peak\}\}|B_\{\\text\{peak\}\}|I_\{\\text\{crit\}\}|I\^\\star|I_\{crit\}/, 'P_peak, B_peak, I*', 'đỉnh FLOP/s, băng thông HBM đỉnh và điểm gãy Roofline I* = P/B', 'roofline'],
+  [/N_\{\\text\{tiles\}\}|W_\{\\text\{waves\}\}|M_\{\\text\{LDS\}\}/, 'N_tiles, W_waves, M_LDS', 'tổng số gạch, số đợt sóng trên SM/CU và dung lượng LDS tiêu thụ (KiB)', 'tiled-implicit-gemm'],
+  [/d_k/, 'd_k', 'số chiều mỗi đầu chú ý (head dimension, thường = 64 hoặc 128)', 'attention-qkv'],
+  [/\\epsilon|\\varepsilon/, 'ε', 'hằng số nhỏ ổn định số học tránh chia 0 hoặc log(0)', 'norms-cholesky'],
+];
+
+function buildMathLegendHtml(formulaTex) {
+  const src = String(formulaTex || '');
+  const matched = [];
+  const seen = new Set();
+  for (const [re, sym, desc, fid] of MATH_SYMBOL_GLOSSARY) {
+    if (re.test(src) && !seen.has(sym)) {
+      seen.add(sym);
+      matched.push(`<button type="button" class="math-kw-chip" data-fundamental="${escapeHtml(fid || 'svd')}" title="Bấm để xem bản chất, tính chất cơ bản &amp; tài liệu gốc"><span class="math-kw-sym">${escapeHtml(sym)}</span><span>${escapeHtml(desc)}</span><span class="math-kw-more">ⓘ</span></button>`);
+      if (matched.length >= 8) break;
+    }
+  }
+  if (!matched.length) return '';
+  return `<div class="math-legend"><div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div><div class="math-legend-items">${matched.join('')}</div></div>`;
+}
+
 function renderMarkdownDocument(mdText, srcAbsPath, simRelPrefix, docKey, isBundleMode = false) {
   const codeBlocks = [];
   const mathBlocks = [];
@@ -222,7 +300,11 @@ function renderMarkdownDocument(mdText, srcAbsPath, simRelPrefix, docKey, isBund
 
   src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, formula) => {
     const idx = mathBlocks.length;
-    mathBlocks.push(renderKatexSafe(formula.trim(), true));
+    const trimmedFormula = formula.trim();
+    mathBlocks.push({
+      html: renderKatexSafe(trimmedFormula, true),
+      legendHtml: buildMathLegendHtml(trimmedFormula),
+    });
     return `\n@@MATH_BLOCK_${idx}@@\n`;
   });
 
@@ -320,7 +402,8 @@ function renderMarkdownDocument(mdText, srcAbsPath, simRelPrefix, docKey, isBund
 
     const mm = trimmed.match(/^@@MATH_BLOCK_(\d+)@@$/);
     if (mm) {
-      out.push(`<div class="math-box">${mathBlocks[Number(mm[1])]}</div>`);
+      const mb = mathBlocks[Number(mm[1])];
+      out.push(`${mb.legendHtml || ''}<div class="math-box">${mb.html}</div>`);
       i++;
       continue;
     }
@@ -464,7 +547,7 @@ ${groupsHtml.join('\n')}
   </header>`;
 }
 
-function buildPageHtml({ title, relCss, relCommonJs, sidebarHtml, tocEntries, bodyHtml, primarySim, simRelPrefix, docsIndexRel, readerHash }) {
+function buildPageHtml({ title, relCss, relCommonJs, sidebarHtml, tocEntries, bodyHtml, primarySim, simRelPrefix, docsIndexRel, readerHash, rootRelPrefix }) {
   const simPrefix = simRelPrefix ? `${simRelPrefix}/` : '';
   const tocHtml = tocEntries.length > 0
     ? `<div class="lecture-toc-panel">
@@ -484,7 +567,7 @@ function buildPageHtml({ title, relCss, relCommonJs, sidebarHtml, tocEntries, bo
     : '';
 
   return `<!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-root-prefix="${escapeHtml(rootRelPrefix)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -619,7 +702,7 @@ function buildDocsIndex(targets, docEntries) {
     </div>`;
 
   const html = `<!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-root-prefix="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -740,9 +823,12 @@ function main() {
     const docsIndexRel = path.relative(outDir, path.join(DOCS_DIR, 'index.html')).replace(/\\/g, '/');
     const title = ((mdText.match(/^#\s+(.+)$/m) || [])[1] || path.basename(abs, '.md')).replace(/`/g, '').replace(/\$/g, '');
 
+    const rawRootRel = path.relative(outDir, ROOT).replace(/\\/g, '/');
+    const rootRelPrefix = rawRootRel ? `${rawRootRel}/` : '';
+
     const { bodyHtml, tocEntries } = renderMarkdownDocument(mdText, abs, simRelPrefix, docKey, false);
     const readerHash = /^ch\d+$/.test(docKey) ? docKey
-      : (docKey === 'doc06' ? 'mono06' : (docKey === 'doc12' ? 'mono12' : (docKey === 'doc13' ? 'mono13' : '')));
+      : (docKey === 'doc06' ? 'mono06' : (docKey === 'doc12' ? 'mono12' : (docKey === 'doc13' ? 'mono13' : (docKey === 'doc14' ? 'mono14' : (docKey === 'doc15' ? 'mono15' : '')))));
 
     const fullHtml = buildPageHtml({
       title,
@@ -755,6 +841,7 @@ function main() {
       simRelPrefix,
       docsIndexRel,
       readerHash,
+      rootRelPrefix,
     });
     fs.writeFileSync(outAbs, fullHtml, 'utf-8');
 

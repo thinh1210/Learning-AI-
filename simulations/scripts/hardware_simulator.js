@@ -1936,6 +1936,685 @@ let pipelineTimelineInst = null;
 let radixTreeInst = null;
 let rocmHipInst = null;
 let middlewareSimInst = null;
+let modelGpuMapInst = null;
+
+/**
+ * Simulator Tab 9: Model -> GPU Matrix & Kernel Mapping (ANN -> U-Net -> Attention)
+ * Inspects exact tensor shapes, GPU Grid/Block/Warp mapping, parallel vs sequential/reduction axes,
+ * FLOPs, HBM traffic, and Compute-Bound vs Memory-Bound classification across stages.
+ */
+class ModelToGpuMapperSimulator {
+  constructor() {
+    this.archSelect = document.getElementById('mgm-arch-select');
+    this.passSelect = document.getElementById('mgm-pass-select');
+    this.stageSelect = document.getElementById('mgm-stage-select');
+    this.prevBtn = document.getElementById('mgm-prev-stage');
+    this.nextBtn = document.getElementById('mgm-next-stage');
+    this.gpuSelect = document.getElementById('mgm-gpu-select');
+    this.scaleSlider = document.getElementById('mgm-scale-slider');
+    this.scaleVal = document.getElementById('mgm-scale-val');
+    this.canvas = document.getElementById('mgm-canvas');
+    this.statsEl = document.getElementById('mgm-stats-display');
+    this.tableEl = document.getElementById('mgm-stage-table');
+    this.compareSelect = document.getElementById('mgm-compare-select');
+    this.compareEl = document.getElementById('mgm-compare-output');
+
+    this.arch = this.archSelect ? this.archSelect.value : 'ann';
+    this.passMode = this.passSelect ? this.passSelect.value : 'both';
+    this.gpuKey = this.gpuSelect ? this.gpuSelect.value : 'h100';
+    this.scale = this.scaleSlider ? parseInt(this.scaleSlider.value || '2', 10) : 2;
+    this.compareKey = this.compareSelect ? this.compareSelect.value : 'conv2d';
+    this.stageIdx = 0;
+
+    this.gpus = {
+      h100: { name: 'NVIDIA H100 SXM5', units: 132, unitLabel: 'SMs', tflops: 989, bwGBs: 3350, sramKB: 228 },
+      mi300x: { name: 'AMD Instinct MI300X', units: 304, unitLabel: 'CUs', tflops: 1307, bwGBs: 5300, sramKB: 64 },
+      rtx4090: { name: 'NVIDIA RTX 4090', units: 128, unitLabel: 'SMs', tflops: 330, bwGBs: 1008, sramKB: 100 }
+    };
+
+    this.bindEvents();
+    this.syncStageOptions();
+    this.render();
+  }
+
+  bindEvents() {
+    if (this.archSelect) {
+      this.archSelect.addEventListener('change', (e) => {
+        this.arch = e.target.value;
+        this.stageIdx = 0;
+        this.syncStageOptions();
+        this.render();
+      });
+    }
+    if (this.passSelect) {
+      this.passSelect.addEventListener('change', (e) => {
+        this.passMode = e.target.value;
+        this.stageIdx = 0;
+        this.syncStageOptions();
+        this.render();
+      });
+    }
+    if (this.stageSelect) {
+      this.stageSelect.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.value || '0', 10);
+        this.stageIdx = isNaN(idx) ? 0 : idx;
+        this.render();
+      });
+    }
+    if (this.prevBtn) {
+      this.prevBtn.addEventListener('click', () => {
+        const stages = this.buildStages();
+        if (stages.length > 0) {
+          this.stageIdx = (this.stageIdx - 1 + stages.length) % stages.length;
+          if (this.stageSelect) this.stageSelect.value = String(this.stageIdx);
+          this.render();
+        }
+      });
+    }
+    if (this.nextBtn) {
+      this.nextBtn.addEventListener('click', () => {
+        const stages = this.buildStages();
+        if (stages.length > 0) {
+          this.stageIdx = (this.stageIdx + 1) % stages.length;
+          if (this.stageSelect) this.stageSelect.value = String(this.stageIdx);
+          this.render();
+        }
+      });
+    }
+    if (this.gpuSelect) {
+      this.gpuSelect.addEventListener('change', (e) => {
+        this.gpuKey = e.target.value;
+        this.render();
+      });
+    }
+    if (this.scaleSlider) {
+      this.scaleSlider.addEventListener('input', (e) => {
+        this.scale = Math.max(1, Math.min(8, parseInt(e.target.value || '2', 10) || 2));
+        if (this.scaleVal) this.scaleVal.textContent = `${this.scale}×`;
+        this.render();
+      });
+    }
+    if (this.compareSelect) {
+      this.compareSelect.addEventListener('change', (e) => {
+        this.compareKey = e.target.value || 'conv2d';
+        this.renderComparison();
+      });
+    }
+  }
+
+  buildStages() {
+    const s = Math.max(1, this.scale || 2);
+    const bytesElem = 2; // BF16 = 2 bytes
+
+    let allStages = [];
+    if (this.arch === 'ann') {
+      const B = 512 * s, Din = 4096, Dout = 11008;
+      allStages = [
+        {
+          pass: 'Fwd',
+          name: '1. Fwd Linear + Bias + GELU (Epilogue Fusion)',
+          formula: 'Y = GELU(X·Wᵀ + b)',
+          kernel: 'Tiled GEMM + Register Epilogue',
+          parallelAxes: `M=${B} (Batch), N=${Dout} (D_out)`,
+          seqAxes: `K=${Din} tuần tự từng lát K_T=32`,
+          grid: [Math.ceil(Dout / 128), Math.ceil(B / 128), 1],
+          block: '256 threads (128×128 tile)',
+          sramKB: 96,
+          flops: 2 * B * Din * Dout + 8 * B * Dout,
+          hbmBytes: (B * Din + Din * Dout + Dout + 2 * B * Dout) * bytesElem,
+          notes: 'Gộp +b và GELU ngay trong thanh ghi, tiết kiệm 2 lần qua HBM.'
+        },
+        {
+          pass: 'Bwd',
+          name: '2. Bwd Act Deriv (dZ = dY ⊙ GELU\'(Z))',
+          formula: 'dZ = dY ⊙ φ\'(Z)',
+          kernel: '1D Vectorized Elementwise (bfloat16x8)',
+          parallelAxes: `Toàn bộ ${B * Dout} phần tử (Grid 1D)`,
+          seqAxes: 'Không có (0 reduction)',
+          grid: [Math.ceil((B * Dout) / (256 * 8)), 1, 1],
+          block: '256 threads (8 elem/thread)',
+          sramKB: 0,
+          flops: 10 * B * Dout,
+          hbmBytes: (3 * B * Dout) * bytesElem,
+          notes: 'Song song 100%, Memory-Bound hoàn toàn.'
+        },
+        {
+          pass: 'Bwd',
+          name: '3. Bwd dgrad (dX = dZ · W)',
+          formula: 'dX = dZ · W',
+          kernel: 'Tiled GEMM (Stream 1)',
+          parallelAxes: `M=${B} (Batch), N=${Din} (D_in)`,
+          seqAxes: `K=${Dout} tuần tự lát K_T=32`,
+          grid: [Math.ceil(Din / 128), Math.ceil(B / 128), 1],
+          block: '256 threads (128×128 tile)',
+          sramKB: 96,
+          flops: 2 * B * Dout * Din,
+          hbmBytes: (B * Dout + Dout * Din + B * Din) * bytesElem,
+          notes: 'Phóng đồng thời cùng wgrad trên 2 CUDA/HIP streams.'
+        },
+        {
+          pass: 'Bwd',
+          name: '4. Bwd wgrad (dW = dZᵀ·X, Split-K)',
+          formula: 'dW = dZᵀ · X',
+          kernel: 'Split-K Tiled GEMM (S=4, Stream 2)',
+          parallelAxes: `M=${Dout}, N=${Din}, Split-K S=4`,
+          seqAxes: `Batch B=${B} chia 4 lát (${B / 4}/SM) + Reduce`,
+          grid: [Math.ceil(Din / 128), Math.ceil(Dout / 128), 4],
+          block: '256 threads (128×128 tile)',
+          sramKB: 96,
+          flops: 2 * Dout * B * Din,
+          hbmBytes: (B * Dout + B * Din + 4 * Dout * Din) * bytesElem,
+          notes: 'Chiều Batch B biến thành trục K; Split-K tránh thiếu SM wave.'
+        },
+        {
+          pass: 'Bwd',
+          name: '5. Bwd Bias Grad (db = Σ_b dZ) & Fused AdamW',
+          formula: 'db = Σ_b dZ[b,:],  W ← AdamW(W, dW, m, v)',
+          kernel: 'Warp-Shuffle Reduce + Multi-Tensor AdamW',
+          parallelAxes: `Cột D_out=${Dout}; mọi trọng số độc lập`,
+          seqAxes: `Cây nhị phân log2(32) = 5 bước __shfl_down`,
+          grid: [Math.ceil((Dout * Din) / 1024), 1, 1],
+          block: '256 threads',
+          sramKB: 8,
+          flops: 12 * Dout * Din + B * Dout,
+          hbmBytes: (4 * Dout * Din) * 4 + (B * Dout) * bytesElem,
+          notes: 'Quét HBM tuyến tính cập nhật w, m, v một lượt duy nhất.'
+        }
+      ];
+    } else if (this.arch === 'unet') {
+      const B = 2 * s, H = 128, W = 128, Cin = 128, Cout = 256, G = 32;
+      const M = B * H * W, K = Cin * 9;
+      allStages = [
+        {
+          pass: 'Fwd',
+          name: '1. Conv2D 3×3 Fwd (Implicit GEMM NHWC)',
+          formula: 'Y = Conv2D(X[B,H,W,C], W[Cout,3,3,Cin])',
+          kernel: 'Implicit GEMM (Zero im2col HBM)',
+          parallelAxes: `M=B·H·W=${M}, N=Cout=${Cout}`,
+          seqAxes: `K=Cin·3·3=${K} tuần tự + fast_divmod(m)`,
+          grid: [Math.ceil(Cout / 128), Math.ceil(M / 128), 1],
+          block: '256 threads (128×128 tile)',
+          sramKB: 96,
+          flops: 2 * M * K * Cout,
+          hbmBytes: (M * Cin + K * Cout + M * Cout) * bytesElem,
+          notes: 'Giải mã (b, oh, ow) trong thanh ghi; tiết kiệm 9× VRAM im2col.'
+        },
+        {
+          pass: 'Fwd',
+          name: '2. Fused GroupNorm(G=32) + SiLU + Residual',
+          formula: 'Y = SiLU(γ·(X - μ_bg)/σ_bg + β) + Res',
+          kernel: 'Two-Pass Block Reduction Kernel',
+          parallelAxes: `B·G=${B * G} Thread Blocks độc lập`,
+          seqAxes: `Rút gọn μ, σ² trên L=(C/G)·H·W=${(Cout / G) * H * W} phần tử`,
+          grid: [B * G, 1, 1],
+          block: '512 threads (Warp-Shuffle + SRAM)',
+          sramKB: 4,
+          flops: 12 * B * Cout * H * W,
+          hbmBytes: (4 * B * Cout * H * W) * bytesElem,
+          notes: '1 Block ôm trọn 1 nhóm (b, g); fuse GroupNorm + SiLU + Add.'
+        },
+        {
+          pass: 'Fwd',
+          name: '3. Decoder ConvTranspose2D + Skip Cat([E, D])',
+          formula: 'U = ConvT2D(D) ∥ E_skip',
+          kernel: 'dgrad Implicit GEMM + Pre-alloc Zero-Copy Cat',
+          parallelAxes: `Toàn bộ pixel H_up×W_up×Cout`,
+          seqAxes: `Tích chập đảo chiều trên Cin·Kh·Kw`,
+          grid: [Math.ceil(Cout / 128), Math.ceil((B * H * W) / 128), 1],
+          block: '256 threads',
+          sramKB: 80,
+          flops: 2 * B * H * W * K * Cout,
+          hbmBytes: (3 * B * H * W * Cout) * bytesElem,
+          notes: 'Không chèn 0 vào HBM; Upsample ghi thẳng vào buffer chung cùng Skip.'
+        },
+        {
+          pass: 'Bwd',
+          name: '4. Conv2D Bwd dgrad & wgrad (Split-K lớn)',
+          formula: 'dX = Conv_dgrad(dY, W),  dW = SplitK(dYᵀ ⋆ X)',
+          kernel: 'Implicit dgrad + Split-K(S=8) wgrad',
+          parallelAxes: `wgrad: (Cout=${Cout}, K=${K}) × Split-K S=8`,
+          seqAxes: `Rút gọn không gian M=B·H·W=${M} chia 8 lát`,
+          grid: [Math.ceil(K / 128), Math.ceil(Cout / 128), 8],
+          block: '256 threads',
+          sramKB: 96,
+          flops: 4 * M * K * Cout,
+          hbmBytes: (2 * M * (Cin + Cout) + 8 * K * Cout) * bytesElem,
+          notes: 'Trục rút gọn B·H·W rất lớn ở tầng nông → bắt buộc Split-K=8.'
+        }
+      ];
+    } else if (this.arch === 'attn-naive') {
+      const B = 2 * s, H = 32, T = 2048, D = 4096, dk = D / H;
+      allStages = [
+        {
+          pass: 'Fwd',
+          name: '1. Fused QKV GEMM + Strided RoPE',
+          formula: '[Q,K,V] = X·W_qkvᵀ,  (q,k) ← RoPE(q,k)',
+          kernel: 'Tiled GEMM + 1D Elementwise RoPE',
+          parallelAxes: `M=B·T=${B * T}, N=3D=${3 * D}; Head×Token`,
+          seqAxes: `K=D=${D} cho GEMM; RoPE không reduction`,
+          grid: [Math.ceil((3 * D) / 128), Math.ceil((B * T) / 128), 1],
+          block: '256 threads',
+          sramKB: 96,
+          flops: 2 * B * T * D * (3 * D) + 6 * B * T * D,
+          hbmBytes: (B * T * D + 3 * D * D + 3 * B * T * D) * bytesElem,
+          notes: 'Split-head là phép view đổi stride (0 kernel).'
+        },
+        {
+          pass: 'Fwd',
+          name: '2. Batched GEMM Scores S = Q·Kᵀ/√d_k (Ghi O(T²)!)',
+          formula: 'S = (Q · Kᵀ) / √d_k  ∈ ℝ^(B×H×T×T)',
+          kernel: 'Batched Strided GEMM',
+          parallelAxes: `Grid.z = B·H=${B * H}, M=T=${T}, N=T=${T}`,
+          seqAxes: `K=d_k=${dk} tuần tự lát 32`,
+          grid: [Math.ceil(T / 128), Math.ceil(T / 128), B * H],
+          block: '256 threads',
+          sramKB: 64,
+          flops: 2 * B * H * T * T * dk,
+          hbmBytes: (2 * B * H * T * dk + B * H * T * T) * bytesElem,
+          notes: '⚠️ Nút thắt VRAM: ghi toàn bộ B·H·T² ra HBM!'
+        },
+        {
+          pass: 'Fwd',
+          name: '3. Causal Softmax P = Softmax(S) (Nghẽn HBM nặng)',
+          formula: 'P[i,:] = exp(S[i,:]-m) / Σ_j exp(S[i,j]-m)',
+          kernel: 'Row-wise Warp Reduction Softmax',
+          parallelAxes: `B·H·T=${B * H * T} hàng độc lập`,
+          seqAxes: `2 vòng Warp-Shuffle trên T=${T} cột (Max + Sum)`,
+          grid: [T, B * H, 1],
+          block: '256 threads (1 Block/row)',
+          sramKB: 8,
+          flops: 5 * B * H * T * T,
+          hbmBytes: (2 * B * H * T * T) * bytesElem,
+          notes: '⚠️ Đọc trọn S (O(T²)) rồi ghi lại trọn P (O(T²)) ra HBM!'
+        },
+        {
+          pass: 'Fwd',
+          name: '4. Batched GEMM O = P·V & Output Proj W_O',
+          formula: 'O = P·V,  Y = O·W_Oᵀ',
+          kernel: 'Batched GEMM + Tiled GEMM',
+          parallelAxes: `B·H=${B * H}, T=${T}, d_k=${dk}`,
+          seqAxes: `T=${T} (rút gọn P·V) và D=${D}`,
+          grid: [Math.ceil(D / 128), Math.ceil((B * T) / 128), 1],
+          block: '256 threads',
+          sramKB: 64,
+          flops: 2 * B * H * T * T * dk + 2 * B * T * D * D,
+          hbmBytes: (B * H * T * T + 3 * B * T * D + D * D) * bytesElem,
+          notes: 'Tiếp tục đọc lại P (O(T²)) từ HBM thêm lần nữa.'
+        },
+        {
+          pass: 'Bwd',
+          name: '5. Standard Attention Bwd (Lưu P & dP O(T²) trên HBM)',
+          formula: 'dV=PᵀdO, dP=dOVᵀ, dS=P⊙(dP-D), dQ=dSK, dK=dSᵀQ',
+          kernel: '4 Batched GEMMs + 1 Softmax Bwd',
+          parallelAxes: `B·H=${B * H} heads`,
+          seqAxes: `Lưu P, dP, dS kích thước O(B·H·T²) trong VRAM`,
+          grid: [Math.ceil(T / 128), Math.ceil(T / 128), B * H],
+          block: '256 threads',
+          sramKB: 64,
+          flops: 5 * B * H * T * T * dk * 2,
+          hbmBytes: (5 * B * H * T * T) * bytesElem,
+          notes: 'Bùng nổ VRAM vì phải giữ S/P từ Forward sang Backward.'
+        }
+      ];
+    } else {
+      const B = 2 * s, H = 32, T = 2048, D = 4096, dk = D / H, Br = 64, Bc = 64;
+      allStages = [
+        {
+          pass: 'Fwd',
+          name: '1. Fused QKV GEMM + RoPE',
+          formula: '[Q,K,V] = RoPE(X·W_qkvᵀ)',
+          kernel: 'Tiled GEMM + RoPE',
+          parallelAxes: `M=B·T=${B * T}, N=3D`,
+          seqAxes: `K=D=${D} tuần tự`,
+          grid: [Math.ceil((3 * D) / 128), Math.ceil((B * T) / 128), 1],
+          block: '256 threads',
+          sramKB: 96,
+          flops: 2 * B * T * D * (3 * D),
+          hbmBytes: (B * T * D + 3 * D * D + 3 * B * T * D) * bytesElem,
+          notes: 'Giữ nguyên GEMM tối ưu trước khi vào FlashAttention.'
+        },
+        {
+          pass: 'Fwd',
+          name: '2. FlashAttention-2 Fwd (Online Softmax trong SRAM)',
+          formula: 'O_i = Σ_j diag(e^(Δm))·O_i + P_ij·V_j  (Zero HBM S/P!)',
+          kernel: '1 Fused IO-Aware SRAM Kernel',
+          parallelAxes: `(B·H=${B * H}) × Query-Tile ⌈T/Br⌉=${Math.ceil(T / Br)}`,
+          seqAxes: `Lặp tuần tự qua KV-Tile j (bỏ 50% khối Causal j>i)`,
+          grid: [Math.ceil(T / Br), B * H, 1],
+          block: '128 threads (4 Warps/Q-tile)',
+          sramKB: 80,
+          flops: 2 * B * H * T * T * dk, // Causal saves half * 2 GEMMs ≈ 2 B H T^2 d_k
+          hbmBytes: (4 * B * H * T * dk) * bytesElem + B * H * T * 4,
+          notes: '★ Cắt sạch O(B·H·T²) HBM về O(B·H·T·d_k)! Chỉ ghi O & L_i (log-sum-exp).'
+        },
+        {
+          pass: 'Bwd',
+          name: '3. FlashAttention-2 Bwd (Đảo Grid KV-Tile + Tái tính P_ij)',
+          formula: 'P_ij = exp(Q_i K_jᵀ/√d_k - L_i) trên SRAM -> dK_j, dV_j, dQ_i',
+          kernel: 'Precompute D_i + KV-Tiled Recompute Kernel',
+          parallelAxes: `(B·H=${B * H}) × KV-Tile ⌈T/Bc⌉=${Math.ceil(T / Bc)} (0 atomic dK,dV)`,
+          seqAxes: `Lặp tuần tự qua Query-Tile i, tái tính S_ij, P_ij trong SRAM`,
+          grid: [Math.ceil(T / Bc), B * H, 1],
+          block: '256 threads (8 Warps)',
+          sramKB: 112,
+          flops: 5 * B * H * T * T * dk, // causal ~2.5x * 2
+          hbmBytes: (7 * B * H * T * dk) * bytesElem + 2 * B * H * T * 4,
+          notes: '★ Đổi ~20% FLOPs Tensor Core dư để tránh lưu toàn bộ ma trận T×T vào VRAM.'
+        }
+      ];
+    }
+
+    if (this.passMode === 'forward') return allStages.filter(st => st.pass === 'Fwd');
+    if (this.passMode === 'backward') return allStages.filter(st => st.pass === 'Bwd');
+    return allStages;
+  }
+
+  syncStageOptions() {
+    if (!this.stageSelect) return;
+    const stages = this.buildStages();
+    if (this.stageIdx >= stages.length || this.stageIdx < 0) this.stageIdx = 0;
+    this.stageSelect.innerHTML = stages
+      .map((st, idx) => `<option value="${idx}">[${st.pass}] ${st.name}</option>`)
+      .join('');
+    this.stageSelect.value = String(this.stageIdx);
+  }
+
+  render() {
+    const stages = this.buildStages();
+    if (!stages.length) return;
+    if (this.stageIdx >= stages.length || this.stageIdx < 0) this.stageIdx = 0;
+
+    const hw = this.gpus[this.gpuKey] || this.gpus.h100;
+    const st = stages[this.stageIdx];
+    const totalBlocks = st.grid[0] * st.grid[1] * st.grid[2];
+    const waves = Math.ceil(totalBlocks / hw.units);
+    const waveEff = totalBlocks / (waves * hw.units);
+    const gflops = st.flops / 1e9;
+    const hbmMiB = st.hbmBytes / (1024 * 1024);
+    const arithIntensity = st.flops / Math.max(1, st.hbmBytes);
+    const iCrit = (hw.tflops * 1e12) / (hw.bwGBs * 1e9);
+    const isComputeBound = arithIntensity >= iCrit;
+
+    this.renderCanvas(st, hw, totalBlocks, waves, waveEff, arithIntensity, iCrit, isComputeBound);
+
+    if (this.statsEl) {
+      this.statsEl.innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">LƯỚI SONG SONG (GRID · BLOCK)</div>
+            <div class="stat-value" style="color: var(--accent-indigo); font-size: 1.08rem;">(${st.grid[0]}, ${st.grid[1]}, ${st.grid[2]}) = ${totalBlocks.toLocaleString()} Blocks</div>
+            <div style="font-size: 0.76rem; color: var(--text-dim); margin-top: 0.25rem;">${waves} waves trên ${hw.units} ${hw.unitLabel} (Hiệu suất wave ${(waveEff * 100).toFixed(1)}%)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">TRỤC SONG SONG vs. TUẦN TỰ</div>
+            <div class="stat-value" style="color: var(--accent-cyan); font-size: 0.96rem;">⚡ ${st.parallelAxes}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.25rem;">🔁 ${st.seqAxes}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">CƯỜNG ĐỘ SỐ HỌC &amp; ROOF-LINE</div>
+            <div class="stat-value" style="color: ${isComputeBound ? 'var(--accent-emerald)' : 'var(--accent-amber)'};">${arithIntensity.toFixed(1)} FLOP/B</div>
+            <div style="font-size: 0.76rem; color: var(--text-dim); margin-top: 0.25rem;">${isComputeBound ? 'Compute-Bound (Tốt cho Tensor Core)' : 'Memory-Bound (Cần Fusion/Tiling)'} · I★=${iCrit.toFixed(0)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">FLOPs · BĂNG THÔNG HBM · SRAM</div>
+            <div class="stat-value" style="color: var(--text-bright); font-size: 1.08rem;">${gflops.toFixed(1)} GF · ${hbmMiB.toFixed(1)} MiB</div>
+            <div style="font-size: 0.76rem; color: var(--text-dim); margin-top: 0.25rem;">SRAM/LDS Tile: ${st.sramKB} KiB/Block · ${st.notes}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (this.tableEl) {
+      const rows = stages.map((item, i) => {
+        const active = i === this.stageIdx ? 'background: #eef4fa; font-weight: 600;' : '';
+        const itemI = item.flops / Math.max(1, item.hbmBytes);
+        const bound = itemI >= iCrit ? 'Compute-Bound' : 'Memory-Bound';
+        const gTot = item.grid[0] * item.grid[1] * item.grid[2];
+        return `<tr style="${active}">
+          <td><strong>[${item.pass}]</strong> ${item.name}</td>
+          <td><code>${item.kernel}</code></td>
+          <td>${item.parallelAxes}</td>
+          <td>${item.seqAxes}</td>
+          <td>(${item.grid.join(', ')}) · ${gTot}</td>
+          <td>${itemI.toFixed(1)} · ${bound}</td>
+        </tr>`;
+      }).join('');
+      this.tableEl.innerHTML = `
+        <div class="table-scroll-wrap">
+          <table class="heatmap-table lecture-table">
+            <thead>
+              <tr>
+                <th>Bước</th>
+                <th>Kernel GPU</th>
+                <th>Trục Song Song (Grid)</th>
+                <th>Trục Tuần Tự / Reduction</th>
+                <th>Grid (x, y, z)</th>
+                <th>I (FLOP/B) &amp; Nút Thắt</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+    this.renderComparison();
+  }
+
+  renderComparison() {
+    if (!this.compareEl) return;
+    const DATA = {
+      conv2d: {
+        note: 'Ví dụ cùng 1 lớp Conv2D trong U-Net ở cỡ B=8, C_in=C_out=256, H=W=64, bộ lọc 3×3:',
+        rows: [
+          ['Direct Conv', '0 byte trung gian; khó ép Tensor Core MMA nếu C_in nhỏ', 'Tốn nhiều chu kỳ với 3×3 thông thường', 'Depthwise Conv (MobileNet/ConvNeXt), Conv 1×1, lớp RGB đầu vào (C_in=3)'],
+          ['Explicit im2col + GEMM', 'Ghi ma trận X_col tốn 9× VRAM (~1.1 GiB riêng lớp này!)', 'Nghẽn nặng băng thông HBM ghi/đọc', 'Chỉ dùng cho CPU hoặc prototype nhanh; tránh dùng GPU kích thước lớn'],
+          ['Implicit GEMM (NHWC)', '0 byte im2col; giải mã (b,oh,ow) bằng fast_divmod trên SRAM', 'Đạt ~85–95% đỉnh Tensor Core qua mọi stride/dilation', 'Mặc định công nghiệp (cuDNN/CUTLASS/CK) cho U-Net, Diffusion, ResNet'],
+          ['Winograd F(2×2, 3×3)', 'Biến đổi gạch 4×4 trên SRAM, giảm 2.25× phép nhân (36→16)', 'Rất nhanh nhưng dễ sai số số học khi dùng FP16/lõi lớn', 'Tăng tốc chuyên dụng bộ lọc 3×3 stride=1 (VGG, ResNet, U-Net tầng giữa)'],
+          ['FFT Conv', 'Đệm phổ phức kích thước H×W (tốn bộ nhớ tạm)', 'Chi phí O(HW log(HW)) không phụ thuộc cỡ kernel K', 'Tích chập hạt nhân siêu lớn K ≥ 9×9 (mô phỏng vật lý, địa chấn, âm thanh)']
+        ]
+      },
+      norm: {
+        note: 'So sánh 4 phương pháp chuẩn hóa đặt ngay trước hoặc sau lớp tuyến tính/Conv2D:',
+        rows: [
+          ['BatchNorm', 'Rút gọn theo (B, H, W); cần SyncBatchNorm giữa nhiều GPU', 'Gộp biến mất hoàn toàn vào Conv khi Inference (0 chi phí)', 'CNN ảnh batch lớn (ImageNet BS ≥ 64: ResNet, ConvNet kinh điển, YOLO)'],
+          ['GroupNorm (G=32)', 'Rút gọn theo (C/G, H, W) độc lập từng mẫu b (0 AllReduce)', 'Two-pass Block Reduction + fuse SiLU/Residual', 'U-Net, Stable Diffusion, Object Detection khi Batch/GPU nhỏ (B=1–4)'],
+          ['LayerNorm', 'Rút gọn toàn bộ D đặc trưng trên từng token độc lập', 'Tính cả μ và σ² qua Warp-Shuffle 2 lượt', 'Transformer kinh điển (BERT, GPT-2, ViT, DiT Adaptive LayerNorm)'],
+          ['RMSNorm', 'Bỏ tính trung bình μ, chỉ chuẩn hóa căn bậc hai phương sai', 'Nhanh hơn LayerNorm 15–40% nhờ bớt truy cập HBM/lệnh', 'Chuẩn vàng mọi LLM hiện đại (LLaMA-3, Qwen-2.5, Mistral, DeepSeek, SmolLM)']
+        ]
+      },
+      upsample: {
+        note: 'Cùng một khúc phóng đại độ phân giải H×W → 2H×2W trong nhánh Decoder U-Net:',
+        rows: [
+          ['ConvTranspose2D (dgrad)', 'Dùng trực tiếp Implicit GEMM dgrad (không chèn 0 lên HBM)', 'Dễ tạo nhiễu bàn cờ (checkerboard) khi kernel không chia hết stride', 'GAN tạo ảnh thế hệ đầu (DCGAN, Pix2Pix), decoder gọn nhẹ'],
+          ['Bilinear/Nearest + Conv 3×3', 'Nội suy 1D nhẹ + 1 lớp Conv2D 3×3 Implicit GEMM', 'Triệt tiêu nhiễu bàn cờ, gradient trơn và ổn định nhất', 'U-Net Stable Diffusion (SDXL/SD1.5), phân đoạn ảnh y tế nnU-Net'],
+          ['PixelShuffle (Sub-pixel Conv)', 'Conv2D tạo r²·C_out kênh rồi đổi stride view/permute 0-copy', 'Dồn 100% tính toán vào Tensor Core dày đặc, sắc nét biên cao', 'Super-Resolution ảnh/video (Real-ESRGAN, SwinIR), VAE Decoder tốc độ cao']
+        ]
+      },
+      attention: {
+        note: 'Cùng một khúc tính Attention O = Softmax(QKᵀ/√d_k)·V ở ngữ cảnh dài T=8192:',
+        rows: [
+          ['Standard Eager MHA', 'Ghi/đọc ma trận S, P kích thước O(B·H·T²) (~16 GiB riêng S!)', 'Dễ OOM VRAM; bị nghẽn HBM nặng ở Softmax', 'Chỉ dùng khi T ≤ 256 hoặc cần xuất ma trận chú ý tường minh để debug'],
+          ['FlashAttention-2', '0 byte S/P trên HBM (chỉ lưu L_i O(BHT)); Online Softmax SRAM', 'Nhanh hơn 3–6×, cắt 99% VRAM chú ý, bỏ 50% khối Causal', 'Chuẩn mặc định cho Training & Prefill (LLM, ViT, DiT độ dài 1K–128K)'],
+          ['PagedAttention + FlashDecoding', 'Chia KV-Cache thành trang cố định + Split-KV song song trên T_kv', 'Lấp đầy toàn bộ 132 SMs kể cả khi Decode chỉ có T_q=1 token', 'Serving LLM sản xuất thông lượng cao (vLLM, SGLang, lfm25-inference)'],
+          ['Linear Attn / Mamba (SSM)', 'Trạng thái ẩn O(B·H·d_k²) cố định, không phình theo T', 'Training bằng Parallel Scan O(log T), Decode O(1)', 'Ngữ cảnh siêu dài hàng triệu token (Jamba Hybrid, genomics, audio)']
+        ]
+      },
+      optimizer: {
+        note: 'Cùng bước cập nhật trọng số hoặc tinh chỉnh ma trận W kích thước hàng tỉ tham số:',
+        rows: [
+          ['SGD + Momentum', 'Chỉ tốn ~8–12N byte; không cần moment bậc 2 v_t', 'Tổng quát hóa bề mặt ảnh tốt nhưng dễ kẹt trên Hessian lệch của LLM', 'Huấn luyện CNN/Vision (ResNet, YOLO) trên tập ảnh chuẩn'],
+          ['Fused AdamW', 'Tốn 16N byte (BF16 W/grad + FP32 master + m, v) cho 1 lượt quét HBM', 'Hội tụ ổn định nhanh trên Transformer/Diffusion nhờ thích ứng từng trục', 'Pretraining LLM, ViT, Diffusion (U-Net/DiT) khi đủ ngân sách VRAM'],
+          ['8-bit AdamW / Adafactor', 'Nén m, v xuống INT8 hoặc phân rã hạng 1 → chỉ tốn 6–10N byte', 'Giảm ~40–60% VRAM optimizer với sai số hội tụ rất nhỏ', 'Huấn luyện Full-model trên GPU đơn hạn chế VRAM (24 GiB)'],
+          ['LoRA / 4-bit QLoRA', 'Đóng băng W_0 (NF4 0.5B/param); chỉ tính gradient cho adapter B·A', 'Tiết kiệm > 85% VRAM, tốc độ tinh chỉnh nhanh và chống quên thảm họa', 'Fine-tuning LLM 7B–70B (SFT, DPO, GRPO) trên 1–2 GPU tầm trung']
+        ]
+      }
+    };
+    const item = DATA[this.compareKey] || DATA.conv2d;
+    const rowsHtml = item.rows.map(r => `<tr>
+      <td><strong>${r[0]}</strong></td>
+      <td>${r[1]}</td>
+      <td>${r[2]}</td>
+      <td>${r[3]}</td>
+    </tr>`).join('');
+    this.compareEl.innerHTML = `
+      <p style="font-size:0.84rem;color:var(--text-main);margin-bottom:0.65rem;">${item.note}</p>
+      <div class="table-scroll-wrap">
+        <table class="heatmap-table lecture-table">
+          <thead>
+            <tr>
+              <th>Phương pháp thay thế</th>
+              <th>Đặc tính phần cứng &amp; Bộ nhớ</th>
+              <th>Ưu / Nhược điểm so sánh</th>
+              <th>Use-case sử dụng thực tế</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  renderCanvas(st, hw, totalBlocks, waves, waveEff, arithIntensity, iCrit, isComputeBound) {
+    if (!this.canvas || !this.canvas.getContext) return;
+    const ctx = this.canvas.getContext('2d');
+    if (!ctx) return;
+
+    const w = this.canvas.width || 860;
+    const h = this.canvas.height || 340;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Ánh xạ Kernel: [${st.pass}] ${st.name}  |  ${st.formula}`, 18, 24);
+
+    // Box 1: Matrix -> Grid (Left)
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(18, 42, 260, 220);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(18, 42, 260, 220);
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('1. PHÂN RÃ MA TRẬN → GRID 2D/3D', 30, 62);
+
+    // Draw 4x4 tile grid illustration
+    const gx0 = 38, gy0 = 78, tileS = 30;
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const activeTile = (r === 1 && c === 2);
+        ctx.fillStyle = activeTile ? '#10b981' : '#334155';
+        ctx.fillRect(gx0 + c * (tileS + 4), gy0 + r * (tileS + 4), tileS, tileS);
+        ctx.strokeStyle = activeTile ? '#6ee7b7' : '#475569';
+        ctx.strokeRect(gx0 + c * (tileS + 4), gy0 + r * (tileS + 4), tileS, tileS);
+      }
+    }
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`Grid = (${st.grid[0]}, ${st.grid[1]}, ${st.grid[2]})`, 182, 102);
+    ctx.fillText(`= ${totalBlocks} Blocks`, 182, 122);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('■ 1 Block đang xử lý', 182, 148);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText(st.block, 30, 232);
+    ctx.fillText(`Phân bổ: ${waves} waves (${(waveEff * 100).toFixed(0)}%)`, 30, 250);
+
+    // Arrow 1 -> 2
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.moveTo(278, 152);
+    ctx.lineTo(300, 152);
+    ctx.stroke();
+
+    // Box 2: Inside 1 SM/CU - Sequential vs Parallel (Center)
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(300, 42, 270, 220);
+    ctx.strokeStyle = '#a78bfa';
+    ctx.strokeRect(300, 42, 270, 220);
+
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`2. BÊN TRONG 1 ${hw.unitLabel.slice(0, -1)} (SRAM ${st.sramKB} KiB)`, 312, 62);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(314, 78, 242, 62);
+    ctx.strokeStyle = '#22c55e';
+    ctx.strokeRect(314, 78, 242, 62);
+    ctx.fillStyle = '#4ade80';
+    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('SONG SONG HOÀN TOÀN (Thread / Warp):', 324, 98);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(st.parallelAxes.slice(0, 36), 324, 120);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(314, 152, 242, 68);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.strokeRect(314, 152, 242, 68);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('TUẦN TỰ / RÚT GỌN (K-Loop / Shuffle):', 324, 172);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(st.seqAxes.slice(0, 36), 324, 194);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(`Kernel: ${st.kernel.slice(0, 36)}`, 312, 248);
+
+    // Arrow 2 -> 3
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.moveTo(570, 152);
+    ctx.lineTo(592, 152);
+    ctx.stroke();
+
+    // Box 3: Roofline & HBM Gauge (Right)
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(592, 42, w - 610, 220);
+    ctx.strokeStyle = isComputeBound ? '#10b981' : '#f59e0b';
+    ctx.strokeRect(592, 42, w - 610, 220);
+
+    ctx.fillStyle = isComputeBound ? '#34d399' : '#fbbf24';
+    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('3. GIỚI HẠN PHẦN CỨNG (ROOFLINE)', 604, 62);
+
+    const barMaxW = Math.max(120, w - 636);
+    const ratio = Math.min(1, arithIntensity / Math.max(1, iCrit * 1.4));
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(604, 86, barMaxW, 24);
+    ctx.fillStyle = isComputeBound ? '#10b981' : '#f59e0b';
+    ctx.fillRect(604, 86, Math.max(8, barMaxW * ratio), 24);
+
+    // iCrit marker
+    const critX = 604 + barMaxW * (1 / 1.4);
+    ctx.strokeStyle = '#f43f5e';
+    ctx.beginPath();
+    ctx.moveTo(critX, 80);
+    ctx.lineTo(critX, 118);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`I = ${arithIntensity.toFixed(1)} FLOP/B  (I★ = ${iCrit.toFixed(0)})`, 604, 138);
+    ctx.fillText(`Trạng thái: ${isComputeBound ? 'Compute-Bound' : 'Memory-Bound'}`, 604, 160);
+    ctx.fillText(`FLOPs: ${(st.flops / 1e9).toFixed(1)} GFLOPs`, 604, 184);
+    ctx.fillText(`HBM Traffic: ${(st.hbmBytes / (1024 * 1024)).toFixed(1)} MiB`, 604, 206);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(`${hw.name}`, 604, 248);
+
+    // Bottom takeaway banner
+    ctx.fillStyle = '#172033';
+    ctx.fillRect(18, 276, w - 36, 46);
+    ctx.strokeStyle = '#334155';
+    ctx.strokeRect(18, 276, w - 36, 46);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`💡 Kết luận tối ưu: ${st.notes}`, 32, 304);
+  }
+}
 
 function initHardwareSimulations() {
   if (typeof document === 'undefined') return;
@@ -1977,6 +2656,11 @@ function initHardwareSimulations() {
     middlewareSimInst = new GpuMiddlewareBuilderSimulator();
     window.middlewareSimInst = middlewareSimInst;
   }
+
+  if (document.getElementById('mgm-canvas')) {
+    modelGpuMapInst = new ModelToGpuMapperSimulator();
+    window.modelGpuMapInst = modelGpuMapInst;
+  }
 }
 
 if (typeof document !== 'undefined') {
@@ -2006,6 +2690,7 @@ if (typeof document !== 'undefined') {
           if (timelineInst) timelineInst.render();
           if (rocmHipInst) rocmHipInst.render();
           if (middlewareSimInst) middlewareSimInst.render();
+          if (modelGpuMapInst) modelGpuMapInst.render();
         }, 60);
       });
     });

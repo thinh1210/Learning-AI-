@@ -102,6 +102,9 @@
         đẳng thức có thể kiểm tay được trên ví dụ số của sách.
       </p>
       <div class="ref-badges">
+        <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="ref-badge" style="border-color: var(--accent-indigo); color: var(--accent-indigo); font-weight: 700;">
+          📐 Chuyên đề 15 — Bản chất &amp; Tính chất Toán Nền tảng (Nhúng HTML tại đây)
+        </a>
         <a href="../docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html" class="ref-badge">
           📘 ch22 — Mathematics for Deep Learning (Nhúng HTML tại đây)
         </a>
@@ -144,6 +147,16 @@
             <strong>‖X − X₁‖<sub>F</sub> = σ₂</strong> (chính xác, không xấp xỉ).
           </p>
 
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="eigen"><span class="math-kw-sym">A, X</span><span>ma trận biến đổi đối xứng (A) và ma trận dữ liệu bất kỳ (X)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="eigen"><span class="math-kw-sym">Q, Λ</span><span>ma trận trực giao các vector riêng qᵢ và ma trận đường chéo trị riêng λᵢ</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="trace-det"><span class="math-kw-sym">tr(A), det(A)</span><span>vết (tổng trị riêng = tổng kéo giãn) và định thức (tích trị riêng = tỉ lệ thể tích)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="svd"><span class="math-kw-sym">U, Σ, Vᵀ</span><span>phân rã SVD: cơ sở không gian cột U, giá trị kỳ dị σᵢ và cơ sở dòng Vᵀ</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="svd"><span class="math-kw-sym">X_k, ‖·‖_F</span><span>xấp xỉ hạng k tốt nhất (Eckart–Young) và sai số chuẩn Frobenius còn lại (= σ_{k+1})</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
           <div class="math-box">
             \[ \mathbf{A}=\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top=\sum_{i=1}^{2}\lambda_i\,\mathbf{q}_i\mathbf{q}_i^\top,
                \qquad \operatorname{tr}(\mathbf{A})=\sum_i\lambda_i,\qquad \det(\mathbf{A})=\prod_i\lambda_i \]
@@ -206,6 +219,24 @@
             σ₁, σ₂; đường đứt nét đỏ = đường mức {xᵀAx = 1} với bán trục 1/√λᵢ (nghịch đảo của λ!);
             mũi tên vàng/hồng = q₁, q₂.
           </div>
+
+          <div class="method-compare-box">
+            <div class="method-compare-title">⚖️ Cùng một bài toán phân rã ma trận — So sánh đặc tính &amp; Use-Case</div>
+            <div class="method-compare-sub">Khi phân tích cấu trúc ma trận trong Deep Learning (nén trọng số, PCA hay giải hệ tuyến tính), ta có thể chọn 1 trong 4 phân rã tùy tính chất ma trận:</div>
+            <div class="table-scroll-wrap">
+              <table class="heatmap-table lecture-table">
+                <thead>
+                  <tr><th>Phương pháp</th><th>Điều kiện &amp; Độ phức tạp</th><th>Đặc tính hình học / ổn định</th><th>Use-case chuẩn</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Eigendecomposition (QΛQᵀ)</strong></td><td>Chỉ dùng cho ma trận vuông (thực đối xứng để có Q trực giao); O(n³)</td><td>Tách hướng bất biến qᵢ và độ co giãn λᵢ</td><td>Phân tích ma trận hiệp phương sai PCA, phổ đồ thị Laplacian, Hessian độ cong loss</td></tr>
+                  <tr><td><strong>SVD (UΣVᵀ)</strong></td><td>Mọi ma trận chữ nhật M×N bất kỳ; O(MN·min(M,N))</td><td><strong>Ổn định số học nhất</strong>, cho nghiệm xấp xỉ hạng k tối ưu toàn cục (Eckart–Young)</td><td>Khử nhiễu, hệ gợi ý cổ điển, nén ma trận trọng số LLM (SVD-LLM / LoRA init)</td></tr>
+                  <tr><td><strong>Cholesky (LLᵀ)</strong></td><td>Ma trận vuông đối xứng xác định dương (SPD); nhanh hơn SVD ~5–10×</td><td>Giải hệ Ax=b cực nhanh, tránh tính định thức trực tiếp</td><td>Suy luận Gaussian Process (ch18), bộ lọc Kalman, Newton Second-Order Optimizer</td></tr>
+                  <tr><td><strong>Low-Rank Adapter (BA)</strong></td><td>Xấp xỉ cập nhật ΔW = BA bậc r ≪ min(d_in, d_out) ngay khi training</td><td>Không cần tính SVD lặp lại, tiết kiệm &gt;85% VRAM trạng thái</td><td>Tinh chỉnh LLM (LoRA / QLoRA) trên 1 GPU thay vì phân rã SVD đầy đủ sau huấn luyện</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -230,6 +261,16 @@
             <strong>I = 0 ⇔ độc lập</strong>.
           </p>
 
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="entropy-ce"><span class="math-kw-sym">P(x), Q(x)</span><span>phân phối xác suất thật P (nhãn/dữ liệu) và phân phối mô hình dự đoán Q</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="entropy-ce"><span class="math-kw-sym">H(P), H(P,Q)</span><span>Entropy bất định nội tại của P và Cross-Entropy khi mã hóa P bằng Q</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="kl-div"><span class="math-kw-sym">D_KL(P‖Q)</span><span>phân kỳ Kullback–Leibler đo lượng bit dư thừa (không đối xứng, ≥ 0)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="js-div"><span class="math-kw-sym">D_JS(P‖Q), M</span><span>phân kỳ Jensen–Shannon đối xứng qua phân phối trung bình M = (P+Q)/2</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="mutual-info"><span class="math-kw-sym">I(X;Y)</span><span>thông tin tương hỗ đo độ phụ thuộc giữa biến X và Y (= 0 khi độc lập)</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
           <div class="math-box">
             \[ H(P)=-\sum_x P(x)\log P(x),\qquad H(P,Q)=-\sum_x P(x)\log Q(x) \]
             \[ D_{\mathrm{KL}}(P\Vert Q)=\sum_x P(x)\log\frac{P(x)}{Q(x)}=H(P,Q)-H(P)\ \ge 0 \]
@@ -363,6 +404,24 @@
               Bấm “⇔ Đặt về ĐỘC LẬP” để thấy I sụp về đúng 0.000000; bấm “phụ thuộc mạnh” để thấy
               I &gt; 0. Theo DPI (Bổ đề 22.L5): mọi biến đổi dữ liệu chỉ có thể <em>giảm</em> I.
             </div>
+
+            <div class="method-compare-box">
+              <div class="method-compare-title">⚖️ Cùng một bài toán đo khoảng cách phân phối — So sánh 5 thước đo &amp; Use-Case</div>
+              <div class="table-scroll-wrap">
+                <table class="heatmap-table lecture-table">
+                  <thead>
+                    <tr><th>Thước đo</th><th>Tính chất toán học</th><th>Hành vi tối ưu (Mode)</th><th>Use-case chuẩn</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Cross-Entropy H(P,Q)</strong></td><td>Bằng H(P) + D_KL(P‖Q); đạo hàm đơn giản ŷ − y</td><td>Phạt cực nặng nếu Q gán xác suất ≈ 0 cho nhãn đúng P</td><td>Phân loại đa lớp, Pretraining LLM (Next-Token Prediction)</td></tr>
+                    <tr><td><strong>Forward KL D_KL(P‖Q)</strong></td><td>Không đối xứng; bùng ∞ nếu P &gt; 0 mà Q = 0</td><td><strong>Mode-covering</strong> (phủ trùm mọi đỉnh dữ liệu thật)</td><td>Knowledge Distillation (Ép Student phủ hết phân phối của Teacher LLM)</td></tr>
+                    <tr><td><strong>Reverse KL D_KL(Q‖P)</strong></td><td>Không đối xứng; chặn giữ Q = 0 ở nơi P = 0</td><td><strong>Mode-seeking</strong> (bám chặt 1 đỉnh an toàn cao nhất)</td><td>RLHF / PPO / DPO giữ mô hình sinh không lệch khỏi π_ref; Variational Inference</td></tr>
+                    <tr><td><strong>Jensen–Shannon D_JS</strong></td><td>Đối xứng, luôn hữu hạn trong [0, log 2] kể cả khi lệch hỗ trợ</td><td>Bão hòa gradient khi 2 phân phối không chồng lấn</td><td>Phân tích lý thuyết GAN chuẩn (ch20) &amp; đo độ trôi dữ liệu mức vừa</td></tr>
+                    <tr><td><strong>Wasserstein (EMD)</strong></td><td>Đối xứng, có xét khoảng cách hình học giữa các điểm hỗ trợ</td><td>Gradient mượt ngay cả khi p_data và p_g tách rời nhau</td><td>WGAN-GP, Optimal Transport trong sinh ảnh/âm thanh &amp; căn chỉnh embedding</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -387,6 +446,16 @@
             <em>không</em> nghịch đảo ma trận trực tiếp.
           </p>
 
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="gp-kernel"><span class="math-kw-sym">k(x, x′)</span><span>hàm nhân (kernel) RBF đo độ tương đồng giữa 2 điểm dữ liệu</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="gp-kernel"><span class="math-kw-sym">σ_w², ℓ</span><span>phương sai tiên nghiệm (biên độ) và lengthscale ℓ (độ trơn đường cong)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="norms-cholesky"><span class="math-kw-sym">A = L·Lᵀ</span><span>ma trận hiệp phương sai cộng nhiễu σ²Iₙ và phân rã Cholesky L</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="gp-kernel"><span class="math-kw-sym">μ*^{hậu}, σ*²</span><span>kỳ vọng dự đoán hậu nghiệm và phương sai bất định tại điểm x*</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="gp-kernel"><span class="math-kw-sym">log p(y)</span><span>log hợp lý biên (Marginal Likelihood) tự cân bằng độ khớp và độ phức tạp</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
           <div class="math-box">
             \[ k(\mathbf{x},\mathbf{x}')=\sigma_w^2\exp\!\Big(-\frac{\lVert\mathbf{x}-\mathbf{x}'\rVert^2}{2\ell^2}\Big),\qquad
                \mathbf{A}=\mathbf{K}_{nn}+\sigma^2\mathbf{I}_n+\texttt{jitter}\,\mathbf{I}_n=\mathbf{L}\mathbf{L}^\top \]
@@ -452,6 +521,23 @@
             hạt nhân RBF, nhiễu Gauss đồng phương sai. Phương sai tại một điểm đã quan sát xấp xỉ
             σ² − σ⁴(𝐀⁻¹)<sub>ii</sub> ≈ σ² (chính xác bằng 0 khi σ² → 0), đúng như ch18 §3.2 [Bước 5.3].
           </div>
+
+          <div class="method-compare-box">
+            <div class="method-compare-title">⚖️ Cùng bài toán Hồi quy &amp; Định lượng Bất định — So sánh &amp; Use-Case</div>
+            <div class="table-scroll-wrap">
+              <table class="heatmap-table lecture-table">
+                <thead>
+                  <tr><th>Phương pháp</th><th>Chi phí huấn luyện / suy luận</th><th>Chất lượng bất định σ*</th><th>Use-case chuẩn</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Exact Gaussian Process (Cholesky)</strong></td><td>O(n³) huấn luyện; O(n²) mỗi điểm truy vấn</td><td><strong>Chuẩn mực vàng (chính xác đóng)</strong>, co về 0 ngay tại dữ liệu</td><td>Tối ưu hóa Bayes HPO (dưới 5 000 điểm), thí nghiệm vật lý/hóa học đắt đỏ</td></tr>
+                  <tr><td><strong>Bayesian Linear Regression</strong></td><td>O(nd² + d³) — tuyến tính theo số mẫu n</td><td>Tốt nếu đặc trưng φ(x) chọn đúng, không bị nổ khi n lớn</td><td>Contextual Bandits, gợi ý/quảng cáo thời gian thực (LinUCB)</td></tr>
+                  <tr><td><strong>Deep Ensemble (K mạng)</strong></td><td>K× chi phí train/infer mạng chuẩn trên GPU</td><td>Rất thực dụng trên dữ liệu ảnh/text quy mô hàng triệu mẫu</td><td>Xe tự hành, chẩn đoán hình ảnh y khoa yêu cầu báo độ tin cậy cao</td></tr>
+                  <tr><td><strong>MC Dropout</strong></td><td>1× train, K× forward với Dropout bật lúc infer</td><td>Rẻ hơn Ensemble nhưng thường đánh giá thấp bất định OOD</td><td>Ước lượng nhanh bất định cho mô hình thị giác/NLP đã triển khai sẵn</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -474,6 +560,15 @@
             khác nhau trên k trục thật sự ảnh hưởng, trong khi ngẫu nhiên thấy <em>N</em>.
           </p>
 
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="hpo-search"><span class="math-kw-sym">N, d, k</span><span>ngân sách đánh giá N, số chiều tìm kiếm d và số chiều thật sự ảnh hưởng k</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="hpo-search"><span class="math-kw-sym">m = ⌊N^{1/d}⌋</span><span>số điểm lưới mỗi trục khi chia đều N điểm vào d chiều</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="hpo-search"><span class="math-kw-sym">p, δ</span><span>xác suất vùng tối ưu hẹp p và ngưỡng rủi ro trượt δ</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="hpo-search"><span class="math-kw-sym">n_r, r_r, η</span><span>số cấu hình còn sống, tài nguyên epoch/vòng và hệ số loại η (Successive Halving)</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
           <div class="math-box">
             \[ \text{Lưới: } m=\big\lfloor N^{1/d}\big\rfloor,\qquad
                \#\{\text{hiệu dụng}\}=\prod_{j\in S}m_j\le N^{k/d},
@@ -582,6 +677,23 @@
               bị SH loại <em>vĩnh viễn</em>. Tăng η thì rẻ hơn nhưng loại nhầm nhiều hơn — đó là
               đánh đổi thật, không phải mẹo.
             </div>
+
+            <div class="method-compare-box">
+              <div class="method-compare-title">⚖️ Cùng bài toán Tìm Siêu Tham Số (HPO) — So sánh &amp; Use-Case</div>
+              <div class="table-scroll-wrap">
+                <table class="heatmap-table lecture-table">
+                  <thead>
+                    <tr><th>Chiến lược HPO</th><th>Cấu hình hiệu dụng / Song song</th><th>Điểm mạnh &amp; Hạn chế</th><th>Use-case chuẩn</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Grid Search</strong></td><td>Chỉ N^{k/d} cấu hình hiệu dụng; song song 100%</td><td>Lặp lại vô ích trên chiều kém quan trọng; nổ hàm mũ theo d</td><td>Chỉ dùng khi d ≤ 2 hoặc dò 1 dải Learning Rate nhỏ định sẵn</td></tr>
+                    <tr><td><strong>Random Search</strong></td><td>Đủ N giá trị phân biệt trên mọi trục; song song 100%</td><td>Không học từ kết quả vòng trước, nhưng đánh bại Grid khi k ≪ d</td><td><strong>Đường cơ sở bắt buộc</strong> mọi bài toán Deep Learning có ≥ 3 siêu tham số</td></tr>
+                    <tr><td><strong>Successive Halving / ASHA</strong></td><td>Cắt ngân sách ~9× nhờ dừng sớm; hỗ trợ bất đồng bộ nhiều GPU</td><td>Có thể loại nhầm mô hình dùng Warmup dài khởi đầu chậm</td><td>Huấn luyện CNN/LLM trên cụm nhiều GPU (Ray Tune ASHA)</td></tr>
+                    <tr><td><strong>Bayesian Opt (GP / TPE)</strong></td><td>Học bề mặt mất mát bằng GP (ch18), tuần tự chọn điểm có EI cao</td><td>Tìm điểm tối ưu tốt với ít mẫu (20–100 lần thử), nhưng khó song song ồ ạt</td><td>Tinh chỉnh pipeline đắt tiền (1 lần thử chạy hàng giờ, số GPU ít)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -605,6 +717,16 @@
             p<sub>g</sub> trôi về p<sub>data</sub> và C(G) tiến về <strong>−2·log2 = −1.386294</strong>.
           </p>
 
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="minimax-gan"><span class="math-kw-sym">G, D</span><span>bộ sinh ảnh giả (Generator) và bộ phân biệt thật/giả (Discriminator)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="minimax-gan"><span class="math-kw-sym">p_data, p_g</span><span>phân phối dữ liệu thật và phân phối do bộ sinh G tạo ra</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="minimax-gan"><span class="math-kw-sym">V(D, G)</span><span>hàm giá trị trò chơi minimax 2 người giữa D (max) và G (min)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="minimax-gan"><span class="math-kw-sym">D⋆(x)</span><span>bộ phân biệt tối ưu dạng đóng tại mỗi x (bằng 1/2 khi p_g = p_data)</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="js-div"><span class="math-kw-sym">C(G), D_JS</span><span>hàm mục tiêu của G khi thay D⋆, bằng −log 4 + 2·D_JS(p_data‖p_g)</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
           <div class="math-box">
             \[ V(D,G)=\mathbb{E}_{p_{\text{data}}}[\log D(\mathbf{x})]+\mathbb{E}_{p_g}[\log(1-D(\mathbf{x}))] \]
             \[ D^{\star}(\mathbf{x})=\frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x})+p_g(\mathbf{x})},
@@ -693,6 +815,23 @@
             nhưng C(G) chỉ nhích từ −0.121 lên −0.0002 — <strong>thước đo đã bão hoà, gradient gần bằng 0</strong>
             (động lực của WGAN ở ch20 §3.6).
           </div>
+
+          <div class="method-compare-box">
+            <div class="method-compare-title">⚖️ Cùng bài toán Mô hình Tạo sinh (Generative Models) — So sánh &amp; Use-Case</div>
+            <div class="table-scroll-wrap">
+              <table class="heatmap-table lecture-table">
+                <thead>
+                  <tr><th>Họ mô hình tạo sinh</th><th>Hàm mục tiêu &amp; Tốc độ lấy mẫu</th><th>Độ phủ đa dạng &amp; Ổn định</th><th>Use-case chuẩn</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Vanilla GAN (D_JS)</strong></td><td>Minimax D_JS; sinh ảnh chỉ <strong>1 bước forward</strong> (rất nhanh)</td><td>Dễ sụp mode (mode collapse), mất gradient khi hỗ trợ tách rời</td><td>Tạo ảnh siêu nhẹ/thời gian thực (StyleGAN chân dung, Pix2Pix, Super-Res)</td></tr>
+                  <tr><td><strong>WGAN-GP / Spectral Norm</strong></td><td>Khoảng cách Wasserstein-1 (ép 1-Lipschitz); 1 bước forward</td><td>Gradient trơn ngay cả khi p_g chưa chạm p_data, ổn định hơn Vanilla GAN</td><td>Sinh dữ liệu bảng/ảnh y tế có kiểm soát biên, tăng cường dữ liệu ít mẫu</td></tr>
+                  <tr><td><strong>VAE / VQ-VAE</strong></td><td>Cực đại hóa ELBO (Reconstruction + Reverse KL); 1 bước giải mã</td><td>Không bao giờ sụp mode, không gian ẩn mượt, nhưng ảnh hay bị mờ nhẹ</td><td><strong>Bộ nén không gian ẩn (Latent Space Encoder/Decoder)</strong> cho Stable Diffusion &amp; Video</td></tr>
+                  <tr><td><strong>Diffusion (DDPM / Flow Matching)</strong></td><td>Ước lượng nhiễu ε_θ (L_simple MSE); cần <strong>20–50 bước lặp</strong></td><td>Độ trung thực &amp; đa dạng cao nhất hiện nay, huấn luyện rất ổn định</td><td><strong>Chuẩn công nghiệp tạo ảnh &amp; video</strong> (Stable Diffusion, FLUX, DiT, Sora)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -715,6 +854,16 @@
             NDCG@3 rất khác</strong>: <em>RMSE thấp không bảo đảm xếp hạng tốt</em>.
           </p>
 
+          <div class="math-legend">
+            <div class="math-legend-title">📖 Giải thích từ khóa &amp; ký hiệu (bấm vào từng thẻ để xem bản chất &amp; kiến thức nền tảng)</div>
+            <div class="math-legend-items">
+              <button type="button" class="math-kw-chip" data-fundamental="mf-ndcg"><span class="math-kw-sym">r̂_ui, r_ui</span><span>điểm dự đoán và điểm đánh giá thật của user u cho item i trong tập Ω</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="mf-ndcg"><span class="math-kw-sym">μ, b_u, b_i</span><span>trung bình toàn cục, thiên vị riêng của user u và item i</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="mf-ndcg"><span class="math-kw-sym">p_u, q_i</span><span>vector nhúng ẩn k chiều của user u và item i</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="loss-opt"><span class="math-kw-sym">e_ui, λ, η</span><span>sai số dự đoán (r̂−r), hệ số điều chuẩn L₂ (chống quá khớp) và tốc độ học SGD</span><span class="math-kw-more">ⓘ</span></button>
+              <button type="button" class="math-kw-chip" data-fundamental="mf-ndcg"><span class="math-kw-sym">NDCG@K, HitRate@K</span><span>thước đo xếp hạng chuẩn hóa (trọng số cao cho Top đầu) và tỉ lệ trúng trong Top K</span><span class="math-kw-more">ⓘ</span></button>
+            </div>
+          </div>
           <div class="math-box">
             \[ \hat r_{ui}=\mu+b_u+b_i+\mathbf{p}_u^\top\mathbf{q}_i,\qquad
                \mathcal{L}=\sum_{(u,i)\in\Omega}\big(r_{ui}-\hat r_{ui}\big)^2
@@ -818,6 +967,23 @@
             cộng nhiễu nhỏ rồi làm tròn 0.5 điểm, để mọi con số ở đây kiểm tay lại được. Quy ước IDCG dùng
             <em>chính K vị trí đầu</em> (ch21 Bài 5) — quy ước khác (sắp toàn bộ danh sách ứng viên) cho số
             khác, phải ghi rõ khi báo cáo.
+          </div>
+
+          <div class="method-compare-box">
+            <div class="method-compare-title">⚖️ Cùng bài toán Hệ Gợi Ý &amp; Xếp Hạng (RecSys / Retrieval) — So sánh &amp; Use-Case</div>
+            <div class="table-scroll-wrap">
+              <table class="heatmap-table lecture-table">
+                <thead>
+                  <tr><th>Phương pháp</th><th>Hàm mất mát &amp; Kiến trúc</th><th>Độ trễ phục vụ &amp; Đặc tính xếp hạng</th><th>Use-case chuẩn</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Pointwise MF (MSE)</strong></td><td>Tối ưu (r_ui − r̂_ui)² từng ô quan sát độc lập</td><td>Cực nhanh (chấm tích vô hướng); hay co dự đoán về trung bình làm trùng thứ hạng</td><td>Dự đoán điểm rating tường minh (1–5 sao), đường cơ sở kiểm chứng hạng thấp</td></tr>
+                  <tr><td><strong>Pairwise BPR / LambdaRank</strong></td><td>Tối ưu trực tiếp xác suất cặp −log σ(x̂_ui − x̂_uj)</td><td><strong>Khớp trực tiếp mục tiêu NDCG / AUC</strong>, tách tốt Top-1 vs Top-K</td><td>Xếp hạng phản hồi ngầm (Implicit Feedback: click, xem hết video, mua hàng)</td></tr>
+                  <tr><td><strong>Two-Tower Bi-Encoder</strong></td><td>2 mạng MLP/Transformer tách rời p(u) và q(i), tìm qua ANN/HNSW</td><td>Trì hoãn tính tương tác → truy xuất <strong>hàng chục triệu item trong &lt; 10 ms</strong></td><td>Tầng Lọc ứng viên (Stage-1 Retrieval) trên YouTube, TikTok, e-commerce &amp; RAG</td></tr>
+                  <tr><td><strong>Cross-Encoder / DCNv2 Rerank</strong></td><td>Nối đặc trưng user+item cho Attention tương tác sâu từng cặp</td><td>Rất chính xác nhưng tốn FLOPs O(N_cand), chỉ chạy được trên 50–500 ứng viên</td><td>Tầng Xếp hạng tinh (Stage-2 Reranking) quyết định Top-10 hiển thị cuối cùng</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>

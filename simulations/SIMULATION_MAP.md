@@ -36,6 +36,7 @@
 | | `hardware_simulations.html` | `#tab-pipeline` | đệm kép, CUDA streams, đo sai khi không sync |
 | | `hardware_simulations.html` | `#tab-rocm-hip` | ENCCS AMD ROCm / HIP (`vectorAdd`, STREAM Triad, `hipify`, OpenMP offload) |
 | | `hardware_simulations.html` | `#tab-gpu-middleware` | Kiến trúc Middleware GPU (`TheRock`, `rocm-libraries`, HSA AQL, C-ABI & Origami) |
+| | `hardware_simulations.html` | `#tab-model-gpu-map` | Ánh xạ ma trận mô hình xuống kernel GPU (ANN / U-Net Implicit GEMM / FlashAttention-2) |
 | | `optimization_simulations.html` | `#tab-vram` | ngân sách VRAM $16\Psi$ byte & Chinchilla scaling |
 | | `ai_training_simulations.html` | `#tab-small-llm` | pretraining Small LLM (NanoGPT/SmolLM), MFU & gradient accumulation |
 | ch14 Thị giác máy tính | `detection_simulations.html` | `#tab-iou-nms` | IoU, NMS và tính phụ thuộc thứ tự |
@@ -84,6 +85,6 @@
 | 9 | Metrics & Ops | `metrics_simulations.html` | 5 | ch16, ch25, ch28, ch29 |
 | 10 | AI Training | `ai_training_simulations.html` | 4 | ch08, ch13, ch23, mono12 |
 | 11 | LLM Engineering | `llm_engineering_simulations.html` | 6 | ch23–ch27 |
-| 12 | Hardware | `hardware_simulations.html` | 8 | ch13, ch23, mono06, mono13 |
+| 12 | Hardware | `hardware_simulations.html` | 9 | ch13, ch23, mono06, mono13, mono14 |
 | 13 | Evolution & Papers | `evolution_tree.html` | 2 | ch01 |
-| | **Tổng** | **13 lab** | **62 tab** | **29/29 chương + GPU/Middleware/Training** |
+| | **Tổng** | **13 lab** | **63 tab** | **29/29 chương + GPU/Middleware/Mapping/Training** |
