@@ -784,6 +784,542 @@ const AI_LANDMARK_PAPERS = [
     mathTransition: "\\text{Unimodal LLM } P(\\mathbf{X}_a \\mid \\mathbf{X}_{\\text{instruct}}) \\longrightarrow \\mathbf{H}_v = \\mathbf{W}\\cdot g_{\\text{CLIP}}(\\mathbf{X}_v), \\quad P(\\mathbf{X}_a \\mid \\mathbf{H}_v, \\mathbf{X}_{\\text{instruct}})",
     formula: "\\mathbf{H}_v = \\mathbf{W}\\mathbf{Z}_v, \\quad \\mathbf{Z}_v = g(\\mathbf{X}_v), \\quad \\mathcal{L}_{\\text{LLaVA}}(\\theta) = -\\sum_{i=1}^L \\log P_\\theta\\left(x_i \\;\\middle|\\; \\mathbf{X}_{v}, \\mathbf{X}_{\\text{instruct}, <i}, \\mathbf{X}_{a, <i}\\right)",
     breakthrough: "Chiếu trực tiếp đặc trưng lưới thị giác từ CLIP ViT-L/14 vào không gian nhúng từ của LLaMA/Vicuna và tinh chỉnh trên dữ liệu hội thoại đa phương thức, đặt nền móng cho các VLM hiện đại."
+  },
+  {
+    id: "46_dreamerv3_2023",
+    num: "46",
+    title: "Mastering Diverse Domains through World Models (DreamerV3)",
+    authors: "Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, Timothy Lillicrap",
+    year: 2023,
+    domain: "robotics",
+    era: "foundation",
+    arxiv: "https://arxiv.org/abs/2301.04104",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa VAE (36), DreamerV1/V2 và PPO (27). Chuẩn hóa RSSM rời rạc + symlog để giải quyết sự biến thiên thang đo phần thưởng giữa các môi trường.",
+    citedBy: "Dreamer 4 (64), Modern Latent World-Model RL",
+    mathTransition: "\\text{Task-Specific Reward Scaling} \\longrightarrow \\operatorname{symlog}(x) = \\operatorname{sign}(x)\\ln(|x|+1), \\quad z_t \\sim \\text{Categorical}(32\\times 32)",
+    formula: "\\mathbf{h}_t = f_\\phi(\\mathbf{h}_{t-1}, \\mathbf{z}_{t-1}, \\mathbf{a}_{t-1}), \\quad q_\\phi(\\mathbf{z}_t\\mid\\mathbf{h}_t,\\mathbf{x}_t) \\leftrightarrow p_\\phi(\\hat{\\mathbf{z}}_t\\mid\\mathbf{h}_t)",
+    breakthrough: "Dùng một bộ siêu tham số duy nhất kết hợp biến đổi symlog và cân bằng KL để học trong trí tưởng tượng qua hàng chục miền khác nhau, thu thập kim cương Minecraft từ con số 0."
+  },
+  {
+    id: "47_act_aloha_2023",
+    num: "47",
+    title: "Learning Fine-Grained Bimanual Manipulation (ACT / ALOHA)",
+    authors: "Tony Z. Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn",
+    year: 2023,
+    domain: "robotics",
+    era: "foundation",
+    arxiv: "https://arxiv.org/abs/2304.13705",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa Transformer (15) và VAE (36). Giải bài toán lỗi tích lũy O(\\epsilon T^2) khi dự đoán từng bước trong thao tác hai tay tinh vi.",
+    citedBy: "Diffusion Policy (48), pi0 (52), OpenVLA-OFT (56)",
+    mathTransition: "\\pi_\\theta(\\mathbf{a}_t \\mid \\mathbf{o}_t) \\longrightarrow \\text{CVAE Action Chunking } \\mathbf{A}_t = [\\mathbf{a}_t, \\dots, \\mathbf{a}_{t+H-1}] + \\text{Temporal Ensembling}",
+    formula: "\\mathbf{a}_t^{\\text{exec}} = \\frac{\\sum_{i=0}^{H-1} \\exp(-m\\cdot i)\\,\\hat{\\mathbf{a}}_t^{(t-i)}}{\\sum_{i=0}^{H-1} \\exp(-m\\cdot i)}",
+    breakthrough: "Đặt chuẩn Action Chunking H bước và Temporal Ensembling giúp cặp tay robot ALOHA mở nắp cốc, cắm cáp và gấp vật mềm ở 50 Hz với chỉ ~50 demo."
+  },
+  {
+    id: "48_diffusion_policy_2023",
+    num: "48",
+    title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    authors: "Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin Burchfiel, Shuran Song",
+    year: 2023,
+    domain: "robotics",
+    era: "foundation",
+    arxiv: "https://arxiv.org/abs/2305.12171",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa DDPM (39) và ACT (47). Khắc phục thảm họa hành động trung bình của MSE Behavior Cloning trên phân phối đa đỉnh.",
+    citedBy: "pi0 (52), GR00T N1 (58), UVA (57), FPO (62)",
+    mathTransition: "\\min_\\theta \\|\\pi_\\theta(\\mathbf{o}_t)-\\mathbf{a}_t\\|_2^2 \\text{ (Mean Collapse)} \\longrightarrow \\text{Denoising } \\mathbf{A}_t^{k-1} = \\alpha(\\mathbf{A}_t^k - \\gamma_k\\boldsymbol{\\epsilon}_\\theta(\\mathbf{A}_t^k,\\mathbf{o}_t,k) + \\sigma_k\\mathbf{z})",
+    formula: "\\mathcal{L}_{\\text{diff}}(\\theta) = \\mathbb{E}_{k, \\mathbf{A}_t^0, \\boldsymbol{\\epsilon}}\\left[\\left\\|\\boldsymbol{\\epsilon}_\\theta\\left(\\sqrt{\\bar{\\alpha}_k}\\mathbf{A}_t^0 + \\sqrt{1-\\bar{\\alpha}_k}\\boldsymbol{\\epsilon},\\, \\mathbf{o}_t,\\, k\\right) - \\boldsymbol{\\epsilon}\\right\\|_2^2\\right]",
+    breakthrough: "Chuyển bài toán điều khiển robot từ hồi quy giá trị trung bình sang lấy mẫu phân phối đa đỉnh bằng khuếch tán trên Action Chunk, tăng vượt trội độ ổn định thao tác."
+  },
+  {
+    id: "49_rt2_2023",
+    num: "49",
+    title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    authors: "Anthony Brohan, Noah Brown, Justice Carbajal et al. (Google DeepMind)",
+    year: 2023,
+    domain: "robotics",
+    era: "foundation",
+    arxiv: "https://arxiv.org/abs/2307.15818",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa Transformer (15), ViT (40) và VLM (PaLI-X / LLaVA 45). Khai sinh khái niệm Vision-Language-Action (VLA).",
+    citedBy: "OpenVLA (51), pi0 (52), OpenVLA-OFT (56)",
+    mathTransition: "\\text{Separate VLM + Policy} \\longrightarrow \\text{Co-Fine-Tuning } p_\\theta(\\mathbf{a}^{\\text{256-bin}}_1,\\dots,\\mathbf{a}_7 \\mid \\mathbf{o}_t, l) \\text{ as Text Tokens}",
+    formula: "a_i^{\\text{token}} = \\operatorname{round}\\left(255 \\cdot \\frac{a_i - a_{i,\\min}}{a_{i,\\max} - a_{i,\\min}}\\right) \\in \\mathcal{V}_{\\text{LLM}}",
+    breakthrough: "Lượng tử hóa hành động thành 256 token trong từ vựng LLM và co-train cùng dữ liệu VQA web, chứng minh năng lực suy luận ngữ nghĩa tổng quát hóa sang điều khiển robot."
+  },
+  {
+    id: "50_tdmpc2_2023",
+    num: "50",
+    title: "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+    authors: "Nicklas Hansen, Hao Su, Xiaolong Wang",
+    year: 2023,
+    domain: "robotics",
+    era: "foundation",
+    arxiv: "https://arxiv.org/abs/2310.16828",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa TD Learning & DreamerV3 (46). Bỏ qua Decoder tái tạo pixel tốn kém để học Implicit World Model siêu gọn.",
+    citedBy: "Dreamer 4 (64), Multi-Task Continuous Robotics RL",
+    mathTransition: "\\text{Pixel-Reconstruction World Model} \\longrightarrow \\text{Implicit Latent Dynamics } \\mathbf{z}_{t+1} = d_\\phi(\\mathbf{z}_t,\\mathbf{a}_t) + \\text{MPPI Test-Time Search}",
+    formula: "\\mathbf{a}_{0:H}^* = \\sum_{i=1}^N \\frac{\\exp\\left(\\tau J(\\mathbf{A}^{(i)})\\right)}{\\sum_j \\exp\\left(\\tau J(\\mathbf{A}^{(j)})\\right)} \\mathbf{A}^{(i)}, \\quad J = \\sum_{t=0}^{H-1}\\gamma^t R_\\phi + \\gamma^H Q_\\phi",
+    breakthrough: "Loại bỏ hoàn toàn bộ giải mã ảnh, huấn luyện thành công một Latent World Model 317M tham số kiểm soát cùng lúc 80+ tác vụ điều khiển liên tục đa thân bằng MPPI."
+  },
+  {
+    id: "51_openvla_2024",
+    num: "51",
+    title: "OpenVLA: An Open-Source Vision-Language-Action Model",
+    authors: "Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti et al. (Stanford / Berkeley)",
+    year: 2024,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2406.09246",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa LLaMA (24), LoRA (22), ViT (40) và RT-2 (49). Kết hợp dual visual encoder DINOv2 + SigLIP nối vào Llama 2 7B.",
+    citedBy: "OpenVLA-OFT (56), iRe-VLA, SimpleVLA-RL (63)",
+    mathTransition: "\\text{Closed Proprietary RT-2} \\longrightarrow \\text{Open 7B (DINOv2+SigLIP) on 970k Open X-Embodiment Trajectories + LoRA Fine-Tune}",
+    formula: "\\mathcal{L}_{\\text{OpenVLA}}(\\theta) = -\\sum_{k=1}^{7} \\log p_\\theta\\left(a_k^{\\text{bin}} \\mid \\mathbf{Z}_{\\text{DINO}\\oplus\\text{SigLIP}}(\\mathbf{o}_t),\\, l,\\, a_{<k}\\right)",
+    breakthrough: "Mô hình VLA 7B mã nguồn mở đầu tiên vượt trội RT-2-X (55B) nhờ ghép đặc trưng không gian DINOv2 với ngữ nghĩa SigLIP và hỗ trợ LoRA/QLoRA trên 1 GPU."
+  },
+  {
+    id: "52_pi0_2024",
+    num: "52",
+    title: "pi_0: A Vision-Language-Action Flow Model for General Robot Control",
+    authors: "Kevin Black, Noah Brown, Danny Driess et al. (Physical Intelligence)",
+    year: 2024,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2410.24164",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa LLaVA (45), Diffusion Policy (48), ACT (47). Đưa Conditional Flow Matching vào VLA Action Expert.",
+    citedBy: "pi_0.5 (59), pi*_0.6 RECAP (65), FPO (62), GR00T N1 (58)",
+    mathTransition: "\\text{Slow Discrete Tokens / Curved Diffusion} \\longrightarrow \\text{VLM KV-Cache + Straight-Line Flow Matching Action Expert (50 Hz)}",
+    formula: "\\mathbf{A}^\\tau = \\tau\\mathbf{A} + (1-\\tau)\\boldsymbol{\\epsilon}, \\qquad \\mathcal{L}_{\\text{CFM}}(\\theta) = \\mathbb{E}_{\\tau,\\mathbf{A},\\boldsymbol{\\epsilon}}\\left[\\left\\|\\mathbf{v}_\\theta(\\mathbf{A}^\\tau,\\mathbf{o}_t,\\mathbf{s}_t,l,\\tau) - (\\mathbf{A}-\\boldsymbol{\\epsilon})\\right\\|_2^2\\right]",
+    breakthrough: "Đạt tần số điều khiển liên tục 50 Hz bằng 10 bước tích phân Euler thẳng của Flow Matching trên kiến trúc PaliGemma + Action Expert, gấp áo và dọn bàn đa thân robot."
+  },
+  {
+    id: "53_hil_serl_2024",
+    num: "53",
+    title: "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL (HIL-SERL)",
+    authors: "Jianlan Luo, Charles Xu, Jeffrey Wu, Sergey Levine (UC Berkeley)",
+    year: 2024,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2410.21845",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa SAC Off-Policy RL và SERL. Kết hợp Vision Success Classifier + can thiệp người thật qua gamepad.",
+    citedBy: "ConRFT, pi*_0.6 RECAP (65)",
+    mathTransition: "\\text{Pure Sim RL or Pure BC} \\longrightarrow \\text{Off-Policy RLPD/SAC (50\\% Demo + 50\\% Online + Human Gamepad Interventions)}",
+    formula: "y_t = r_{\\text{cls}}(\\mathbf{o}_{t+1}) + \\gamma\\,\\mathbb{E}_{\\mathbf{a}'\\sim\\pi}\\left[\\min_{i=1,2} Q_{\\bar{\\theta}_i}(\\mathbf{s}_{t+1},\\mathbf{a}') - \\alpha\\log\\pi(\\mathbf{a}'\\mid\\mathbf{s}_{t+1})\\right]",
+    breakthrough: "Đạt ~100% thành công chỉ sau 1–2.5 giờ học trực tiếp trên robot thật ở các tác vụ lắp bo mạch, cắm cáp USB và xoáy ốc đòi hỏi phản hồi lực tiếp xúc."
+  },
+  {
+    id: "54_dino_wm_2024",
+    num: "54",
+    title: "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+    authors: "Gaoyue Zhou, Hengkai Pan, Yann LeCun, Lerrel Pinto (NYU / Meta AI)",
+    year: 2024,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2411.04983",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa ViT (40), DINOv2 và TD-MPC2 (50). Dùng thẳng patch tokens đóng băng của DINOv2 làm không gian trạng thái động lực học.",
+    citedBy: "V-JEPA 2-AC (60), Latent Feature World Models",
+    mathTransition: "\\text{Pixel-Level World Model} \\longrightarrow \\text{Frozen DINOv2 Spatial Patch Predictor } \\hat{\\mathbf{z}}_{t+1} = p_\\theta(\\mathbf{z}_{t-H:t}, \\mathbf{a}_{t-H:t})",
+    formula: "\\mathbf{a}_{t:t+T-1}^* = \\arg\\min_{\\mathbf{a}_{t:t+T-1}} \\left\\| \\hat{\\mathbf{z}}_{t+T}(\\mathbf{z}_t, \\mathbf{a}_{t:t+T-1}) - E_{\\text{DINO}}(\\mathbf{o}_{\\text{goal}}) \\right\\|_2^2",
+    breakthrough: "Chứng minh mô hình động lực học trên đặc trưng DINOv2 đóng băng có thể lập kế hoạch zero-shot hướng tới ảnh mục tiêu mà không cần hàm reward hay học policy trước."
+  },
+  {
+    id: "55_asap_2025",
+    num: "55",
+    title: "ASAP: Aligning Simulation and Real-World Physics for Agile Humanoid Skills",
+    authors: "Tairan He, Jiawei Gao, Wenli Xiao et al. (CMU / NVIDIA)",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2502.01143",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa PPO (27) & Domain Randomization. Học Delta Action Model hiệu chỉnh trực tiếp sai lệch động lực giữa Isaac/MuJoCo và phần cứng thật.",
+    citedBy: "Whole-Body Humanoid Sim2Real Pipelines",
+    mathTransition: "\\text{Blind Domain Randomization} \\longrightarrow \\text{Residual Delta Action } \\min_\\psi \\|\\mathcal{T}_{\\text{sim}}(\\mathbf{s}_t, \\mathbf{a}_t + g_\\psi(\\mathbf{s}_t, \\mathbf{a}_t)) - \\mathbf{s}_{t+1}^{\\text{real}}\\|_2^2",
+    formula: "\\mathbf{a}_t^{\\text{sim}} = \\mathbf{a}_t + \\Delta\\mathbf{a}_t, \\qquad \\Delta\\mathbf{a}_t = g_\\psi(\\mathbf{s}_t, \\mathbf{a}_t) \\implies \\pi_{\\text{PPO}} \\text{ fine-tuned zero-shot}",
+    breakthrough: "Thu hẹp triệt để khoảng cách Sim2Real, giúp robot hình người Unitree G1 thực hiện các động tác bật nhảy cao, đá bóng và xoay người linh hoạt ngoài đời thực."
+  },
+  {
+    id: "56_openvla_oft_2025",
+    num: "56",
+    title: "Fine-Tuning Vision-Language-Action Models: Optimizing Speed & Success (OpenVLA-OFT)",
+    authors: "Moo Jin Kim, Chelsea Finn, Percy Liang (Stanford University)",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2502.19645",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa trực tiếp OpenVLA (51) và ACT (47). Xóa bỏ bottleneck sinh từng token tự hồi quy của VLA đời đầu.",
+    citedBy: "SimpleVLA-RL (63), High-Frequency Continuous VLAs",
+    mathTransition: "\\text{Autoregressive 7}\\times H\\text{ Discrete Decoding (3 Hz)} \\longrightarrow \\text{Parallel Decoding + Action Chunking + L1 Continuous Regression (26}\\times\\text{ Speed)}",
+    formula: "\\mathcal{L}_{\\text{OFT}}(\\theta) = \\frac{1}{H} \\sum_{k=0}^{H-1} \\left\\| \\hat{\\mathbf{a}}_{t+k}^{\\text{parallel}}(\\mathbf{o}_t, l) - \\mathbf{a}_{t+k}^* \\right\\|_1",
+    breakthrough: "Thay giải mã nối tiếp bằng Parallel Decoding + hồi quy L1 + FiLM giúp OpenVLA tăng tốc suy luận 26x lên >70 Hz và nhảy vọt độ chính xác trên LIBERO/ALOHA."
+  },
+  {
+    id: "57_uva_2025",
+    num: "57",
+    title: "Unified Video Action Model (UVA)",
+    authors: "Shuang Li, Yihuai Gao, Dorsa Sadigh, Shuran Song, Yunzhu Li (Stanford / Columbia)",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2503.00200",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa Diffusion Policy (48) và LDM (42). Giải quyết bài toán mô hình video quá chậm cho điều khiển real-time.",
+    citedBy: "WorldVLA (61), Modern Decoupled World Action Models",
+    mathTransition: "\\text{Sequential Video Rollout } \\to \\text{ Action} \\longrightarrow \\text{Joint Video-Action Latent } \\mathbf{z}_{\\text{joint}} + \\text{Decoupled Action Head (Bypass Video at Inference)}",
+    formula: "\\mathcal{L}_{\\text{UVA}} = \\mathcal{L}_{\\text{diff}}^{\\text{video}}(\\mathbf{o}_{t+1:T} \\mid \\mathbf{z}_{\\text{joint}}) + \\lambda\\,\\mathcal{L}_{\\text{diff}}^{\\text{act}}(\\mathbf{A}_t \\mid \\mathbf{z}_{\\text{joint}})",
+    breakthrough: "Học không gian ẩn chung giữa video và hành động nhưng tách hai đầu giải mã nhẹ: lúc chạy thật tắt nhánh sinh video để đạt tốc độ cao mà vẫn giữ hiểu biết vật lý."
+  },
+  {
+    id: "58_groot_n1_2025",
+    num: "58",
+    title: "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    authors: "NVIDIA GEAR Team (Linxi 'Jim' Fan, Yuke Zhu et al.)",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2503.14734",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa DiT (43), pi0 (52) và Humanoid Control. Khởi xướng kiến trúc Dual-System mở cho Humanoid đa tác vụ.",
+    citedBy: "DreamZero (67), Generalist Humanoid Foundation Models",
+    mathTransition: "\\text{Single Monolithic Policy} \\longrightarrow \\text{System 2 (Slow VLM Scene/Task Reasoning)} \\oplus \\text{System 1 (Fast DiT Flow Motor Control)}",
+    formula: "\\mathbf{A}_t^{\\tau + \\delta} = \\mathbf{A}_t^\\tau + \\delta \\cdot \\operatorname{DiT}_{\\text{Sys1}}\\left(\\mathbf{A}_t^\\tau,\\, \\mathbf{H}_{\\text{VLM}}^{\\text{Sys2}},\\, \\mathbf{s}_t^{\\text{prop}},\\, \\tau\\right)",
+    breakthrough: "Tách suy luận chậm System 2 và mạng khuếch tán DiT nhanh System 1, học từ đồng thời video người thật (egocentric), synthetic sim và quỹ đạo robot thật."
+  },
+  {
+    id: "59_pi05_2025",
+    num: "59",
+    title: "pi_0.5: A Vision-Language-Action Model with Open-World Generalization",
+    authors: "Physical Intelligence Research Team",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2504.16054",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Nâng cấp trực tiếp từ pi_0 (52). Mở rộng co-training dị thể sang phân cấp nhiệm vụ con và môi trường nhà hoàn toàn chưa từng thấy.",
+    citedBy: "pi*_0.6 RECAP (65), Open-World Mobile Manipulation",
+    mathTransition: "\\text{Single-Home/Lab VLA } p(\\mathbf{A}_t \\mid \\mathbf{o}_t, l) \\longrightarrow \\text{Hierarchical Co-Training } p(\\hat{l}_{\\text{sub}} \\mid \\mathbf{o}_t, l)\\cdot p(\\mathbf{A}_t \\mid \\mathbf{o}_t, \\hat{l}_{\\text{sub}})",
+    formula: "\\mathcal{L}_{\\pi_{0.5}} = \\mathcal{L}_{\\text{CE}}^{\\text{sub-task}}(\\hat{l}_{\\text{sub}} \\mid \\mathbf{o}_t, l) + \\mathcal{L}_{\\text{CFM}}(\\mathbf{A}_t \\mid \\mathbf{o}_t, \\hat{l}_{\\text{sub}}) + \\mathcal{L}_{\\text{web/VQA}}",
+    breakthrough: "Co-train trên dữ liệu đa robot, phát hiện vật thể web và phân rã câu lệnh con giúp robot đi vào căn nhà xa lạ hoàn toàn mới để dọn bếp và phòng ngủ."
+  },
+  {
+    id: "60_vjepa2_2025",
+    num: "60",
+    title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    authors: "Mido Assran, Adrien Bardes, Yann LeCun, Nicolas Ballas et al. (Meta FAIR)",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2506.09985",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa ViT (40), DINO-WM (54) và I-JEPA. Mở rộng JEPA sang 1M giờ video internet + Action-Conditioned Planner (V-JEPA 2-AC).",
+    citedBy: "V-JEPA 2.1, RoboJEPA, Latent World Action Models",
+    mathTransition: "\\text{Task-Trained Pixel Dynamics} \\longrightarrow \\text{1B ViT-g Latent Tube Prediction (>1M hrs Video)} + \\text{62h Action-Conditioned Predictor}",
+    formula: "\\mathcal{L}_{\\text{JEPA}} = \\left\\|P_\\theta(\\tilde{\\mathbf{z}}_{\\text{ctx}}) - \\operatorname{sg}(\\bar{E}_\\phi(\\mathbf{x}_{\\text{tgt}}))\\right\\|_1, \\quad \\mathbf{a}_{1:T}^* = \\arg\\min \\|\\hat{\\mathbf{z}}_{t+T} - \\mathbf{z}_{\\text{goal}}\\|_1",
+    breakthrough: "Đóng băng backbone ViT-g 1B học từ >1 triệu giờ video, chỉ thêm predictor nhẹ với 62h dữ liệu robot (Droid) là đủ cho tay máy Franka lập kế hoạch pick-and-place zero-shot."
+  },
+  {
+    id: "61_worldvla_2025",
+    num: "61",
+    title: "WorldVLA: Towards Autoregressive Action World Model",
+    authors: "Jun Cen, Chaohui Yu, Hangjie Yuan et al.",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2506.21539",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa OpenVLA (51) và Autoregressive World Models. Hợp nhất sinh ảnh tương lai và hành động trong 1 mô hình tự hồi quy duy nhất.",
+    citedBy: "Unified Autoregressive World Action Models",
+    mathTransition: "\\text{One-Way } (\\mathbf{o}_t, l) \\to \\mathbf{a}_t \\longrightarrow \\text{Bidirectional Autoregressive } (\\mathbf{o}_t, \\mathbf{a}_t) \\leftrightarrow \\mathbf{o}_{t+1} + \\text{Chunk Attention Mask}",
+    formula: "p_\\Theta(\\mathbf{o}_{t+1}, \\mathbf{A}_t \\mid \\mathbf{o}_t, l) = \\prod_{j} p_\\Theta(y_j \\mid y_{<j}, \\mathbf{M}_{\\text{chunk-isolate}})",
+    breakthrough: "Tận dụng dự đoán ảnh tương lai để dạy VLA hiểu quy luật vật lý tiếp xúc, đồng thời dùng attention mask cô lập lỗi giữa các token hành động trong chunk."
+  },
+  {
+    id: "62_fpo_2025",
+    num: "62",
+    title: "Flow Matching Policy Gradients (FPO) & Reinforcement Learning for Flow Policies",
+    authors: "David McAllister, Brent Yi, Pieter Abbeel et al.",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2507.21053",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa PPO (27) và Conditional Flow Matching (pi0 52). Khắc phục bất khả tích khi tính log pi_theta(a|o) qua ODE Jacobian trace.",
+    citedBy: "Flow-Matching VLA Post-Training Pipelines",
+    mathTransition: "\\text{Intractable } \\log\\pi_\\theta(\\mathbf{a}\\mid\\mathbf{o}) \\text{ ODE Trace} \\longrightarrow \\text{CFM ELBO Ratio } \\hat{r}_t^{\\text{FPO}}(\\theta) = \\exp(\\hat{\\mathcal{L}}_{\\text{CFM}}^{\\text{old}} - \\hat{\\mathcal{L}}_{\\text{CFM}}^{\\theta})",
+    formula: "L^{\\text{FPO}}(\\theta) = \\hat{\\mathbb{E}}_t\\left[\\min\\Big(\\hat{r}_t^{\\text{FPO}}(\\theta)\\hat{A}_t,\\; \\operatorname{clip}(\\hat{r}_t^{\\text{FPO}}(\\theta), 1-\\epsilon, 1+\\epsilon)\\hat{A}_t\\Big)\\right]",
+    breakthrough: "Cho phép chạy thẳng thuật toán PPO clipping ổn định lên chính sách Flow Matching / Diffusion đa đỉnh mà không cần Backprop qua chuỗi tích phân ODE nhiều bước."
+  },
+  {
+    id: "63_simplevla_rl_2025",
+    num: "63",
+    title: "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+    authors: "Haozhan Li, Yuxin Zuo, Jiale Yu et al.",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2509.09674",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa trực tiếp GRPO / DeepSeek-R1 (30, 32) và OpenVLA-OFT (56). Đưa công thức RL suy luận LLM sang tác vụ điều khiển robot.",
+    citedBy: "Online RL Fine-Tuning for Robotic VLAs",
+    mathTransition: "\\text{PPO Critic + Dense Reward Engineering} \\longrightarrow \\text{Group Relative Advantage (GRPO) on Binary Outcome } R\\in\\{0,1\\}",
+    formula: "\\hat{A}_i = \\frac{R_i - \\operatorname{mean}(\\{R_1,\\dots,R_G\\})}{\\operatorname{std}(\\{R_1,\\dots,R_G\\})}, \\qquad R_i = \\mathbb{I}(\\text{Task Success})",
+    breakthrough: "Cắt bỏ mạng Critic và KL nặng bằng GRPO thưởng nhị phân cuối tập; khám phá hiện tượng 'pushcut' giúp robot tự phát minh chiến lược hoàn toàn mới ngoài dữ liệu demo."
+  },
+  {
+    id: "64_dreamer4_2025",
+    num: "64",
+    title: "Training Agents Inside of Scalable World Models (Dreamer 4)",
+    authors: "Danijar Hafner, Wilson Yan, Timothy Lillicrap",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2509.24527",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Nâng cấp từ DreamerV3 (46) và Transformer (15). Thay RSSM tuần tự bằng Transformer World Model dùng Shortcut Forcing.",
+    citedBy: "Scalable Offline Imagination Agents",
+    mathTransition: "\\text{RNN RSSM + Slow Diffusion Imagination} \\longrightarrow \\text{Efficient Transformer World Model + Shortcut Forcing Real-Time Rollout}",
+    formula: "\\mathbf{z}_{t+1} = f_\\Theta(\\mathbf{z}_{\\le t}, \\mathbf{a}_{\\le t}, \\Delta \\tau_{\\text{shortcut}}), \\quad \\pi_\\theta \\text{ trained purely inside } f_\\Theta",
+    breakthrough: "Giảm mạnh số bước lấy mẫu nhờ Shortcut Forcing để tưởng tượng thế giới ở tốc độ thời gian thực, cho phép huấn luyện chính sách phức tạp hoàn toàn bên trong World Model."
+  },
+  {
+    id: "65_pi06_recap_2025",
+    num: "65",
+    title: "pi*_0.6: A VLA That Learns From Experience (RECAP)",
+    authors: "Physical Intelligence Research Team",
+    year: 2025,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2511.14759",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa pi_0.5 (59), HIL-SERL (53) và Advantage Conditioning. Hợp nhất học Flow Matching với tự chạy rollout + sửa lỗi thực tế.",
+    citedBy: "Experience-Driven Generalist VLAs",
+    mathTransition: "\\text{Static BC Flow Matching} \\longrightarrow \\text{Advantage-Conditioned Flow (RECAP): } I_t = \\mathbb{I}(\\hat{A}_t > \\tau_A)",
+    formula: "\\mathbf{v}_\\theta(\\mathbf{A}^\\tau, \\mathbf{o}_t, l, I_t=1, \\tau) \\text{ learns jointly from Demos + Autonomous Rollouts + Human Corrections}",
+    breakthrough: "Điều kiện hóa trực tiếp mạng Flow Matching trên nhãn nhị phân lợi thế (Good vs Baseline), biến thất bại và can thiệp thực tế thành dữ liệu nâng độ thành công gấp nhiều lần."
+  },
+  {
+    id: "66_cosmos_policy_2026",
+    num: "66",
+    title: "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+    authors: "Moo Jin Kim et al. (NVIDIA & Stanford University)",
+    year: 2026,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2601.16163",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa NVIDIA Cosmos WFM (arXiv:2501.03575 / Predict2.5 2511.00062) và UVA (57). Không xây head mới, nhúng thẳng action vào khung ẩn video.",
+    citedBy: "DreamZero (67), Cosmos 3 (68)",
+    mathTransition: "\\text{Separate VLM + Custom Action Head} \\longrightarrow \\text{Single-Stage Latent Frame Injection into Video Diffusion Backbone}",
+    formula: "\\mathbf{Z}_{\\text{seq}} = \\big[\\mathbf{z}^{\\text{obs}}_t,\\; \\tilde{\\mathbf{z}}(\\mathbf{A}_t, \\mathbf{s}_t^{\\text{prop}}, V_t),\\; \\mathbf{z}^{\\text{obs}}_{t+1}\\big] \\xrightarrow{\\text{Flow}} \\text{Policy + World Model + Value}",
+    breakthrough: "Biến chính mô hình video Cosmos-Predict2 thành vừa Policy, vừa World Model, vừa bộ chấm điểm giá trị chỉ qua 1 bước fine-tune bằng kỹ thuật Latent Frame Injection."
+  },
+  {
+    id: "67_dreamzero_2026",
+    num: "67",
+    title: "DreamZero: World Action Models are Zero-shot Policies",
+    authors: "Seonghyeon Ye, Joel Jang, Linxi Fan, Yuke Zhu et al. (NVIDIA GEAR)",
+    year: 2026,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2602.15922",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Kế thừa GR00T N1 (58), Cosmos Policy (66) và Autoregressive Video Diffusion.",
+    citedBy: "Cosmos 3 (68), Zero-Shot Physical AI Policies",
+    mathTransition: "\\text{Reactive VLA } p(\\mathbf{A}_t\\mid\\mathbf{o}_t,l) \\longrightarrow \\text{14B Autoregressive Video-Action WAM (7 Hz Closed-Loop Zero-Shot)}",
+    formula: "p_\\Theta(\\mathbf{o}_{t+1:t+T}, \\mathbf{A}_{t:t+H-1} \\mid \\mathbf{o}_{\\le t}, l) \\quad (\\text{14B Joint Video-Action Autoregressive Diffusion})",
+    breakthrough: "Chứng minh World Action Model 14B học đồng thời video và hành động đạt khả năng tổng quát zero-shot chéo thân robot cho chuyển động mới, vẫn giữ vòng kín 7 Hz."
+  },
+  {
+    id: "68_cosmos3_2026",
+    num: "68",
+    title: "Cosmos 3: Omnimodal World Models for Physical AI",
+    authors: "NVIDIA Cosmos Research Team",
+    year: 2026,
+    domain: "robotics",
+    era: "frontier",
+    arxiv: "https://arxiv.org/abs/2606.02800",
+    localPdf: null,
+    localTxt: null,
+    citedPredecessors: "Tổng hợp Cosmos Platform (arXiv:2501.03575), Cosmos-Predict2.5 (2511.00062), Cosmos Policy (66) và DreamZero (67).",
+    citedBy: "Unified Omnimodal Physical AI Systems",
+    mathTransition: "\\text{Disjoint Video / Audio / Text / Policy Models} \\longrightarrow \\text{Omnimodal Mixture-of-Transformers (VLA + Video Gen + World Simulator)}",
+    formula: "\\text{MoT}_\\Theta\\big(\\text{Text},\\, \\text{Image},\\, \\text{Video},\\, \\text{Audio},\\, \\mathbf{A}_{\\text{action}}\\big) \\longrightarrow \\text{Unified Physical Intelligence}",
+    breakthrough: "Kiến trúc Mixture-of-Transformers 5 phương thức thống nhất toàn diện từ hiểu cảnh đa cảm biến, mô phỏng vật lý đến điều khiển robot trong cùng một nền tảng."
+  }
+];
+
+const ENHANCED_PROGRESSION_CHAINS = [
+  {
+    id: 'v-backbone',
+    domain: 'vision',
+    badge: 'Nhánh Ảnh · Xương sống (Backbone)',
+    title: 'AlexNet (2012) & VGG (2014) ➔ ResNet (2015) ➔ ViT (2020) / DiT',
+    legacyIds: ['01_alexnet_2012', '02_vgg_2014', '06_resnet_2015'],
+    oldBehavior: 'Xếp chồng các tầng Conv nối tiếp x_{l+1} = F(x_l). Trên mạng phẳng vượt quá 20 tầng, đạo hàm lan truyền ngược phải nhân qua chuỗi dài các ma trận Jacobian nên bị triệt tiêu hoặc suy thoái ngay cả trên tập train.',
+    bottleneck: 'Chạm trần độ sâu (~20 tầng); bộ lọc 3×3 của CNN chỉ nhìn cục bộ nên phải xếp rất nhiều tầng mới nối được 2 góc ảnh xa.',
+    enhancedChange: 'ResNet thêm đường tắt cộng đồng nhất x_{l+1} = x_l + F(x_l), tách đạo hàm thành (I + ∂F/∂x) để luồng gradient chạy thẳng không suy giảm qua 152+ tầng. ViT cắt ảnh thành patch 16×16 đưa vào Self-Attention để mọi vùng ảnh nhìn thấy nhau ngay từ tầng 1.',
+    gain: 'Mở khóa mạng siêu sâu 150–1000 tầng; giảm sai số ImageNet xuống 3.57%; ViT tạo quy luật mở rộng (Scaling Laws) đồng nhất cho cả thị giác lẫn đa phương thức (CLIP, LLaVA, SAM).'
+  },
+  {
+    id: 'v-norm',
+    domain: 'vision',
+    badge: 'Nhánh Ảnh & LLM · Chuẩn hóa (Normalization)',
+    title: 'BatchNorm (2015) ➔ GroupNorm (2018) / LayerNorm (2016) ➔ RMSNorm (LLaMA)',
+    legacyIds: ['04_batchnorm_2015', '14_layernorm_2016'],
+    oldBehavior: 'BatchNorm tính trung bình μ_B và phương sai σ_B² dọc theo trục Batch B, giả định mỗi mini-batch đủ lớn (B ≥ 32) và phân phối ổn định.',
+    bottleneck: 'Khi train U-Net/Detection ảnh phân giải cao (Batch nhỏ B=1..4) hoặc chuỗi token độ dài biến thiên, thống kê theo Batch dao động dữ dội làm vỡ hội tụ và tốn đồng bộ đa GPU.',
+    enhancedChange: 'GroupNorm (trong U-Net Diffusion) & LayerNorm/RMSNorm tính thống kê độc lập bên trong TỪNG mẫu/token; RMSNorm bỏ hẳn phép trừ trung bình μ chỉ chia căn trung bình bình phương.',
+    gain: 'Huấn luyện ổn định ở Batch Size = 1; không phụ thuộc giao tiếp All-Reduce khi chuẩn hóa; RMSNorm giảm 15–30% chi phí bộ nhớ HBM so với LayerNorm chuẩn.'
+  },
+  {
+    id: 'v-det-seg',
+    domain: 'vision',
+    badge: 'Nhánh Ảnh · Đầu ra BBox & Segmentation',
+    title: 'Faster R-CNN (2015) / YOLOv1 (2015) ➔ Mask R-CNN ➔ YOLOv8–11 (Anchor-Free) & DETR / SAM',
+    legacyIds: ['33_faster_rcnn_2015', '34_yolo_2015', '38_unet_ronneberger_2015'],
+    oldBehavior: 'Faster R-CNN dùng hàng nghìn Anchor Box cố định tỷ lệ + RoIPool làm tròn tọa độ nguyên; U-Net chỉ phân đoạn bộ lớp cố định; mọi detector đều cần hậu kiểm NMS không khả vi.',
+    bottleneck: 'RoIPool làm sai lệch vị trí mặt nạ ở mức pixel; hàng chục nghìn Anchor dư thừa gây mất cân bằng nền 1000:1; ngưỡng IoU của NMS dễ xóa nhầm hai vật đứng sát nhau.',
+    enhancedChange: 'Mask R-CNN đổi sang RoIAlign nội suy song tuyến giữ chính xác biên mặt nạ. YOLOv8–11 bỏ Anchor sang hồi quy 4 khoảng cách biên với DFL + ProtoNet 32 masks. DETR/Mask2Former/SAM dùng Object/Mask Queries + Hungarian Bipartite Matching để gán 1-1 ngay khi train.',
+    gain: 'Loại bỏ hoàn toàn khâu thiết kế Anchor thủ công & NMS (DETR/RT-DETR); phân đoạn zero-shot mọi vật thể từ gợi ý điểm/hộp dưới 50ms (SAM).'
+  },
+  {
+    id: 'v-gen',
+    domain: 'vision',
+    badge: 'Nhánh Ảnh · Mô hình Sinh tạo (Generative)',
+    title: 'VAE (2013) & GAN (2014) ➔ DDPM (2020) ➔ Latent Diffusion (2021) ➔ DiT (2022)',
+    legacyIds: ['36_vae_kingma_2013', '37_gan_goodfellow_2014', '39_ddpm_ho_2020', '42_latent_diffusion_2021'],
+    oldBehavior: 'VAE giải mã 1 bước khiến ảnh bị nhòe chi tiết; GAN đấu Minimax gây sụp mode; Pixel DDPM chạy khử nhiễu lặp 1000 lần trực tiếp trên ảnh RGB H×W×3.',
+    bottleneck: 'DDPM trên không gian pixel RGB tiêu tốn hàng trăm ngày GPU chỉ để huấn luyện trên ảnh 512×512; U-Net truyền thống khó giữ được quy luật Scaling khi nâng tham số lên hàng tỷ.',
+    enhancedChange: 'Latent Diffusion (Stable Diffusion) nén ảnh 8× xuống không gian ẩn (H/8, W/8, 4) bằng VAE trước khi chạy khuếch tán + điều khiển chữ qua Cross-Attention. DiT thay xương sống U-Net bằng Transformer điều biến adaLN-Zero.',
+    gain: 'Cắt giảm ~48–64× chi phí tính toán không gian khi sinh ảnh 1024×1024; mở đường trực tiếp cho kiến trúc tạo ảnh/video quy mô lớn như Sora và FLUX.'
+  },
+  {
+    id: 'l-seq-trans',
+    domain: 'nlp',
+    badge: 'Nhánh LLM · Xử lý Chuỗi (Sequence)',
+    title: 'Word2Vec (2013) & LSTM Seq2Seq (2014) ➔ Transformer (2017)',
+    legacyIds: ['10_word2vec_2013', '11_seq2seq_lstm_2014', '12_bahdanau_attention_2014', '13_luong_attention_2015'],
+    oldBehavior: 'Word2Vec gán mỗi từ 1 vector tĩnh bất chấp ngữ cảnh ("quả táo" vs "hãng Apple"); LSTM/RNN xử lý nối tiếp từ trái sang phải h_t = f(h_{t-1}, x_t).',
+    bottleneck: 'Do h_t phụ thuộc chặt vào h_{t-1}, GPU không thể tính song song các token trong cùng một câu; câu dài bị nghẽn thông tin trong vector nén cố định.',
+    enhancedChange: 'Transformer thay phép lặp tuần tự bằng Scaled Dot-Product Attention Softmax(QKᵀ/√d_k)V cho mọi cặp token cùng lúc (nhân 1 ma trận lớn cho cả câu).',
+    gain: 'Tăng song song hóa trên Tensor Core lên hàng trăm lần khi huấn luyện, kết nối phụ thuộc xa O(1) bước, mở ra kỷ nguyên tiền huấn luyện trên hàng nghìn tỷ token.'
+  },
+  {
+    id: 'l-pos-ffn',
+    domain: 'nlp',
+    badge: 'Nhánh LLM · Vị trí & Khối FFN',
+    title: 'Sinusoidal + Post-LN + ReLU (Transformer 2017 / GPT-2) ➔ RoPE + Pre-RMSNorm + SwiGLU (LLaMA / Qwen)',
+    legacyIds: ['15_transformer_2017', '16_bert_2018', '17_gpt1_2018', '21_rope_2021'],
+    oldBehavior: 'Transformer 2017 cộng mã vị trí sin/cos cố định vào embedding; đặt LayerNorm ở ngoài nhánh cộng (Post-LN); dùng MLP 2 ma trận với hàm ReLU.',
+    bottleneck: 'Vị trí tuyệt đối sin/cos suy giảm nhanh khi độ dài vượt ngữ cảnh train; Post-LN cần Warmup rất nhạy dễ nổ gradient; ReLU làm chết một nửa nơ-ron vùng âm.',
+    enhancedChange: 'RoPE xoay vector Q, K theo góc m·θ để tích vô hướng tự nhiên mã hóa khoảng cách tương đối (m − n). Pre-RMSNorm đặt chuẩn hóa trước nhánh con giữ đường truyền thẳng mượt mà. SwiGLU thêm nhánh cổng SiLU(xW₁) ⊙ (xW₃).',
+    gain: 'Cho phép mở rộng ngữ cảnh từ 2K lên 128K–1M token (với YaRN), huấn luyện LLM hàng chục tỷ tham số êm ái không cần mẹo Warmup phức tạp.'
+  },
+  {
+    id: 'l-kv-attn',
+    domain: 'nlp',
+    badge: 'Nhánh LLM · Tối ưu Bộ nhớ Attention & KV-Cache',
+    title: 'Standard MHA (2017) ➔ GQA (2023) / DeepSeek MLA (2024) + FlashAttention-2 & PagedAttention',
+    legacyIds: ['15_transformer_2017', '23_flashattention_2022', '24_llama_2023', '25_gqa_2023', '26_pagedattention_vllm_2023'],
+    oldBehavior: 'MHA lưu riêng cặp K, V cho toàn bộ H đầu chú ý; phép tính chú ý chuẩn tạo ma trận N×N trên VRAM HBM; vLLM cũ cấp phát liên tiếp gây phân mảnh bộ nhớ.',
+    bottleneck: 'KV-Cache phình hàng chục GB khiến serving LLM bị chặn bởi dung lượng & băng thông HBM; Standard Attention đọc/ghi O(N²) bytes khiến context > 8K chậm thê thảm.',
+    enhancedChange: 'FlashAttention giữ gạch QKᵀ trong SRAM bằng Online Softmax hạ HBM I/O về O(N). GQA cho nhiều đầu Q dùng chung nhóm KV. DeepSeek MLA nén KV xuống vector ẩn c_t^{KV} chiều thấp. PagedAttention phân trang khối bộ nhớ ảo không cần liên tiếp.',
+    gain: 'FlashAttention tăng tốc 3–6×; MLA giảm tới 93.3% dung lượng KV-Cache trong khi vượt chất lượng MHA; PagedAttention tăng 2–4× lượng người dùng phục vụ đồng thời.'
+  },
+  {
+    id: 'l-peft-scale',
+    domain: 'nlp',
+    badge: 'Nhánh LLM · Tinh chỉnh Hiệu quả & Luật Mở rộng',
+    title: 'Full Fine-Tuning & Kaplan (2020) ➔ LoRA / QLoRA (2021) & Chinchilla Compute-Optimal (2022)',
+    legacyIds: ['18_gpt3_2020', '19_kaplan_scaling_2020'],
+    oldBehavior: 'Cập nhật toàn bộ N tham số + giữ bản sao FP32 Optimizer mất 16N bytes VRAM; Kaplan khuyến nghị ưu tiên phóng thật to kích thước mô hình N hơn là số token D.',
+    bottleneck: 'Model 70B cần > 1.1 TB VRAM chỉ để fine-tune! Huấn luyện theo Kaplan tạo ra những model quá to nhưng "đói dữ liệu" nên suy luận rất tốn kém.',
+    enhancedChange: 'Chinchilla chứng minh tỷ lệ tối ưu tính toán là D ≈ 20N token. LoRA đóng băng trọng số gốc W₀ (thậm chí nén 4-bit NF4 trong QLoRA) và chỉ huấn luyện cặp ma trận hạng thấp ΔW = B·A (r = 16).',
+    gain: 'Chinchilla giúp mô hình 70B (1.4T tokens) thắng model 280B; QLoRA cho phép fine-tune model 70B trên GPU đơn lẻ 48 GB (giảm ~20× VRAM).'
+  },
+  {
+    id: 'l-align-reason',
+    domain: 'nlp',
+    badge: 'Nhánh LLM · Căn chỉnh & Suy luận (Alignment & Reasoning)',
+    title: 'InstructGPT RLHF-PPO (2022) ➔ DPO (2023) ➔ GRPO / DeepSeek-R1 (2025)',
+    legacyIds: ['27_ppo_2017', '28_instructgpt_rlhf_2022'],
+    oldBehavior: 'RLHF-PPO huấn luyện một mạng Reward Model riêng rồi chạy PPO với 4 mô hình nằm đồng thời trên GPU (Actor, Critic, Reference, Reward).',
+    bottleneck: 'Cực kỳ tốn VRAM (3–4× kích thước mô hình), nhạy cảm với Reward Hacking và bất ổn định khi huấn luyện tác vụ suy luận toán/lập trình dài.',
+    enhancedChange: 'DPO giải dạng đóng bỏ hẳn mạng Reward & Critic khỏi vòng lặp tối ưu, học trực tiếp từ cặp thắng/thua (y_w, y_l). GRPO (DeepSeekMath/R1) bỏ hoàn toàn mạng Critic V_ψ bằng cách lấy mẫu nhóm G lời giải và chuẩn hóa phần thưởng ngay trong nhóm.',
+    gain: 'Cắt giảm 50% VRAM trong quá trình RL online; kết hợp phần thưởng kiểm chứng được (toán/code) giúp mô hình tự sinh chuỗi suy luận kiểm tra lại (Self-Reflection CoT) nhảy vọt điểm benchmark.'
+  },
+  {
+    id: 'r-action-flow',
+    domain: 'robotics',
+    badge: 'Nhánh Robotics · Chính sách Hành động (Action Space)',
+    title: 'MSE Behavior Cloning ➔ ACT / Diffusion Policy (2023) ➔ π₀ Flow Matching (2024)',
+    legacyIds: ['47_act_aloha_2023', '48_diffusion_policy_2023', '52_pi0_2024'],
+    oldBehavior: 'Hồi quy MSE trực tiếp một bước min_θ ||π_θ(o_t) - a_t||² tìm giá trị kỳ vọng trung bình có điều kiện E[a | o_t]; Diffusion Policy cải thiện đa đỉnh nhưng đường cong khuếch tán cần 50–100 bước.',
+    bottleneck: 'Khi phân phối hành động có hai đỉnh đối xứng (né vật cản trái hoặc phải), trung bình cộng của MSE đâm thẳng vào giữa chướng ngại vật! Khuếch tán 100 bước quá chậm để đạt 50 Hz.',
+    enhancedChange: 'ACT dự đoán khối H bước + Temporal Ensembling chặn giật khớp; π₀ áp dụng Conditional Flow Matching nội suy tuyến tính A^τ = τA + (1−τ)ε ép trường vận tốc chạy thẳng ➔ chỉ cần 5–10 bước Euler đạt 50 Hz.',
+    gain: 'Triệt tiêu thảm họa hành động trung bình, giảm lỗi tích lũy trên horizon dài và tăng tốc độ điều khiển vòng kín lên 50 Hz cho tay máy hai tay tinh vi.'
+  },
+  {
+    id: 'r-vla-dual',
+    domain: 'robotics',
+    badge: 'Nhánh Robotics · Kiến trúc VLA Đa Tần Số',
+    title: 'RT-2 / OpenVLA (Discrete Auto-regressive) ➔ OpenVLA-OFT (Parallel) & GR00T N1 / π₀.₅',
+    legacyIds: ['49_rt2_2023', '51_openvla_2024', '56_openvla_oft_2025', '58_groot_n1_2025', '59_pi05_2025'],
+    oldBehavior: 'RT-2 và OpenVLA rời rạc hóa 7 bậc tự do thành 256 text tokens rồi sinh từng token nối tiếp qua toàn bộ backbone LLM 7B cho mỗi bước.',
+    bottleneck: 'Lượng tử hóa 256 mức gây sai số bước nhảy thô; chạy LLM 7×H lần nối tiếp chỉ đạt 3–5 Hz nên robot phản ứng chậm chạp trước vật chuyển động.',
+    enhancedChange: 'OpenVLA-OFT chuyển sang Parallel Decoding + Chunk liên tục. GR00T N1 tách hẳn System 2 (VLM hiểu cảnh chậm) và System 1 (DiT điều khiển cơ thể nhanh). π₀.₅ co-train thêm sub-task ngữ nghĩa và dữ liệu web.',
+    gain: 'OpenVLA-OFT tăng tốc 26× (>70 Hz); π₀.₅ đạt khả năng tổng quát hóa dọn dẹp tại các căn nhà hoàn toàn mới chưa từng thấy khi train.'
+  },
+  {
+    id: 'r-rl-posttrain',
+    domain: 'robotics',
+    badge: 'Nhánh Robotics · Embodied RL & VLA Post-Training',
+    title: 'Pure Imitation / Sim-Only RL ➔ HIL-SERL, ASAP, FPO, SimpleVLA-RL & π*₀.₆ RECAP',
+    legacyIds: ['53_hil_serl_2024', '55_asap_2025', '62_fpo_2025', '63_simplevla_rl_2025', '65_pi06_recap_2025'],
+    oldBehavior: 'Học bắt chước (BC) thuần túy chịu lỗi tích lũy O(εT²); PPO chuẩn gãy gradient trên Flow Matching vì tích phân trace Jacobian exp/log mật độ quá đắt; Sim vật lý sai ma sát làm ngã Humanoid.',
+    enhancedChange: 'FPO thay mật độ bằng tỷ số ELBO Flow Matching exp(L_CFM^old − L_CFM^θ); SimpleVLA-RL đưa GRPO thưởng nhị phân lên VLA; RECAP điều kiện hóa theo lợi thế nhị phân I_t = I(A_t > 0); ASAP học Delta Action Model vá sai lệch Sim2Real.',
+    gain: 'Đẩy tỉ lệ thành công từ ~70% lên >95–99% trong tác vụ tiếp xúc tinh vi (HIL-SERL/RECAP), khám phá chiến lược mới (pushcut) và giúp Humanoid bật nhảy thật ngoài đời (ASAP).'
+  },
+  {
+    id: 'r-world-wam',
+    domain: 'robotics',
+    badge: 'Nhánh Robotics · World Models ➔ World Action Models (WAM)',
+    title: 'Pixel Reconstruction WM (DreamerV3) ➔ Latent JEPA (V-JEPA 2-AC) & Joint WAM (UVA, Cosmos Policy, DreamZero)',
+    legacyIds: ['46_dreamerv3_2023', '54_dino_wm_2024', '57_uva_2025', '60_vjepa2_2025', '61_worldvla_2025', '66_cosmos_policy_2026', '67_dreamzero_2026'],
+    oldBehavior: 'World Model cũ tốn hầu hết dung lượng để tái tạo từng pixel nền tường hoặc chạy Video Diffusion độc lập (<1 Hz) tách rời hoàn toàn khỏi chính sách điều khiển.',
+    bottleneck: 'VLA phản xạ thuần túy không đoán được hậu quả vật lý dài hạn hay vật biến dạng OOD; ngược lại sinh video nguyên khung thì quá chậm cho vòng kín robot.',
+    enhancedChange: 'DINO-WM & V-JEPA 2-AC dự đoán thuần trong không gian đặc trưng ẩn (học từ >1M giờ video) rồi lập kế hoạch CEM; UVA tách video/action head (bỏ video lúc chạy); Cosmos Policy (Latent Frame Injection) & DreamZero (14B ở 7 Hz) hợp nhất đồng thời Video WM + Action Policy.',
+    gain: 'Hấp thụ trực giác vật lý quy mô web vào robot để thực hiện pick-and-place zero-shot trên phần cứng thật và xử lý môi trường OOD vượt xa VLA thuần.'
   }
 ];
 
@@ -792,11 +1328,14 @@ class EvolutionExplorer {
     this.papers = AI_LANDMARK_PAPERS;
     this.activeEra = 'all';
     this.activeDomain = 'all';
+    this.enhancedDomain = 'all';
     this.container = document.getElementById('timeline-list-container');
+    this.enhancedContainer = document.getElementById('enhanced-diff-container');
     this.searchElem = document.getElementById('paper-search-input');
 
     this.initElements();
     this.render();
+    this.renderEnhancedDiff();
   }
 
   initElements() {
@@ -820,9 +1359,49 @@ class EvolutionExplorer {
       });
     });
 
+    const enhButtons = document.querySelectorAll('.enhanced-domain-btn');
+    enhButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        enhButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.enhancedDomain = btn.getAttribute('data-enhanced-domain') || 'all';
+        this.renderEnhancedDiff();
+      });
+    });
+
     if (this.searchElem) {
       this.searchElem.addEventListener('input', () => this.render());
     }
+  }
+
+  findEnhancedNoteForPaper(paperId) {
+    return ENHANCED_PROGRESSION_CHAINS.find(c => Array.isArray(c.legacyIds) && c.legacyIds.indexOf(paperId) !== -1) || null;
+  }
+
+  renderEnhancedDiff() {
+    if (!this.enhancedContainer) return;
+    const list = ENHANCED_PROGRESSION_CHAINS.filter(c => this.enhancedDomain === 'all' || c.domain === this.enhancedDomain);
+    const html = list.map(c => `
+      <div class="enhanced-chain-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.45rem;">
+          <span class="badge-tag" style="margin:0;">${c.badge}</span>
+        </div>
+        <h4 style="font-size:1.08rem;color:var(--text-bright);margin:0.25rem 0 0.5rem;">${c.title}</h4>
+        <div style="font-size:0.86rem;color:var(--text-main);margin-bottom:0.45rem;"><strong>🎯 Điểm nghẽn thật sự của paper cũ:</strong> ${c.bottleneck}</div>
+        <div class="enhanced-diff-grid">
+          <div class="enhanced-old-box">
+            <strong>⏳ Paper cũ (Legacy) làm gì:</strong><br>${c.oldBehavior}
+          </div>
+          <div class="enhanced-new-box">
+            <strong>⚡ Bản Enhanced đã sửa &amp; khác gì:</strong><br>${c.enhancedChange}
+          </div>
+        </div>
+        <div style="margin-top:0.65rem;padding:0.55rem 0.75rem;background:var(--bg-subtle);border-radius:6px;font-size:0.84rem;color:var(--accent-indigo);font-weight:600;">
+          📈 Cải thiện đạt được: <span style="font-weight:500;color:var(--text-main);">${c.gain}</span>
+        </div>
+      </div>
+    `).join('');
+    this.enhancedContainer.innerHTML = html;
   }
 
   filterPapers() {
@@ -863,9 +1442,26 @@ class EvolutionExplorer {
         'nlp': 'var(--accent-indigo)',
         'vision': 'var(--accent-cyan)',
         'multimodal': 'var(--accent-purple)',
-        'systems': 'var(--accent-emerald)'
+        'systems': 'var(--accent-emerald)',
+        'robotics': '#0d9488'
       };
       const color = domainColors[p.domain] || 'var(--accent-blue)';
+      const enhChain = this.findEnhancedNoteForPaper(p.id);
+      const enhBanner = enhChain
+        ? `<div style="background:#f3faf6;border:1px solid #c3e2d0;border-left:3px solid var(--accent-emerald);border-radius:6px;padding:0.5rem 0.75rem;margin-bottom:0.65rem;font-size:0.8rem;color:var(--text-main);">
+            <strong style="color:var(--accent-emerald);">⚡ Đã được Enhanced thành (${enhChain.title}):</strong> ${enhChain.enhancedChange}
+          </div>`
+        : '';
+      const localButtons = (p.localPdf && p.localTxt)
+        ? `<a href="${p.localPdf}" target="_blank" onclick="event.stopPropagation();" class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem; border-color:rgba(16, 185, 129, 0.4); color: var(--accent-emerald);">
+                📥 PDF Cục Bộ (${p.num})
+              </a>
+              <a href="${p.localTxt}" target="_blank" onclick="event.stopPropagation();" class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem; border-color:rgba(6, 182, 212, 0.4); color: var(--accent-cyan);">
+                📝 TXT Trích Xuất
+              </a>`
+        : `<a href="../docs/16_robotics_rl_world_action_models.html" onclick="event.stopPropagation();" class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem; border-color:rgba(13, 148, 136, 0.45); color: #0f766e;">
+                🤖 Giải phẫu Toán học (CĐ 16)
+              </a>`;
 
       html += `
         <div class="timeline-item card" style="margin-bottom:1.5rem; cursor:pointer;" onclick="evoInstance.openPaperDetails('${p.id}')">
@@ -874,12 +1470,7 @@ class EvolutionExplorer {
               ● [#${p.num}] NĂM ${p.year} | <span style="text-transform:uppercase;">${p.domain}</span>
             </div>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-              <a href="${p.localPdf}" target="_blank" onclick="event.stopPropagation();" class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem; border-color:rgba(16, 185, 129, 0.4); color: var(--accent-emerald);">
-                📥 PDF Cục Bộ (${p.num})
-              </a>
-              <a href="${p.localTxt}" target="_blank" onclick="event.stopPropagation();" class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem; border-color:rgba(6, 182, 212, 0.4); color: var(--accent-cyan);">
-                📝 TXT Trích Xuất
-              </a>
+              ${localButtons}
               <a href="${p.arxiv}" target="_blank" onclick="event.stopPropagation();" class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem;">
                 🌐 ArXiv ↗
               </a>
@@ -896,6 +1487,7 @@ class EvolutionExplorer {
             <div><strong style="color:var(--accent-amber);">🔗 Chuỗi trích dẫn tiền nhiệm (Cited Predecessors):</strong> ${p.citedPredecessors}</div>
             <div style="margin-top:0.25rem;"><strong style="color:var(--accent-cyan);">🚀 Các bài báo kế thừa (Cited By):</strong> <code>${p.citedBy}</code></div>
           </div>
+          ${enhBanner}
           <div class="math-box" style="margin:0 0 0.45rem 0; padding:0.5rem 0.85rem; font-size:0.8rem; border-left-color:var(--accent-amber); background:rgba(245, 158, 11, 0.05);">
             <span style="font-size:0.72rem; color:var(--accent-amber); font-family: var(--font-sans); font-variant-numeric: tabular-nums; display:block; margin-bottom:0.2rem;">BIẾN ĐỔI TOÁN HỌC (MATHEMATICAL LINEAGE TRANSITION):</span>
             \\(${p.mathTransition}\\)
@@ -955,8 +1547,10 @@ class EvolutionExplorer {
 
         <div style="display:flex; justify-content:flex-end; gap:0.6rem; flex-wrap:wrap; margin-top:1.25rem;">
           <button class="btn btn-secondary" onclick="ModalManager.close()">Đóng</button>
-          <a href="${p.localTxt}" target="_blank" class="btn btn-outline">📝 Toàn Văn TXT Cục Bộ</a>
-          <a href="${p.localPdf}" target="_blank" class="btn btn-cyan">📥 Mở PDF Gốc Cục Bộ (${p.num})</a>
+          ${(p.localPdf && p.localTxt)
+            ? `<a href="${p.localTxt}" target="_blank" class="btn btn-outline">📝 Toàn Văn TXT Cục Bộ</a>
+               <a href="${p.localPdf}" target="_blank" class="btn btn-cyan">📥 Mở PDF Gốc Cục Bộ (${p.num})</a>`
+            : `<a href="../docs/16_robotics_rl_world_action_models.html" class="btn btn-cyan">🤖 Đọc Giải Phẫu Toán Học (CĐ 16)</a>`}
           <a href="${p.arxiv}" target="_blank" class="btn btn-outline">🌐 ArXiv ↗</a>
         </div>
       </div>

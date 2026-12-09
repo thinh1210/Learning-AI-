@@ -1958,12 +1958,15 @@ class ModelToGpuMapperSimulator {
     this.tableEl = document.getElementById('mgm-stage-table');
     this.compareSelect = document.getElementById('mgm-compare-select');
     this.compareEl = document.getElementById('mgm-compare-output');
+    this.phaseSelect = document.getElementById('mgm-train-phase-select');
+    this.hwUnitsEl = document.getElementById('mgm-hw-units-panel');
 
     this.arch = this.archSelect ? this.archSelect.value : 'ann';
     this.passMode = this.passSelect ? this.passSelect.value : 'both';
     this.gpuKey = this.gpuSelect ? this.gpuSelect.value : 'h100';
     this.scale = this.scaleSlider ? parseInt(this.scaleSlider.value || '2', 10) : 2;
     this.compareKey = this.compareSelect ? this.compareSelect.value : 'conv2d';
+    this.phaseKey = this.phaseSelect ? this.phaseSelect.value : 'forward';
     this.stageIdx = 0;
 
     this.gpus = {
@@ -2038,6 +2041,12 @@ class ModelToGpuMapperSimulator {
       this.compareSelect.addEventListener('change', (e) => {
         this.compareKey = e.target.value || 'conv2d';
         this.renderComparison();
+      });
+    }
+    if (this.phaseSelect) {
+      this.phaseSelect.addEventListener('change', (e) => {
+        this.phaseKey = e.target.value || 'forward';
+        this.renderHardwareUnits();
       });
     }
   }
@@ -2398,6 +2407,7 @@ class ModelToGpuMapperSimulator {
       `;
     }
     this.renderComparison();
+    this.renderHardwareUnits();
   }
 
   renderComparison() {
@@ -2474,35 +2484,197 @@ class ModelToGpuMapperSimulator {
     `;
   }
 
+  renderHardwareUnits() {
+    if (!this.hwUnitsEl) return;
+    const isAMD = String(this.gpuKey || '').toLowerCase().includes('mi');
+    const hwLabel = isAMD ? 'AMD Instinct (MFMA / xGMI)' : 'NVIDIA Hopper (Tensor Core / NVLink)';
+
+    const PHASES = {
+      build: {
+        title: 'GĐ 0 · Dựng Mô Hình, Cấp Phát Memory Arena & Compile Đồ Thị',
+        ops: 'Khởi tạo W (Kaiming/Xavier), cấp phát slab Arena (Weights + Gradients + AdamW States), TorchInductor/XLA operator fusion & CUDA Graph capture.',
+        bottleneck: 'Fragmentation HBM, python/kernel-launch overhead (5–15 µs/kernel) và biên dịch Triton/PTX JIT.',
+        optim: 'Caching Memory Allocator + Activation Pre-allocation (tối ưu Arena), torch.compile (fuse elementwise/epilogue vào 1 kernel), CUDA/HIP Graphs (gom hàng trăm kernel nhỏ thành 1 graph launch), FSDP/ZeRO-3 sharded init.',
+        pipeline: ['CPU Host Setup', 'HBM Arena Slab', 'RNG Kernel (VALU)', 'Graph Capture'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 8, color: '#6366f1', role: 'Chưa chạy GEMM chính (chỉ warm-up / autotune chọn kích thước tile M×N×K).' },
+          { name: 'CUDA Core / VALU', pct: 35, color: '#3b82f6', role: 'Sinh số ngẫu nhiên Philox RNG khởi tạo trọng số W₀, bias và bảng chỉ số RoPE/Positional.' },
+          { name: 'SFU (Special Func Unit)', pct: 18, color: '#f59e0b', role: 'Tính cos/sin tần số RoPE, rsqrt(1/fan_in) cho khởi tạo phương sai.' },
+          { name: 'HBM / SRAM LD-ST', pct: 72, color: '#10b981', role: 'Cấp phát vùng nhớ liên tục cho Weights, Master FP32, Moments m/v và Activation pool.' },
+          { name: 'DMA Copy Engine', pct: 45, color: '#06b6d4', role: 'Tải trọng số pretrained / tokenizer table (nếu fine-tune) qua PCIe Gen5 vào HBM.' },
+          { name: 'NVLink / xGMI', pct: 30, color: '#8b5cf6', role: 'Broadcast trọng số khởi tạo hoặc phân mảnh tham số (shard) đều giữa các rank GPU.' }
+        ]
+      },
+      h2d: {
+        title: 'GĐ 1 · Nạp Batch Dữ Liệu CPU → GPU (Data Pipeline & H2D Transfer)',
+        ops: 'Giải nén/decode ảnh hoặc tokenize văn bản trên CPU → ghi vào Pinned Host RAM → Copy Engine DMA đẩy tensor input X, Y sang HBM.',
+        bottleneck: 'PCIe Gen5 băng thông (~64 GB/s) chậm hơn ~50× so với HBM3e (~3.35–5.3 TB/s); Pageable memory bắt CPU copy trung gian.',
+        optim: 'pin_memory=True + non_blocking=True trên CUDA/HIP Stream riêng (Copy Stream) chạy song song (overlap) với Compute Stream của batch t−1; Double Buffering; NVIDIA DALI / GPUDirect Storage.',
+        pipeline: ['Pinned Host RAM', 'PCIe DMA Copy', 'Async Stream', 'GPU Cast (VALU)'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 5, color: '#6366f1', role: 'Rảnh trên Copy Stream (nhờ Async Stream nên vẫn bận xử lý Compute của batch trước đó).' },
+          { name: 'CUDA Core / VALU', pct: 28, color: '#3b82f6', role: 'Ép kiểu uint8 → BF16/FP16, chuẩn hóa (x − μ)/σ và hoán vị layout NCHW ↔ NHWC ngay trên GPU.' },
+          { name: 'SFU (Special Func Unit)', pct: 10, color: '#f59e0b', role: 'Tính tham số augmentation nội suy bilinear/bicubic nhẹ.' },
+          { name: 'HBM / SRAM LD-ST', pct: 68, color: '#10b981', role: 'Ghi tuần tự tensor batch đầu vào vào buffer kép (Double Buffer) trên HBM.' },
+          { name: 'DMA Copy Engine', pct: 95, color: '#06b6d4', role: 'Tác nhân chính: Async Copy Engine kéo dữ liệu độc lập qua PCIe mà không chiếm nhân SM/CU.' },
+          { name: 'NVLink / xGMI', pct: 20, color: '#8b5cf6', role: 'Trao đổi micro-batch hoặc token sequence trong Context Parallelism (nếu bật).' }
+        ]
+      },
+      forward: {
+        title: 'GĐ 2 · Forward Pass (ANN GEMM, U-Net Conv2D/Im2Col, Attention QKᵀV, Norm)',
+        ops: 'Nhân ma trận Y = XW + b, tích chập Tensor Core (Im2Col / Winograd), Attention QKᵀ·V, LayerNorm/RMSNorm và hàm kích hoạt SiLU/GELU.',
+        bottleneck: 'Memory Bandwidth cho ma trận Attention N×N, Conv 3×3 nhỏ và các phép Norm/Activation rời rạc (tạo lưu lượng HBM lớn).',
+        optim: 'TMA / Async Copy (HBM → Shared Memory SRAM không qua thanh ghi), Tensor Core BF16/FP8 WGMMA/MFMA, FlashAttention-2/3 (tính online softmax ngay trong SRAM, bỏ lưu N×N xuống HBM), Epilogue Fusion (GEMM + Bias + SiLU trong cùng 1 kernel).',
+        pipeline: ['TMA HBM→SRAM', 'Tensor Core / MFMA', 'SFU Online Softmax', 'VALU Residual/Norm'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 94, color: '#6366f1', role: 'Gánh 85–95% tổng FLOPs: Tiled GEMM của Linear, Q/K/V/O projections, MLP và Implicit GEMM Conv2D.' },
+          { name: 'CUDA Core / VALU', pct: 52, color: '#3b82f6', role: 'Cộng residual, tính mean/variance warp-shuffle cho RMSNorm/LayerNorm, định chỉ số BBox/RoI.' },
+          { name: 'SFU (Special Func Unit)', pct: 48, color: '#f59e0b', role: 'Thực thi exp2() cho Online Softmax, rsqrt() cho LayerNorm và tanh()/sigmoid() trong GELU/SiLU.' },
+          { name: 'HBM / SRAM LD-ST', pct: 86, color: '#10b981', role: 'TMA nạp tile trọng số & activation vào Shared Memory (LDS); lưu giữ activation tối thiểu cho Backward.' },
+          { name: 'DMA Copy Engine', pct: 12, color: '#06b6d4', role: 'Nạp prefetch batch t+1 trên Copy Stream chạy nền.' },
+          { name: 'NVLink / xGMI', pct: 55, color: '#8b5cf6', role: 'All-Gather trọng số (FSDP) hoặc All-Reduce sau MLP/Attention khi bật Tensor Parallelism.' }
+        ]
+      },
+      loss: {
+        title: 'GĐ 3 · Loss Computation (Logits Vocabulary lớn, Log-Sum-Exp, BBox IoU / Dice)',
+        ops: 'Chiếu hidden → Vocab (L = H·W_vocab), Log-Sum-Exp ổn định số (trừ max), Cross-Entropy; hoặc GIoU/CIoU + Soft-Dice Loss cho Vision.',
+        bottleneck: 'Vật liệu trung gian khổng lồ: Tensor Logits [B×S, V] với V = 128k dễ chiếm > 10 GiB VRAM nếu materialize hoàn toàn trên HBM.',
+        optim: 'Fused Linear Cross-Entropy (Liger / Cut Cross-Entropy): chia nhỏ Vocab thành từng chunk trong SRAM, tính ngay loss + dLogits mà không ghi Logits [B×S, V] ra HBM; FP32 accumulator cho tổng giảm mất mát (reduction).',
+        pipeline: ['Tensor Core Logits', 'SFU Max/Exp/Log', 'VALU Target Mask', 'FP32 Reduction'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 64, color: '#6366f1', role: 'Tính chiếu cuối Logits (LM Head) hoặc mask head dot-product trong Mask2Former/U-Net.' },
+          { name: 'CUDA Core / VALU', pct: 68, color: '#3b82f6', role: 'Trừ max ổn định số, tìm IoU giao-hợp BBox, cộng trừ ground-truth label mask.' },
+          { name: 'SFU (Special Func Unit)', pct: 82, color: '#f59e0b', role: 'Áp lực cao lên exp(), log() cho Log-Sum-Exp và Softmax trên toàn từ vựng / số lớp.' },
+          { name: 'HBM / SRAM LD-ST', pct: 76, color: '#10b981', role: 'Quét logits chunked trong Shared Memory (khi dùng Fused Cross-Entropy) để tránh tràn HBM.' },
+          { name: 'DMA Copy Engine', pct: 5, color: '#06b6d4', role: 'Không đáng kể (trừ khi log scalar loss về CPU monitor).' },
+          { name: 'NVLink / xGMI', pct: 32, color: '#8b5cf6', role: 'All-Reduce cục bộ cho Vocab-Parallel Cross-Entropy khi chia vocabulary ra nhiều GPU.' }
+        ]
+      },
+      backward: {
+        title: 'GĐ 4 · Backward Pass (Chain Rule, Activation Recomputation, dgrad & wgrad)',
+        ops: 'Với mỗi lớp Y = XW: tính 2 GEMM (dX = dY·Wᵀ [dgrad] và dW = Xᵀ·dY [wgrad]); nhân Hadamard qua đạo hàm kích hoạt; recompute activation nếu có checkpointing.',
+        bottleneck: 'Khối lượng FLOPs gấp ~2× Forward Pass; lưu activation giữ lâu gây nghẽn dung lượng HBM; atomicAdd contention ở lớp chia sẻ tham số.',
+        optim: 'Selective Activation Checkpointing (recompute nhanh Attention/Norm thay vì lưu); Split-K GEMM cho wgrad để tăng occupancy SM/CU; FlashAttention Backward dùng lại lse đã lưu để tính dQ, dK, dV ngay trong SRAM.',
+        pipeline: ['HBM Reload / Recompute', 'VALU Grad Mask', '2× Tensor Core GEMM', 'SRAM Accumulate'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 97, color: '#6366f1', role: 'Tải cực đại (~2× Forward): chạy 2 chuỗi Tiled GEMM liên tiếp cho dgrad và wgrad + Attention bwd.' },
+          { name: 'CUDA Core / VALU', pct: 66, color: '#3b82f6', role: 'Tính đạo hàm từng phần tử (SiLU′, RMSNorm′, RoPE⁻¹) và nhân Hadamard dY ⊙ f′(Z).' },
+          { name: 'SFU (Special Func Unit)', pct: 54, color: '#f59e0b', role: 'Tái tính exp()/sigmoid() cho Recompute Attention và đạo hàm hàm phi tuyến.' },
+          { name: 'HBM / SRAM LD-ST', pct: 92, color: '#10b981', role: 'Đọc lại activations (hoặc lưu gradient tensor dW); dung lượng và băng thông HBM căng nhất.' },
+          { name: 'DMA Copy Engine', pct: 8, color: '#06b6d4', role: 'Offload activation sang CPU RAM (nếu bật DeepSpeed ZeRO-Offload).' },
+          { name: 'NVLink / xGMI', pct: 74, color: '#8b5cf6', role: 'Reduce-Scatter gradient của lớp sau song song ngay trong lúc SM đang tính Backward lớp trước.' }
+        ]
+      },
+      sync: {
+        title: 'GĐ 5 · Multi-GPU Gradient Sync (NCCL/RCCL Ring/Tree All-Reduce & FSDP)',
+        ops: 'Gom và cộng trung bình tensor gradient dW giữa nhiều GPU (Reduce-Scatter + All-Gather hoặc All-Reduce theo phân vùng Ring / Tree).',
+        bottleneck: 'Độ trễ mạng inter-node (InfiniBand/RoCE) hoặc nghẽn NVLink/xGMI làm Tensor Core phải chờ (bubble idle time).',
+        optim: 'Gradient Bucketing (gom tensor nhỏ thành bucket 25–50 MB) + Computation-Communication Overlap (bắn NCCL/RCCL ngay khi mỗi tầng Backward xong); Nén/tích lũy gradient FP16/BF16 kèm FP32 reduction.',
+        pipeline: ['Bucketize Grads', 'NCCL/RCCL Ring/Tree', 'NVLink / xGMI RDMA', 'VALU Scale 1/N'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 12, color: '#6366f1', role: 'Hầu như nhường đường (trừ phần backward của tầng đầu đang overlap ở cuối bước).' },
+          { name: 'CUDA Core / VALU', pct: 46, color: '#3b82f6', role: 'Thực hiện phép cộng vector Reduction (dW_rank0 + dW_rank1) và chia trung bình 1/world_size.' },
+          { name: 'SFU (Special Func Unit)', pct: 4, color: '#f59e0b', role: 'Không dùng đáng kể.' },
+          { name: 'HBM / SRAM LD-ST', pct: 78, color: '#10b981', role: 'Đọc/ghi liên tục các gradient bucket giữa HBM và bộ đệm truyền thông.' },
+          { name: 'DMA Copy Engine', pct: 62, color: '#06b6d4', role: 'Đẩy packet qua GPUDirect RDMA / NIC khi vượt ranh giới node vật lý.' },
+          { name: 'NVLink / xGMI', pct: 98, color: '#8b5cf6', role: 'Tác nhân chính: bão hòa băng thông liên kết P2P giữa các GPU trong cùng node (400–900 GB/s).' }
+        ]
+      },
+      optim: {
+        title: 'GĐ 6 · Gradient Clipping & Fused AdamW Optimizer Step',
+        ops: 'Tính Global L2 Norm ‖g‖₂ để clip gradient; cập nhật m_t, v_t (EMA bậc 1 & 2), cập nhật trọng số FP32 Master Weights + Weight Decay rồi ép lại xuống BF16.',
+        bottleneck: 'Pure Memory-Bound (Arithmetic Intensity I < 2 FLOP/Byte): đọc-ghi ~16–20 Byte/tham số từ HBM; hàng trăm kernel nhỏ gây launch overhead.',
+        optim: 'Multi-Tensor Fused AdamW (foreach=True + fused=True): hợp nhất toàn bộ 7 phép toán vector thành 1 kernel duy nhất đọc W, g, m, v đúng 1 lượt HBM; giữ Master Weights/Moments hoặc dùng 8-bit AdamW.',
+        pipeline: ['Global Norm L2', 'Fused AdamW Kernel', 'SFU rsqrt(v̂+ε)', 'HBM Master Write'],
+        units: [
+          { name: 'Tensor Core / MFMA', pct: 0, color: '#6366f1', role: 'Không tham gia (0% — phép cập nhật optimizer là phép toán từng phần tử 1D, không phải GEMM).' },
+          { name: 'CUDA Core / VALU', pct: 84, color: '#3b82f6', role: 'Tác nhân tính toán chính: nhân cộng EMA m_t, v_t, decay λ·W và trừ bước học η·m̂/(√v̂+ε).' },
+          { name: 'SFU (Special Func Unit)', pct: 65, color: '#f59e0b', role: 'Tính rsqrt(v̂ + ε) cho từng tham số và chia chuẩn hóa Global Grad Norm.' },
+          { name: 'HBM / SRAM LD-ST', pct: 98, color: '#10b981', role: 'Nút thắt tuyệt đối: phải stream toàn bộ W_fp32, W_bf16, g, m, v (~16–20N byte) qua HBM3e.' },
+          { name: 'DMA Copy Engine', pct: 10, color: '#06b6d4', role: 'Chỉ hoạt động nếu dùng CPU Optimizer Offload.' },
+          { name: 'NVLink / xGMI', pct: 35, color: '#8b5cf6', role: 'All-Gather lại tham số mới cho bước Forward tiếp theo (trong ZeRO-1/2/3 / FSDP).' }
+        ]
+      }
+    };
+
+    const p = PHASES[this.phaseKey] || PHASES.forward;
+    const barsHtml = p.units.map(u => `
+      <div class="hw-unit-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+          <strong>${u.name}</strong>
+          <span style="font-weight:700; color:${u.color};">${u.pct}% tải</span>
+        </div>
+        <div class="hw-unit-track">
+          <div class="hw-unit-fill" style="width:${Math.max(4, u.pct)}%; background:${u.color};"></div>
+        </div>
+        <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.45;">${u.role}</div>
+      </div>
+    `).join('');
+
+    const pipeHtml = p.pipeline.map((step, i) =>
+      `<span class="badge-tag">${i + 1}. ${step}</span>`
+    ).join(' <span style="color:var(--text-muted);">→</span> ');
+
+    this.hwUnitsEl.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+        <div style="font-weight:700; font-size:0.95rem; color:var(--accent-indigo);">${p.title}</div>
+        <span class="badge-tag">${hwLabel}</span>
+      </div>
+      <div style="font-size:0.84rem; color:var(--text-main); line-height:1.55; margin-bottom:0.6rem;">
+        <strong>Phép toán chính:</strong> ${p.ops}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; margin-bottom:0.75rem;">
+        ${pipeHtml}
+      </div>
+      <div class="hw-unit-bars">${barsHtml}</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:0.75rem; font-size:0.83rem;">
+        <div class="enhanced-old-box">
+          <strong>⚠️ Nút thắt phần cứng (Bottleneck):</strong><br>${p.bottleneck}
+        </div>
+        <div class="enhanced-new-box">
+          <strong>🚀 Cách tối ưu hóa tầng Kernel &amp; Memory:</strong><br>${p.optim}
+        </div>
+      </div>
+    `;
+  }
+
   renderCanvas(st, hw, totalBlocks, waves, waveEff, arithIntensity, iCrit, isComputeBound) {
     if (!this.canvas || !this.canvas.getContext) return;
     const ctx = this.canvas.getContext('2d');
     if (!ctx) return;
 
-    const w = this.canvas.width || 860;
-    const h = this.canvas.height || 340;
+    const w = this.canvas.width || 1020;
+    const h = this.canvas.height || 440;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, w, h);
 
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.font = 'bold 14px Inter, system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`Ánh xạ Kernel: [${st.pass}] ${st.name}  |  ${st.formula}`, 18, 24);
+    ctx.fillText(`Ánh xạ Kernel: [${st.pass}] ${st.name}  |  ${st.formula}`, 20, 26);
+
+    const padX = 20;
+    const gap = 22;
+    const boxY = 44;
+    const boxH = 224;
+    const box1W = 310;
+    const box2W = 330;
+    const box3X = padX + box1W + gap + box2W + gap;
+    const box3W = Math.max(260, w - box3X - padX);
 
     // Box 1: Matrix -> Grid (Left)
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(18, 42, 260, 220);
+    ctx.fillRect(padX, boxY, box1W, boxH);
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(18, 42, 260, 220);
+    ctx.strokeRect(padX, boxY, box1W, boxH);
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText('1. PHÂN RÃ MA TRẬN → GRID 2D/3D', 30, 62);
+    ctx.font = 'bold 12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('1. PHÂN RÃ MA TRẬN → GRID 2D/3D', padX + 12, boxY + 22);
 
-    // Draw 4x4 tile grid illustration
-    const gx0 = 38, gy0 = 78, tileS = 30;
+    const gx0 = padX + 16, gy0 = boxY + 38, tileS = 29;
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 4; c++) {
         const activeTile = (r === 1 && c === 2);
@@ -2513,106 +2685,147 @@ class ModelToGpuMapperSimulator {
       }
     }
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText(`Grid = (${st.grid[0]}, ${st.grid[1]}, ${st.grid[2]})`, 182, 102);
-    ctx.fillText(`= ${totalBlocks} Blocks`, 182, 122);
+    ctx.font = '12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`Grid = (${st.grid[0]}, ${st.grid[1]}, ${st.grid[2]})`, padX + 162, boxY + 62);
+    ctx.fillText(`= ${totalBlocks} Blocks`, padX + 162, boxY + 84);
     ctx.fillStyle = '#34d399';
-    ctx.fillText('■ 1 Block đang xử lý', 182, 148);
+    ctx.fillText('■ 1 Block đang chạy', padX + 162, boxY + 112);
     ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(st.block, 30, 232);
-    ctx.fillText(`Phân bổ: ${waves} waves (${(waveEff * 100).toFixed(0)}%)`, 30, 250);
+    ctx.fillText(st.block, padX + 12, boxY + 190);
+    ctx.fillText(`Phân bổ: ${waves} waves (${(waveEff * 100).toFixed(0)}%)`, padX + 12, boxY + 210);
 
     // Arrow 1 -> 2
+    const box2X = padX + box1W + gap;
     ctx.strokeStyle = '#94a3b8';
     ctx.beginPath();
-    ctx.moveTo(278, 152);
-    ctx.lineTo(300, 152);
+    ctx.moveTo(padX + box1W, boxY + boxH / 2);
+    ctx.lineTo(box2X, boxY + boxH / 2);
     ctx.stroke();
 
     // Box 2: Inside 1 SM/CU - Sequential vs Parallel (Center)
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(300, 42, 270, 220);
+    ctx.fillRect(box2X, boxY, box2W, boxH);
     ctx.strokeStyle = '#a78bfa';
-    ctx.strokeRect(300, 42, 270, 220);
+    ctx.strokeRect(box2X, boxY, box2W, boxH);
 
     ctx.fillStyle = '#c4b5fd';
-    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText(`2. BÊN TRONG 1 ${hw.unitLabel.slice(0, -1)} (SRAM ${st.sramKB} KiB)`, 312, 62);
+    ctx.font = 'bold 12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`2. TRONG 1 ${hw.unitLabel.slice(0, -1)} (SRAM ${st.sramKB} KiB)`, box2X + 12, boxY + 22);
 
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(314, 78, 242, 62);
+    ctx.fillRect(box2X + 12, boxY + 36, box2W - 24, 66);
     ctx.strokeStyle = '#22c55e';
-    ctx.strokeRect(314, 78, 242, 62);
+    ctx.strokeRect(box2X + 12, boxY + 36, box2W - 24, 66);
     ctx.fillStyle = '#4ade80';
     ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText('SONG SONG HOÀN TOÀN (Thread / Warp):', 324, 98);
+    ctx.fillText('SONG SONG HOÀN TOÀN (Thread / Warp):', box2X + 22, boxY + 56);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText(st.parallelAxes.slice(0, 36), 324, 120);
+    ctx.font = '12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(st.parallelAxes.slice(0, 42), box2X + 22, boxY + 80);
 
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(314, 152, 242, 68);
+    ctx.fillRect(box2X + 12, boxY + 114, box2W - 24, 68);
     ctx.strokeStyle = '#f59e0b';
-    ctx.strokeRect(314, 152, 242, 68);
+    ctx.strokeRect(box2X + 12, boxY + 114, box2W - 24, 68);
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText('TUẦN TỰ / RÚT GỌN (K-Loop / Shuffle):', 324, 172);
+    ctx.fillText('TUẦN TỰ / RÚT GỌN (K-Loop / Shuffle):', box2X + 22, boxY + 134);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText(st.seqAxes.slice(0, 36), 324, 194);
+    ctx.font = '12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(st.seqAxes.slice(0, 42), box2X + 22, boxY + 158);
 
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText(`Kernel: ${st.kernel.slice(0, 36)}`, 312, 248);
+    ctx.fillText(`Kernel: ${st.kernel.slice(0, 42)}`, box2X + 12, boxY + 206);
 
     // Arrow 2 -> 3
     ctx.strokeStyle = '#94a3b8';
     ctx.beginPath();
-    ctx.moveTo(570, 152);
-    ctx.lineTo(592, 152);
+    ctx.moveTo(box2X + box2W, boxY + boxH / 2);
+    ctx.lineTo(box3X, boxY + boxH / 2);
     ctx.stroke();
 
     // Box 3: Roofline & HBM Gauge (Right)
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(592, 42, w - 610, 220);
+    ctx.fillRect(box3X, boxY, box3W, boxH);
     ctx.strokeStyle = isComputeBound ? '#10b981' : '#f59e0b';
-    ctx.strokeRect(592, 42, w - 610, 220);
+    ctx.strokeRect(box3X, boxY, box3W, boxH);
 
     ctx.fillStyle = isComputeBound ? '#34d399' : '#fbbf24';
-    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText('3. GIỚI HẠN PHẦN CỨNG (ROOFLINE)', 604, 62);
+    ctx.font = 'bold 12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('3. GIỚI HẠN PHẦN CỨNG (ROOFLINE)', box3X + 12, boxY + 22);
 
-    const barMaxW = Math.max(120, w - 636);
+    const barMaxW = Math.max(140, box3W - 24);
     const ratio = Math.min(1, arithIntensity / Math.max(1, iCrit * 1.4));
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(604, 86, barMaxW, 24);
+    ctx.fillRect(box3X + 12, boxY + 44, barMaxW, 24);
     ctx.fillStyle = isComputeBound ? '#10b981' : '#f59e0b';
-    ctx.fillRect(604, 86, Math.max(8, barMaxW * ratio), 24);
+    ctx.fillRect(box3X + 12, boxY + 44, Math.max(8, barMaxW * ratio), 24);
 
-    // iCrit marker
-    const critX = 604 + barMaxW * (1 / 1.4);
+    const critX = box3X + 12 + barMaxW * (1 / 1.4);
     ctx.strokeStyle = '#f43f5e';
     ctx.beginPath();
-    ctx.moveTo(critX, 80);
-    ctx.lineTo(critX, 118);
+    ctx.moveTo(critX, boxY + 38);
+    ctx.lineTo(critX, boxY + 76);
     ctx.stroke();
 
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText(`I = ${arithIntensity.toFixed(1)} FLOP/B  (I★ = ${iCrit.toFixed(0)})`, 604, 138);
-    ctx.fillText(`Trạng thái: ${isComputeBound ? 'Compute-Bound' : 'Memory-Bound'}`, 604, 160);
-    ctx.fillText(`FLOPs: ${(st.flops / 1e9).toFixed(1)} GFLOPs`, 604, 184);
-    ctx.fillText(`HBM Traffic: ${(st.hbmBytes / (1024 * 1024)).toFixed(1)} MiB`, 604, 206);
+    ctx.font = '12px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText(`I = ${arithIntensity.toFixed(1)} FLOP/B  (I★ = ${iCrit.toFixed(0)})`, box3X + 12, boxY + 98);
+    ctx.fillText(`Trạng thái: ${isComputeBound ? 'Compute-Bound' : 'Memory-Bound'}`, box3X + 12, boxY + 122);
+    ctx.fillText(`FLOPs: ${(st.flops / 1e9).toFixed(1)} GFLOPs`, box3X + 12, boxY + 146);
+    ctx.fillText(`HBM Traffic: ${(st.hbmBytes / (1024 * 1024)).toFixed(1)} MiB`, box3X + 12, boxY + 170);
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText(`${hw.name}`, 604, 248);
+    ctx.fillText(`${hw.name}`, box3X + 12, boxY + 206);
+
+    // Strip 4: GPU Physical Hardware Execution Pipeline (y = 282..370)
+    const stripY = 282;
+    const stripH = 88;
+    ctx.fillStyle = '#172033';
+    ctx.fillRect(padX, stripY, w - padX * 2, stripH);
+    ctx.strokeStyle = '#475569';
+    ctx.strokeRect(padX, stripY, w - padX * 2, stripH);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+    ctx.fillText('4. ĐƯỜNG ỐNG BỘ PHẬN VẬT LÝ GPU (HBM → SRAM → TÍNH TOÁN → GHI/ĐỒNG BỘ)', padX + 12, stripY + 18);
+
+    const unitNodes = [
+      { label: 'HBM3e / DMA', sub: `${(st.hbmBytes / (1024 * 1024)).toFixed(1)} MiB`, active: !isComputeBound, col: '#06b6d4' },
+      { label: 'SRAM / TMA / LDS', sub: `${st.sramKB} KiB/SM`, active: true, col: '#10b981' },
+      { label: isComputeBound ? 'Tensor Core / MFMA' : 'VALU / SFU', sub: `${(st.flops / 1e9).toFixed(1)} GF`, active: true, col: isComputeBound ? '#6366f1' : '#f59e0b' },
+      { label: 'NVLink / xGMI', sub: waves > 1 ? `${waves} waves` : '1 wave', active: st.pass !== 'FWD', col: '#a855f7' }
+    ];
+    const nodeW = Math.floor((w - padX * 2 - 24 - 3 * 24) / 4);
+    unitNodes.forEach((n, idx) => {
+      const nx = padX + 12 + idx * (nodeW + 24);
+      const ny = stripY + 28;
+      ctx.fillStyle = n.active ? '#0f172a' : '#1e293b';
+      ctx.fillRect(nx, ny, nodeW, 48);
+      ctx.strokeStyle = n.active ? n.col : '#334155';
+      ctx.strokeRect(nx, ny, nodeW, 48);
+      ctx.fillStyle = n.active ? n.col : '#94a3b8';
+      ctx.font = 'bold 11px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillText(n.label, nx + 10, ny + 20);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '11px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillText(n.sub, nx + 10, ny + 38);
+      if (idx < 3) {
+        ctx.strokeStyle = '#64748b';
+        ctx.beginPath();
+        ctx.moveTo(nx + nodeW, ny + 24);
+        ctx.lineTo(nx + nodeW + 24, ny + 24);
+        ctx.stroke();
+      }
+    });
 
     // Bottom takeaway banner
     ctx.fillStyle = '#172033';
-    ctx.fillRect(18, 276, w - 36, 46);
+    ctx.fillRect(padX, 382, w - padX * 2, 46);
     ctx.strokeStyle = '#334155';
-    ctx.strokeRect(18, 276, w - 36, 46);
+    ctx.strokeRect(padX, 382, w - padX * 2, 46);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '12px Inter, system-ui, -apple-system, sans-serif';
-    ctx.fillText(`💡 Kết luận tối ưu: ${st.notes}`, 32, 304);
+    ctx.fillText(`💡 Kết luận tối ưu: ${st.notes}`, padX + 14, 410);
   }
 }
 

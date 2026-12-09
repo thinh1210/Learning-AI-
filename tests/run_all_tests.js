@@ -72,7 +72,8 @@ async function runTier1() {
     { file: '07_model_deployment_optimization_guide.md', patterns: ['KV-Cache', 'PagedAttention'], desc: 'KV-Cache Bytes & PagedAttention Bounds' },
     { file: '08_gpu_pipeline_engineering_and_optimization.md', patterns: ['cudaMemcpy', 'Stream'], desc: 'CUDA Stream Concurrency & Pipeline Overlap' },
     { file: '12_practical_ai_training_vision_llm_finetuning.md', patterns: ['channels_last', 'LoRALinear', 'dpo_loss', 'MiniGPT'], desc: 'Consolidated Vision, Small LLM & Fine-Tuning Handbook' },
-    { file: '13_gpu_middleware_architecture_therock_rocm_libraries.md', patterns: ['BUILD_TOPOLOGY.toml', 'gpumwExecute', 'origami_select_tile'], desc: 'GPU Middleware Creation Architecture (TheRock & rocm-libraries)' }
+    { file: '13_gpu_middleware_architecture_therock_rocm_libraries.md', patterns: ['BUILD_TOPOLOGY.toml', 'gpumwExecute', 'origami_select_tile'], desc: 'GPU Middleware Creation Architecture (TheRock & rocm-libraries)' },
+    { file: '16_robotics_rl_world_action_models.md', patterns: ['SE(3)', 'Flow Matching', 'V-JEPA 2', 'DreamZero', 'RECAP'], desc: 'Robotics Foundation Models, Embodied RL & World Action Models' }
   ];
 
   coreChecks.forEach(check => {

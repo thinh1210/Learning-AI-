@@ -1983,3 +1983,199 @@ button.math-kw-chip:hover .math-kw-more,
   margin-bottom: 0.85rem;
   line-height: 1.55;
 }
+
+/* ==========================================================================
+   CRISP CANVAS, FLAT THEORY-FIRST UI, ENHANCED PAPERS & GPU UNIT BARS
+   ========================================================================== */
+.visualizer-stage canvas,
+.canvas-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.pixel-art-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.theory-link-bar {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1.1rem;
+  background: #f8f6f0;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-indigo);
+  border-radius: var(--radius-md);
+}
+
+.theory-link-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.theory-link-bar-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.theory-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--accent-indigo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.theory-link-pill:hover {
+  background: var(--accent-indigo);
+  color: #ffffff;
+  border-color: var(--accent-indigo);
+}
+
+/* Flat Library Card Grid (docs/index.html & simulations/index.html) */
+.library-stage-section {
+  margin-bottom: 2.2rem;
+}
+
+.library-stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.library-stage-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin: 0;
+}
+
+.library-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.library-doc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.library-doc-card:hover {
+  border-color: var(--accent-indigo);
+  box-shadow: 0 4px 14px rgba(30, 58, 95, 0.08);
+}
+
+.library-doc-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1.4;
+}
+
+.library-doc-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.library-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Enhanced Paper Progression Comparison */
+.enhanced-chain-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-indigo);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.3rem;
+  margin-bottom: 1.15rem;
+}
+
+.enhanced-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.enhanced-old-box {
+  background: #fdf6f5;
+  border: 1px solid #eccbcb;
+  border-left: 3px solid var(--accent-rose);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.enhanced-new-box {
+  background: #f3faf6;
+  border: 1px solid #c3e2d0;
+  border-left: 3px solid var(--accent-emerald);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+/* GPU Hardware Physical Unit Bars */
+.hw-unit-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.hw-unit-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+}
+
+.hw-unit-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #ebe7de;
+  overflow: hidden;
+  margin: 0.4rem 0;
+}
+
+.hw-unit-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}

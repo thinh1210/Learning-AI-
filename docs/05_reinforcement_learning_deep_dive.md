@@ -52,6 +52,9 @@
     - A.9.2. Định nghĩa Group Relative Advantage: Chuẩn Hóa Điểm Thưởng Theo Nhóm Mẫu
     - A.9.3. Chứng minh Toán học: Chuẩn Hóa Nhóm Là Ước Lượng Baseline Không Chệch ($\mathbb{E}[A_i] \approx 0$)
     - A.9.4. Hàm Mục Tiêu GRPO Kết Hợp Rule-based Verifier Cho Mô Hình Suy Luận
+  - **A.10. Mở Rộng Sang Robotics, World-Model RL & VLA Post-Training (2023–2026)**
+    - A.10.1. Sai Số Tích Lũy $\mathcal{O}(\epsilon T^2)$ & Vì Sao Robot Cần Model-Based / Online RL
+    - A.10.2. Flow Policy Optimization (FPO), SimpleVLA-RL & $\pi^*_{0.6}$ RECAP
 
 - **PHẦN B: KỸ NGHỆ THỰC HÀNH & TRIỂN KHAI HỆ THỐNG THỰC CHIẾN**
   - **B.1. Kiến Trúc Bộ Nhớ VRAM: So Sánh PPO (4 Models), DPO (2 Models) & GRPO (1+Ref Models)**
@@ -645,6 +648,29 @@ flowchart TD
 | **29** | 2023 | **DPO** (Rafailov et al.) | Đổi biến nghiệm đóng Boltzmann khử hàm phân hoạch $Z(x)$, loại bỏ hoàn toàn Reward Model | [PDF](../papers/pdf/29_dpo_rafailov_2023.pdf) · [TXT](../papers/extracted/29_dpo_rafailov_2023.txt) |
 | **30** | 2024 | **DeepSeekMath / GRPO** (Shao et al.) | Loại bỏ mạng Critic $V_\psi$ bằng chuẩn hóa lợi thế tương đối theo nhóm $G$ mẫu + KL không chệch | [PDF](../papers/pdf/30_deepseekmath_grpo_2024.pdf) · [TXT](../papers/extracted/30_deepseekmath_grpo_2024.txt) |
 | **32** | 2025 | **DeepSeek-R1** (DeepSeek-AI) | Kích hoạt tự suy luận chuỗi dài (Emergent Long CoT) bằng RL thuần túy với phần thưởng quy tắc | [PDF](../papers/pdf/32_deepseek_r1_2025.pdf) · [TXT](../papers/extracted/32_deepseek_r1_2025.txt) |
+
+---
+
+## A.10. Mở Rộng Sang Robotics, World-Model RL & VLA Post-Training (arXiv 2023–2026)
+
+Toàn bộ bộ máy toán học từ **Mục A.1 $\to$ A.9** (phương trình Bellman, hàm lợi thế GAE, cắt tỉa PPO, và chuẩn hóa nhóm GRPO) khi đưa xuống **Thế giới Vật lý (Robotics / Physical AI)** phải giải quyết 3 thách thức mới: **(1) hành động liên tục đa chiều và đa đỉnh**, **(2) sai số tích lũy $\mathcal{O}(\epsilon T^2)$ trong học bắt chước**, và **(3) chi phí thử-sai trên phần cứng thật**.
+
+> **Đọc chuyên sâu đầy đủ chứng minh, mã arXiv và sơ đồ hệ thống:** Xem [Chuyên đề 16: Robotics Foundation Models, Embodied RL & World Action Models (WAM)](16_robotics_rl_world_action_models.md).
+
+### A.10.1. Bốn Trụ Cột Embodied RL Hiện Đại Trên Robot & World Model
+
+| Nhánh RL Robotics | Công trình & arXiv | Ý tưởng toán học cốt lõi | Khi nào sử dụng? |
+| :--- | :--- | :--- | :--- |
+| **Latent World-Model RL** | **DreamerV3** (`2301.04104`), **TD-MPC2** (`2310.16828`), **Dreamer 4** (`2509.24527`) | Học động lực chuyển tiếp trong không gian ẩn ($\mathbf{z}_{t+1} = d_\phi(\mathbf{z}_t, \mathbf{a}_t)$) để tưởng tượng hàng triệu bước mà không cần chạm phần cứng thật; **Dreamer 4** dùng Transformer + Shortcut Forcing để tưởng tượng real-time. | Bài toán điều khiển liên tục đa miền hoặc huấn luyện offline trong mô hình thế giới. |
+| **On-Robot Safe RL** | **HIL-SERL** (`2410.21845`) | Kết hợp Replay Buffer kép (demo + online), Vision Reward Classifier và **can thiệp người thật qua gamepad** trong vòng lặp Off-policy RLPD/SAC. | Tác vụ lắp ráp tiếp xúc tinh vi (cắm dây, vặn ren) cần gần $100\%$ thành công trong vài giờ trên robot thật. |
+| **Sim2Real Delta Alignment** | **ASAP** (`2502.01143`) | Học một mạng thặng dư $\Delta\mathbf{a}_t = g_\psi(\mathbf{s}_t, \mathbf{a}_t)$ từ quỹ đạo thật để làm mô phỏng khớp động lực học phần cứng trước khi tinh chỉnh PPO toàn thân. | Robot hình người (**Humanoid**) bật nhảy, đá bóng, vận động nhanh có độ trễ cơ khí. |
+| **VLA RL Post-Training** | **FPO** (`2507.21053`), **SimpleVLA-RL** (`2509.09674`), **$\pi^*_{0.6}$ RECAP** (`2511.14759`) | Giải quyết việc Flow Matching / Diffusion Policy không tính nhanh được $\log \pi_\theta(\mathbf{a}\mid\mathbf{o})$ bằng tỷ số ELBO CFM ($\hat{r}^{\text{FPO}}$), GRPO thưởng nhị phân (*pushcut*), hoặc Advantage Conditioning ($I_t = \mathbb{I}(\hat{A}_t > 0)$). | Đẩy VLA nền tảng (OpenVLA-OFT, $\pi_0$) từ $70\%$ lên $>95\%$ trên dây chuyền thực tế. |
+
+### A.10.2. Cầu Nối Từ PPO/GRPO Của LLM Sang Flow Policy Optimization (FPO) & RECAP
+
+Với VLA rời rạc (tối ưu logits song song hoặc token hành động), **SimpleVLA-RL (`2509.09674`)** áp dụng thẳng chuẩn hóa nhóm **GRPO** của DeepSeek-R1 bằng tín hiệu thành/bại nhị phân cuối tập $R \in \{0, 1\}$. Ngược lại, với chính sách liên tục **Flow Matching ($\pi_0$)** vốn giải phương trình vi phân $\frac{d\mathbf{a}^\tau}{d\tau} = \mathbf{v}_\theta$, ta thay tỷ số mật độ PPO bằng **tỷ số cận dưới CFM** trong **FPO (`2507.21053`)**:
+$$\hat{r}_t^{\text{FPO}}(\theta) = \exp\Big(\hat{\mathcal{L}}_{\text{CFM}}(\theta_{\text{old}}; \mathbf{a}_t, \mathbf{o}_t) - \hat{\mathcal{L}}_{\text{CFM}}(\theta; \mathbf{a}_t, \mathbf{o}_t)\Big), \qquad L^{\text{FPO}}(\theta) = \hat{\mathbb{E}}_t\Big[\min\big(\hat{r}_t^{\text{FPO}}\hat{A}_t,\; \operatorname{clip}(\hat{r}_t^{\text{FPO}}, 1-\epsilon, 1+\epsilon)\hat{A}_t\big)\Big]$$
+Hoặc trong **$\pi^*_{0.6}$ RECAP (`2511.14759`)**, ta giữ nguyên hàm mất mát Flow Matching siêu ổn định và gắn thêm thẻ nhị phân lợi thế $I_t = \mathbb{I}(\hat{A}_t > \tau_A)$ để điều kiện hóa dòng chảy chỉ hướng về các quỹ đạo tối ưu.
 
 ---
 

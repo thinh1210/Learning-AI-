@@ -511,3 +511,31 @@ Xét một tầng tích chập chuẩn trong U-Net ở cỡ $B=8, C_{\text{in}}=
 | **8-bit AdamW / Adafactor** | $6\text{–}10\text{ GiB}$ | Lượng tử hóa $m, v$ xuống INT8 hoặc phân rã hạng $1$ bậc hai | Huấn luyện Full-model trên GPU đơn có VRAM hạn chế ($24\text{ GiB}$) |
 | **LoRA / 4-bit QLoRA** | **$< 0.8\text{ GiB}$ optimizer + $0.5\text{ GiB}$ NF4 base** | Đóng băng $\mathbf{W}_0$ trong HBM, chỉ tính `wgrad` cho bộ chuyển đổi hạng thấp $\mathbf{B}\mathbf{A}$ | **Fine-tuning LLM $7\text{B}\text{–}70\text{B}$** (SFT, DPO, GRPO) trên phần cứng tầm trung |
 
+---
+
+## 7. Bản Đồ Phần Cứng Vật Lý GPU Theo Từng Giai Đoạn Dựng & Huấn Luyện Mô Hình
+
+Không phải mọi dòng code trong vòng lặp huấn luyện đều chạy trên "cùng một chỗ" của GPU. Bên trong mỗi SM (NVIDIA) / CU (AMD) và trên bo mạch GPU gồm **6 bộ phận phần cứng chuyên biệt**:
+
+1. **Tensor Core (`MMA / WGMMA`) / Matrix Core (`v_mfma`):** Đơn vị nhân–cộng ma trận $16\times 16$ chuyên dụng (`BF16/FP16/FP8/FP4`), chiếm $80\text{–}90\%$ tổng FLOPs đỉnh ($P_{\text{peak}}$) của GPU.
+2. **CUDA Core / Vector ALU (`VALU`):** Xử lý cộng/trừ/nhân từng phần tử (`FP32/INT32`), tính chỉ số địa chỉ (`im2col` fast-divmod), so sánh (`ReLU`, Mask) và tích lũy thanh ghi.
+3. **SFU (Special Function Unit):** Đơn vị phần cứng riêng cho hàm siêu việt ($\exp$, $\log$, $1/\sqrt{x}$ `rsqrt`, $\tanh$, $\sin/\cos$) dùng trong `Softmax`, `SiLU/GELU`, `RoPE`, `GroupNorm/RMSNorm`. Lưu ý thông lượng SFU thường nhỏ hơn Tensor Core $8\text{–}16\times$!
+4. **LD/ST Unit, TMA (Tensor Memory Accelerator) & Phân tầng nhớ (`Register → SRAM/LDS → L2 → HBM`):** Vận chuyển gạch dữ liệu từ HBM chậm vào SRAM/LDS nhanh; có bộ đếm băng thông riêng $B_{\text{peak}}$.
+5. **DMA Copy Engine (`PCIe H2D/D2H`):** Kênh truyền bất đồng bộ nạp batch dữ liệu từ CPU RAM sang HBM GPU độc lập với nhân tính toán.
+6. **NVLink / AMD xGMI + Hardware Reduction Engine (`NVLS / SHARP`):** Giao tiếp đồng bộ gradient (`All-Reduce`, `Reduce-Scatter`, `All-Gather`) giữa các GPU trong cụm.
+
+### 7.1 Bảng Ánh Xạ Toàn Bộ 7 Giai Đoạn Dựng & Training Xuống Bộ Phận GPU
+
+| Giai đoạn dựng & Training | Phép toán được đẩy xuống GPU | Bộ phận vật lý GPU gánh chính | Nút cổ chai (Bottleneck) | Kỹ thuật tối ưu hóa tương ứng |
+|---|---|---|---|---|
+| **GĐ 0. Dựng mô hình, Cấp phát & Biên dịch** | Khởi tạo Kaiming/Xavier ($\mathcal{N}(0, 2/n)$), dựng Autograd graph, biên dịch Triton / Origami chọn tile | **CUDA Core + SFU** (Curand/Philox PRNG) & **Host Runtime / Caching Allocator** | Chi phí khởi tạo & phân mảnh VRAM (`malloc/free` chậm); Kernel Launch Latency | **PyTorch Caching Arena** (tái dùng pool nhớ $0\text{ malloc}$), **`torch.compile` + CUDA/HIP Graphs** gom hàng trăm kernel nhỏ thành 1 đồ thị phóng duy nhất. |
+| **GĐ 1. Nạp Batch Dữ liệu (`H2D`)** | Chuyển tensor ảnh `NHWC` hoặc token ID từ RAM hệ thống sang HBM GPU | **DMA Copy Engine** (PCIe Gen5 / C2C) + **HBM Write** | Đường truyền PCIe (`~64 GB/s` vs `5000 GB/s` HBM); CPU chờ GPU rảnh | **`pin_memory=True` + Double-Buffered Streams** (`CopyStream` chạy chồng lấn song song với `ComputeStream` của batch trước!). |
+| **GĐ 2. Forward Pass (Duyệt thuận)** | GEMM (`Linear`, `QKV`), Implicit GEMM (`Conv2D`), `GroupNorm/RMSNorm`, `RoPE`, `FlashAttention`, `SiLU/GELU` | **Tensor Core / MFMA** (GEMM & Attention) + **SFU & VALU** (Norm, Softmax, RoPE) + **TMA/SRAM** | `GEMM/FlashAttn`: **Compute-Bound**; `Norm/RoPE/Skip`: **Memory-Bound** | **Mixed Precision BF16/FP8**, **`channels_last` NHWC**, **Epilogue Fusion** (nhúng bias+SiLU vào đuôi GEMM), **FlashAttention Online Softmax** (giữ $\mathbf{S}$ trong SRAM). |
+| **GĐ 3. Tính Hàm Mất Mát (`Loss`)** | Chiếu logits từ vựng $V=128\text{K}$ + **Log-Sum-Exp** + **Cross-Entropy / Dice / Focal** | **Tensor Core** (Linear Vocab) + **SFU** ($\exp, \log$ FP32) + **VALU** (Warp Reduction) | Cấp phát ma trận logits `[B·T, 128K]` nuốt trọn hàng GB HBM & SFU bão hòa | **Chunked / Fused Linear Cross-Entropy** (`Liger-Kernel`): chia nhỏ theo lát $B\cdot T$, **không bao giờ lưu bảng logits khổng lồ ra HBM** (giảm $80\%$ VRAM loss!). |
+| **GĐ 4. Backward Pass (`dgrad` & `wgrad`)** | Truyền đạo hàm Hadamard $\mathbf{dZ} = \mathbf{dY}\odot\phi'(\mathbf{Z})$, `dgrad` ($\mathbf{dZ}\,\mathbf{W}$), `wgrad` ($\mathbf{dZ}^\top\mathbf{X}$) | **Tensor Core / MFMA** (gấp **$2\times$ FLOPs** Forward!) + **HBM** đọc lại Saved Activations | Bùng nổ VRAM giữ Saved Activations; Wave thấp khi `wgrad` rút gọn trục Batch | **Activation Checkpointing** (tính lại các tầng nhẹ khi cần), **Split-K Parallel Reduction** cho `wgrad`, chạy **`dgrad` và `wgrad` song song trên 2 Streams**. |
+| **GĐ 5. Đồng Bộ Đa GPU (`All-Reduce / FSDP`)** | Cộng tổng & chia trung bình gradient giữa $N$ GPU (`All-Reduce` hoặc `Reduce-Scatter`) | **NVLink / AMD xGMI** + **SHARP / In-Switch Reduction ALU** | Nghẽn băng thông liên kết mạng (`Comm-Bound`) làm Tensor Core ngồi chờ rỗi | **Communication–Computation Overlap** (bắn `Reduce-Scatter` từng bucket tầng cuối ngay khi tầng đầu vẫn đang chạy Backward!), **ZeRO-1/2/3 (FSDP)** phân mảnh trạng thái. |
+| **GĐ 6. Grad Clipping & Optimizer Step (`AdamW`)** | Tính chuẩn toàn cục $\lVert\mathbf{g}\rVert_2$, cập nhật $m_t, v_t, w_t$ trong FP32 (`16N` bytes state) | **VALU** (tính bình phương/chia) + **SFU** (`rsqrt(v̂_t + ε)`) + **HBM Read/Write nặng** | **100% Memory-Bound** ($I \approx 0.5\text{ FLOP/B}$) & hàng trăm lệnh gọi nhỏ theo từng tensor | **Multi-Tensor Fused AdamW (`_foreach_adamw_`)** gom mọi tham số vào **1–2 kernel**, **BF16/8-bit Optimizer States**, **QLoRA** chỉ chạy `AdamW` trên $<1\%$ trọng số $\mathbf{B}\mathbf{A}$. |
+
+> **Nguyên tắc vàng cho Kỹ sư Tối ưu:** Muốn tăng tốc **Forward/Backward GEMM**, hãy đẩy tải về **Tensor Core / MFMA** (tăng Arithmetic Intensity qua Tiling & BF16/FP8). Muốn tăng tốc **Norm / Activation / Loss / Optimizer**, hãy **bớt số lần chạm HBM và giảm tải SFU** bằng Operator Fusion & Multi-Tensor Kernels — tuyệt đối không mua GPU nhiều TFLOPs hơn chỉ để chạy Optimizer!
+
+

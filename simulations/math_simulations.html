@@ -58,34 +58,32 @@
         <span>MÔ PHỎNG TƯƠNG TÁC ĐẠI SỐ TUYẾN TÍNH · XÁC SUẤT · TỐI ƯU</span>
       </div>
     </a>
-                        <nav class="main-nav">
+                                <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
-        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình & Lý thuyết Gốc</div>
+        <a href="index.html" class="nav-link">Tổng quan Lộ trình</a>
         <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
-        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng & Toán học</div>
-        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc & Mô phỏng Nền</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations & MLP</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization & Grad</a>
         <a href="math_simulations.html" class="nav-link active">03 · Math & Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
-        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="detection_simulations.html" class="nav-link">05 · BBox & Segmentation</a>
         <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
         <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
-        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL, Robotics & WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
-        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
-        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
-        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) & GPU</div>
+        <a href="evolution_tree.html" class="nav-link">09 · 68 Papers & Enhanced</a>
+        <a href="ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering & RAG</a>
+        <a href="metrics_simulations.html" class="nav-link">12 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">13 · GPU, ROCm & Mapping</a>
       </div>
     </nav>
   </header>
@@ -103,16 +101,16 @@
       </p>
       <div class="ref-badges">
         <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="ref-badge" style="border-color: var(--accent-indigo); color: var(--accent-indigo); font-weight: 700;">
-          📐 Chuyên đề 15 — Bản chất &amp; Tính chất Toán Nền tảng (Nhúng HTML tại đây)
+          📐 Chuyên đề 15 — Bản chất &amp; Tính chất Toán Nền tảng (Đọc Lý thuyết)
         </a>
         <a href="../docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html" class="ref-badge">
-          📘 ch22 — Mathematics for Deep Learning (Nhúng HTML tại đây)
+          📘 ch22 — Mathematics for Deep Learning (Đọc Lý thuyết)
         </a>
         <a href="../docs/book/part10_advanced/ch18_gaussian_processes.html" class="ref-badge">
-          📗 ch18 — Gaussian Processes (Nhúng HTML tại đây)
+          📗 ch18 — Gaussian Processes (Đọc Lý thuyết)
         </a>
         <a href="AUTHORING_GUIDE.html" class="ref-badge">
-          🧭 AUTHORING_GUIDE.html (Nhúng HTML tại đây)
+          🧭 AUTHORING_GUIDE.html (Đọc Hướng dẫn)
         </a>
       </div>
     </section>
@@ -199,7 +197,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
-            <canvas id="eig-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="eig-canvas" width="920" height="460" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div class="math-lab-readout">
@@ -326,7 +324,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
-            <canvas id="info-canvas" width="760" height="260" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="info-canvas" width="920" height="340" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div class="math-lab-readout">
@@ -493,7 +491,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
-            <canvas id="gp-canvas" width="760" height="330" style="display: block; width: 100%; max-width: 100%;cursor:crosshair;"></canvas>
+            <canvas id="gp-canvas" width="920" height="400" style="display: block; width: 100%; max-width: 100%;cursor:crosshair;"></canvas>
           </div>
 
           <div class="math-lab-readout">
@@ -506,7 +504,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 0.6rem; margin-top: 1rem;">
-            <canvas id="gp-logp-canvas" width="760" height="200" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="gp-logp-canvas" width="920" height="280" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div class="math-lab-note">
@@ -608,7 +606,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
-            <canvas id="hpo-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="hpo-canvas" width="920" height="460" style="display: block; width: 100%; max-width: 100%;"></canvas>
             <div style="font-size:0.75rem;color:var(--text-dim);margin-top:.4rem;">
               Toạ độ vẽ là (λ₁, λ₂); các chiều d &gt; 2 không vẽ được nhưng vẫn được dùng trong phép đếm m<sup>k</sup>.
             </div>
@@ -792,7 +790,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 0.75rem; margin-top: 1rem;">
-            <canvas id="gan-canvas" width="760" height="320" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="gan-canvas" width="920" height="390" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div class="math-lab-readout">

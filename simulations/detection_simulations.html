@@ -20,34 +20,32 @@
         <span>D2L.AI &amp; LEARN-AI-ENGINEERING SYNTHESIS</span>
       </div>
     </a>
-                <nav class="main-nav">
+                        <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
-        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình & Lý thuyết Gốc</div>
+        <a href="index.html" class="nav-link">Tổng quan Lộ trình</a>
         <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
-        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng & Toán học</div>
-        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc & Mô phỏng Nền</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations & MLP</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization & Grad</a>
         <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
-        <a href="detection_simulations.html" class="nav-link active">05 · Object Detection</a>
+        <a href="detection_simulations.html" class="nav-link active">05 · BBox & Segmentation</a>
         <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
         <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
-        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL, Robotics & WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
-        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
-        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
-        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) & GPU</div>
+        <a href="evolution_tree.html" class="nav-link">09 · 68 Papers & Enhanced</a>
+        <a href="ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering & RAG</a>
+        <a href="metrics_simulations.html" class="nav-link">12 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">13 · GPU, ROCm & Mapping</a>
       </div>
     </nav>
   </header>
@@ -144,7 +142,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 1rem; min-height: 400px;">
-            <canvas id="iou-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="iou-canvas" width="920" height="440" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div id="iou-readout" style="margin-top: 1.25rem;"></div>
@@ -194,7 +192,7 @@
             </div>
 
             <div class="visualizer-stage" style="padding: 1rem; min-height: 300px;">
-              <canvas id="nms-canvas" width="760" height="300" style="display: block; width: 100%; max-width: 100%;"></canvas>
+              <canvas id="nms-canvas" width="920" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
             </div>
 
             <div id="nms-output" style="margin-top: 1.25rem;"></div>
@@ -289,7 +287,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 1rem; min-height: 380px;">
-            <canvas id="anchor-canvas" width="760" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="anchor-canvas" width="920" height="420" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div id="anchor-readout" style="margin-top: 1.25rem;"></div>
@@ -352,7 +350,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: 1rem; min-height: 400px;">
-            <canvas id="focal-canvas" width="760" height="380" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="focal-canvas" width="920" height="440" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <div id="focal-readout" style="margin-top: 1.25rem;"></div>
@@ -372,6 +370,32 @@
       </div>
 
     </div>
+
+    <!-- Quản lý Đầu ra Ảnh theo Kiến trúc (BBox & Segmentation) -->
+    <section class="card" style="margin-bottom: 1.5rem; border-top: 3px solid var(--accent-cyan);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <span class="badge-tag" style="margin-bottom:0.35rem;">QUẢN LÝ ĐẦU RA XỬ LÝ ẢNH</span>
+          <h3 style="font-size:1.25rem; color:var(--text-bright); margin:0;">So Sánh Cấu Trúc Đầu Ra Bounding Box &amp; Segmentation Theo Kiến Trúc</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin:0.3rem 0 0;">
+            Chọn kiến trúc học sâu để kiểm tra Tensor Shape đầu ra, cách gán nhãn khi Train, hậu xử lý Decode/NMS khi Infer và bài toán tách vật thể chồng lấn (xem thêm <a href="../docs/03_vision_hierarchy_and_deep_dive.html" style="color:var(--accent-indigo);">Chuyên khảo Vision A.8.3</a>).
+          </p>
+        </div>
+        <div class="control-group" style="min-width: 280px;">
+          <label for="vis-output-arch-select">Kiến trúc thị giác:</label>
+          <select id="vis-output-arch-select">
+            <option value="faster-rcnn">1. Faster R-CNN (Two-Stage BBox)</option>
+            <option value="mask-rcnn">2. Mask R-CNN (Two-Stage BBox + Instance Mask)</option>
+            <option value="yolo-af" selected>3. YOLOv8–v11 / FCOS (One-Stage Anchor-Free DFL)</option>
+            <option value="yolo-seg">4. YOLOv8-Seg (BBox + ProtoNet 32 Masks)</option>
+            <option value="unet-sem">5. U-Net / SegFormer (Dense Semantic Segmentation)</option>
+            <option value="detr">6. DETR / RT-DETR (Transformer Set · Không NMS)</option>
+            <option value="mask2former">7. Mask2Former / SAM (Unified Mask-Query)</option>
+          </select>
+        </div>
+      </div>
+      <div id="vis-output-arch-panel"></div>
+    </section>
 
     <!-- Điều khiển toàn lab -->
     <div class="card" style="display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; justify-content:space-between;">

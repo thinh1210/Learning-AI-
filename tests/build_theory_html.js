@@ -27,11 +27,11 @@ const { NAV_GROUPS } = require('./sync_sim_nav_groups');
 
 // Document-level primary simulations + section keyword rules ("nếu có")
 const DOC_PRIMARY_SIM = {
-  book_readme: { file: 'book_reader.html#ch01', label: 'Trình đọc Giáo trình 29 Chương' },
-  toolkit_01: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · Chuẩn Ký hiệu & Hệ thống' },
+  book_readme: null,
+  toolkit_01: null,
   toolkit_02: { file: 'math_simulations.html#tab-eigen-svd', label: 'Math Lab · Ngân hàng Bổ đề Giải tích & SVD' },
   toolkit_03: { file: 'math_simulations.html#tab-information', label: 'Math Lab · Bổ đề Xác suất & Thông tin' },
-  toolkit_04: { file: 'index.html', label: 'Tổng quan 13 Phòng thí nghiệm' },
+  toolkit_04: null,
   ch01: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · Timeline 45 Papers' },
   ch02: { file: 'optimization_simulations.html#tab-backprop', label: 'Optimization Lab · Autograd & Chain Rule' },
   ch03: { file: 'foundations_simulations.html#tab-least-squares', label: 'Foundations Lab · Least Squares' },
@@ -61,7 +61,7 @@ const DOC_PRIMARY_SIM = {
   ch27: { file: 'llm_engineering_simulations.html#tab-agent-cost', label: 'LLM Engineering Lab · MCP Overhead Model' },
   ch28: { file: 'metrics_simulations.html#tab-tail-latency', label: 'Metrics & Ops Lab · Tail Latency & Drift' },
   ch29: { file: 'metrics_simulations.html#tab-uncertainty', label: 'Metrics Lab · Statistical Uncertainty & F1' },
-  doc00: { file: 'foundations_simulations.html#tab-least-squares', label: 'Foundations Lab · Bảng Ký hiệu & Toán học' },
+  doc00: null,
   doc01: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · 45 Papers & Cây Kiến Trúc' },
   doc02: { file: 'nlp_simulations.html#tab-attention', label: 'NLP Lab · Attention, RoPE & KV-Cache' },
   doc03: { file: 'vision_simulations.html#tab-resnet', label: 'Vision Lab · Conv2D, ResNet, Diffusion & ViT' },
@@ -77,7 +77,8 @@ const DOC_PRIMARY_SIM = {
   doc13: { file: 'hardware_simulations.html#tab-gpu-middleware', label: 'Hardware Lab · Middleware TheRock & Origami' },
   doc14: { file: 'hardware_simulations.html#tab-model-gpu-map', label: 'Hardware Lab · Model → GPU Mapping (ANN / U-Net / Attention)' },
   doc15: { file: 'math_simulations.html#tab-eigen-svd', label: 'Math Lab · Cẩm nang Bản chất Toán học Nền tảng' },
-  papers_index: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · Trình Duyệt 45 Papers' },
+  doc16: { file: 'rl_simulations.html#tab-wam-architectures', label: 'RL, Robotics & WAM Lab · Flow Matching, WAM & VLA-RL' },
+  papers_index: { file: 'evolution_tree.html#tab-timeline', label: 'Evolution Lab · Trình Duyệt 68 Papers' },
   sim_map: { file: 'index.html', label: 'Tổng quan 13 Phòng thí nghiệm (62 Tabs)' },
   authoring_guide: { file: 'math_simulations.html#tab-eigen-svd', label: 'Math Lab · Chuẩn Tác quyền Mô phỏng' },
 };
@@ -85,7 +86,7 @@ const DOC_PRIMARY_SIM = {
 // Fine-grained section heading matcher -> specific #tab-xxx jump button
 const SECTION_SIM_RULES = [
   { re: /roofline|cường độ số học|arithmetic intensity/i, sim: 'hardware_simulations.html#tab-roofline', label: 'Mô phỏng Roofline Model' },
-  { re: /bất đồng bộ|cuda stream|double buffer|đệm kép|pinned memory|pipeline/i, sim: 'hardware_simulations.html#tab-pipeline', label: 'Mô phỏng Pipeline Streams & Đệm Kép' },
+  { re: /bất đồng bộ|cuda stream|double buffer|đệm kép|pinned memory|pipeline/i, docFilter: /^(doc08|doc13|ch13)$/, sim: 'hardware_simulations.html#tab-pipeline', label: 'Mô phỏng Pipeline Streams & Đệm Kép' },
   { re: /rocm|hipify|cuda-stream|vectoradd|openmp.*offload|enccs|xnack/i, sim: 'hardware_simulations.html#tab-rocm-hip', label: 'Thực hành AMD ROCm & STREAM (ENCCS)' },
   { re: /therock|rocm-libraries|origami|middleware|aql|hipdnn|plugin sdk|caller-owned/i, sim: 'hardware_simulations.html#tab-gpu-middleware', label: 'Mô phỏng Middleware GPU & Origami' },
   { re: /implicit gemm|u-net|groupnorm|online softmax|tiled gemm|split-k|mạng ann|cấp độ [123]|ánh xạ/i, docFilter: /^(doc14)$/, sim: 'hardware_simulations.html#tab-model-gpu-map', label: 'Mô phỏng Ánh xạ Ma trận Mô hình → GPU (ANN/U-Net/Attention)' },
@@ -105,9 +106,12 @@ const SECTION_SIM_RULES = [
   { re: /small llm|minigpt|nanogpt|smollm|tiền huấn luyện.*llm/i, sim: 'ai_training_simulations.html#tab-small-llm', label: 'Mô phỏng Small LLM Pretraining' },
   { re: /\blora\b|qlora|sft|mặt nạ nhãn|fine-tun|tinh chỉnh/i, sim: 'ai_training_simulations.html#tab-lora-qlora', label: 'Mô phỏng Fine-Tuning (SFT, LoRA, QLoRA, DPO)' },
   { re: /\bdpo\b|direct preference/i, sim: 'rl_simulations.html#tab-dpo', label: 'Mô phỏng DPO Alignment' },
-  { re: /\bgrpo\b|reasoning/i, sim: 'rl_simulations.html#tab-grpo', label: 'Mô phỏng GRPO Relative Advantage' },
-  { re: /\bppo\b|clipped/i, sim: 'rl_simulations.html#tab-ppo-clip', label: 'Mô phỏng PPO Clipped Objective' },
-  { re: /bellman|mdp|value iteration|banach/i, sim: 'rl_simulations.html#tab-bellman', label: 'Mô phỏng Bellman Value Iteration' },
+  { re: /\bgrpo\b|reasoning/i, docFilter: /^(doc05|ch17)$/, sim: 'rl_simulations.html#tab-grpo', label: 'Mô phỏng GRPO Relative Advantage' },
+  { re: /\bppo\b|clipped/i, docFilter: /^(doc05|ch17)$/, sim: 'rl_simulations.html#tab-ppo-clip', label: 'Mô phỏng PPO Clipped Objective' },
+  { re: /bellman|mdp|value iteration|banach/i, docFilter: /^(doc05|ch17)$/, sim: 'rl_simulations.html#tab-bellman', label: 'Mô phỏng Bellman Value Iteration' },
+  { re: /đa đỉnh|action chunk|diffusion policy|flow matching|se\(3\)|discrete vla|openVLA|gr00t/i, docFilter: /^(doc16)$/, sim: 'rl_simulations.html#tab-action-flow', label: 'Mô phỏng Action Chunking & Flow Matching (π₀ vs Diffusion)' },
+  { re: /world model|world action|wam|dino-wm|v-jepa|uva|worldvla|cosmos|dreamzero/i, docFilter: /^(doc05|doc16)$/, sim: 'rl_simulations.html#tab-wam-architectures', label: 'Mô phỏng World Action Models (V-JEPA 2, UVA, Cosmos, DreamZero)' },
+  { re: /embodied rl|vla rl|post-training|\bfpo\b|simplevla|recap|hil-serl|\basap\b|dreamer|td-mpc2/i, docFilter: /^(doc05|doc16)$/, sim: 'rl_simulations.html#tab-vla-rl-posttrain', label: 'Mô phỏng Embodied RL & VLA Post-Training (FPO, SimpleVLA-RL, RECAP, ASAP)' },
   { re: /lượng tử hóa|quantiz|nf4|awq|gptq|snr/i, sim: 'llm_engineering_simulations.html#tab-quantization', label: 'Mô phỏng Lượng tử hóa (Quantization)' },
   { re: /kv[- ]?cache|gqa|grouped[- ]query/i, sim: 'llm_engineering_simulations.html#tab-kv-cache', label: 'Mô phỏng KV-Cache & GQA' },
   { re: /sampling|temperature|top-p|top-k|perplexity/i, docFilter: /^(ch23|doc07)$/, sim: 'llm_engineering_simulations.html#tab-sampling', label: 'Mô phỏng Sampling & Temperature' },
@@ -521,12 +525,15 @@ function renderMarkdownDocument(mdText, srcAbsPath, simRelPrefix, docKey, isBund
 
 function buildSidebar(outHtmlAbsPath) {
   const outDir = path.dirname(outHtmlAbsPath);
+  const allResolved = NAV_GROUPS.flatMap(g => g.items.map(([, h]) => path.resolve(SIM_DIR, h)));
+  const hasExactMatch = allResolved.includes(outHtmlAbsPath);
   const groupsHtml = NAV_GROUPS.map(group => {
     const links = group.items.map(([label, simHref]) => {
       const targetAbs = path.resolve(SIM_DIR, simHref);
       const relHref = path.relative(outDir, targetAbs).replace(/\\/g, '/');
-      const isLibrary = simHref === '../docs/index.html' && outHtmlAbsPath.startsWith(DOCS_DIR);
-      const active = isLibrary ? ' active' : '';
+      const active = (targetAbs === outHtmlAbsPath || (!hasExactMatch && simHref === '../docs/index.html' && outHtmlAbsPath.startsWith(DOCS_DIR)))
+        ? ' active'
+        : '';
       return `        <a href="${relHref}" class="nav-link${active}">${escapeHtml(label)}</a>`;
     });
     return `      <div class="nav-group">\n        <div class="nav-group-label">${escapeHtml(group.label)}</div>\n${links.join('\n')}\n      </div>`;
@@ -629,76 +636,132 @@ function buildDocsIndex(targets, docEntries) {
   const relBundleJs = `${simRelPrefix}/scripts/theory_html_bundle.js`;
   const relCommonJs = `${simRelPrefix}/scripts/common.js`;
 
-  const classifyGroup = (relFromRoot) => {
-    if (/^docs\/book\/part\d+_/.test(relFromRoot)) return 'chapters';
-    if (relFromRoot === 'papers/INDEX.html' || /^docs\/\d+_/.test(relFromRoot)) return 'monographs';
-    return 'toolkit';
+  const classifyStage = (item) => {
+    const k = item.key;
+    if (/^(doc00|doc09|doc15|book_readme|toolkit_\d+|ch0[1-6])$/.test(k)) return 'stage1';
+    if (/^(doc02|doc03|doc05|doc10|doc16|ch0[7-9]|ch1\d|ch2[0-2])$/.test(k)) return 'stage2';
+    if (/^(doc01|doc11|papers_index)$/.test(k)) return 'stage3';
+    if (/^(doc04|doc12|ch2[3-9])$/.test(k)) return 'stage4';
+    return 'stage5';
   };
 
-  const groups = [
-    { id: 'chapters', label: '1. 29 Chương Giáo Trình (d2l.ai & AI Eng.)', items: [] },
-    { id: 'monographs', label: '2. Chuyên Khảo Thực Chiến & 45 Papers', items: [] },
-    { id: 'toolkit', label: '3. Bộ Công Cụ, Bổ Đề & Bản Đồ Lab', items: [] },
+  const stages = [
+    {
+      id: 'stage1',
+      label: 'Chặng 1 · Cơ sở Toán học, Bổ đề & Mạng Nơ-ron Nền tảng (Ch01–Ch06)',
+      desc: 'Ký hiệu chuẩn, bản chất Trị riêng / SVD / Cholesky / Thông tin (Chuyên đề 15), ngân hàng bổ đề và nền tảng MLP.',
+      items: []
+    },
+    {
+      id: 'stage2',
+      label: 'Chặng 2 · Kiến trúc Học sâu: Vision (BBox/Seg), Sequence, Transformer, RL & Robotics/WAM (Ch07–Ch22)',
+      desc: 'CNN/ResNet, quản lý đầu ra BBox & Seg (docs/03, Ch14), LSTM, Transformer, RL (docs/05), Robotics Flow/WAM (docs/16) & Toán học nâng cao.',
+      items: []
+    },
+    {
+      id: 'stage3',
+      label: 'Chặng 3 · Nghiên cứu 68 Papers (45 Gốc + 23 arXiv Robotics/WAM) — Đọc sau Phần Cơ sở',
+      desc: 'Truy vết nhân-quả từ paper cũ sang bản Enhanced trong Ảnh, LLM và Robotics/RL/World Action Models (2023–2026).',
+      items: []
+    },
+    {
+      id: 'stage4',
+      label: 'Chặng 4 · Huấn luyện Thực chiến & Kỹ nghệ LLM / RAG / MLOps (Ch23–Ch29)',
+      desc: 'Vision Training (AMP/Mixup), Small LLM từ đầu, SFT, LoRA, QLoRA, DPO, RAG, AI Agents & MLOps.',
+      items: []
+    },
+    {
+      id: 'stage5',
+      label: 'Chặng 5 · Phần cứng GPU, ROCm Middleware & Ánh xạ Training xuống Bộ phận GPU',
+      desc: 'Roofline, CUDA/ROCm Streams, kiến trúc TheRock/rocm-libraries và ánh xạ từng giai đoạn training xuống Tensor Core / VALU / SFU.',
+      items: []
+    }
   ];
-  docEntries.forEach(item => {
-    const gId = classifyGroup(item.relHtml);
-    const grp = groups.find(g => g.id === gId);
-    if (grp) grp.items.push(item);
-  });
 
-  const navGroupsHtml = groups.map(grp => {
-    const rows = grp.items.map((item, idx) => {
+  const orderWeight = (item) => {
+    const k = item.key;
+    if (k === 'doc15') return 1;
+    if (k === 'doc00') return 2;
+    if (k === 'book_readme') return 3;
+    if (k.startsWith('toolkit_')) return 10 + Number(k.split('_')[1] || 0);
+    if (/^ch\d+$/.test(k)) return 20 + Number(k.slice(2));
+    if (k === 'doc03') return 15;
+    if (k === 'doc02') return 16;
+    if (k === 'doc05') return 17;
+    if (k === 'doc16') return 18;
+    if (k === 'doc01') return 19;
+    if (k === 'doc11') return 20;
+    if (k === 'papers_index') return 21;
+    if (k === 'doc12') return 14;
+    if (k === 'doc14') return 11;
+    if (k === 'doc13') return 12;
+    return 60;
+  };
+
+  docEntries.forEach(item => {
+    const sId = classifyStage(item);
+    const st = stages.find(s => s.id === sId);
+    if (st) st.items.push(item);
+  });
+  stages.forEach(s => s.items.sort((a, b) => orderWeight(a) - orderWeight(b) || a.title.localeCompare(b.title)));
+
+  const stagesHtml = stages.map(st => {
+    const cardsHtml = st.items.map(item => {
       const targetAbs = path.join(ROOT, item.relHtml);
       const relHref = path.relative(outDir, targetAbs).replace(/\\/g, '/');
-      const isDefault = grp.id === 'monographs' && item.key === 'doc12' ? ' active' : '';
-      return `<a href="${relHref}" data-embed-key="${escapeHtml(item.relHtml)}" data-doc-group="${grp.id}" class="chapter-item-btn docs-dir-link${isDefault}" style="text-decoration:none;">
-        <span>${escapeHtml(item.title)}</span>
-      </a>`;
+      const simBtnHtml = (item.primarySim && item.primarySim.file)
+        ? `<a href="${simRelPrefix}/${escapeHtml(item.primarySim.file)}" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>`
+        : '';
+      const simNote = (item.primarySim && item.primarySim.label)
+        ? `<div class="library-doc-meta">Mô phỏng liên kết: ${escapeHtml(item.primarySim.label)}</div>`
+        : `<div class="library-doc-meta">Tài liệu lý thuyết nền tảng / tham chiếu độc lập</div>`;
+      return `<article class="library-doc-card" data-doc-stage="${st.id}" data-search="${escapeHtml((item.title + ' ' + item.relHtml + ' ' + (item.primarySim ? item.primarySim.label : '')).toLowerCase())}">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">${escapeHtml(item.key.toUpperCase())}</div>
+          <div class="library-doc-title">${escapeHtml(item.title)}</div>
+          ${simNote}
+        </div>
+        <div class="library-card-actions">
+          <a href="${relHref}" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          ${simBtnHtml}
+        </div>
+      </article>`;
     }).join('\n');
-    return `<div class="chapter-tree-group" data-group-box="${grp.id}">
-      <div class="chapter-tree-title">${escapeHtml(grp.label)} (${grp.items.length})</div>
-      ${rows}
-    </div>`;
+
+    return `<section class="library-stage-section" data-stage-section="${st.id}">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">${escapeHtml(st.label)}</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">${escapeHtml(st.desc)}</p>
+        </div>
+        <span class="badge-tag" style="margin:0;">${st.items.length} bài</span>
+      </div>
+      <div class="library-card-grid">
+        ${cardsHtml}
+      </div>
+    </section>`;
   }).join('\n');
 
   const bodyHtml = `
     <div class="hero-section">
-      <div class="badge-tag">THƯ VIỆN LÝ THUYẾT HTML NHÚNG TRỰC TIẾP (${docEntries.length} TÀI LIỆU)</div>
-      <h1 class="hero-title">Toàn Tập Giáo Trình, Chuyên Khảo &amp; Phòng Thí Nghiệm</h1>
-      <p class="hero-subtitle">Chọn bất kỳ chương, chuyên khảo hoặc bản đồ kỹ thuật nào ở cột bên trái để đọc <strong>trực tiếp bản HTML nhúng ngay tại đây</strong> (cùng công thức KaTeX dựng sẵn và nút nhảy sang Simulation tương ứng), không rời trang sang tệp Markdown thô.</p>
-    </div>
-
-    <div class="reader-layout docs-embedded-layout">
-      <aside class="reader-sidebar">
-        <div style="font-size:0.75rem;font-weight:700;color:var(--accent-indigo);text-transform:uppercase;font-family:var(--font-sans);">
-          Danh mục Lý thuyết HTML
-        </div>
-        <input type="text" id="docs-search-input" class="reader-search-input" placeholder="Tìm chương, GPU, ROCm, Training...">
+      <div class="badge-tag">THƯ VIỆN LÝ THUYẾT HTML PHẲNG 1 CẤP (${docEntries.length} TÀI LIỆU)</div>
+      <h1 class="hero-title">Thư Viện Lý Thuyết &amp; Chuyên Khảo Theo Lộ Trình 5 Chặng</h1>
+      <p class="hero-subtitle">Mỗi tài liệu mở trực tiếp trên một trang HTML sạch sẽ, đầy đủ công thức KaTeX và chú giải thuật ngữ — <strong>không còn trang lồng trong trang</strong>. Ở từng phần có nút chuyển thẳng sang Simulation tương ứng (nếu có).</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-top:1rem;">
+        <input type="text" id="docs-search-input" class="reader-search-input" placeholder="Tìm nhanh chương, SVD, Bounding Box, Segmentation, Paper, GPU..." style="max-width:420px;flex:1 1 260px;">
         <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" id="docs-cat-filters">
           <button type="button" class="copy-code-btn active" data-filter-group="all">Tất cả (${docEntries.length})</button>
-          <button type="button" class="copy-code-btn" data-filter-group="chapters">29 Chương</button>
-          <button type="button" class="copy-code-btn" data-filter-group="monographs">Chuyên khảo</button>
-          <button type="button" class="copy-code-btn" data-filter-group="toolkit">Toolkit &amp; Map</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage1">1. Cơ sở &amp; Toán</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage2">2. Kiến trúc, RL &amp; WAM</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage3">3. 68 Papers</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage4">4. Training &amp; LLM</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage5">5. GPU &amp; Mapping</button>
         </div>
-        <div id="docs-dir-list">
-          ${navGroupsHtml}
-        </div>
-      </aside>
+      </div>
+    </div>
 
-      <section class="reader-content-panel" id="docs-reader-panel">
-        <div class="lecture-reader-toolbar">
-          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-            <span id="docs-active-badge" class="badge-tag">HTML NHÚNG TRỰC TIẾP</span>
-            <button type="button" id="docs-fullscreen-btn" class="btn btn-outline">⛶ Toàn màn hình</button>
-            <a id="docs-standalone-btn" href="12_practical_ai_training_vision_llm_finetuning.html" class="btn btn-outline">Mở trang HTML riêng ↗</a>
-          </div>
-          <div>
-            <a id="docs-sim-btn" href="${simRelPrefix}/ai_training_simulations.html#tab-vision-train" class="btn-sim-jump">Chuyển sang Simulation →</a>
-          </div>
-        </div>
-        <h2 id="docs-active-title" style="margin-top:0.25rem;margin-bottom:0.85rem;">Cẩm Nang Thực Chiến AI Training: Vision, Small LLM &amp; Fine-Tuning</h2>
-        <iframe id="docs-embedded-frame" class="embedded-theory-frame" src="12_practical_ai_training_vision_llm_finetuning.html?embed=1" title="Nội dung lý thuyết HTML nhúng trực tiếp" style="width:100%;height:calc(100vh - 210px);min-height:560px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:#ffffff;display:block;"></iframe>
-      </section>
+    <div id="docs-library-stages">
+      ${stagesHtml}
     </div>`;
 
   const html = `<!DOCTYPE html>
@@ -706,20 +769,11 @@ function buildDocsIndex(targets, docEntries) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thư Viện Lý Thuyết HTML Nhúng Trực Tiếp — AI Knowledge System</title>
+  <title>Thư Viện Lý Thuyết HTML — AI Knowledge System</title>
   <link rel="stylesheet" href="${relCss}">
   <style>
-    .docs-embedded-layout { display: grid; grid-template-columns: minmax(240px, 290px) minmax(0, 1fr); gap: 1.35rem; align-items: flex-start; }
-    .reader-sidebar { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow-y: auto; padding: 1rem; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.7rem; }
-    .reader-search-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.45rem 0.75rem; color: var(--text-main); font-size: 0.84rem; outline: none; }
-    .chapter-tree-group { margin-bottom: 0.65rem; }
-    .chapter-tree-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 0.3rem; font-family: var(--font-sans); }
-    .chapter-item-btn { width: 100%; text-align: left; background: transparent; border: none; border-left: 3px solid transparent; color: var(--text-muted); padding: 0.34rem 0.55rem; border-radius: var(--radius-xs); font-size: 0.79rem; cursor: pointer; display: block; line-height: 1.35; }
-    .chapter-item-btn:hover { background: var(--bg-subtle); color: var(--text-bright); }
-    .chapter-item-btn.active { background: var(--bg-subtle); border-left-color: var(--accent-indigo); color: var(--accent-indigo); font-weight: 700; }
-    .reader-content-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.45rem 1.65rem; min-width: 0; }
+    .reader-search-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.55rem 0.85rem; color: var(--text-main); font-size: 0.88rem; outline: none; }
     #docs-cat-filters .copy-code-btn.active { background: var(--accent-indigo); color: #ffffff; border-color: var(--accent-indigo); }
-    @media (max-width: 1080px) { .docs-embedded-layout { grid-template-columns: 1fr; } .reader-sidebar { position: relative; top: 0; max-height: 360px; } }
   </style>
 </head>
 <body>
@@ -728,74 +782,42 @@ ${buildSidebar(outAbs)}
     ${bodyHtml}
   </main>
   <footer class="app-footer">
-    <p>AI Knowledge System — ${targets.length} trang lý thuyết HTML nhúng trực tiếp &amp; liên kết hai chiều tới 13 phòng thí nghiệm mô phỏng.</p>
+    <p>AI Knowledge System — ${targets.length} trang lý thuyết HTML độc lập đồng bộ cùng các phòng thí nghiệm mô phỏng.</p>
   </footer>
   <script src="${relBundleJs}"></script>
   <script src="${relCommonJs}"></script>
   <script>
     (function () {
-      const SIM_PREFIX = '${simRelPrefix}';
-      function renderDocsEntry(key) {
-        const bundle = (typeof window !== 'undefined' && window.THEORY_HTML_BUNDLE) ? window.THEORY_HTML_BUNDLE : {};
-        const entry = bundle[key] || bundle['docs/12_practical_ai_training_vision_llm_finetuning.html'] || Object.values(bundle)[0];
-        if (!entry) return;
-        const titleEl = document.getElementById('docs-active-title');
-        const frameEl = document.getElementById('docs-embedded-frame');
-        const standBtn = document.getElementById('docs-standalone-btn');
-        const simBtn = document.getElementById('docs-sim-btn');
-        if (titleEl) titleEl.textContent = entry.title || key;
-        if (frameEl) frameEl.src = '../' + entry.relHtml + '?embed=1';
-        if (standBtn) standBtn.href = '../' + entry.relHtml;
-        if (simBtn) {
-          if (entry.primarySim && entry.primarySim.file) {
-            simBtn.href = SIM_PREFIX + '/' + entry.primarySim.file;
-            simBtn.textContent = 'Chuyển sang Simulation: ' + entry.primarySim.label + ' →';
-            simBtn.style.display = 'inline-flex';
-          } else {
-            simBtn.style.display = 'none';
-          }
-        }
-        document.querySelectorAll('.docs-dir-link').forEach(a => {
-          a.classList.toggle('active', a.getAttribute('data-embed-key') === entry.relHtml);
-        });
-      }
       document.addEventListener('DOMContentLoaded', () => {
-        let currentFilterGroup = 'all';
-        const links = Array.from(document.querySelectorAll('.docs-dir-link'));
-        links.forEach(a => {
-          a.addEventListener('click', (e) => {
-            if (e && e.preventDefault) e.preventDefault();
-            const key = a.getAttribute('data-embed-key');
-            if (key) renderDocsEntry(key);
-          });
-        });
+        let currentStage = 'all';
         const searchInp = document.getElementById('docs-search-input');
         const filterBtns = Array.from(document.querySelectorAll('#docs-cat-filters [data-filter-group]'));
+        const cards = Array.from(document.querySelectorAll('.library-doc-card'));
+        const sections = Array.from(document.querySelectorAll('[data-stage-section]'));
+
         function applyFilter() {
           const q = (searchInp && searchInp.value ? searchInp.value : '').toLowerCase().trim();
-          links.forEach(a => {
-            const grpOk = currentFilterGroup === 'all' || a.getAttribute('data-doc-group') === currentFilterGroup;
-            const txtOk = !q || a.textContent.toLowerCase().includes(q) || (a.getAttribute('data-embed-key') || '').toLowerCase().includes(q);
-            a.style.display = (grpOk && txtOk) ? 'block' : 'none';
+          cards.forEach(card => {
+            const st = card.getAttribute('data-doc-stage');
+            const hay = card.getAttribute('data-search') || '';
+            const stageOk = currentStage === 'all' || st === currentStage;
+            const textOk = !q || hay.includes(q);
+            card.style.display = (stageOk && textOk) ? 'flex' : 'none';
+          });
+          sections.forEach(sec => {
+            const visibleCount = Array.from(sec.querySelectorAll('.library-doc-card')).filter(c => c.style.display !== 'none').length;
+            sec.style.display = visibleCount > 0 ? 'block' : 'none';
           });
         }
+
         if (searchInp) searchInp.addEventListener('input', applyFilter);
         filterBtns.forEach(btn => {
           btn.addEventListener('click', () => {
-            currentFilterGroup = btn.getAttribute('data-filter-group') || 'all';
+            currentStage = btn.getAttribute('data-filter-group') || 'all';
             filterBtns.forEach(b => b.classList.toggle('active', b === btn));
             applyFilter();
           });
         });
-        const docsFsBtn = document.getElementById('docs-fullscreen-btn');
-        const docsPanel = document.getElementById('docs-reader-panel');
-        if (docsFsBtn && docsPanel) {
-          docsFsBtn.addEventListener('click', () => {
-            const isFs = docsPanel.classList.toggle('is-fullscreen-panel');
-            docsFsBtn.textContent = isFs ? '✕ Thoát toàn màn hình' : '⛶ Toàn màn hình';
-          });
-        }
-        renderDocsEntry('docs/12_practical_ai_training_vision_llm_finetuning.html');
       });
     })();
   </script>
@@ -828,7 +850,7 @@ function main() {
 
     const { bodyHtml, tocEntries } = renderMarkdownDocument(mdText, abs, simRelPrefix, docKey, false);
     const readerHash = /^ch\d+$/.test(docKey) ? docKey
-      : (docKey === 'doc06' ? 'mono06' : (docKey === 'doc12' ? 'mono12' : (docKey === 'doc13' ? 'mono13' : (docKey === 'doc14' ? 'mono14' : (docKey === 'doc15' ? 'mono15' : '')))));
+      : (docKey === 'doc06' ? 'mono06' : (docKey === 'doc12' ? 'mono12' : (docKey === 'doc13' ? 'mono13' : (docKey === 'doc14' ? 'mono14' : (docKey === 'doc15' ? 'mono15' : (docKey === 'doc16' ? 'mono16' : ''))))));
 
     const fullHtml = buildPageHtml({
       title,

@@ -35,8 +35,9 @@
     - A.6.3. DDPM (Phần 1): Chứng Minh Công Thức Lấy Mẫu Đóng Của Khuếch Tán Thuận $q(\mathbf{x}_t \mid \mathbf{x}_0)$
     - A.6.4. DDPM (Phần 2): Chứng Minh Phân Phối Hậu Nghiệm $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$ Bằng Định Lý Bayes
     - A.6.5. DDPM (Phần 3): Khử Nhiễu Nghịch & Hàm Mất Mát Giản Lược $\mathcal{L}_{simple}$
-    - A.6.6. Diffusion Transformer (DiT): Thay Thế U-Net & Hệ Phương Trình adaLN-Zero
-  - **A.7. Nền Tảng Đa Phương Thức & Phân Đoạn Nền Tảng (Multimodal & SAM)**
+    - A.8.2. Diffusion Transformer (DiT): Thay Thế U-Net & Hệ Phương Trình adaLN-Zero
+    - **A.8.3. Quản Lý Đầu Ra Xử Lý Ảnh Theo Từng Kiến Trúc Học Sâu (Bounding Box & Segmentation)**
+  - **A.9. Chuỗi Trích Dẫn Tiến Hóa & Liên Kết Paper PDF Gốc (Sau Phần Kiến Trúc Cơ Sở)**
     - A.7.1. CLIP: Chứng Minh Hàm Mất Mát InfoNCE Đối Xứng & Cận Dưới Thông Tin Tương Hỗ
     - A.7.2. Segment Anything Model (SAM): Toán Học Của Prompt Encoder & Lightweight Mask Decoder
 
@@ -550,6 +551,27 @@ Thay vì dùng U-Net tích chập, DiT xử lý các mảnh tiềm ẩn (latent 
 $$\mathbf{h} = \mathbf{z} + \boldsymbol{\alpha}_1 \odot \operatorname{MHA}\left( \boldsymbol{\gamma}_1 \odot \operatorname{LN}(\mathbf{z}) + \boldsymbol{\beta}_1 \right)$$
 $$\mathbf{z}_{\text{out}} = \mathbf{h} + \boldsymbol{\alpha}_2 \odot \operatorname{FFN}\left( \boldsymbol{\gamma}_2 \odot \operatorname{LN}(\mathbf{h}) + \boldsymbol{\beta}_2 \right)$$
 Khởi tạo tầng Linear cuối của MLP bằng $\mathbf{0}$ khiến $\boldsymbol{\alpha}_1 = \boldsymbol{\alpha}_2 = \mathbf{0}$ tại bước $0$, biến mọi khối DiT thành ánh xạ đồng nhất (Identity function) lúc đầu huấn luyện.
+
+---
+
+### A.8.3. Quản Lý Đầu Ra Trong Xử Lý Ảnh Theo Từng Kiến Trúc Học Sâu (Bounding Box & Segmentation)
+
+Khi đi qua xương sống (Backbone), bài toán thị giác không dừng ở phân loại 1 nhãn toàn cục $(B, C)$ mà phải trả về **tập hợp biến thiên khung bao (Bounding Box)** và/hoặc **bản đồ mặt nạ từng điểm ảnh (Segmentation)**. Dưới đây là cách 5 họ kiến trúc học sâu quản lý cấu trúc tensor đầu ra, gán nhãn huấn luyện và giải mã hậu xử lý:
+
+| Họ kiến trúc (Ví dụ) | Nhiệm vụ xử lý | Tensor Shape đầu ra thô | Cơ chế gán nhãn & Loss lúc Train | Giải mã & Quản lý đầu ra lúc Inference |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. CNN / ViT + Global Pool** (`ResNet`, `ViT`) | Image Classification | $(B, C)$ | One-hot Cross-Entropy | `Softmax` + `argmax` cho 1 nhãn duy nhất toàn ảnh. |
+| **2. Two-Stage R-CNN** (`Faster R-CNN`, `Mask R-CNN`) | Bounding Box + Instance Seg | **RPN:** $(B, 2A, H_l, W_l)$ objectness + $(B, 4A, H_l, W_l)$ delta<br>**RoI Box:** $(N_{\text{roi}}, C+1)$ + $(N_{\text{roi}}, 4C)$<br>**RoI Mask:** $(N_{\text{det}}, C, 28, 28)$ | Stage 1 lọc RoI theo $\text{IoU} \ge 0.7$. Stage 2 **RoIAlign** cắt nội suy song tuyến (giữ gradient mượt), huấn luyện $\mathcal{L}_{\text{cls}} + \mathcal{L}_{\text{box}} + \mathcal{L}_{\text{mask}}$ ($\text{BCE}$ theo lớp). | NMS giữ Top-$K$ hộp, chạy Mask Head trên đúng hộp thắng, dùng nội suy song tuyến dán ngược $28\times 28$ lên hộp $(x_1,y_1,x_2,y_2)$ rồi đặt ngưỡng $p \ge 0.5$. |
+| **3. One-Stage Anchor-Free** (`FCOS`, `YOLOv8–v11`, `YOLOv8-Seg`) | Real-time Bounding Box + Instance Seg | **Box Head:** $(B, 4 \cdot N_{\text{reg}}, H_l, W_l)$ với $N_{\text{reg}} = 16$ (**DFL**)<br>**Cls Head:** $(B, C, H_l, W_l)$<br>**YOLOv8-Seg:** thêm $(B, K, H_l, W_l)$ hệ số + **ProtoNet** $(B, K, H/4, W/4)$, $K=32$ | Task-Aligned Assigner chọn các điểm tâm lưới có $\text{score}^\alpha \cdot \text{IoU}^\beta$ cao; dùng **CIoU + DFL** cho BBox, **BCE** cho lớp và **BCE theo vùng BBox** cho mặt nạ $\mathbf{M}_i = \sigma(\sum_{k=1}^{32} c_{i,k}\mathbf{P}_k)$. | Giải mã tọa độ $(l, t, r, b)$ từ phân phối xác suất DFL $\to$ **NMS 1 lần** $\to$ nhân tuyến tính 32 mặt nạ nguyên mẫu $\mathbf{P}_k$ rồi **cắt gọn bên trong khung BBox** tương ứng. |
+| **4. Dense Encoder–Decoder** (`FCN`, `U-Net`, `DeepLabv3+`, `SegFormer`) | Semantic Segmentation (phân lớp từng pixel) | $(B, C, H, W)$ (mỗi điểm ảnh mang vector $C$ logits) | Pixel-wise Cross-Entropy $+$ **Dice / Focal Loss** (không cần phân tách 2 vật thể cùng loại). | `argmax` dọc trục kênh $C$ thu về bản đồ nhãn rời rạc $\hat{\mathbf{Y}} \in \{0,\dots,C-1\}^{H\times W}$; **không cần BBox và không dùng NMS**. |
+| **5. Transformer Set & Mask-Query** (`DETR`, `RT-DETR`, `Mask2Former`, `SAM`) | BBox không NMS + Unified Semantic / Instance / Panoptic | **DETR Box:** $(B, N_q, C+1)$ + $(B, N_q, 4)$ ($N_q \approx 100\text{–}300$)<br>**Mask2Former:** $(B, N_q, C+1)$ + Mask Emb $(B, N_q, d)$ nhân Pixel Decoder $(B, d, H/4, W/4)$ | **Hungarian Bipartite Matching** ghép 1-1 giữa $N_q$ truy vấn với $M$ vật thể thật (lớp trống $\varnothing$ cho phần dư) $\implies$ bất biến hoán vị, mỗi vật chỉ khớp đúng 1 truy vấn! | **Không cần Anchor, không cần NMS**: lọc truy vấn có xác suất $p_i > \tau$ là ra thẳng tập BBox hoặc tập Mask $\sigma(\mathbf{Q}_{\text{mask}}\cdot \mathbf{F}_{\text{pixel}})$. Với Panoptic: gán mỗi pixel cho truy vấn có $p_i \cdot m_i(y,x)$ lớn nhất. |
+
+#### Quy tắc vàng chọn cách quản lý đầu ra khi thiết kế mô hình:
+1. **Chỉ cần gán nhãn từng pixel mà không phân biệt hai vật cùng loại đứng cạnh nhau** (ví dụ tách nền/đường đi/khối u y khoa): chọn **Dense $(B, C, H, W)$** (`U-Net`, `SegFormer`) với tổ hợp $\mathcal{L}_{\text{CE}} + \mathcal{L}_{\text{Dice}}$.
+2. **Cần đếm và tách riêng từng cá thể bằng hộp chữ nhật (BBox)** với độ trễ thấp (camera thời gian thực): chọn **One-Stage Anchor-Free + DFL** (`YOLOv8–v11`, `RT-DETR`) xuất trực tiếp tọa độ 4 biên $(l, t, r, b)$ tránh phải dò tỷ lệ Anchor.
+3. **Cần tách từng cá thể theo viền pixel chính xác (Instance / Panoptic Segmentation):**
+   - Tách rời tốc độ cao trên biên: **YOLOv8-Seg** sinh chung $K=32$ prototype masks $(K, H/4, W/4)$ dùng lại cho toàn ảnh, giảm chi phí so với chạy RoI head riêng từng hộp.
+   - Độ chính xác tối đa & thống nhất đa tác vụ không cần NMS: **Mask2Former** / **SAM** biểu diễn mọi vật thể thành $N_q$ **Mask Queries** đối sánh Hungarian hoặc Promptable Cross-Attention trên bản đồ pixel phân giải cao.
 
 ---
 

@@ -1609,10 +1609,108 @@ function detRetypesetAll() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', initDetectionLab);
+var VISION_OUTPUT_ARCHITECTURES = {
+  'faster-rcnn': {
+    name: 'Faster R-CNN (Two-Stage Object Detection)',
+    task: 'Bounding Box + Class Label',
+    tensorShape: 'Stage 1 RPN: [B, 2A+4A, H_l, W_l] -> Stage 2 RoI Head: [N_roi, C+1] & [N_roi, 4C]',
+    trainAssign: 'Stage 1 gán nhãn RPN theo IoU (>= 0.7 dương, <= 0.3 âm). Stage 2 cắt RoIAlign (7x7) và huấn luyện tổng L_cls + L_smoothL1.',
+    inferDecode: '1) Lọc Top-1000 RoI bằng NMS trên RPN -> 2) RoIAlign dự đoán lớp + tinh chỉnh 4 cạnh BBox -> 3) NMS lần 2 theo từng lớp.',
+    overlapNote: 'Tốt với vật thể kích thước biến thiên lớn; nhược điểm là 2 pha tuần tự + vẫn phụ thuộc ngưỡng NMS.'
+  },
+  'mask-rcnn': {
+    name: 'Mask R-CNN (Two-Stage BBox + Instance Segmentation)',
+    task: 'Bounding Box + Mặt nạ từng cá thể (Instance Mask)',
+    tensorShape: 'Box Head: [N_roi, C+1] & [N_roi, 4C] | Mask Head: [N_det, C, 28, 28]',
+    trainAssign: 'Thay RoIPool lượng tử hóa bằng RoIAlign (nội suy song tuyến không mất căn chỉnh pixel). Mask Head tối ưu Binary Cross-Entropy tách biệt theo đúng lớp ground-truth.',
+    inferDecode: '1) Chạy Box Head + NMS tìm N_det hộp thắng -> 2) Chỉ chạy Mask Head FCN [28x28] cho các hộp thắng -> 3) Phóng to song tuyến 28x28 dán đúng vào BBox và lấy ngưỡng p >= 0.5.',
+    overlapNote: 'Tách 2 vật chồng lấn rất sắc nét nhờ tách riêng mặt nạ trong từng RoI; tốc độ chậm hơn One-Stage.'
+  },
+  'yolo-af': {
+    name: 'YOLOv8–v11 / FCOS (One-Stage Anchor-Free + DFL)',
+    task: 'Real-time Bounding Box',
+    tensorShape: 'Decoupled Heads trên P3/P4/P5: Box [B, 4*16, H_l, W_l] + Cls [B, C, H_l, W_l]',
+    trainAssign: 'Không dùng Anchor cố định! Task-Aligned Assigner chọn Top-k ô lưới có (score^alpha * IoU^beta) cao; tối ưu bằng CIoU Loss + Distribution Focal Loss (DFL) học phân phối xác suất 16 mức cho 4 khoảng cách biên (l, t, r, b).',
+    inferDecode: 'Tính kỳ vọng phân phối DFL ra 4 biên (l, t, r, b) quanh tâm ô lưới -> lọc 1 lần NMS (trừ YOLOv10/v11 có thêm chế độ one-to-one không NMS).',
+    overlapNote: 'Cực nhanh trên GPU/TensorRT; ít siêu tham số tỉ lệ Anchor nhưng với hai vật trùng tâm hệt nhau trên cùng stride vẫn khó tách nếu dùng NMS chuẩn.'
+  },
+  'yolo-seg': {
+    name: 'YOLOv8-Seg / YOLACT (One-Stage Instance Segmentation)',
+    task: 'Real-time BBox + Instance Mask',
+    tensorShape: 'Detect Head [B, 4*16+C+32, H_l, W_l] + ProtoNet chung toàn ảnh [B, 32, H/4, W/4]',
+    trainAssign: 'Mỗi phát hiện dự đoán thêm vector K=32 hệ số trộn c_i; mặt nạ được tổng hợp tuyến tính M_i = sigmoid(c_i . Proto) và tính BCE Loss chỉ trong vùng BBox thật.',
+    inferDecode: '1) Decode BBox + NMS giữ các cá thể thắng -> 2) Nhân ma trận hệ số K=32 với ProtoNet [32, H/4, W/4] -> 3) Cắt mask gọn bên trong BBox (Crop) để loại nhiễu ngoài hộp.',
+    overlapNote: 'Tốc độ cực nhanh nhờ ProtoNet chạy 1 lần chung cho cả ảnh, nhưng độ phân giải mask bị giới hạn ở H/4 x W/4.'
+  },
+  'unet-sem': {
+    name: 'U-Net / DeepLabv3+ / SegFormer (Dense Semantic Segmentation)',
+    task: 'Semantic Segmentation (Phân loại từng điểm ảnh)',
+    tensorShape: 'Dense Pixel Logit Map: [B, C, H, W]',
+    trainAssign: 'Mỗi pixel (y, x) mang nhãn lớp c in {0..C-1}. Huấn luyện bằng Pixel Cross-Entropy + Dice/Focal Loss; U-Net truyền trực tiếp bản đồ phân giải cao qua Skip-Concatenation để giữ biên sắc nét.',
+    inferDecode: 'Áp dụng argmax dọc trục kênh C thu về bản đồ nhãn 2D [B, H, W]. Hoàn toàn KHÔNG xuất Bounding Box và KHÔNG cần NMS.',
+    overlapNote: 'Không phân tách hai vật thể CÙNG LỚP dính vào nhau (2 người đứng sát thành 1 mảng pixel "person").'
+  },
+  'detr': {
+    name: 'DETR / RT-DETR (Transformer Set Prediction)',
+    task: 'End-to-End Bounding Box (Loại bỏ NMS)',
+    tensorShape: 'Fixed Query Slots: Class [B, N_q, C+1] & Normed BBox [B, N_q, 4] (N_q = 100..300)',
+    trainAssign: 'Hungarian Bipartite Matching tìm phép ghép 1-1 tối ưu giữa N_q truy vấn và M vật thể thật (truy vấn dư gán nhãn rỗng Ø). Tổng mất mát: L_cls + L_L1 + L_GIoU.',
+    inferDecode: 'Lọc các query có xác suất lớp cao hơn ngưỡng p >= tau là thu được TẬP BBox sạch — hoàn toàn KHÔNG cần Anchor và KHÔNG cần NMS hậu xử lý!',
+    overlapNote: 'Self-Attention giữa các Object Queries giúp mỗi query tự né vật thể đã bị query khác nhận, xử lý đám đông cực tốt.'
+  },
+  'mask2former': {
+    name: 'Mask2Former / SAM (Unified Mask-Query Transformer)',
+    task: 'Semantic + Instance + Panoptic + Promptable Segmentation',
+    tensorShape: 'Query Class [B, N_q, C+1] + Mask Embed [B, N_q, d] x Pixel Feature [B, d, H/4, W/4]',
+    trainAssign: 'Masked Cross-Attention tập trung đúng vùng mặt nạ đang dự đoán ở tầng trước; ghép 1-1 Hungarian Matching giữa N_q truy vấn và từng mặt nạ thật (Focal + Dice). SAM nhận thêm Prompt Token (điểm/hộp/text CLIP).',
+    inferDecode: 'Nhân vô hướng [N_q, d] x [d, H/4, W/4] -> sigmoid ra N_q mặt nạ mềm; với Panoptic, gán mỗi pixel cho truy vấn có tích (p_cls * m_mask) lớn nhất.',
+    overlapNote: 'Thống nhất được cả "Stuff" (trời, đường — semantic) lẫn "Things" (xe, người — instance) trong một kiến trúc duy nhất, không dùng NMS.'
+  }
+};
+
+function renderVisionOutputArchPanel(key) {
+  var panel = document.getElementById('vis-output-arch-panel');
+  if (!panel) return;
+  var d = VISION_OUTPUT_ARCHITECTURES[key] || VISION_OUTPUT_ARCHITECTURES['yolo-af'];
+  panel.innerHTML =
+    '<div class="enhanced-chain-card" style="margin-bottom:0;">' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;align-items:center;margin-bottom:0.6rem;">' +
+        '<strong style="font-size:1.05rem;color:var(--text-bright);">' + d.name + '</strong>' +
+        '<span class="badge-tag" style="margin:0;">Nhiệm vụ: ' + d.task + '</span>' +
+      '</div>' +
+      '<div class="fguide-formula-box" style="margin-bottom:0.75rem;">Tensor Output Shape: ' + d.tensorShape + '</div>' +
+      '<div class="enhanced-diff-grid">' +
+        '<div class="enhanced-old-box" style="border-left-color:var(--accent-indigo);background:#f6f8fc;border-color:#d5e0ef;">' +
+          '<strong>1. Cách gán nhãn &amp; Loss lúc Train:</strong><br>' + d.trainAssign +
+        '</div>' +
+        '<div class="enhanced-new-box">' +
+          '<strong>2. Giải mã &amp; Quản lý đầu ra lúc Infer:</strong><br>' + d.inferDecode +
+        '</div>' +
+      '</div>' +
+      '<div style="margin-top:0.7rem;font-size:0.84rem;color:var(--text-muted);"><strong>Xử lý chồng lấn &amp; đánh đổi thực tế:</strong> ' + d.overlapNote + '</div>' +
+    '</div>';
+}
+
+function initVisionOutputArchSelector() {
+  var sel = document.getElementById('vis-output-arch-select');
+  if (!sel) return;
+  renderVisionOutputArchPanel(sel.value || 'yolo-af');
+  if (sel.getAttribute('data-bound') !== '1') {
+    sel.setAttribute('data-bound', '1');
+    sel.addEventListener('change', function () {
+      renderVisionOutputArchPanel(sel.value);
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  initDetectionLab();
+  initVisionOutputArchSelector();
+});
 
 /* Nếu script được nạp sau khi DOM đã sẵn sàng, khởi tạo ngay. */
 if (typeof document !== 'undefined' &&
     (document.readyState === 'complete' || document.readyState === 'interactive')) {
   initDetectionLab();
+  initVisionOutputArchSelector();
 }

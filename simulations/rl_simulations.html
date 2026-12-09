@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reinforcement Learning & Reasoning Interactive Lab</title>
+  <title>RL, Robotics &amp; World Action Models Lab</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -16,38 +16,36 @@
     <a href="index.html" class="brand-container">
       <div class="brand-logo" style="background: var(--accent-emerald); border-color: var(--accent-emerald); color: #ffffff;">RL</div>
       <div class="brand-title">
-        <h1>Reinforcement Learning & Reasoning Lab</h1>
-        <span>MÔ PHỎNG TƯƠNG TÁC HỌC TĂNG CƯỜNG (D2L.AI & DEEPSEEK-R1)</span>
+        <h1>RL, Robotics &amp; World Action Models Lab</h1>
+        <span>MÔ PHỎNG TƯƠNG TÁC RL, FLOW MATCHING (π₀), WAM &amp; VLA POST-TRAINING</span>
       </div>
     </a>
-                <nav class="main-nav">
+                        <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
-        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình & Lý thuyết Gốc</div>
+        <a href="index.html" class="nav-link">Tổng quan Lộ trình</a>
         <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
-        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng & Toán học</div>
-        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc & Mô phỏng Nền</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations & MLP</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization & Grad</a>
         <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
-        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="detection_simulations.html" class="nav-link">05 · BBox & Segmentation</a>
         <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
         <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
-        <a href="rl_simulations.html" class="nav-link active">08 · RL & Reasoning</a>
+        <a href="rl_simulations.html" class="nav-link active">08 · RL, Robotics & WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
-        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
-        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
-        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) & GPU</div>
+        <a href="evolution_tree.html" class="nav-link">09 · 68 Papers & Enhanced</a>
+        <a href="ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering & RAG</a>
+        <a href="metrics_simulations.html" class="nav-link">12 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">13 · GPU, ROCm & Mapping</a>
       </div>
     </nav>
   </header>
@@ -57,24 +55,30 @@
     <!-- Header Intro -->
     <div style="margin-bottom: 2rem;">
       <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
-        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 03
+        🔬 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SỐ 08 · RL, ROBOTICS &amp; WAM
       </span>
-      <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
-        Học Tăng Cường: Từ Phương Trình Bellman Đến DPO & DeepSeek-R1 (GRPO)
+      <h2 style="font-size: 2.1rem; font-weight: 800; color: var(--text-bright); margin-top: 0.4rem;">
+        Từ Phương Trình Bellman, DPO, GRPO Đến Robotics Flow Matching &amp; World Action Models
       </h2>
-      <p style="color: var(--text-muted); font-size: 1rem; max-width: none;">
-        Khám phá bản chất giải tích của phương trình Bellman trong Quá trình Quyết định Markov (MDP), 
-        cơ chế căn chỉnh sở thích không cần mô hình thưởng (DPO), và đột phá chuẩn hóa nhóm không cần mạng Critic của <strong>DeepSeek-R1 (GRPO)</strong>.
+      <p style="color: var(--text-muted); font-size: 0.98rem; max-width: none;">
+        Khám phá bản chất toán học từ RL cổ điển (Bellman, PPO, DPO, DeepSeek-R1 GRPO) sang <strong>Physical AI 2023–2026</strong>: Action Chunking &amp; Conditional Flow Matching ($\pi_0$), World Action Models (<strong>V-JEPA 2-AC, UVA, Cosmos Policy, DreamZero, Dreamer 4</strong>) và VLA RL Post-Training (<strong>FPO, SimpleVLA-RL, $\pi^*_{0.6}$ RECAP, HIL-SERL, ASAP</strong>).
       </p>
+      <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href="../docs/05_reinforcement_learning_deep_dive.html" class="btn btn-outline" style="font-size:0.8rem; padding:0.35rem 0.75rem;">📖 Chuyên đề 05: RL &amp; Alignment</a>
+        <a href="../docs/16_robotics_rl_world_action_models.html" class="btn btn-cyan" style="font-size:0.8rem; padding:0.35rem 0.75rem;">🤖 Chuyên đề 16: Robotics, Embodied RL &amp; WAM</a>
+      </div>
     </div>
 
     <!-- Tabs for Switching Simulations -->
     <div class="tabs-wrapper">
       <div class="tabs-container">
-        <button class="tab-btn active" data-target="tab-bellman">🗺️ 1. Lặp Giá Trị Bellman (GridWorld)</button>
-        <button class="tab-btn" data-target="tab-grpo">🧠 2. DeepSeek-R1: GRPO Group Relative Advantage</button>
-        <button class="tab-btn" data-target="tab-dpo">⚖️ 3. DPO vs PPO / RLHF Mathematical Inspector</button>
-        <button class="tab-btn" data-target="tab-ppo-clip">📉 4. Hàm Mục Tiêu PPO Clipped Objective</button>
+        <button class="tab-btn active" data-target="tab-bellman">🗺️ 1. Bellman (GridWorld)</button>
+        <button class="tab-btn" data-target="tab-grpo">🧠 2. DeepSeek-R1: GRPO</button>
+        <button class="tab-btn" data-target="tab-dpo">⚖️ 3. DPO vs PPO / RLHF</button>
+        <button class="tab-btn" data-target="tab-ppo-clip">📉 4. PPO Clipped Objective</button>
+        <button class="tab-btn" data-target="tab-action-flow">🤖 5. Action Chunk &amp; Flow Matching (π₀ vs Diffusion)</button>
+        <button class="tab-btn" data-target="tab-wam-architectures">🌍 6. World Action Models (V-JEPA 2, UVA, Cosmos, DreamZero)</button>
+        <button class="tab-btn" data-target="tab-vla-rl-posttrain">⚡ 7. Embodied RL &amp; VLA Post-Train (FPO, SimpleVLA-RL, RECAP, ASAP)</button>
       </div>
 
       <!-- ========================================== -->
@@ -88,7 +92,7 @@
           <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
           <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
             📖 Chương 17 §3.2 — Value iteration, ánh xạ co và chạy tay trên lưới ·
-            <a href="" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="" style="color: var(--text-dim);">bổ đề nền (17.L2, 17.L3: toán tử co γ)</a>
+            <a href="../docs/book/part9_rl/ch17_reinforcement_learning.html" style="color: var(--accent-indigo);">lý thuyết</a> &nbsp;·&nbsp; <a href="../docs/05_reinforcement_learning_deep_dive.html" style="color: var(--text-dim);">bổ đề nền (17.L2, 17.L3: toán tử co γ)</a>
           </p>
           <div class="math-box" style="margin-bottom: 1rem;">
             \[ v_{k+1}(s)=\max_{a}\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\,v_k(s')\Big] \]
@@ -287,7 +291,7 @@
           <!-- ★ KHỐI LIÊN KẾT GIÁO TRÌNH + CÔNG THỨC + KIỂM CHỨNG ★ -->
           <p style="color: var(--accent-cyan); font-size: 0.85rem; margin: -0.2rem 0 0.9rem;">
             📖 Chương 17 §3.5–3.6 — Policy gradient, actor–critic và PPO ·
-            <a href="" style="color: var(--accent-indigo);">lý thuyết</a>
+            <a href="../docs/book/part9_rl/ch17_reinforcement_learning.html" style="color: var(--accent-indigo);">lý thuyết</a>
           </p>
           <div class="math-box" style="margin-bottom: 1rem;">
             \[ L^{\text{CLIP}}(\theta)=\hat{\mathbb{E}}_t\Big[\min\big(r_t(\theta)\hat{A}_t,\ \operatorname{clip}(r_t(\theta),\,1-\epsilon,\,1+\epsilon)\,\hat{A}_t\big)\Big],\qquad r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{old}(a_t\mid s_t)} \]
@@ -324,7 +328,7 @@
 
           <!-- Canvas Visualizer -->
           <div class="visualizer-stage" style="padding: 1rem; min-height: 380px;">
-            <canvas id="ppo-canvas" width="700" height="360" style="display: block; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="ppo-canvas" width="900" height="440" style="display: block; width: 100%; max-width: 100%;"></canvas>
           </div>
 
           <!-- Stats display -->
@@ -333,6 +337,140 @@
           <!-- Mathematical Details -->
           <div id="ppo-math-details" style="margin-top: 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;"></div>
 
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: ACTION CHUNKING & FLOW MATCHING -->
+      <!-- ========================================== -->
+      <div id="tab-action-flow" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-emerald);">▍</span> Hành Động Đa Đỉnh: MSE Behavior Cloning vs ACT vs Diffusion Policy vs $\pi_0$ Flow Matching
+          </h3>
+          <div class="theory-embed-slot" data-theory-src="../docs/16_robotics_rl_world_action_models.html#a2-phan-phoi-hanh-dong-da-dinh-action-chunking-diffusion-policy-flow-matching" data-theory-title="Chuyên đề 16 · Action Chunking, Diffusion Policy &amp; Conditional Flow Matching"></div>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            $$\mathbf{A}^\tau = \tau \mathbf{A} + (1 - \tau)\boldsymbol{\epsilon}, \qquad \mathcal{L}_{\text{CFM}}(\theta) = \mathbb{E}_{\tau,\mathbf{A},\boldsymbol{\epsilon}}\Big[\big\|\mathbf{v}_\theta(\mathbf{A}^\tau, \mathbf{o}_t, l, \tau) - (\mathbf{A} - \boldsymbol{\epsilon})\big\|_2^2\Big], \qquad \mathbf{A}^{\tau+\delta} = \mathbf{A}^\tau + \delta\,\mathbf{v}_\theta$$
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.15rem;">
+            Khi robot phải né một vật cản nằm giữa hai đường đi tối ưu (vòng trên hoặc vòng dưới), hồi quy <strong>MSE</strong> tính kỳ vọng trung bình $\frac{1}{2}(\mathbf{a}^{(+)} + \mathbf{a}^{(-)})$ khiến robot <strong>đâm thẳng vào chính giữa vật cản</strong>! Ngược lại, <strong>Diffusion Policy</strong> và đặc biệt <strong>Conditional Flow Matching ($\pi_0$)</strong> giữ đường đi thẳng nên chỉ cần $5\text{–}10$ bước Euler là đạt $50\text{ Hz}$ và né chuẩn xác theo một chế độ.
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 240px;">
+              <label for="af-method-select">Chọn Phương Pháp Sinh Hành Động:</label>
+              <select id="af-method-select">
+                <option value="mse">1. MSE Regression (Behavior Cloning cổ điển)</option>
+                <option value="act">2. ACT (CVAE + Action Chunking H bước)</option>
+                <option value="diffusion">3. Diffusion Policy (DDIM / Score Matching)</option>
+                <option value="flow" selected>4. π₀ Conditional Flow Matching (Euler Straight Path)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="af-steps-slider">Số bước suy luận ($K$): <span id="af-steps-val" style="color:var(--accent-emerald);font-weight:700;">8</span></label>
+              <input type="range" id="af-steps-slider" min="1" max="20" step="1" value="8">
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="af-horizon-slider">Action Chunk Horizon ($H$): <span id="af-horizon-val" style="color:var(--accent-cyan);font-weight:700;">12</span></label>
+              <input type="range" id="af-horizon-slider" min="1" max="16" step="1" value="12">
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-cyan" id="af-resample-btn">🎲 Lấy Mẫu Quỹ Đạo Mới</button>
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 1rem;">
+            <canvas id="af-canvas" width="960" height="440" style="display:block; width:100%; max-width:100%;"></canvas>
+          </div>
+          <div id="af-stats-display" style="margin-top: 1.15rem;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 6: WORLD ACTION MODELS (WAM) -->
+      <!-- ========================================== -->
+      <div id="tab-wam-architectures" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-cyan);">▍</span> World Action Models (WAM): DINO-WM, V-JEPA 2-AC, UVA, Cosmos Policy, DreamZero &amp; Dreamer 4
+          </h3>
+          <div class="theory-embed-slot" data-theory-src="../docs/16_robotics_rl_world_action_models.html#a4-world-models-world-action-models-wam-tu-phan-xa-den-tu-duy-vat-ly" data-theory-title="Chuyên đề 16 · Giải Phẫu Toán Học 4 Họ Kiến Trúc World Action Models"></div>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            $$p_\Theta\big(\mathbf{o}_{t+1:t+T},\, \mathbf{A}_{t:t+H-1} \;\big|\; \mathbf{o}_{\le t},\, \mathbf{s}_t^{\text{prop}},\, l\big) \quad \text{vs} \quad \mathbf{a}_{1:T}^* = \arg\min_{\mathbf{a}_{1:T}} \big\|\hat{\mathbf{z}}_{t+T}(\mathbf{z}_t, \mathbf{a}_{1:T}) - \mathbf{z}_{\text{goal}}\big\|_1$$
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.15rem;">
+            VLA thuần túy phản xạ từ ảnh sang hành động nhưng dễ trượt trước vật lý OOD; World Model thuần dự đoán video lại quá chậm cho robot. Thế hệ <strong>WAM 2025–2026</strong> hợp nhất dự báo tương lai (không gian ẩn JEPA hoặc Video Diffusion) với sinh hành động để hấp thụ tri thức vật lý từ hàng triệu giờ video internet.
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 270px;">
+              <label for="wam-arch-select">Chọn Hệ Kiến Trúc Mô Hình:</label>
+              <select id="wam-arch-select">
+                <option value="vla-pure">1. Pure Reactive VLA (OpenVLA-OFT / π₀ Base)</option>
+                <option value="vjepa2">2. Latent JEPA WAM (DINO-WM / V-JEPA 2-AC)</option>
+                <option value="uva">3. Joint + Decoupled Decoding (UVA — Stanford)</option>
+                <option value="cosmos-dreamzero" selected>4. Video Foundation ➔ WAM (Cosmos Policy / DreamZero 14B)</option>
+                <option value="dreamer4">5. Scalable Imagination MBRL (Dreamer 4 + Shortcut Forcing)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="wam-horizon-slider">Độ dài Dự báo Tương lai ($T$ bước): <span id="wam-horizon-val" style="color:var(--accent-indigo);font-weight:700;">8</span></label>
+              <input type="range" id="wam-horizon-slider" min="1" max="16" step="1" value="8">
+            </div>
+            <div class="control-group" style="min-width: 220px;">
+              <label for="wam-ood-slider">Độ Khó Cảnh Vật Lý Mới / OOD: <span id="wam-ood-val" style="color:var(--accent-rose);font-weight:700;">65%</span></label>
+              <input type="range" id="wam-ood-slider" min="0" max="100" step="5" value="65">
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 1rem;">
+            <canvas id="wam-canvas" width="960" height="440" style="display:block; width:100%; max-width:100%;"></canvas>
+          </div>
+          <div id="wam-details-panel" style="margin-top: 1.15rem;"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 7: EMBODIED RL & VLA POST-TRAINING -->
+      <!-- ========================================== -->
+      <div id="tab-vla-rl-posttrain" class="tab-content">
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-amber);">▍</span> Embodied RL &amp; VLA Post-Training: Phá Vỡ Lỗi Tích Lũy $\mathcal{O}(\epsilon T^2)$
+          </h3>
+          <div class="theory-embed-slot" data-theory-src="../docs/16_robotics_rl_world_action_models.html#a3-embodied-rl-model-based-rl-sim2real-vla-rl-post-training" data-theory-title="Chuyên đề 16 · FPO, SimpleVLA-RL, RECAP, HIL-SERL &amp; ASAP"></div>
+          <div class="math-box" style="margin-bottom: 1rem;">
+            $$\hat{r}_t^{\text{FPO}}(\theta) = \exp\Big(\hat{\mathcal{L}}_{\text{CFM}}^{\text{old}} - \hat{\mathcal{L}}_{\text{CFM}}^{\theta}\Big), \qquad \hat{A}_i^{\text{GRPO}} = \frac{R_i - \bar{R}}{\sigma_R}, \qquad \min_\psi \big\|\mathcal{T}_{\text{sim}}(\mathbf{s}_t, \mathbf{a}_t + g_\psi) - \mathbf{s}_{t+1}^{\text{real}}\big\|_2^2$$
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.15rem;">
+            Khảo sát cách các thuật toán RL 2024–2026 giải quyết từng nút thắt của robot thật và VLA Flow Matching: từ <strong>FPO</strong> (ELBO CFM Ratio thay mật độ ODE), <strong>SimpleVLA-RL</strong> (GRPO thưởng nhị phân sinh chiến lược <em>pushcut</em>), <strong>$\pi^*_{0.6}$ RECAP</strong> (Advantage Conditioning), <strong>HIL-SERL</strong> (can thiệp tay cầm) đến <strong>ASAP</strong> (Delta Action Model Sim2Real).
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group" style="min-width: 260px;">
+              <label for="vlarl-algo-select">Chọn Thuật Toán RL Robotics / VLA:</label>
+              <select id="vlarl-algo-select">
+                <option value="fpo" selected>1. FPO — Flow Policy Optimization (arXiv:2507.21053)</option>
+                <option value="simplevla">2. SimpleVLA-RL — GRPO cho VLA (arXiv:2509.09674)</option>
+                <option value="recap">3. π*₀.₆ RECAP — Advantage-Conditioned Flow (2511.14759)</option>
+                <option value="hil-serl">4. HIL-SERL — On-Robot Off-Policy RL + Gamepad (2410.21845)</option>
+                <option value="asap">5. ASAP — Humanoid Sim2Real Delta Action (2502.01143)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width: 210px;">
+              <label for="vlarl-gap-slider">Độ Lệch Vật Lý Sim2Real / Tiếp Xúc: <span id="vlarl-gap-val" style="color:var(--accent-rose);font-weight:700;">50%</span></label>
+              <input type="range" id="vlarl-gap-slider" min="0" max="100" step="5" value="50">
+            </div>
+            <div class="control-group" style="min-width: 200px;">
+              <label for="vlarl-budget-slider">Ngân Sách Tương Tác RL: <span id="vlarl-budget-val" style="color:var(--accent-emerald);font-weight:700;">6x</span></label>
+              <input type="range" id="vlarl-budget-slider" min="1" max="10" step="1" value="6">
+            </div>
+          </div>
+
+          <div class="visualizer-stage" style="padding: 1rem;">
+            <canvas id="vlarl-canvas" width="960" height="420" style="display:block; width:100%; max-width:100%;"></canvas>
+          </div>
+          <div id="vlarl-details-panel" style="margin-top: 1.15rem;"></div>
         </div>
       </div>
 

@@ -510,8 +510,16 @@ const BOOK_HIERARCHY = [
         summary: 'Giải thích bản chất trực quan, các tính chất cơ bản, ví dụ số tính tay và cách áp dụng AI cho Vết/Định thức (Tích trị riêng), SVD & Eckart-Young, Cholesky, Gradient/Hessian, KL/JS/MI, GP, HPO, GAN và Online Softmax.'
       },
       {
+        id: 'mono16',
+        title: 'Chuyên Đề 16: Robotics Foundation Models, Embodied RL & World Action Models (WAM)',
+        file: '../docs/16_robotics_rl_world_action_models.html',
+        simLink: 'rl_simulations.html#tab-wam-architectures',
+        simLabel: 'RL, Robotics & WAM Lab (#tab-wam-architectures)',
+        summary: 'Từ hình học SE(3)/xoay 6D, Action Chunking, Diffusion Policy & Conditional Flow Matching (π₀) đến Embodied RL (Dreamer 4, TD-MPC2, HIL-SERL, ASAP, FPO, SimpleVLA-RL, π*₀.₆ RECAP) và World Action Models (DINO-WM, V-JEPA 2-AC, UVA, WorldVLA, Cosmos Policy, DreamZero).'
+      },
+      {
         id: 'papers_index',
-        title: 'Kho Lưu Trữ 45 Papers (PDF & Extracted TXT Index)',
+        title: 'Kho Lưu Trữ 45 Papers Gốc & 23 Công Trình arXiv Robotics/WAM (68 Papers)',
         file: '../papers/INDEX.html',
         simLink: 'evolution_tree.html#tab-timeline',
         simLabel: 'Evolution Lab (#tab-timeline)',

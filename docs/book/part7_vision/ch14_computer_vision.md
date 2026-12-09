@@ -619,6 +619,17 @@ $$\frac{\partial\mathcal{L}_{\text{Dice}}}{\partial\hat p_i}=-\frac{2g_i}{S+G}+\
 
 *Cái giá của Dice (phải nói cho công bằng).* (a) Không tách được theo điểm ảnh ⇒ không tính streaming được, phải có toàn ảnh; (b) $S+G=0$ khi cả hai rỗng ⇒ cần làm trơn $\frac{2T+\epsilon}{S+G+\epsilon}$; (c) với nhiều lớp phải lấy trung bình trên lớp, và lớp vắng mặt đóng góp mất mát 0 nhưng gradient cũng 0 — làm mất cân bằng **giữa các lớp**; (d) gradient phụ thuộc toàn cục nên dao động hơn. Thực dụng: dùng **tổng** CE + Dice với trọng số, ăn cả hai.
 
+#### Bảng đối chiếu Quản lý Đầu ra Xử lý Ảnh theo Kiến trúc Học sâu
+
+| Kiến trúc | Định dạng đầu ra BBox / Mask | Cơ chế giải mã & hậu xử lý |
+|---|---|---|
+| **Two-Stage (`Faster/Mask R-CNN`)** | RPN + `RoIAlign` $(N, C+1)$ + Box $(4C)$ + Mask $(N, C, 28, 28)$ | Phải chạy NMS; Mask $28\times 28$ nội suy dán vừa vào đúng hộp BBox thắng. |
+| **One-Stage Anchor-Free (`YOLOv8–11 / Seg`)** | $(B, 4\times 16 + C, H_l, W_l)$ + ProtoNet $(B, 32, H/4, W/4)$ | Giải DFL 4 biên $\to$ NMS; Mask $\mathbf{M}_i = \sigma(\sum_k c_{i,k}\mathbf{P}_k)$ cắt theo BBox. |
+| **Encoder–Decoder (`FCN / U-Net / SegFormer`)** | Bản đồ dày đặc $(B, C, H, W)$ | `argmax` theo trục kênh $C$ thu mặt nạ ngữ nghĩa toàn ảnh; không có khái niệm BBox/NMS. |
+| **Transformer Query (`DETR / Mask2Former / SAM`)** | $N_q$ truy vấn $(B, N_q, C+1+4)$ hoặc $(B, N_q, d)\times(B, d, H/4, W/4)$ | Huấn luyện bằng **Hungarian Matching** nên đầu ra là tập hợp sạch, **bỏ hoàn toàn NMS**. |
+
+> Xem chứng minh & phân tích chi tiết tại [Chuyên khảo Thị giác `03_vision_hierarchy_and_deep_dive.md`](../../03_vision_hierarchy_and_deep_dive.md).
+
 ---
 
 ### 3.6 `[MỞ RỘNG]` Tăng cường dữ liệu và tinh chỉnh: hai dạng regularization có cấu trúc

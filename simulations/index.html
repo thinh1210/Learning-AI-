@@ -21,34 +21,32 @@
         <span>D2L.AI & LEARN-AI-ENGINEERING SYNTHESIS</span>
       </div>
     </a>
-                <nav class="main-nav">
+                        <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
-        <a href="index.html" class="nav-link active">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình & Lý thuyết Gốc</div>
+        <a href="index.html" class="nav-link active">Tổng quan Lộ trình</a>
         <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
-        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng & Toán học</div>
-        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc & Mô phỏng Nền</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations & MLP</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization & Grad</a>
         <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
-        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="detection_simulations.html" class="nav-link">05 · BBox & Segmentation</a>
         <a href="sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
         <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
-        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL, Robotics & WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
-        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
-        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
-        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) & GPU</div>
+        <a href="evolution_tree.html" class="nav-link">09 · 68 Papers & Enhanced</a>
+        <a href="ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering & RAG</a>
+        <a href="metrics_simulations.html" class="nav-link">12 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">13 · GPU, ROCm & Mapping</a>
       </div>
     </nav>
   </header>
@@ -56,69 +54,140 @@
   <!-- Main Container -->
   <main class="container">
 
-    <!-- Editorial Hero Section -->
+    <!-- Editorial Hero Section (Theory-First) -->
     <section class="hero-section">
       <div>
-        <div class="badge-tag">HỆ THỐNG GIÁO TRÌNH &amp; PHÒNG THÍ NGHIỆM TOÁN HỌC AI</div>
-        <h1 class="hero-title">Kiến Trúc, Toán Học &amp; Kỹ Nghệ Trí Tuệ Nhân Tạo</h1>
+        <div class="badge-tag">HỆ THỐNG GIÁO TRÌNH LÝ THUYẾT &amp; MÔ PHỎNG TƯƠNG TÁC</div>
+        <h1 class="hero-title">Học Theo Lộ Trình Lý Thuyết — Bấm Sang Simulation Khi Cần</h1>
         <p class="hero-subtitle">
-          Tài liệu học thuật tổng hợp từ nền tảng giải tích của <strong>Dive into Deep Learning (d2l.ai)</strong>,
-          ngăn xếp kỹ nghệ của <strong>learn-ai-engineering</strong>, đến thực hành <strong>ROCm / TheRock / rocm-libraries</strong>.
-          Mỗi chương đều có <strong>bản Markdown + trang HTML lý thuyết độc lập</strong> kèm nút chuyển nhanh tới mô phỏng tương tác.
+          Toàn bộ kiến thức được sắp xếp theo mạch logic rõ ràng: <strong>Cơ sở Toán học &amp; Bổ đề</strong> ➔ <strong>Kiến trúc Học sâu (Vision BBox/Seg, NLP, RL &amp; Robotics/WAM)</strong> ➔ <strong>Nghiên cứu 68 Papers (45 gốc + 23 arXiv 2023–2026: cũ → bản Enhanced)</strong> ➔ <strong>Huấn luyện Thực chiến &amp; Mapping từng giai đoạn xuống GPU</strong>.
+          Mỗi tài liệu mở phẳng một trang độc lập (không lồng trang trong trang) và đặt nút nhảy thẳng sang <strong>Simulation</strong> ngay tại phần tương ứng (nếu có).
         </p>
 
-        <div class="ref-badges">
-          <a href="../docs/index.html" class="ref-badge">Thư viện Lý thuyết HTML (48 trang)</a>
-          <a href="book_reader.html" class="ref-badge">Trình đọc Giáo trình hợp nhất</a>
-          <a href="https://d2l.ai/" target="_blank" class="ref-badge">Dive into Deep Learning (d2l.ai) ↗</a>
-          <a href="https://github.com/ashishps1/learn-ai-engineering" target="_blank" class="ref-badge">Learn AI Engineering ↗</a>
-        </div>
-
-        <div style="margin-top: 1.35rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <div style="margin-top: 1.2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
           <a href="../docs/index.html" class="btn">
-            Mở Thư Viện Lý Thuyết (HTML) ➔
+            📖 Mở Thư Viện Lý Thuyết (54 Trang HTML Phẳng) ➔
           </a>
           <a href="book_reader.html" class="btn btn-cyan">
-            Đọc Giáo Trình Tích Hợp (32 Bài Giảng)
+            📚 Đọc Giáo Trình 29 Chương (d2l.ai + AI Eng.)
           </a>
-          <a href="ai_training_simulations.html" class="btn btn-secondary">
-            AI Training Lab (Vision · Small LLM · Fine-Tuning)
-          </a>
-          <a href="#lab-grid-section" class="btn btn-outline">
-            Xem Danh Mục 13 Lab Mô Phỏng (62 Tab) ↓
+          <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="btn btn-outline">
+            📐 Bắt đầu từ Chuyên đề 15: Toán học Nền tảng
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Key Metrics / Overview Bar -->
-    <section class="grid-4" style="margin-bottom: 2.5rem;">
-      <div class="card" style="padding: 1.25rem; text-align: center;">
-        <div style="color: var(--accent-indigo); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">5</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">KỶ NGUYÊN TIẾN HÓA</div>
-        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">1950s ➔ 2026 (Reasoning/Agents)</div>
+    <!-- 5-Stage Theory-First Roadmap (Each Theory topic links to its Simulation if available) -->
+    <section class="library-stage-section" style="margin-bottom: 2.75rem;">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">🧭 Lộ Trình 5 Chặng (Đọc Lý Thuyết Trước · Chuyển Simulation Tại Chỗ Nếu Có)</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">Papers được đặt <strong>sau phần Cơ sở &amp; Kiến trúc</strong> để bạn hiểu rõ phần nào đã được Enhanced và vì sao nó tốt hơn paper cũ.</p>
+        </div>
       </div>
-      <div class="card" style="padding: 1.25rem; text-align: center;">
-        <div style="color: var(--accent-cyan); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">2+</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">PHÂN NHÁNH TRỤ CỘT</div>
-        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">NLP & Computer Vision Đa tầng</div>
-      </div>
-      <div class="card" style="padding: 1.25rem; text-align: center;">
-        <div style="color: var(--accent-emerald); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">45</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">LANDMARK & CITED PAPERS</div>
-        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">PDF gốc, TXT, đồ thị trích dẫn & mô hình toán</div>
-      </div>
-      <div class="card" style="padding: 1.25rem; text-align: center;">
-        <div style="color: var(--accent-pink); font-size: 2rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">13</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">LAB MÔ PHỎNG · 62 TAB</div>
-        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">Phủ 29/29 chương + ENCCS ROCm &amp; AI Training</div>
+
+      <div class="library-card-grid">
+        <!-- Stage 1 -->
+        <article class="library-doc-card" style="border-top: 3px solid var(--accent-amber);">
+          <div>
+            <span class="badge-tag" style="margin-bottom:0.45rem;">CHẶNG 1 · CƠ SỞ &amp; TOÁN HỌC</span>
+            <h3 style="font-size:1.08rem;color:var(--text-bright);margin-bottom:0.45rem;">Đại Số, Giải Tích, Xác Suất &amp; MLP Nền</h3>
+            <p class="library-doc-meta">Trị riêng, SVD, Eckart–Young, Cholesky, Gradient/Hessian, Softmax/Cross-Entropy, Thông tin KL/JS/MI, Autograd &amp; Mạng MLP đầu tiên.</p>
+          </div>
+          <div class="library-card-actions">
+            <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.75rem;">📘 CĐ 15 · Toán Nền Tảng</a>
+            <a href="../docs/book/00_toolkit/02_lemma_bank_calculus_algebra.html" class="btn btn-outline" style="font-size:0.8rem;padding:0.38rem 0.75rem;">Ngân hàng Bổ đề 02</a>
+            <a href="math_simulations.html" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.75rem;">🧪 Math &amp; Foundations Sim →</a>
+          </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article class="library-doc-card" style="border-top: 3px solid var(--accent-cyan);">
+          <div>
+            <span class="badge-tag" style="margin-bottom:0.45rem;">CHẶNG 2 · KIẾN TRÚC HỌC SÂU</span>
+            <h3 style="font-size:1.08rem;color:var(--text-bright);margin-bottom:0.45rem;">CNN/ViT, Quản Lý Đầu Ra Ảnh (BBox &amp; Seg), NLP &amp; RL</h3>
+            <p class="library-doc-meta">Phân giải đầy đủ cách quản lý tensor đầu ra xử lý ảnh: Anchor-based, Anchor-free DFL, RoIAlign + Mask Head (Mask R-CNN), U-Net/DeepLabv3+, DETR &amp; Mask2Former/SAM; cùng RNN/LSTM, Transformer &amp; RL.</p>
+          </div>
+          <div class="library-card-actions">
+            <a href="../docs/03_vision_hierarchy_and_deep_dive.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.75rem;">👁️ Vision &amp; Đầu ra BBox/Seg</a>
+            <a href="../docs/book/part7_vision/ch14_computer_vision.html" class="btn btn-outline" style="font-size:0.8rem;padding:0.38rem 0.75rem;">Ch14 · Detection &amp; Seg</a>
+            <a href="detection_simulations.html" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.75rem;">🧪 Detection &amp; Output Sim →</a>
+          </div>
+        </article>
+
+        <!-- Stage 3: Papers AFTER Foundations -->
+        <article class="library-doc-card" style="border-top: 3px solid var(--accent-purple);">
+          <div>
+            <span class="badge-tag" style="margin-bottom:0.45rem;">CHẶNG 3 · PAPERS (SAU PHẦN CƠ SỞ)</span>
+            <h3 style="font-size:1.08rem;color:var(--text-bright);margin-bottom:0.45rem;">68 Papers: Cũ (Legacy) → Đã Enhanced Gì?</h3>
+            <p class="library-doc-meta">Sau khi vững phần Cơ sở, đối chiếu logic xem từng paper mới trong nhánh <strong>Ảnh</strong> (AlexNet→ResNet→ViT→DiT; Faster R-CNN→YOLO-AF/DETR), <strong>LLM</strong> (RoPE, SwiGLU, GQA/MLA, FlashAttn, DPO/GRPO) và <strong>Robotics / RL / World Action Models</strong> (π₀, V-JEPA 2, Cosmos Policy, DreamZero, FPO, RECAP) đã vá điểm nghẽn nào.</p>
+          </div>
+          <div class="library-card-actions">
+            <a href="../docs/11_downloaded_papers_citation_lineage_and_math_models.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.75rem;">📙 Logic Enhanced (Ảnh, LLM &amp; WAM)</a>
+            <a href="../papers/INDEX.html" class="btn btn-outline" style="font-size:0.8rem;padding:0.38rem 0.75rem;">Kho 45 PDF + 23 arXiv</a>
+            <a href="evolution_tree.html#tab-enhanced-diff" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.75rem;">🧪 So sánh Enhanced Sim →</a>
+          </div>
+        </article>
+
+        <!-- Stage 4 -->
+        <article class="library-doc-card" style="border-top: 3px solid var(--accent-emerald);">
+          <div>
+            <span class="badge-tag" style="margin-bottom:0.45rem;">CHẶNG 4 · TRAINING &amp; LLM ENGINEERING</span>
+            <h3 style="font-size:1.08rem;color:var(--text-bright);margin-bottom:0.45rem;">Huấn Luyện Vision, Small LLM, Fine-Tuning &amp; RAG</h3>
+            <p class="library-doc-meta">Quy trình huấn luyện AMP BF16, Pretraining NanoGPT/SmolLM (16N bytes), Masked SFT, LoRA, QLoRA 4-bit, DPO/GRPO, Quantization &amp; RAG/Agents.</p>
+          </div>
+          <div class="library-card-actions">
+            <a href="../docs/12_practical_ai_training_vision_llm_finetuning.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.75rem;">🏋️ CĐ 12 · AI Training</a>
+            <a href="../docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" class="btn btn-outline" style="font-size:0.8rem;padding:0.38rem 0.75rem;">Ch23 · LLM Serving</a>
+            <a href="ai_training_simulations.html" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.75rem;">🧪 AI Training Lab →</a>
+          </div>
+        </article>
+
+        <!-- Stage 5 -->
+        <article class="library-doc-card" style="border-top: 3px solid var(--accent-rose);">
+          <div>
+            <span class="badge-tag" style="margin-bottom:0.45rem;">CHẶNG 5 · GPU, ROCm &amp; MAPPING TRAINING</span>
+            <h3 style="font-size:1.08rem;color:var(--text-bright);margin-bottom:0.45rem;">7 Giai Đoạn Training Đẩy Xuống Bộ Phận GPU &amp; Tối Ưu</h3>
+            <p class="library-doc-meta">Kiến trúc ROCm TheRock/Origami và giải phẫu cách từng giai đoạn dựng mô hình, H2D, Forward, Loss, Backward &amp; AdamW đẩy xuống <strong>Tensor Core / VALU / SFU / SRAM / DMA / NVLink</strong> kèm kỹ thuật tối ưu.</p>
+          </div>
+          <div class="library-card-actions">
+            <a href="../docs/14_model_to_gpu_kernel_mapping_ann_unet_attention.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.75rem;">⚡ CĐ 14 · GPU Mapping</a>
+            <a href="../docs/13_gpu_middleware_architecture_therock_rocm_libraries.html" class="btn btn-outline" style="font-size:0.8rem;padding:0.38rem 0.75rem;">CĐ 13 · ROCm Middleware</a>
+            <a href="hardware_simulations.html#tab-model-gpu-map" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.75rem;">🧪 GPU Hardware Map Sim →</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Two Pillars: NLP vs Computer Vision Section -->
+    <!-- Key Metrics Overview Bar -->
+    <section class="grid-4" style="margin-bottom: 2.5rem;">
+      <div class="card" style="padding: 1.15rem; text-align: center;">
+        <div style="color: var(--accent-indigo); font-size: 1.85rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">53</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">TRANG LÝ THUYẾT HTML</div>
+        <div style="font-size: 0.74rem; color: var(--text-dim); margin-top: 0.2rem;">Phẳng 1 cấp · Không lồng trang</div>
+      </div>
+      <div class="card" style="padding: 1.15rem; text-align: center;">
+        <div style="color: var(--accent-cyan); font-size: 1.85rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">29</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">CHƯƠNG GIÁO TRÌNH</div>
+        <div style="font-size: 0.74rem; color: var(--text-dim); margin-top: 0.2rem;">d2l.ai + AI Engineering</div>
+      </div>
+      <div class="card" style="padding: 1.15rem; text-align: center;">
+        <div style="color: var(--accent-emerald); font-size: 1.85rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">45</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">PAPERS (ĐỌC SAU CƠ SỞ)</div>
+        <div style="font-size: 0.74rem; color: var(--text-dim); margin-top: 0.2rem;">Đối chiếu Legacy → Enhanced</div>
+      </div>
+      <div class="card" style="padding: 1.15rem; text-align: center;">
+        <div style="color: var(--accent-pink); font-size: 1.85rem; font-weight: 800; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">13</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">LAB MÔ PHỎNG SẮC NÉT</div>
+        <div style="font-size: 0.74rem; color: var(--text-dim); margin-top: 0.2rem;">HiDPI 2×–3× · Deep-link theo mục</div>
+      </div>
+    </section>
+
+    <!-- Two Pillars: Deep Overview Section -->
     <section style="margin-bottom: 3rem;">
-      <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem;">
-        <span style="color: var(--accent-cyan);">▍</span> Hai Trụ Cột Tri Thức Chuyên Sâu
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
+        <span style="color: var(--accent-cyan);">▍</span> Tổng Hợp Nhanh Các Nhánh Kiến Thức Chuyên Sâu
       </h2>
 
       <div class="grid-2">
@@ -246,9 +315,9 @@
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
             <div>
               <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
-                PILLAR 03 • REINFORCEMENT LEARNING
+                PILLAR 03 • RL, ROBOTICS &amp; WAM
               </span>
-              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">Học Tăng Cường & Mô Hình Suy Luận</h3>
+              <h3 style="font-size: 1.4rem; color: var(--text-bright); margin-top: 0.4rem;">RL, Robotics &amp; World Action Models</h3>
             </div>
             <a href="rl_simulations.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
               Vào Lab Mô Phỏng ➔
@@ -256,7 +325,7 @@
           </div>
 
           <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
-            Từ nền tảng toán học của quá trình quyết định Markov (MDP) và định lý co Banach đến căn chỉnh DPO và đột phá mở rộng tính toán suy luận (GRPO / DeepSeek-R1).
+            Từ Bellman, PPO, DPO, DeepSeek-R1 (GRPO) mở rộng sang <strong>Robotics VLA (π₀ Flow Matching, GR00T N1, OpenVLA-OFT)</strong>, <strong>Embodied RL (FPO, SimpleVLA-RL, π*₀.₆ RECAP, HIL-SERL, ASAP)</strong> và <strong>World Action Models (V-JEPA 2-AC, UVA, Cosmos Policy, DreamZero, Dreamer 4)</strong>.
           </p>
 
           <div style="background: var(--bg-subtle); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-color);">
@@ -424,8 +493,8 @@
             </div>
             <span class="badge-tag" style="font-size:.65rem; white-space:nowrap;">ch17, ch23, ch26</span>
           </div>
-          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Value iteration; PPO clipped; DPO; GRPO</p>
-          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="rl_simulations.html#tab-bellman" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#bellman</a> <a href="rl_simulations.html#tab-ppo-clip" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#ppo-clip</a> <a href="rl_simulations.html#tab-dpo" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#dpo</a> <a href="rl_simulations.html#tab-grpo" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#grpo</a></div>
+          <p style="color:var(--text-muted); font-size:.83rem; line-height:1.55; margin:0;">Bellman, PPO, DPO, GRPO + Flow Matching (π₀), WAM &amp; VLA-RL</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.3rem;"><a href="rl_simulations.html#tab-bellman" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#bellman</a> <a href="rl_simulations.html#tab-grpo" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#grpo</a> <a href="rl_simulations.html#tab-action-flow" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#action-flow</a> <a href="rl_simulations.html#tab-wam-architectures" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#wam</a> <a href="rl_simulations.html#tab-vla-rl-posttrain" style="font-size:.7rem;font-family: var(--font-sans); font-variant-numeric: tabular-nums;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-color);padding:.1rem .35rem;border-radius:4px;">#vla-rl</a></div>
           <a href="rl_simulations.html" class="btn btn-outline" style="margin-top:auto; font-size:.8rem; justify-content:center;">Mở lab ➔</a>
         </div>
         <div class="card" style="border-top: 3px solid var(--accent-purple); display:flex; flex-direction:column; gap:.6rem;">
@@ -535,8 +604,11 @@
         <a href="../docs/11_downloaded_papers_citation_lineage_and_math_models.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
           📙 45 Papers Citation Lineage & Math (<code>docs/11_...html</code>)
         </a>
+        <a href="../docs/16_robotics_rl_world_action_models.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
+          🤖 Robotics, RL &amp; World Action Models (<code>docs/16_...html</code>)
+        </a>
         <a href="../papers/INDEX.html" class="btn btn-outline" style="justify-content: flex-start; font-size: 0.8rem; padding: 0.55rem 0.85rem;">
-          🗂️ Kho Lưu Trữ 45 PDF & TXT (<code>papers/INDEX.html</code>)
+          🗂️ Kho Lưu Trữ 45 PDF + 23 arXiv Robotics (<code>papers/INDEX.html</code>)
         </a>
       </div>
     </section>

@@ -20,34 +20,32 @@
         <span>MÔ PHỎNG TƯƠNG TÁC MÔ HÌNH CHUỖI — BPTT · LSTM · PERPLEXITY · WORD2VEC · SEQ2SEQ</span>
       </div>
     </a>
-                <nav class="main-nav">
+                        <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan & Lý thuyết</div>
-        <a href="index.html" class="nav-link">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình & Lý thuyết Gốc</div>
+        <a href="index.html" class="nav-link">Tổng quan Lộ trình</a>
         <a href="../docs/index.html" class="nav-link">Thư viện Lý thuyết HTML</a>
-        <a href="book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="../docs/15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng & Toán học</div>
-        <a href="foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc & Mô phỏng Nền</div>
+        <a href="foundations_simulations.html" class="nav-link">01 · Foundations & MLP</a>
+        <a href="optimization_simulations.html" class="nav-link">02 · Optimization & Grad</a>
         <a href="math_simulations.html" class="nav-link">03 · Math & Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="vision_simulations.html" class="nav-link">04 · Vision (CNN & ViT)</a>
-        <a href="detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="detection_simulations.html" class="nav-link">05 · BBox & Segmentation</a>
         <a href="sequence_simulations.html" class="nav-link active">06 · Sequence (RNN/LSTM)</a>
         <a href="nlp_simulations.html" class="nav-link">07 · NLP & Transformer</a>
-        <a href="rl_simulations.html" class="nav-link">08 · RL & Reasoning</a>
+        <a href="rl_simulations.html" class="nav-link">08 · RL, Robotics & WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện & Hệ thống</div>
-        <a href="ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="metrics_simulations.html" class="nav-link">11 · Metrics & MLOps</a>
-        <a href="hardware_simulations.html" class="nav-link">12 · Hardware & ROCm</a>
-        <a href="evolution_tree.html" class="nav-link">13 · Lịch sử & 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) & GPU</div>
+        <a href="evolution_tree.html" class="nav-link">09 · 68 Papers & Enhanced</a>
+        <a href="ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering & RAG</a>
+        <a href="metrics_simulations.html" class="nav-link">12 · Metrics & MLOps</a>
+        <a href="hardware_simulations.html" class="nav-link">13 · GPU, ROCm & Mapping</a>
       </div>
     </nav>
   </header>
@@ -151,7 +149,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: .75rem; margin-bottom: 1rem;">
-            <canvas id="bptt-canvas" width="760" height="360" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+            <canvas id="bptt-canvas" width="920" height="420" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
           </div>
 
           <div id="bptt-check" style="margin-bottom: 1rem;"></div>
@@ -255,7 +253,7 @@
           </div>
 
           <div class="visualizer-stage" style="padding: .75rem; margin-bottom: 1rem;">
-            <canvas id="lstm-canvas" width="760" height="360" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+            <canvas id="lstm-canvas" width="920" height="420" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
           </div>
 
           <div id="lstm-check" style="margin-bottom: 1rem;"></div>
@@ -310,10 +308,10 @@
 
           <div class="grid-2" style="margin-bottom: 1.25rem;">
             <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
-              <canvas id="ppl-canvas-vocab" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+              <canvas id="ppl-canvas-vocab" width="640" height="380" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
             </div>
             <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
-              <canvas id="ppl-canvas-ce" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+              <canvas id="ppl-canvas-ce" width="640" height="380" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
             </div>
           </div>
 
@@ -544,10 +542,10 @@
 
           <div class="grid-2" style="margin-bottom: 1.25rem;">
             <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
-              <canvas id="seq2seq-canvas-a" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+              <canvas id="seq2seq-canvas-a" width="640" height="380" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
             </div>
             <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: .8rem;">
-              <canvas id="seq2seq-canvas-b" width="440" height="300" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
+              <canvas id="seq2seq-canvas-b" width="640" height="380" style="display: block; width: 100%; max-width: 100%;border-radius:8px;"></canvas>
             </div>
           </div>
 

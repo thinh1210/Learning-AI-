@@ -127,7 +127,10 @@ const EXPECTED_GLOBALS = {
     ['diffInst', 'diffInstance']
   ],
   'rl_simulations.html': [
-    ['gridInst', 'gwInstance', 'gridInstance']
+    ['gridInst', 'gwInstance', 'gridInstance'],
+    ['actionFlowInst'],
+    ['wamSimInst'],
+    ['vlaRlInst']
   ],
   'foundations_simulations.html': [
     ['foundationsInst'],

@@ -40,32 +40,30 @@
     </a>
     <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan &amp; Lý thuyết</div>
-        <a href="../../../simulations/index.html" class="nav-link">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình &amp; Lý thuyết Gốc</div>
+        <a href="../../../simulations/index.html" class="nav-link">Tổng quan Lộ trình</a>
         <a href="../../index.html" class="nav-link active">Thư viện Lý thuyết HTML</a>
-        <a href="../../../simulations/book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="../../../simulations/book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="../../15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng &amp; Toán học</div>
-        <a href="../../../simulations/foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="../../../simulations/optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc &amp; Mô phỏng Nền</div>
+        <a href="../../../simulations/foundations_simulations.html" class="nav-link">01 · Foundations &amp; MLP</a>
+        <a href="../../../simulations/optimization_simulations.html" class="nav-link">02 · Optimization &amp; Grad</a>
         <a href="../../../simulations/math_simulations.html" class="nav-link">03 · Math &amp; Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="../../../simulations/vision_simulations.html" class="nav-link">04 · Vision (CNN &amp; ViT)</a>
-        <a href="../../../simulations/detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="../../../simulations/detection_simulations.html" class="nav-link">05 · BBox &amp; Segmentation</a>
         <a href="../../../simulations/sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
         <a href="../../../simulations/nlp_simulations.html" class="nav-link">07 · NLP &amp; Transformer</a>
-        <a href="../../../simulations/rl_simulations.html" class="nav-link">08 · RL &amp; Reasoning</a>
+        <a href="../../../simulations/rl_simulations.html" class="nav-link">08 · RL, Robotics &amp; WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện &amp; Hệ thống</div>
-        <a href="../../../simulations/ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="../../../simulations/llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="../../../simulations/metrics_simulations.html" class="nav-link">11 · Metrics &amp; MLOps</a>
-        <a href="../../../simulations/hardware_simulations.html" class="nav-link">12 · Hardware &amp; ROCm</a>
-        <a href="../../../simulations/evolution_tree.html" class="nav-link">13 · Lịch sử &amp; 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) &amp; GPU</div>
+        <a href="../../../simulations/evolution_tree.html" class="nav-link">09 · 68 Papers &amp; Enhanced</a>
+        <a href="../../../simulations/ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="../../../simulations/llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering &amp; RAG</a>
+        <a href="../../../simulations/metrics_simulations.html" class="nav-link">12 · Metrics &amp; MLOps</a>
+        <a href="../../../simulations/hardware_simulations.html" class="nav-link">13 · GPU, ROCm &amp; Mapping</a>
       </div>
     </nav>
   </header>
@@ -830,7 +828,7 @@ s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.205em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, nên nó <strong>không được</strong> là con số cuối cùng bạn báo cáo.</blockquote>
 <h3 id="43-successive-halving-tối-giản-và-bản-bất-đồng-bộ">4.3 Successive halving tối giản (và bản bất đồng bộ)</h3>
-<div class="section-sim-callout"><div class="section-sim-meta"><span class="section-sim-label">Mô phỏng tương tác cho mục này</span><span class="section-sim-desc">Mô phỏng Pipeline Streams &amp; Đệm Kép</span></div><a href="../../../simulations/hardware_simulations.html#tab-pipeline" class="btn-sim-jump">Chuyển sang Simulation →</a></div>
+<div class="section-sim-callout"><div class="section-sim-meta"><span class="section-sim-label">Mô phỏng tương tác cho mục này</span><span class="section-sim-desc">Mô phỏng HPO Random vs Grid</span></div><a href="../../../simulations/math_simulations.html#tab-hpo-search" class="btn-sim-jump">Chuyển sang Simulation →</a></div>
 <div class="code-panel"><div class="code-panel-header"><span class="code-lang-badge">python</span><button type="button" class="copy-code-btn" onclick="UIUtils.copyCodeFromButton(this)">Chép mã</button></div><pre class="code-pre"><code>def successive_halving(n, eta, r_min, r_max, eval_fn, rng):
     alive = [sample(SPACE, rng) for _ in range(n)]
     r = r_min

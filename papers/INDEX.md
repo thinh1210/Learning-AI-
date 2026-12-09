@@ -9,10 +9,31 @@
 > 2. **Đột phá Biến đổi Toán học (Mathematical Transformation):** Phân tích cách bài báo hiện tại biến đổi hàm mục tiêu, cấu trúc ten-xơ hoặc quy tắc đạo hàm để giải quyết nút thắt.
 > 3. **Di sản Kế thừa (Forward Lineage):** Chỉ rõ những bài báo nào trong các kỷ nguyên tiếp theo trích dẫn và nâng cấp công thức của bài báo này.
 >
-> **Tài liệu liên kết chặt chẽ:**
-> - Quy ước ký hiệu toán học chuẩn hóa: [`../docs/00_abbreviations_and_notations.md`](../docs/00_abbreviations_and_notations.md)
+> **Tài liệu liên kết chặt chẽ (Đọc theo thứ tự: Cơ sở trước → Papers sau):**
+> - **Nền tảng Toán học & Bổ đề (Đọc trước):** [`../docs/15_math_fundamentals_intuition_properties_and_applications.md`](../docs/15_math_fundamentals_intuition_properties_and_applications.md) · [`../docs/00_abbreviations_and_notations.md`](../docs/00_abbreviations_and_notations.md)
+> - **Kiến trúc Cơ sở Thị giác & NLP (Đọc trước):** [`../docs/03_vision_hierarchy_and_deep_dive.md`](../docs/03_vision_hierarchy_and_deep_dive.md) · [`../docs/02_nlp_hierarchy_and_deep_dive.md`](../docs/02_nlp_hierarchy_and_deep_dive.md)
 > - Lịch sử tiến hóa & Tóm tắt 21 bài báo bản lề: [`../docs/01_ai_evolution_and_papers.md`](../docs/01_ai_evolution_and_papers.md)
-> - **Phân tích chuyên sâu Chuỗi Trích dẫn & Chứng minh Mô hình Toán học của toàn bộ 45 bài báo:** [`../docs/11_downloaded_papers_citation_lineage_and_math_models.md`](../docs/11_downloaded_papers_citation_lineage_and_math_models.md)
+> - **Bản đồ Giải phẫu 45 Papers & Chuỗi Enhanced (Ảnh & LLM):** [`../docs/11_downloaded_papers_citation_lineage_and_math_models.md`](../docs/11_downloaded_papers_citation_lineage_and_math_models.md)
+
+---
+
+## PHẦN 0: TẠI SAO MỖI PAPER MỚI LẠI ENHANCED ĐƯỢC PAPER CŨ?
+
+Khi đọc kho 45 bài báo gốc **sau khi đã nắm phần Cơ sở**, hãy dùng bảng tóm tắt dưới đây để phân biệt rõ phần nào đã được Enhanced ở cả 2 nhánh **Ảnh** và **LLM**:
+
+- **Nhánh Ảnh (Vision):**
+  - *Xương sống & Chuẩn hóa:* `AlexNet/VGG` (chồng thẳng tầng sâu $\to$ tắt gradient) $\xrightarrow{\text{Enhanced}}$ **`ResNet`** (cộng đường tắt $\mathbf{x}+\mathcal{F}(\mathbf{x})$ mở khóa $150+$ tầng) $\xrightarrow{\text{Enhanced}}$ **`ViT/Swin/DiT`** (chú ý toàn cục hóa + chuẩn hóa `GroupNorm/adaLN-Zero`).
+  - *Đầu ra Phát hiện & Phân đoạn:* `Faster R-CNN` (2 pha Anchor + RoIPool làm tròn nguyên) $\xrightarrow{\text{Enhanced}}$ **`Mask R-CNN`** (`RoIAlign` song tuyến + nhánh Mask) $\xrightarrow{\text{Enhanced}}$ **`YOLOv8–11`** (Anchor-free + DFL) & **`DETR / SAM`** (Hungarian Matching bỏ NMS + Promptable Mask Queries).
+  - *Sinh ảnh:* `VAE / GAN` (mờ ảnh hoặc sụp mode) $\xrightarrow{\text{Enhanced}}$ **`DDPM`** (hồi quy nhiễu lồi) $\xrightarrow{\text{Enhanced}}$ **`Latent Diffusion`** (nén VAE giảm $\sim 64\times$ pixel FLOPs) $\xrightarrow{\text{Enhanced}}$ **`DiT`** (Transformer thay U-Net).
+- **Nhánh LLM (NLP & Reasoning):**
+  - *Chuỗi tuần tự:* `Word2Vec + LSTM` (tuần tự $O(T)$ bước không song song GPU được) $\xrightarrow{\text{Enhanced}}$ **`Transformer (2017)`** (ma trận Attention song song $100\%$ chuỗi).
+  - *Kiến trúc LLM:* `Transformer gốc (Sinusoid, Post-LN, ReLU, MHA)` $\xrightarrow{\text{Enhanced}}$ **`LLaMA / Qwen / DeepSeek`** (`RoPE` ngoại suy dài + `Pre-RMSNorm` ổn định + `SwiGLU` + `GQA/MLA` giảm tới $93\%$ KV-Cache + `FlashAttention/PagedAttention` cắt I/O HBM về $\mathcal{O}(N)$).
+  - *Căn chỉnh & Suy luận:* `RLHF PPO` (nạp 4 model rất tốn VRAM) $\xrightarrow{\text{Enhanced}}$ **`DPO / GRPO`** (loại Critic/Reward riêng, giảm $50\%$ VRAM RL và kích hoạt suy luận tự kiểm chứng).
+- **Nhánh Robotics, Embodied RL & World Action Models (arXiv 2023–2026):**
+  - *Chính sách Hành động & VLA:* `MSE Behavior Cloning` (trung bình đâm vào vật cản đa đỉnh) $\xrightarrow{\text{Enhanced}}$ **`ACT / Diffusion Policy`** (Action Chunking + khử nhiễu đa đỉnh) $\xrightarrow{\text{Enhanced}}$ **`OpenVLA-OFT / π₀ / π₀.₅ / GR00T N1`** (Parallel L1, Flow Matching 50 Hz & Dual-System Humanoid).
+  - *Embodied RL & VLA Post-Training:* `Pure IL` (lỗi $\mathcal{O}(\epsilon T^2)$) $\xrightarrow{\text{Enhanced}}$ **`DreamerV3/4 · TD-MPC2 · HIL-SERL · ASAP`** (Imagination, can thiệp thật & Delta Sim2Real) & **`FPO / SimpleVLA-RL / π*₀.₆ RECAP`** (RL trực tiếp trên Flow Matching & GRPO thưởng nhị phân).
+  - *World Action Models (WAM):* `Pixel Video WM` (chậm, tái tạo nền vô ích) $\xrightarrow{\text{Enhanced}}$ **`DINO-WM · V-JEPA 2-AC`** (dự đoán không gian ẩn từ >1M giờ video) & **`UVA · WorldVLA · Cosmos Policy · DreamZero`** (dự báo đồng thời video & action ở tốc độ điều khiển thực).
+  - *Xem chi tiết:* [`../docs/16_robotics_rl_world_action_models.md`](../docs/16_robotics_rl_world_action_models.md).
 
 ---
 
@@ -284,3 +305,35 @@ flowchart TD
 1. **Đọc trực tiếp bản gốc PDF:** Toàn bộ 45 tệp PDF chuẩn nằm tại `/home/thinh/ai-knowledge-system/papers/pdf/`. Bạn có thể mở bất kỳ tệp nào để đối chiếu trực tiếp hình vẽ kiến trúc, bảng số liệu thực nghiệm và phụ lục chứng minh.
 2. **Tra cứu nhanh văn bản & mục `References`:** Toàn bộ nội dung văn bản đã trích xuất bằng `pdftotext` nằm tại `/home/thinh/ai-knowledge-system/papers/extracted/`. Có thể dùng `grep` hoặc công cụ tìm kiếm để lọc nhanh các phương trình và trích dẫn xuyên suốt 45 bài báo.
 3. **Nghiên cứu chứng minh toán học từng bước:** Chuyển sang tài liệu chuyên khảo [`../docs/11_downloaded_papers_citation_lineage_and_math_models.md`](../docs/11_downloaded_papers_citation_lineage_and_math_models.md) để xem phân tích chi tiết từng phương trình, định nghĩa đầy đủ chiều ten-xơ và các bước biến đổi đại số/giải tích trung gian mà tác giả bài báo gốc đã lược bỏ.
+
+---
+
+## PHẦN 5: TỔNG HỢP 18+ BÀI BÁO ARXIV MỚI NHẤT (2023–2026) — ROBOTICS, EMBODIED RL & WORLD ACTION MODELS
+
+> Danh mục mở rộng bên dưới tổng hợp trực tiếp các công trình arXiv mũi nhọn về **VLA / Flow Matching**, **Model-Based & VLA Post-Training RL**, và **World Action Models (WAM)**. Giải thích toán học cặn kẽ từng phương trình xem tại [`../docs/16_robotics_rl_world_action_models.md`](../docs/16_robotics_rl_world_action_models.md).
+
+| STT | Công trình & Năm | Mã arXiv | Nhóm | Cơ chế toán học & Đột phá chính |
+| :-: | :--- | :--- | :--- | :--- |
+| **46** | **DreamerV3** (2023) | [`arXiv:2301.04104`](https://arxiv.org/abs/2301.04104) | Model-Based RL | RSSM ẩn rời rạc $32\times 32$ + nén đối xứng $\operatorname{symlog}(x)$ thống nhất đa miền. |
+| **47** | **ACT / ALOHA** (2023) | [`arXiv:2304.13705`](https://arxiv.org/abs/2304.13705) | Action Policy | CVAE Action Chunking $H$ bước + Temporal Ensembling bimanual. |
+| **48** | **Diffusion Policy** (2023) | [`arXiv:2305.12171`](https://arxiv.org/abs/2305.12171) | Action Policy | Khuếch tán ngược DDPM/DDIM trên $\mathbf{A}_t$ giải phân phối đa đỉnh. |
+| **49** | **RT-2** (2023) | [`arXiv:2307.15818`](https://arxiv.org/abs/2307.15818) | VLA Gen-1 | Chuyển VLM thành robot policy bằng 256 action text tokens. |
+| **50** | **TD-MPC2** (2023) | [`arXiv:2310.16828`](https://arxiv.org/abs/2310.16828) | Model-Based RL | Implicit Latent World Model (bỏ decoder pixel) + MPPI Planning. |
+| **51** | **OpenVLA** (2024) | [`arXiv:2406.09246`](https://arxiv.org/abs/2406.09246) | VLA Gen-1 Open | 7B open-source VLA (DINOv2+SigLIP+Llama2) trên 970k quỹ đạo. |
+| **52** | **$\pi_0$** (2024/2025) | [`arXiv:2410.24164`](https://arxiv.org/abs/2410.24164) | Flow VLA | VLM Backbone + Conditional Flow Matching Action Expert đạt $50\text{ Hz}$. |
+| **53** | **HIL-SERL** (2024) | [`arXiv:2410.21845`](https://arxiv.org/abs/2410.21845) | Real-World RL | RLPD/SAC + Vision Classifier + can thiệp Human gamepad trên robot thật. |
+| **54** | **DINO-WM** (2024) | [`arXiv:2411.04983`](https://arxiv.org/abs/2411.04983) | Latent WAM | Dự đoán patch DINOv2 đóng băng + lập kế hoạch zero-shot (CEM/GD). |
+| **55** | **ASAP** (2025) | [`arXiv:2502.01143`](https://arxiv.org/abs/2502.01143) | Humanoid Sim2Real | Học Delta Action Model hiệu chỉnh vật lý Sim2Real cho Humanoid toàn thân. |
+| **56** | **OpenVLA-OFT** (2025) | [`arXiv:2502.19645`](https://arxiv.org/abs/2502.19645) | Parallel VLA | Parallel Decoding + Action Chunking + hồi quy L1 tăng tốc $26\times$. |
+| **57** | **Unified Video Action (UVA)** (2025) | [`arXiv:2503.00200`](https://arxiv.org/abs/2503.00200) | Joint WAM | Không gian ẩn video-action chung + Decoupled Decoding bỏ video lúc chạy. |
+| **58** | **GR00T N1** (2025) | [`arXiv:2503.14734`](https://arxiv.org/abs/2503.14734) | Humanoid VLA | Dual-System: System 2 (VLM chậm) + System 1 (DiT nhanh) cho Humanoid. |
+| **59** | **$\pi_{0.5}$** (2025) | [`arXiv:2504.16054`](https://arxiv.org/abs/2504.16054) | Open-World VLA | Co-training đa nguồn (multi-robot + sub-task + web) tổng quát nhà mới. |
+| **60** | **V-JEPA 2 & 2-AC** (2025) | [`arXiv:2506.09985`](https://arxiv.org/abs/2506.09985) | Latent JEPA WAM | ViT-g 1B (>1M giờ video) + 62h robot ➔ lập kế hoạch zero-shot Franka. |
+| **61** | **WorldVLA** (2025) | [`arXiv:2506.21539`](https://arxiv.org/abs/2506.21539) | Autoreg WAM | Hợp nhất autoregressive VLA + World Model kèm chunk attention mask. |
+| **62** | **FPO / Flow-Matching RL** (2025) | [`arXiv:2507.21053`](https://arxiv.org/abs/2507.21053) | Flow Policy RL | Thay tỷ số mật độ bất khả tích bằng tỷ số ELBO Flow Matching $\hat{r}^{\text{FPO}}$. |
+| **63** | **SimpleVLA-RL** (2025) | [`arXiv:2509.09674`](https://arxiv.org/abs/2509.09674) | VLA RL Post-Train | GRPO nhị phân kết quả cho VLA (không Critic), phát hiện *pushcut*. |
+| **64** | **Dreamer 4** (2025) | [`arXiv:2509.24527`](https://arxiv.org/abs/2509.24527) | Scalable MBRL | Scalable Transformer World Model + Shortcut Forcing học trong imagination. |
+| **65** | **$\pi^*_{0.6}$ & RECAP** (2025) | [`arXiv:2511.14759`](https://arxiv.org/abs/2511.14759) | Experience VLA | Advantage-Conditioned Policy học thống nhất từ demo, rollout & sửa lỗi. |
+| **66** | **Cosmos Policy** (2026) | [`arXiv:2601.16163`](https://arxiv.org/abs/2601.16163) | Video-to-WAM | *Latent Frame Injection* biến Video WFM thành Policy + World Model + Value. |
+| **67** | **DreamZero** (2026) | [`arXiv:2602.15922`](https://arxiv.org/abs/2602.15922) | Large WAM (14B) | Autoregressive Video Diffusion WAM chạy vòng kín $7\text{ Hz}$ zero-shot. |
+| **68** | **Cosmos 3** (2026) | [`arXiv:2606.02800`](https://arxiv.org/abs/2606.02800) | Omnimodal WAM | Mixture-of-Transformers 5 phương thức cho Physical AI (cùng [`2501.03575`](https://arxiv.org/abs/2501.03575)). |

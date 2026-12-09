@@ -75,26 +75,121 @@ const MathEngine = {
 };
 
 /**
- * HiDPI / Retina Canvas Optimization Helper
- * Ensures razor-sharp vector lines on high-resolution displays.
+ * CrispCanvasManager — Transparent HiDPI / 2x–3x Supersampling for ALL <canvas> elements.
+ * Keeps logical canvas.width / canvas.height intact for every simulator while backing the bitmap
+ * at 2x–3x physical pixels and applying ctx.setTransform(scale, 0, 0, scale, 0, 0) cleanly.
+ * Automatically no-ops in headless JSDOM test runners so mock contexts stay untouched.
+ */
+const CrispCanvasManager = {
+  isHeadless: function () {
+    if (typeof window === 'undefined' || typeof document === 'undefined' || typeof HTMLCanvasElement === 'undefined') return true;
+    try {
+      if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent || '')) return true;
+    } catch (e) {}
+    return false;
+  },
+
+  getScale: function () {
+    if (typeof window === 'undefined') return 1;
+    const dpr = Number(window.devicePixelRatio) || 1;
+    return Math.max(2, Math.min(3, dpr));
+  },
+
+  install: function () {
+    if (this.isHeadless() || this._installed) return;
+    const wDesc = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width');
+    const hDesc = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'height');
+    const origGetContext = HTMLCanvasElement.prototype.getContext;
+    if (!wDesc || !hDesc || typeof origGetContext !== 'function') return;
+
+    this._wDesc = wDesc;
+    this._hDesc = hDesc;
+    this._origGetContext = origGetContext;
+    const manager = this;
+
+    HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+      const ctx = origGetContext.call(this, type, attrs);
+      if (type === '2d' && ctx && this.getAttribute('data-no-hidpi') !== '1') {
+        manager.ensureCanvasCrisp(this, ctx);
+      }
+      return ctx;
+    };
+    this._installed = true;
+  },
+
+  ensureCanvasCrisp: function (canvas, ctx) {
+    if (!canvas || this.isHeadless() || !this._wDesc || !this._hDesc) return;
+    if (canvas.getAttribute('data-no-hidpi') === '1') return;
+    const scale = this.getScale();
+
+    if (!canvas._crispWrapped) {
+      const wDesc = this._wDesc;
+      const hDesc = this._hDesc;
+      let logW = Number(canvas.getAttribute('width')) || (canvas.clientWidth > 0 ? canvas.clientWidth : 0) || wDesc.get.call(canvas) || 900;
+      let logH = Number(canvas.getAttribute('height')) || (canvas.clientHeight > 0 ? canvas.clientHeight : 0) || hDesc.get.call(canvas) || 400;
+      if (logW <= 300 && !canvas.hasAttribute('width')) logW = Math.max(logW, 920);
+      if (logH <= 150 && !canvas.hasAttribute('height')) logH = Math.max(logH, 360);
+
+      const state = { w: logW, h: logH, scale: scale };
+      canvas._crispState = state;
+
+      const applyBacking = () => {
+        wDesc.set.call(canvas, Math.max(1, Math.round(state.w * state.scale)));
+        hDesc.set.call(canvas, Math.max(1, Math.round(state.h * state.scale)));
+        if (ctx && typeof ctx.setTransform === 'function') {
+          ctx.setTransform(state.scale, 0, 0, state.scale, 0, 0);
+        }
+      };
+
+      Object.defineProperty(canvas, 'width', {
+        configurable: true,
+        get: () => state.w,
+        set: (val) => {
+          const n = Number(val);
+          state.w = (Number.isFinite(n) && n > 0) ? n : state.w;
+          applyBacking();
+        }
+      });
+      Object.defineProperty(canvas, 'height', {
+        configurable: true,
+        get: () => state.h,
+        set: (val) => {
+          const n = Number(val);
+          state.h = (Number.isFinite(n) && n > 0) ? n : state.h;
+          applyBacking();
+        }
+      });
+
+      canvas._crispWrapped = true;
+      applyBacking();
+    } else if (ctx && typeof ctx.setTransform === 'function' && canvas._crispState) {
+      const s = canvas._crispState.scale || scale;
+      ctx.setTransform(s, 0, 0, s, 0, 0);
+    }
+  },
+
+  upgradeAll: function () {
+    if (this.isHeadless() || typeof document === 'undefined') return;
+    document.querySelectorAll('canvas').forEach(c => {
+      if (c.getAttribute('data-no-hidpi') === '1') return;
+      try {
+        const ctx = c.getContext('2d');
+        if (ctx) this.ensureCanvasCrisp(c, ctx);
+      } catch (e) {}
+    });
+  }
+};
+
+CrispCanvasManager.install();
+
+/**
+ * HiDPI / Retina Canvas Optimization Helper (delegates cleanly to CrispCanvasManager).
  */
 function setupHiDPICanvas(canvas) {
   if (!canvas || !canvas.getContext) return null;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
-
-  const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
-  const rect = (canvas.getBoundingClientRect && canvas.getBoundingClientRect()) || { width: canvas.width, height: canvas.height };
-  const width = rect.width || canvas.width;
-  const height = rect.height || canvas.height;
-
-  if (dpr > 1 && !canvas._isHiDPISetup) {
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    if (ctx.scale) ctx.scale(dpr, dpr);
-    canvas._isHiDPISetup = true;
+  if (ctx && !CrispCanvasManager.isHeadless()) {
+    CrispCanvasManager.ensureCanvasCrisp(canvas, ctx);
   }
   return ctx;
 }
@@ -115,6 +210,12 @@ function activateTab(targetId) {
   if (btn) btn.classList.add('active');
   if (typeof TheoryEmbed !== 'undefined' && TheoryEmbed.ensureMountedInTab) {
     TheoryEmbed.ensureMountedInTab(content);
+  }
+  if (typeof CrispCanvasManager !== 'undefined' && CrispCanvasManager.upgradeAll) {
+    CrispCanvasManager.upgradeAll();
+  }
+  if (typeof window !== 'undefined' && typeof Event === 'function' && window.dispatchEvent) {
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
   return true;
 }
@@ -1086,163 +1187,52 @@ const TheoryEmbed = {
     return docs;
   },
 
-  renderEntryIntoPanel: function (sectionEl, entry) {
+  renderEntryIntoPanel: function (sectionEl, entry, docs) {
     if (!sectionEl || !entry) return;
-    const titleEl = sectionEl.querySelector('.embedded-theory-doc-title');
+    const linksWrap = sectionEl.querySelector('.theory-link-bar-items');
     const standEl = sectionEl.querySelector('.embedded-standalone-link');
-    const bodyEl = sectionEl.querySelector('.embedded-theory-body');
-
-    if (titleEl) titleEl.textContent = entry.title || entry.relHtml;
+    const list = Array.isArray(docs) && docs.length ? docs : [entry];
     if (standEl) standEl.href = '../' + entry.relHtml;
-    sectionEl.querySelectorAll('.embedded-doc-pill').forEach(pill => {
-      pill.classList.toggle('active', pill.getAttribute('data-doc-key') === entry.relHtml);
-    });
-
-    if (bodyEl) {
-      let frame = bodyEl.querySelector('iframe.embedded-theory-frame');
-      if (!frame) {
-        bodyEl.innerHTML = '';
-        frame = document.createElement('iframe');
-        frame.className = 'embedded-theory-frame';
-        frame.loading = 'lazy';
-        bodyEl.appendChild(frame);
-      }
-      frame.title = entry.title || 'Tài liệu lý thuyết HTML nhúng trực tiếp';
-      frame.src = '../' + entry.relHtml + '?embed=1';
+    if (linksWrap) {
+      linksWrap.innerHTML = list.map(d =>
+        `<a href="../${d.relHtml}" class="theory-link-pill">📘 ${(d.title || d.relHtml).replace(/</g, '&lt;')} ↗</a>`
+      ).join('');
     }
     sectionEl.setAttribute('data-active-key', entry.relHtml);
   },
 
-  createPanelElement: function (docs, initialEntry, defaultOpen) {
+  createPanelElement: function (docs, initialEntry) {
     const section = document.createElement('section');
-    section.className = 'embedded-theory-section';
+    section.className = 'theory-link-bar';
 
-    const pillsHtml = docs.length > 1
-      ? `<div class="embedded-theory-doc-pills">${docs.map(d =>
-          `<button type="button" class="embedded-doc-pill${d.relHtml === initialEntry.relHtml ? ' active' : ''}" data-doc-key="${d.relHtml}">${(d.title || d.relHtml).replace(/</g, '&lt;')}</button>`
-        ).join('')}</div>`
-      : '';
+    const itemsHtml = docs.map(d =>
+      `<a href="../${d.relHtml}" class="theory-link-pill">📘 ${(d.title || d.relHtml).replace(/</g, '&lt;')} ↗</a>`
+    ).join('');
 
     section.innerHTML = `
-      <div class="embedded-theory-header">
-        <div class="embedded-theory-title-group">
-          <span class="embedded-theory-eyebrow">📖 Lý Thuyết HTML Nhúng Trực Tiếp (Đồng bộ Bài giảng)</span>
-          <div class="embedded-theory-doc-title"></div>
-        </div>
-        <div class="embedded-theory-actions">
-          <button type="button" class="copy-code-btn embedded-toggle-btn">${defaultOpen ? '▾ Thu gọn Lý thuyết' : '▸ Xem Lý thuyết tại đây'}</button>
-          <button type="button" class="copy-code-btn embedded-expand-btn">↕ Mở rộng toàn khung</button>
-          <button type="button" class="copy-code-btn embedded-fullscreen-btn">⛶ Toàn màn hình</button>
-          <a href="../${initialEntry.relHtml}" class="btn btn-outline embedded-standalone-link" style="font-size:0.76rem;padding:0.24rem 0.6rem;">Mở trang HTML riêng ↗</a>
-        </div>
+      <div class="theory-link-bar-head">
+        <span class="embedded-theory-eyebrow">📖 TÀI LIỆU LÝ THUYẾT HTML TƯƠNG ỨNG (Mở trang phẳng độc lập, không lồng khung)</span>
+        <a href="../${initialEntry.relHtml}" class="btn btn-outline embedded-standalone-link" style="font-size:0.78rem;padding:0.28rem 0.7rem;">Đọc Lý thuyết đầy đủ ↗</a>
       </div>
-      ${pillsHtml}
-      <div class="embedded-theory-body${defaultOpen ? '' : ' collapsed'}"></div>
+      <div class="theory-link-bar-items">${itemsHtml}</div>
     `;
-
-    const toggleBtn = section.querySelector('.embedded-toggle-btn');
-    const expandBtn = section.querySelector('.embedded-expand-btn');
-    const fsBtn = section.querySelector('.embedded-fullscreen-btn');
-    const bodyEl = section.querySelector('.embedded-theory-body');
-
-    if (toggleBtn && bodyEl) {
-      toggleBtn.addEventListener('click', () => {
-        const isCollapsed = bodyEl.classList.toggle('collapsed');
-        toggleBtn.textContent = isCollapsed ? '▸ Xem Lý thuyết tại đây' : '▾ Thu gọn Lý thuyết';
-        if (isCollapsed && section.classList.contains('is-fullscreen-panel')) {
-          section.classList.remove('is-fullscreen-panel');
-          if (fsBtn) fsBtn.textContent = '⛶ Toàn màn hình';
-        }
-      });
-    }
-    if (expandBtn && bodyEl) {
-      expandBtn.addEventListener('click', () => {
-        bodyEl.classList.remove('collapsed');
-        if (toggleBtn) toggleBtn.textContent = '▾ Thu gọn Lý thuyết';
-        const isExpanded = bodyEl.classList.toggle('expanded');
-        expandBtn.textContent = isExpanded ? '↕ Thu gọn chiều cao' : '↕ Mở rộng toàn khung';
-      });
-    }
-    if (fsBtn && bodyEl) {
-      fsBtn.addEventListener('click', () => {
-        bodyEl.classList.remove('collapsed');
-        if (toggleBtn) toggleBtn.textContent = '▾ Thu gọn Lý thuyết';
-        const isFs = section.classList.toggle('is-fullscreen-panel');
-        fsBtn.textContent = isFs ? '✕ Thoát toàn màn hình' : '⛶ Toàn màn hình';
-      });
-    }
-
-    section.querySelectorAll('.embedded-doc-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const bundle = window.THEORY_HTML_BUNDLE || {};
-        const key = pill.getAttribute('data-doc-key');
-        if (key && bundle[key]) {
-          this.renderEntryIntoPanel(section, bundle[key]);
-          if (bodyEl && bodyEl.classList.contains('collapsed')) {
-            bodyEl.classList.remove('collapsed');
-            if (toggleBtn) toggleBtn.textContent = '▾ Thu gọn Lý thuyết';
-          }
-        }
-      });
-    });
-
-    this.renderEntryIntoPanel(section, initialEntry);
+    section.setAttribute('data-active-key', initialEntry.relHtml);
     return section;
   },
 
   ensureMountedInTab: function (tabEl) {
     if (!tabEl || typeof window === 'undefined' || !window.THEORY_HTML_BUNDLE) return null;
-    let existing = tabEl.querySelector(':scope > .embedded-theory-section');
+    const existing = tabEl.querySelector(':scope > .theory-link-bar, :scope > .embedded-theory-section');
     if (existing) return existing;
     const docs = this.collectTabDocs(tabEl);
     if (!docs.length) return null;
-    const panel = this.createPanelElement(docs, docs[0], true);
+    const panel = this.createPanelElement(docs, docs[0]);
     tabEl.appendChild(panel);
     return panel;
   },
 
-  openInlineForKey: function (bundleKey, contextEl) {
-    const bundle = (typeof window !== 'undefined' && window.THEORY_HTML_BUNDLE) ? window.THEORY_HTML_BUNDLE : null;
-    if (!bundle || !bundle[bundleKey]) return false;
-    const entry = bundle[bundleKey];
-    const tabEl = contextEl && contextEl.closest ? contextEl.closest('.tab-content') : null;
-
-    if (tabEl) {
-      let panel = this.ensureMountedInTab(tabEl);
-      if (!panel) {
-        panel = this.createPanelElement([entry], entry, true);
-        tabEl.appendChild(panel);
-      } else {
-        const docs = this.collectTabDocs(tabEl);
-        if (!docs.some(d => d.relHtml === entry.relHtml)) docs.push(entry);
-        this.renderEntryIntoPanel(panel, entry, docs);
-      }
-      const bodyEl = panel.querySelector('.embedded-theory-body');
-      const toggleBtn = panel.querySelector('.embedded-toggle-btn');
-      if (bodyEl) bodyEl.classList.remove('collapsed');
-      if (toggleBtn) toggleBtn.textContent = '▾ Thu gọn Lý thuyết';
-      if (panel.scrollIntoView) {
-        try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
-      }
-      return true;
-    }
-
-    const mainEl = document.querySelector('main.container');
-    if (!mainEl) return false;
-    let pagePanel = document.getElementById('page-embedded-theory-section');
-    if (pagePanel) pagePanel.remove();
-    pagePanel = this.createPanelElement([entry], entry, true);
-    pagePanel.id = 'page-embedded-theory-section';
-    const heroEl = mainEl.querySelector('.hero-section') || mainEl.firstElementChild;
-    if (heroEl && heroEl.nextSibling) {
-      mainEl.insertBefore(pagePanel, heroEl.nextSibling);
-    } else {
-      mainEl.appendChild(pagePanel);
-    }
-    if (pagePanel.scrollIntoView) {
-      try { pagePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
-    }
-    return true;
+  openInlineForKey: function () {
+    return false;
   },
 
   init: function () {
@@ -1252,20 +1242,6 @@ const TheoryEmbed = {
 
     document.querySelectorAll('.tab-content').forEach(tabEl => {
       this.ensureMountedInTab(tabEl);
-    });
-
-    if (document.body && document.body.getAttribute('data-theory-embed-bound') === '1') return;
-    if (document.body) document.body.setAttribute('data-theory-embed-bound', '1');
-
-    document.addEventListener('click', (e) => {
-      const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!anchor) return;
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (anchor.classList.contains('embedded-standalone-link') || anchor.classList.contains('nav-link') || anchor.classList.contains('brand-container')) return;
-      const key = this.normalizeKey(anchor.getAttribute('href'));
-      if (!key || !window.THEORY_HTML_BUNDLE[key]) return;
-      if (e.preventDefault) e.preventDefault();
-      this.openInlineForKey(key, anchor);
     });
   }
 };
@@ -1337,6 +1313,7 @@ const MathGlossary = {
 };
 
 if (typeof window !== 'undefined') {
+  window.CrispCanvasManager = CrispCanvasManager;
   window.FundamentalGuide = FundamentalGuide;
   window.ModalManager = ModalManager;
   window.MathGlossary = MathGlossary;
@@ -1344,6 +1321,7 @@ if (typeof window !== 'undefined') {
 
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
+    CrispCanvasManager.install();
     initTabs();
     initSidebarToggle();
     initCollapsibleTaskbars();
@@ -1351,5 +1329,6 @@ if (typeof document !== 'undefined') {
     FundamentalGuide.init();
     MathGlossary.init();
     TheoryEmbed.init();
+    CrispCanvasManager.upgradeAll();
   });
 }

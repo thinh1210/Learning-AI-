@@ -3,20 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thư Viện Lý Thuyết HTML Nhúng Trực Tiếp — AI Knowledge System</title>
+  <title>Thư Viện Lý Thuyết HTML — AI Knowledge System</title>
   <link rel="stylesheet" href="../simulations/styles.css">
   <style>
-    .docs-embedded-layout { display: grid; grid-template-columns: minmax(240px, 290px) minmax(0, 1fr); gap: 1.35rem; align-items: flex-start; }
-    .reader-sidebar { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow-y: auto; padding: 1rem; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.7rem; }
-    .reader-search-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.45rem 0.75rem; color: var(--text-main); font-size: 0.84rem; outline: none; }
-    .chapter-tree-group { margin-bottom: 0.65rem; }
-    .chapter-tree-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 0.3rem; font-family: var(--font-sans); }
-    .chapter-item-btn { width: 100%; text-align: left; background: transparent; border: none; border-left: 3px solid transparent; color: var(--text-muted); padding: 0.34rem 0.55rem; border-radius: var(--radius-xs); font-size: 0.79rem; cursor: pointer; display: block; line-height: 1.35; }
-    .chapter-item-btn:hover { background: var(--bg-subtle); color: var(--text-bright); }
-    .chapter-item-btn.active { background: var(--bg-subtle); border-left-color: var(--accent-indigo); color: var(--accent-indigo); font-weight: 700; }
-    .reader-content-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.45rem 1.65rem; min-width: 0; }
+    .reader-search-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.55rem 0.85rem; color: var(--text-main); font-size: 0.88rem; outline: none; }
     #docs-cat-filters .copy-code-btn.active { background: var(--accent-indigo); color: #ffffff; border-color: var(--accent-indigo); }
-    @media (max-width: 1080px) { .docs-embedded-layout { grid-template-columns: 1fr; } .reader-sidebar { position: relative; top: 0; max-height: 360px; } }
   </style>
 </head>
 <body>
@@ -30,312 +21,741 @@
     </a>
     <nav class="main-nav">
       <div class="nav-group">
-        <div class="nav-group-label">Tổng quan &amp; Lý thuyết</div>
-        <a href="../simulations/index.html" class="nav-link">Tổng quan hệ thống</a>
+        <div class="nav-group-label">Lộ trình &amp; Lý thuyết Gốc</div>
+        <a href="../simulations/index.html" class="nav-link">Tổng quan Lộ trình</a>
         <a href="index.html" class="nav-link active">Thư viện Lý thuyết HTML</a>
-        <a href="../simulations/book_reader.html" class="nav-link">Trình đọc Giáo trình</a>
+        <a href="../simulations/book_reader.html" class="nav-link">Giáo trình 29 Chương</a>
+        <a href="15_math_fundamentals_intuition_properties_and_applications.html" class="nav-link">Toán học Nền tảng (CĐ 15)</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Nền tảng &amp; Toán học</div>
-        <a href="../simulations/foundations_simulations.html" class="nav-link">01 · Foundations</a>
-        <a href="../simulations/optimization_simulations.html" class="nav-link">02 · Optimization</a>
+        <div class="nav-group-label">Kiến trúc &amp; Mô phỏng Nền</div>
+        <a href="../simulations/foundations_simulations.html" class="nav-link">01 · Foundations &amp; MLP</a>
+        <a href="../simulations/optimization_simulations.html" class="nav-link">02 · Optimization &amp; Grad</a>
         <a href="../simulations/math_simulations.html" class="nav-link">03 · Math &amp; Probability</a>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">Kiến trúc Học sâu</div>
         <a href="../simulations/vision_simulations.html" class="nav-link">04 · Vision (CNN &amp; ViT)</a>
-        <a href="../simulations/detection_simulations.html" class="nav-link">05 · Object Detection</a>
+        <a href="../simulations/detection_simulations.html" class="nav-link">05 · BBox &amp; Segmentation</a>
         <a href="../simulations/sequence_simulations.html" class="nav-link">06 · Sequence (RNN/LSTM)</a>
         <a href="../simulations/nlp_simulations.html" class="nav-link">07 · NLP &amp; Transformer</a>
-        <a href="../simulations/rl_simulations.html" class="nav-link">08 · RL &amp; Reasoning</a>
+        <a href="../simulations/rl_simulations.html" class="nav-link">08 · RL, Robotics &amp; WAM</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">Huấn luyện &amp; Hệ thống</div>
-        <a href="../simulations/ai_training_simulations.html" class="nav-link">09 · AI Training</a>
-        <a href="../simulations/llm_engineering_simulations.html" class="nav-link">10 · LLM Engineering</a>
-        <a href="../simulations/metrics_simulations.html" class="nav-link">11 · Metrics &amp; MLOps</a>
-        <a href="../simulations/hardware_simulations.html" class="nav-link">12 · Hardware &amp; ROCm</a>
-        <a href="../simulations/evolution_tree.html" class="nav-link">13 · Lịch sử &amp; 45 Papers</a>
+        <div class="nav-group-label">Papers (Sau Cơ sở) &amp; GPU</div>
+        <a href="../simulations/evolution_tree.html" class="nav-link">09 · 68 Papers &amp; Enhanced</a>
+        <a href="../simulations/ai_training_simulations.html" class="nav-link">10 · AI Training Thực chiến</a>
+        <a href="../simulations/llm_engineering_simulations.html" class="nav-link">11 · LLM Engineering &amp; RAG</a>
+        <a href="../simulations/metrics_simulations.html" class="nav-link">12 · Metrics &amp; MLOps</a>
+        <a href="../simulations/hardware_simulations.html" class="nav-link">13 · GPU, ROCm &amp; Mapping</a>
       </div>
     </nav>
   </header>
   <main class="container">
     
     <div class="hero-section">
-      <div class="badge-tag">THƯ VIỆN LÝ THUYẾT HTML NHÚNG TRỰC TIẾP (53 TÀI LIỆU)</div>
-      <h1 class="hero-title">Toàn Tập Giáo Trình, Chuyên Khảo &amp; Phòng Thí Nghiệm</h1>
-      <p class="hero-subtitle">Chọn bất kỳ chương, chuyên khảo hoặc bản đồ kỹ thuật nào ở cột bên trái để đọc <strong>trực tiếp bản HTML nhúng ngay tại đây</strong> (cùng công thức KaTeX dựng sẵn và nút nhảy sang Simulation tương ứng), không rời trang sang tệp Markdown thô.</p>
-    </div>
-
-    <div class="reader-layout docs-embedded-layout">
-      <aside class="reader-sidebar">
-        <div style="font-size:0.75rem;font-weight:700;color:var(--accent-indigo);text-transform:uppercase;font-family:var(--font-sans);">
-          Danh mục Lý thuyết HTML
-        </div>
-        <input type="text" id="docs-search-input" class="reader-search-input" placeholder="Tìm chương, GPU, ROCm, Training...">
+      <div class="badge-tag">THƯ VIỆN LÝ THUYẾT HTML PHẲNG 1 CẤP (54 TÀI LIỆU)</div>
+      <h1 class="hero-title">Thư Viện Lý Thuyết &amp; Chuyên Khảo Theo Lộ Trình 5 Chặng</h1>
+      <p class="hero-subtitle">Mỗi tài liệu mở trực tiếp trên một trang HTML sạch sẽ, đầy đủ công thức KaTeX và chú giải thuật ngữ — <strong>không còn trang lồng trong trang</strong>. Ở từng phần có nút chuyển thẳng sang Simulation tương ứng (nếu có).</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-top:1rem;">
+        <input type="text" id="docs-search-input" class="reader-search-input" placeholder="Tìm nhanh chương, SVD, Bounding Box, Segmentation, Paper, GPU..." style="max-width:420px;flex:1 1 260px;">
         <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" id="docs-cat-filters">
-          <button type="button" class="copy-code-btn active" data-filter-group="all">Tất cả (53)</button>
-          <button type="button" class="copy-code-btn" data-filter-group="chapters">29 Chương</button>
-          <button type="button" class="copy-code-btn" data-filter-group="monographs">Chuyên khảo</button>
-          <button type="button" class="copy-code-btn" data-filter-group="toolkit">Toolkit &amp; Map</button>
+          <button type="button" class="copy-code-btn active" data-filter-group="all">Tất cả (54)</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage1">1. Cơ sở &amp; Toán</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage2">2. Kiến trúc, RL &amp; WAM</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage3">3. 68 Papers</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage4">4. Training &amp; LLM</button>
+          <button type="button" class="copy-code-btn" data-filter-group="stage5">5. GPU &amp; Mapping</button>
         </div>
-        <div id="docs-dir-list">
-          <div class="chapter-tree-group" data-group-box="chapters">
-      <div class="chapter-tree-title">1. 29 Chương Giáo Trình (d2l.ai &amp; AI Eng.) (29)</div>
-      <a href="book/part1_foundations/ch01_introduction.html" data-embed-key="docs/book/part1_foundations/ch01_introduction.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 01 — GIỚI THIỆU: VÌ SAO HỌC BIỂU DIỄN PHÂN CẤP</span>
-      </a>
-<a href="book/part1_foundations/ch02_preliminaries.html" data-embed-key="docs/book/part1_foundations/ch02_preliminaries.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 02 — SƠ BỘ TOÁN HỌC CHO HỌC SÂU</span>
-      </a>
-<a href="book/part10_advanced/ch18_gaussian_processes.html" data-embed-key="docs/book/part10_advanced/ch18_gaussian_processes.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 18 — QUÁ TRÌNH GAUSS: TỪ KHÔNG GIAN TRỌNG SỐ SANG KHÔNG GIAN HÀM</span>
-      </a>
-<a href="book/part10_advanced/ch19_hyperparameter_optimization.html" data-embed-key="docs/book/part10_advanced/ch19_hyperparameter_optimization.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 19 — TỐI ƯU HÓA SIÊU THAM SỐ (HYPERPARAMETER OPTIMIZATION)</span>
-      </a>
-<a href="book/part10_advanced/ch20_generative_adversarial_networks.html" data-embed-key="docs/book/part10_advanced/ch20_generative_adversarial_networks.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 20 — MẠNG ĐỐI KHÁNG SINH TẠO (GAN)</span>
-      </a>
-<a href="book/part10_advanced/ch21_recommender_systems.html" data-embed-key="docs/book/part10_advanced/ch21_recommender_systems.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 21 — HỆ THỐNG GỢI Ý</span>
-      </a>
-<a href="book/part10_advanced/ch22_mathematics_for_deep_learning.html" data-embed-key="docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 22 — TOÁN HỌC CHO HỌC SÂU: NỀN TẢNG CHUNG</span>
-      </a>
-<a href="book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" data-embed-key="docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 23 — VÒNG ĐỜI LLM VÀ PHỤC VỤ SUY LUẬN (LIFECYCLE &amp; SERVING)</span>
-      </a>
-<a href="book/part11_ai_engineering/ch24_prompt_engineering_and_structured_output.html" data-embed-key="docs/book/part11_ai_engineering/ch24_prompt_engineering_and_structured_output.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 24 — PROMPT ENGINEERING &amp; STRUCTURED OUTPUT</span>
-      </a>
-<a href="book/part11_ai_engineering/ch25_retrieval_augmented_generation.html" data-embed-key="docs/book/part11_ai_engineering/ch25_retrieval_augmented_generation.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 25 — RETRIEVAL-AUGMENTED GENERATION (RAG)</span>
-      </a>
-<a href="book/part11_ai_engineering/ch26_ai_agents.html" data-embed-key="docs/book/part11_ai_engineering/ch26_ai_agents.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 26 — AI AGENTS: MÔ HÌNH NGÔN NGỮ NHƯ MỘT CHÍNH SÁCH</span>
-      </a>
-<a href="book/part11_ai_engineering/ch27_model_context_protocol.html" data-embed-key="docs/book/part11_ai_engineering/ch27_model_context_protocol.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 27 — MODEL CONTEXT PROTOCOL: CHUẨN HÓA GIAO DIỆN MÔ HÌNH–CÔNG CỤ</span>
-      </a>
-<a href="book/part11_ai_engineering/ch28_mlops_and_deployment.html" data-embed-key="docs/book/part11_ai_engineering/ch28_mlops_and_deployment.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 28 — MLOPS VÀ TRIỂN KHAI</span>
-      </a>
-<a href="book/part11_ai_engineering/ch29_evaluation_safety_and_governance.html" data-embed-key="docs/book/part11_ai_engineering/ch29_evaluation_safety_and_governance.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 29 — ĐÁNH GIÁ, AN TOÀN &amp; QUẢN TRỊ</span>
-      </a>
-<a href="book/part2_mlp/ch03_linear_regression.html" data-embed-key="docs/book/part2_mlp/ch03_linear_regression.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 03 — MẠNG NƠ-RON TUYẾN TÍNH CHO HỒI QUY</span>
-      </a>
-<a href="book/part2_mlp/ch04_linear_classification.html" data-embed-key="docs/book/part2_mlp/ch04_linear_classification.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 04 — MẠNG NƠ-RON TUYẾN TÍNH CHO PHÂN LOẠI</span>
-      </a>
-<a href="book/part2_mlp/ch05_multilayer_perceptrons.html" data-embed-key="docs/book/part2_mlp/ch05_multilayer_perceptrons.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 05 — MẠNG NƠ-RON NHIỀU TẦNG (MLP)</span>
-      </a>
-<a href="book/part2_mlp/ch06_builders_guide.html" data-embed-key="docs/book/part2_mlp/ch06_builders_guide.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 06 — HƯỚNG DẪN NGƯỜI XÂY DỰNG: KHỐI, THAM SỐ VÀ KHỞI TẠO LƯỜI</span>
-      </a>
-<a href="book/part3_cnn/ch07_convolutional_neural_networks.html" data-embed-key="docs/book/part3_cnn/ch07_convolutional_neural_networks.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 07 — MẠNG NƠ-RON TÍCH CHẬP (CNN)</span>
-      </a>
-<a href="book/part3_cnn/ch08_modern_cnn.html" data-embed-key="docs/book/part3_cnn/ch08_modern_cnn.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 08 — MẠNG TÍCH CHẬP HIỆN ĐẠI: VGG, BATCHNORM, RESNET</span>
-      </a>
-<a href="book/part4_rnn/ch09_recurrent_neural_networks.html" data-embed-key="docs/book/part4_rnn/ch09_recurrent_neural_networks.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 09 — MẠNG NƠ-RON TUẦN HOÀN (RECURRENT NEURAL NETWORKS)</span>
-      </a>
-<a href="book/part4_rnn/ch10_modern_rnn.html" data-embed-key="docs/book/part4_rnn/ch10_modern_rnn.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 10 — MẠNG HỒI TIẾP HIỆN ĐẠI: LSTM, GRU, ENCODER–DECODER</span>
-      </a>
-<a href="book/part5_attention/ch11_attention_and_transformers.html" data-embed-key="docs/book/part5_attention/ch11_attention_and_transformers.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 11 — CƠ CHẾ CHÚ Ý VÀ KIẾN TRÚC TRANSFORMER</span>
-      </a>
-<a href="book/part6_performance/ch12_optimization_algorithms.html" data-embed-key="docs/book/part6_performance/ch12_optimization_algorithms.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 12 — THUẬT TOÁN TỐI ƯU</span>
-      </a>
-<a href="book/part6_performance/ch13_computational_performance.html" data-embed-key="docs/book/part6_performance/ch13_computational_performance.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 13 — HIỆU NĂNG TÍNH TOÁN</span>
-      </a>
-<a href="book/part7_vision/ch14_computer_vision.html" data-embed-key="docs/book/part7_vision/ch14_computer_vision.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 14 — THỊ GIÁC MÁY TÍNH: PHÁT HIỆN ĐỐI TƯỢNG &amp; PHÂN ĐOẠN</span>
-      </a>
-<a href="book/part8_nlp/ch15_nlp_pretraining.html" data-embed-key="docs/book/part8_nlp/ch15_nlp_pretraining.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 15 — TIỀN HUẤN LUYỆN: BIỂU DIỄN TỪ VÀ MÔ HÌNH NGÔN NGỮ TỰ GIÁM SÁT</span>
-      </a>
-<a href="book/part8_nlp/ch16_nlp_applications.html" data-embed-key="docs/book/part8_nlp/ch16_nlp_applications.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 16 — ỨNG DỤNG XỬ LÝ NGÔN NGỮ TỰ NHIÊN: CHUYỂN GIAO TỪ TIỀN HUẤN LUYỆN SANG TÁC VỤ</span>
-      </a>
-<a href="book/part9_rl/ch17_reinforcement_learning.html" data-embed-key="docs/book/part9_rl/ch17_reinforcement_learning.html" data-doc-group="chapters" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHƯƠNG 17 — HỌC TĂNG CƯỜNG: HỌC TỪ PHẦN THƯỞNG</span>
-      </a>
+      </div>
     </div>
-<div class="chapter-tree-group" data-group-box="monographs">
-      <div class="chapter-tree-title">2. Chuyên Khảo Thực Chiến &amp; 45 Papers (17)</div>
-      <a href="00_abbreviations_and_notations.html" data-embed-key="docs/00_abbreviations_and_notations.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>HỆ THỐNG THUẬT NGỮ VIẾT TẮT &amp; ĐỒNG BỘ HÓA KÝ HIỆU TOÁN HỌC AI</span>
-      </a>
-<a href="01_ai_evolution_and_papers.html" data-embed-key="docs/01_ai_evolution_and_papers.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>TIẾN TRÌNH TIẾN HÓA CỦA TRÍ TUỆ NHÂN TẠO &amp; CÁC BÀI BÁO KHOA HỌC BẢN LỀ (1950 - 2026)</span>
-      </a>
-<a href="02_nlp_hierarchy_and_deep_dive.html" data-embed-key="docs/02_nlp_hierarchy_and_deep_dive.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHUYÊN KHẢO TOÁN HỌC VÀ CHỨNG MINH TỪ NGUYÊN LÝ GỐC: XỬ LÝ NGÔN NGỮ TỰ NHIÊN &amp; LLMs</span>
-      </a>
-<a href="03_vision_hierarchy_and_deep_dive.html" data-embed-key="docs/03_vision_hierarchy_and_deep_dive.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHUYÊN KHẢO TOÁN HỌC VÀ CHỨNG MINH TỪ NGUYÊN LÝ GỐC: THỊ GIÁC MÁY TÍNH</span>
-      </a>
-<a href="04_synthesis_d2l_learn_ai_engineering.html" data-embed-key="docs/04_synthesis_d2l_learn_ai_engineering.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>ĐẠI CHUYÊN KHẢO TỔNG HỢP TOÁN HỌC: TỪ D2L.AI ĐẾN HỆ THỐNG LEARN-AI-ENGINEERING</span>
-      </a>
-<a href="05_reinforcement_learning_deep_dive.html" data-embed-key="docs/05_reinforcement_learning_deep_dive.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHUYÊN KHẢO TOÁN HỌC VÀ CHỨNG MINH TỪ NGUYÊN LÝ GỐC: REINFORCEMENT LEARNING &amp; LLM ALIGNMENT</span>
-      </a>
-<a href="06_hardware_acceleration_cuda_rocm_npu.html" data-embed-key="docs/06_hardware_acceleration_cuda_rocm_npu.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHUYÊN KHẢO KỸ THUẬT VÀ TỐI ƯU HÓA PHẦN CỨNG: CUDA, ROCm &amp; NPU</span>
-      </a>
-<a href="07_model_deployment_optimization_guide.html" data-embed-key="docs/07_model_deployment_optimization_guide.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>HƯỚNG DẪN THỰC CHIẾN TỐI ƯU HÓA TRIỂN KHAI MÔ HÌNH AI (INFERENCE &amp; DEPLOYMENT)</span>
-      </a>
-<a href="08_gpu_pipeline_engineering_and_optimization.html" data-embed-key="docs/08_gpu_pipeline_engineering_and_optimization.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHUYÊN KHẢO KỸ NGHỆ XÂY DỰNG PIPELINE AI TRÊN GPU MƯỢT MÀ VÀ TỐI ƯU</span>
-      </a>
-<a href="09_d2l_chapters_01_to_11_mathematical_manual.html" data-embed-key="docs/09_d2l_chapters_01_to_11_mathematical_manual.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CẨM NANG TOÁN HỌC TỪNG BƯỚC D2L.AI: CHƯƠNG 01 ĐẾN CHƯƠNG 11</span>
-      </a>
-<a href="10_d2l_chapters_12_to_22_mathematical_manual.html" data-embed-key="docs/10_d2l_chapters_12_to_22_mathematical_manual.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CẨM NANG TOÁN HỌC TỪNG BƯỚC D2L.AI: CHƯƠNG 12 ĐẾN CHƯƠNG 22</span>
-      </a>
-<a href="11_downloaded_papers_citation_lineage_and_math_models.html" data-embed-key="docs/11_downloaded_papers_citation_lineage_and_math_models.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>PHÂN TÍCH CHUYÊN SÂU 45 BÀI BÁO KHOA HỌC BẢN LỀ: CHUỖI TRÍCH DẪN TIẾN HÓA &amp; MÔ HÌNH TOÁN HỌC GỐC</span>
-      </a>
-<a href="12_practical_ai_training_vision_llm_finetuning.html" data-embed-key="docs/12_practical_ai_training_vision_llm_finetuning.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link active" style="text-decoration:none;">
-        <span>Cẩm Nang Thực Hành Huấn Luyện AI: Vision, Small LLM &amp; Fine-Tuning (SFT, LoRA, QLoRA, DPO)</span>
-      </a>
-<a href="13_gpu_middleware_architecture_therock_rocm_libraries.html" data-embed-key="docs/13_gpu_middleware_architecture_therock_rocm_libraries.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>Kiến Trúc ROCm Hiện Đại (TheRock, rocm-libraries) &amp; Cách Senior Developer Xây Dựng Lớp Middleware Cho Card Đồ Họa</span>
-      </a>
-<a href="14_model_to_gpu_kernel_mapping_ann_unet_attention.html" data-embed-key="docs/14_model_to_gpu_kernel_mapping_ann_unet_attention.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>Chuyên Khảo 14: Ánh Xạ Từ Mô Hình Huấn Luyện AI Xuống Mã Thực Thi GPU — Từ ANN / MLP Đến U-Net &amp; Attention</span>
-      </a>
-<a href="15_math_fundamentals_intuition_properties_and_applications.html" data-embed-key="docs/15_math_fundamentals_intuition_properties_and_applications.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>CHUYÊN ĐỀ 15: CẨM NANG BẢN CHẤT TOÁN HỌC NỀN TẢNG — TỪ CON SỐ 0 ĐẾN ỨNG DỤNG AI &amp; GPU</span>
-      </a>
-<a href="../papers/INDEX.html" data-embed-key="papers/INDEX.html" data-doc-group="monographs" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>DANH MỤC 45 BÀI BÁO KHOA HỌC KINH ĐIỂN, ĐỒ THỊ TRÍCH DẪN &amp; CHUỖI TIẾN HÓA TOÁN HỌC AI (1989 – 2025)</span>
-      </a>
-    </div>
-<div class="chapter-tree-group" data-group-box="toolkit">
-      <div class="chapter-tree-title">3. Bộ Công Cụ, Bổ Đề &amp; Bản Đồ Lab (7)</div>
-      <a href="book/00_toolkit/01_notation_and_dimension_discipline.html" data-embed-key="docs/book/00_toolkit/01_notation_and_dimension_discipline.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>TOOLKIT 01 — QUY ƯỚC KÝ HIỆU, GIẢI NGHĨA BẢN CHẤT &amp; KỶ LUẬT THỨ NGUYÊN</span>
-      </a>
-<a href="book/00_toolkit/02_lemma_bank_calculus_algebra.html" data-embed-key="docs/book/00_toolkit/02_lemma_bank_calculus_algebra.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>TOOLKIT 02 — TỪ ĐIỂN BỔ ĐỀ: GIẢI TÍCH &amp; ĐẠI SỐ TUYẾN TÍNH</span>
-      </a>
-<a href="book/00_toolkit/03_lemma_bank_probability_information.html" data-embed-key="docs/book/00_toolkit/03_lemma_bank_probability_information.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>TOOLKIT 03 — TỪ ĐIỂN BỔ ĐỀ: XÁC SUẤT, THỐNG KÊ &amp; LÝ THUYẾT THÔNG TIN</span>
-      </a>
-<a href="book/00_toolkit/04_authoring_contract.html" data-embed-key="docs/book/00_toolkit/04_authoring_contract.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>TOOLKIT 04 — HỢP ĐỒNG BIÊN SOẠN CHƯƠNG (AUTHORING CONTRACT)</span>
-      </a>
-<a href="book/README.html" data-embed-key="docs/book/README.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>SÁCH CHUYÊN KHẢO AI: TỪNG PHẦN — TỪNG CHƯƠNG</span>
-      </a>
-<a href="../simulations/SIMULATION_MAP.html" data-embed-key="simulations/SIMULATION_MAP.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>BẢN ĐỒ CHƯƠNG → MÔ PHỎNG (SIMULATION MAP)</span>
-      </a>
-<a href="../simulations/AUTHORING_GUIDE.html" data-embed-key="simulations/AUTHORING_GUIDE.html" data-doc-group="toolkit" class="chapter-item-btn docs-dir-link" style="text-decoration:none;">
-        <span>AUTHORING GUIDE — Bộ Mô Phỏng Tương Tác (simulations/)</span>
-      </a>
-    </div>
-        </div>
-      </aside>
 
-      <section class="reader-content-panel" id="docs-reader-panel">
-        <div class="lecture-reader-toolbar">
-          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-            <span id="docs-active-badge" class="badge-tag">HTML NHÚNG TRỰC TIẾP</span>
-            <button type="button" id="docs-fullscreen-btn" class="btn btn-outline">⛶ Toàn màn hình</button>
-            <a id="docs-standalone-btn" href="12_practical_ai_training_vision_llm_finetuning.html" class="btn btn-outline">Mở trang HTML riêng ↗</a>
-          </div>
-          <div>
-            <a id="docs-sim-btn" href="../simulations/ai_training_simulations.html#tab-vision-train" class="btn-sim-jump">Chuyển sang Simulation →</a>
-          </div>
+    <div id="docs-library-stages">
+      <section class="library-stage-section" data-stage-section="stage1">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">Chặng 1 · Cơ sở Toán học, Bổ đề &amp; Mạng Nơ-ron Nền tảng (Ch01–Ch06)</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">Ký hiệu chuẩn, bản chất Trị riêng / SVD / Cholesky / Thông tin (Chuyên đề 15), ngân hàng bổ đề và nền tảng MLP.</p>
         </div>
-        <h2 id="docs-active-title" style="margin-top:0.25rem;margin-bottom:0.85rem;">Cẩm Nang Thực Chiến AI Training: Vision, Small LLM &amp; Fine-Tuning</h2>
-        <iframe id="docs-embedded-frame" class="embedded-theory-frame" src="12_practical_ai_training_vision_llm_finetuning.html?embed=1" title="Nội dung lý thuyết HTML nhúng trực tiếp" style="width:100%;height:calc(100vh - 210px);min-height:560px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:#ffffff;display:block;"></iframe>
-      </section>
+        <span class="badge-tag" style="margin:0;">14 bài</span>
+      </div>
+      <div class="library-card-grid">
+        <article class="library-doc-card" data-doc-stage="stage1" data-search="chuyên đề 15: cẩm nang bản chất toán học nền tảng — từ con số 0 đến ứng dụng ai &amp; gpu docs/15_math_fundamentals_intuition_properties_and_applications.html math lab · cẩm nang bản chất toán học nền tảng">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC15</div>
+          <div class="library-doc-title">CHUYÊN ĐỀ 15: CẨM NANG BẢN CHẤT TOÁN HỌC NỀN TẢNG — TỪ CON SỐ 0 ĐẾN ỨNG DỤNG AI &amp; GPU</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Cẩm nang Bản chất Toán học Nền tảng</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="15_math_fundamentals_intuition_properties_and_applications.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-eigen-svd" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="hệ thống thuật ngữ viết tắt &amp; đồng bộ hóa ký hiệu toán học ai docs/00_abbreviations_and_notations.html ">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC00</div>
+          <div class="library-doc-title">HỆ THỐNG THUẬT NGỮ VIẾT TẮT &amp; ĐỒNG BỘ HÓA KÝ HIỆU TOÁN HỌC AI</div>
+          <div class="library-doc-meta">Tài liệu lý thuyết nền tảng / tham chiếu độc lập</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="00_abbreviations_and_notations.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="sách chuyên khảo ai: từng phần — từng chương docs/book/readme.html ">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">BOOK_README</div>
+          <div class="library-doc-title">SÁCH CHUYÊN KHẢO AI: TỪNG PHẦN — TỪNG CHƯƠNG</div>
+          <div class="library-doc-meta">Tài liệu lý thuyết nền tảng / tham chiếu độc lập</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/README.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="toolkit 01 — quy ước ký hiệu, giải nghĩa bản chất &amp; kỷ luật thứ nguyên docs/book/00_toolkit/01_notation_and_dimension_discipline.html ">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">TOOLKIT_01</div>
+          <div class="library-doc-title">TOOLKIT 01 — QUY ƯỚC KÝ HIỆU, GIẢI NGHĨA BẢN CHẤT &amp; KỶ LUẬT THỨ NGUYÊN</div>
+          <div class="library-doc-meta">Tài liệu lý thuyết nền tảng / tham chiếu độc lập</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/00_toolkit/01_notation_and_dimension_discipline.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="toolkit 02 — từ điển bổ đề: giải tích &amp; đại số tuyến tính docs/book/00_toolkit/02_lemma_bank_calculus_algebra.html math lab · ngân hàng bổ đề giải tích &amp; svd">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">TOOLKIT_02</div>
+          <div class="library-doc-title">TOOLKIT 02 — TỪ ĐIỂN BỔ ĐỀ: GIẢI TÍCH &amp; ĐẠI SỐ TUYẾN TÍNH</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Ngân hàng Bổ đề Giải tích &amp; SVD</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/00_toolkit/02_lemma_bank_calculus_algebra.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-eigen-svd" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="toolkit 03 — từ điển bổ đề: xác suất, thống kê &amp; lý thuyết thông tin docs/book/00_toolkit/03_lemma_bank_probability_information.html math lab · bổ đề xác suất &amp; thông tin">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">TOOLKIT_03</div>
+          <div class="library-doc-title">TOOLKIT 03 — TỪ ĐIỂN BỔ ĐỀ: XÁC SUẤT, THỐNG KÊ &amp; LÝ THUYẾT THÔNG TIN</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Bổ đề Xác suất &amp; Thông tin</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/00_toolkit/03_lemma_bank_probability_information.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-information" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="toolkit 04 — hợp đồng biên soạn chương (authoring contract) docs/book/00_toolkit/04_authoring_contract.html ">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">TOOLKIT_04</div>
+          <div class="library-doc-title">TOOLKIT 04 — HỢP ĐỒNG BIÊN SOẠN CHƯƠNG (AUTHORING CONTRACT)</div>
+          <div class="library-doc-meta">Tài liệu lý thuyết nền tảng / tham chiếu độc lập</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/00_toolkit/04_authoring_contract.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="chương 01 — giới thiệu: vì sao học biểu diễn phân cấp docs/book/part1_foundations/ch01_introduction.html evolution lab · timeline 45 papers">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH01</div>
+          <div class="library-doc-title">CHƯƠNG 01 — GIỚI THIỆU: VÌ SAO HỌC BIỂU DIỄN PHÂN CẤP</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Evolution Lab · Timeline 45 Papers</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part1_foundations/ch01_introduction.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/evolution_tree.html#tab-timeline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="chương 02 — sơ bộ toán học cho học sâu docs/book/part1_foundations/ch02_preliminaries.html optimization lab · autograd &amp; chain rule">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH02</div>
+          <div class="library-doc-title">CHƯƠNG 02 — SƠ BỘ TOÁN HỌC CHO HỌC SÂU</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Optimization Lab · Autograd &amp; Chain Rule</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part1_foundations/ch02_preliminaries.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/optimization_simulations.html#tab-backprop" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="chương 03 — mạng nơ-ron tuyến tính cho hồi quy docs/book/part2_mlp/ch03_linear_regression.html foundations lab · least squares">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH03</div>
+          <div class="library-doc-title">CHƯƠNG 03 — MẠNG NƠ-RON TUYẾN TÍNH CHO HỒI QUY</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Foundations Lab · Least Squares</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part2_mlp/ch03_linear_regression.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/foundations_simulations.html#tab-least-squares" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="chương 04 — mạng nơ-ron tuyến tính cho phân loại docs/book/part2_mlp/ch04_linear_classification.html foundations lab · softmax &amp; cross-entropy">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH04</div>
+          <div class="library-doc-title">CHƯƠNG 04 — MẠNG NƠ-RON TUYẾN TÍNH CHO PHÂN LOẠI</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Foundations Lab · Softmax &amp; Cross-Entropy</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part2_mlp/ch04_linear_classification.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/foundations_simulations.html#tab-softmax-ce" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="chương 05 — mạng nơ-ron nhiều tầng (mlp) docs/book/part2_mlp/ch05_multilayer_perceptrons.html foundations lab · activations &amp; xor">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH05</div>
+          <div class="library-doc-title">CHƯƠNG 05 — MẠNG NƠ-RON NHIỀU TẦNG (MLP)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Foundations Lab · Activations &amp; XOR</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part2_mlp/ch05_multilayer_perceptrons.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/foundations_simulations.html#tab-activations" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="chương 06 — hướng dẫn người xây dựng: khối, tham số và khởi tạo lười docs/book/part2_mlp/ch06_builders_guide.html foundations lab · init variance &amp; backprop">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH06</div>
+          <div class="library-doc-title">CHƯƠNG 06 — HƯỚNG DẪN NGƯỜI XÂY DỰNG: KHỐI, THAM SỐ VÀ KHỞI TẠO LƯỜI</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Foundations Lab · Init Variance &amp; Backprop</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part2_mlp/ch06_builders_guide.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/foundations_simulations.html#tab-init-variance" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage1" data-search="cẩm nang toán học từng bước d2l.ai: chương 01 đến chương 11 docs/09_d2l_chapters_01_to_11_mathematical_manual.html foundations &amp; vision lab (d2l 01–11)">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC09</div>
+          <div class="library-doc-title">CẨM NANG TOÁN HỌC TỪNG BƯỚC D2L.AI: CHƯƠNG 01 ĐẾN CHƯƠNG 11</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Foundations &amp; Vision Lab (D2L 01–11)</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="09_d2l_chapters_01_to_11_mathematical_manual.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/foundations_simulations.html#tab-least-squares" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+      </div>
+    </section>
+<section class="library-stage-section" data-stage-section="stage2">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">Chặng 2 · Kiến trúc Học sâu: Vision (BBox/Seg), Sequence, Transformer, RL &amp; Robotics/WAM (Ch07–Ch22)</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">CNN/ResNet, quản lý đầu ra BBox &amp; Seg (docs/03, Ch14), LSTM, Transformer, RL (docs/05), Robotics Flow/WAM (docs/16) &amp; Toán học nâng cao.</p>
+        </div>
+        <span class="badge-tag" style="margin:0;">21 bài</span>
+      </div>
+      <div class="library-card-grid">
+        <article class="library-doc-card" data-doc-stage="stage2" data-search="chuyên khảo toán học và chứng minh từ nguyên lý gốc: thị giác máy tính docs/03_vision_hierarchy_and_deep_dive.html vision lab · conv2d, resnet, diffusion &amp; vit">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC03</div>
+          <div class="library-doc-title">CHUYÊN KHẢO TOÁN HỌC VÀ CHỨNG MINH TỪ NGUYÊN LÝ GỐC: THỊ GIÁC MÁY TÍNH</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Vision Lab · Conv2D, ResNet, Diffusion &amp; ViT</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="03_vision_hierarchy_and_deep_dive.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/vision_simulations.html#tab-resnet" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chuyên khảo toán học và chứng minh từ nguyên lý gốc: xử lý ngôn ngữ tự nhiên &amp; llms docs/02_nlp_hierarchy_and_deep_dive.html nlp lab · attention, rope &amp; kv-cache">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC02</div>
+          <div class="library-doc-title">CHUYÊN KHẢO TOÁN HỌC VÀ CHỨNG MINH TỪ NGUYÊN LÝ GỐC: XỬ LÝ NGÔN NGỮ TỰ NHIÊN &amp; LLMs</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: NLP Lab · Attention, RoPE &amp; KV-Cache</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="02_nlp_hierarchy_and_deep_dive.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/nlp_simulations.html#tab-attention" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chuyên khảo toán học và chứng minh từ nguyên lý gốc: reinforcement learning &amp; llm alignment docs/05_reinforcement_learning_deep_dive.html rl lab · bellman, ppo, dpo &amp; grpo">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC05</div>
+          <div class="library-doc-title">CHUYÊN KHẢO TOÁN HỌC VÀ CHỨNG MINH TỪ NGUYÊN LÝ GỐC: REINFORCEMENT LEARNING &amp; LLM ALIGNMENT</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: RL Lab · Bellman, PPO, DPO &amp; GRPO</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="05_reinforcement_learning_deep_dive.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/rl_simulations.html#tab-bellman" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chuyên đề 16: robotics foundation models, embodied rl &amp; world action models (wam) docs/16_robotics_rl_world_action_models.html rl, robotics &amp; wam lab · flow matching, wam &amp; vla-rl">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC16</div>
+          <div class="library-doc-title">CHUYÊN ĐỀ 16: ROBOTICS FOUNDATION MODELS, EMBODIED RL &amp; WORLD ACTION MODELS (WAM)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: RL, Robotics &amp; WAM Lab · Flow Matching, WAM &amp; VLA-RL</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="16_robotics_rl_world_action_models.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/rl_simulations.html#tab-wam-architectures" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 07 — mạng nơ-ron tích chập (cnn) docs/book/part3_cnn/ch07_convolutional_neural_networks.html vision lab · conv2d &amp; receptive field">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH07</div>
+          <div class="library-doc-title">CHƯƠNG 07 — MẠNG NƠ-RON TÍCH CHẬP (CNN)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Vision Lab · Conv2D &amp; Receptive Field</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part3_cnn/ch07_convolutional_neural_networks.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/vision_simulations.html#tab-conv" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 08 — mạng tích chập hiện đại: vgg, batchnorm, resnet docs/book/part3_cnn/ch08_modern_cnn.html vision lab · resnet skip &amp; ai training">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH08</div>
+          <div class="library-doc-title">CHƯƠNG 08 — MẠNG TÍCH CHẬP HIỆN ĐẠI: VGG, BATCHNORM, RESNET</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Vision Lab · ResNet Skip &amp; AI Training</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part3_cnn/ch08_modern_cnn.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/vision_simulations.html#tab-resnet" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 09 — mạng nơ-ron tuần hoàn (recurrent neural networks) docs/book/part4_rnn/ch09_recurrent_neural_networks.html sequence lab · rnn bptt &amp; perplexity">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH09</div>
+          <div class="library-doc-title">CHƯƠNG 09 — MẠNG NƠ-RON TUẦN HOÀN (RECURRENT NEURAL NETWORKS)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Sequence Lab · RNN BPTT &amp; Perplexity</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part4_rnn/ch09_recurrent_neural_networks.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/sequence_simulations.html#tab-rnn-bptt" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 10 — mạng hồi tiếp hiện đại: lstm, gru, encoder–decoder docs/book/part4_rnn/ch10_modern_rnn.html sequence lab · lstm gates &amp; seq2seq">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH10</div>
+          <div class="library-doc-title">CHƯƠNG 10 — MẠNG HỒI TIẾP HIỆN ĐẠI: LSTM, GRU, ENCODER–DECODER</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Sequence Lab · LSTM Gates &amp; Seq2Seq</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part4_rnn/ch10_modern_rnn.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/sequence_simulations.html#tab-lstm-gates" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 11 — cơ chế chú ý và kiến trúc transformer docs/book/part5_attention/ch11_attention_and_transformers.html nlp lab · attention, rope &amp; flashattention">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH11</div>
+          <div class="library-doc-title">CHƯƠNG 11 — CƠ CHẾ CHÚ Ý VÀ KIẾN TRÚC TRANSFORMER</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: NLP Lab · Attention, RoPE &amp; FlashAttention</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part5_attention/ch11_attention_and_transformers.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/nlp_simulations.html#tab-attention" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 12 — thuật toán tối ưu docs/book/part6_performance/ch12_optimization_algorithms.html optimization lab · loss surface arena">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH12</div>
+          <div class="library-doc-title">CHƯƠNG 12 — THUẬT TOÁN TỐI ƯU</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Optimization Lab · Loss Surface Arena</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part6_performance/ch12_optimization_algorithms.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/optimization_simulations.html#tab-surface" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 13 — hiệu năng tính toán docs/book/part6_performance/ch13_computational_performance.html hardware lab · roofline, streams, rocm &amp; middleware">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH13</div>
+          <div class="library-doc-title">CHƯƠNG 13 — HIỆU NĂNG TÍNH TOÁN</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Hardware Lab · Roofline, Streams, ROCm &amp; Middleware</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part6_performance/ch13_computational_performance.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/hardware_simulations.html#tab-roofline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 14 — thị giác máy tính: phát hiện đối tượng &amp; phân đoạn docs/book/part7_vision/ch14_computer_vision.html detection lab · iou, nms, anchor &amp; focal loss">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH14</div>
+          <div class="library-doc-title">CHƯƠNG 14 — THỊ GIÁC MÁY TÍNH: PHÁT HIỆN ĐỐI TƯỢNG &amp; PHÂN ĐOẠN</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Detection Lab · IoU, NMS, Anchor &amp; Focal Loss</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part7_vision/ch14_computer_vision.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/detection_simulations.html#tab-iou-nms" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 15 — tiền huấn luyện: biểu diễn từ và mô hình ngôn ngữ tự giám sát docs/book/part8_nlp/ch15_nlp_pretraining.html nlp &amp; sequence lab · bpe &amp; word2vec">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH15</div>
+          <div class="library-doc-title">CHƯƠNG 15 — TIỀN HUẤN LUYỆN: BIỂU DIỄN TỪ VÀ MÔ HÌNH NGÔN NGỮ TỰ GIÁM SÁT</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: NLP &amp; Sequence Lab · BPE &amp; Word2Vec</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part8_nlp/ch15_nlp_pretraining.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/nlp_simulations.html#tab-bpe" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 16 — ứng dụng xử lý ngôn ngữ tự nhiên: chuyển giao từ tiền huấn luyện sang tác vụ docs/book/part8_nlp/ch16_nlp_applications.html metrics lab · confusion matrix &amp; f1">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH16</div>
+          <div class="library-doc-title">CHƯƠNG 16 — ỨNG DỤNG XỬ LÝ NGÔN NGỮ TỰ NHIÊN: CHUYỂN GIAO TỪ TIỀN HUẤN LUYỆN SANG TÁC VỤ</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Metrics Lab · Confusion Matrix &amp; F1</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part8_nlp/ch16_nlp_applications.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/metrics_simulations.html#tab-confusion" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 17 — học tăng cường: học từ phần thưởng docs/book/part9_rl/ch17_reinforcement_learning.html rl lab · bellman value iteration &amp; ppo">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH17</div>
+          <div class="library-doc-title">CHƯƠNG 17 — HỌC TĂNG CƯỜNG: HỌC TỪ PHẦN THƯỞNG</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: RL Lab · Bellman Value Iteration &amp; PPO</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part9_rl/ch17_reinforcement_learning.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/rl_simulations.html#tab-bellman" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 18 — quá trình gauss: từ không gian trọng số sang không gian hàm docs/book/part10_advanced/ch18_gaussian_processes.html math lab · gaussian process posterior">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH18</div>
+          <div class="library-doc-title">CHƯƠNG 18 — QUÁ TRÌNH GAUSS: TỪ KHÔNG GIAN TRỌNG SỐ SANG KHÔNG GIAN HÀM</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Gaussian Process Posterior</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part10_advanced/ch18_gaussian_processes.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-gp-posterior" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 19 — tối ưu hóa siêu tham số (hyperparameter optimization) docs/book/part10_advanced/ch19_hyperparameter_optimization.html math lab · hpo random vs grid search">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH19</div>
+          <div class="library-doc-title">CHƯƠNG 19 — TỐI ƯU HÓA SIÊU THAM SỐ (HYPERPARAMETER OPTIMIZATION)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · HPO Random vs Grid Search</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part10_advanced/ch19_hyperparameter_optimization.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-hpo-search" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 20 — mạng đối kháng sinh tạo (gan) docs/book/part10_advanced/ch20_generative_adversarial_networks.html math &amp; vision lab · gan minimax &amp; diffusion">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH20</div>
+          <div class="library-doc-title">CHƯƠNG 20 — MẠNG ĐỐI KHÁNG SINH TẠO (GAN)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math &amp; Vision Lab · GAN Minimax &amp; Diffusion</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part10_advanced/ch20_generative_adversarial_networks.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-gan-minimax" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 21 — hệ thống gợi ý docs/book/part10_advanced/ch21_recommender_systems.html math lab · matrix factorization &amp; ndcg">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH21</div>
+          <div class="library-doc-title">CHƯƠNG 21 — HỆ THỐNG GỢI Ý</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Matrix Factorization &amp; NDCG</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part10_advanced/ch21_recommender_systems.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-recsys-mf" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="chương 22 — toán học cho học sâu: nền tảng chung docs/book/part10_advanced/ch22_mathematics_for_deep_learning.html math lab · eigenvalues, svd &amp; info theory">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH22</div>
+          <div class="library-doc-title">CHƯƠNG 22 — TOÁN HỌC CHO HỌC SÂU: NỀN TẢNG CHUNG</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Eigenvalues, SVD &amp; Info Theory</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part10_advanced/ch22_mathematics_for_deep_learning.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-eigen-svd" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage2" data-search="cẩm nang toán học từng bước d2l.ai: chương 12 đến chương 22 docs/10_d2l_chapters_12_to_22_mathematical_manual.html optimization &amp; math lab (d2l 12–22)">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC10</div>
+          <div class="library-doc-title">CẨM NANG TOÁN HỌC TỪNG BƯỚC D2L.AI: CHƯƠNG 12 ĐẾN CHƯƠNG 22</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Optimization &amp; Math Lab (D2L 12–22)</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="10_d2l_chapters_12_to_22_mathematical_manual.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-eigen-svd" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+      </div>
+    </section>
+<section class="library-stage-section" data-stage-section="stage3">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">Chặng 3 · Nghiên cứu 68 Papers (45 Gốc + 23 arXiv Robotics/WAM) — Đọc sau Phần Cơ sở</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">Truy vết nhân-quả từ paper cũ sang bản Enhanced trong Ảnh, LLM và Robotics/RL/World Action Models (2023–2026).</p>
+        </div>
+        <span class="badge-tag" style="margin:0;">3 bài</span>
+      </div>
+      <div class="library-card-grid">
+        <article class="library-doc-card" data-doc-stage="stage3" data-search="tiến trình tiến hóa của trí tuệ nhân tạo &amp; các bài báo khoa học bản lề (1950 - 2026) docs/01_ai_evolution_and_papers.html evolution lab · 45 papers &amp; cây kiến trúc">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC01</div>
+          <div class="library-doc-title">TIẾN TRÌNH TIẾN HÓA CỦA TRÍ TUỆ NHÂN TẠO &amp; CÁC BÀI BÁO KHOA HỌC BẢN LỀ (1950 - 2026)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Evolution Lab · 45 Papers &amp; Cây Kiến Trúc</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="01_ai_evolution_and_papers.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/evolution_tree.html#tab-timeline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage3" data-search="phân tích chuyên sâu 45 bài báo khoa học bản lề: chuỗi trích dẫn tiến hóa &amp; mô hình toán học gốc docs/11_downloaded_papers_citation_lineage_and_math_models.html evolution lab · citation lineage">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC11</div>
+          <div class="library-doc-title">PHÂN TÍCH CHUYÊN SÂU 45 BÀI BÁO KHOA HỌC BẢN LỀ: CHUỖI TRÍCH DẪN TIẾN HÓA &amp; MÔ HÌNH TOÁN HỌC GỐC</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Evolution Lab · Citation Lineage</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="11_downloaded_papers_citation_lineage_and_math_models.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/evolution_tree.html#tab-timeline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage3" data-search="danh mục 45 bài báo khoa học kinh điển, đồ thị trích dẫn &amp; chuỗi tiến hóa toán học ai (1989 – 2025) papers/index.html evolution lab · trình duyệt 68 papers">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">PAPERS_INDEX</div>
+          <div class="library-doc-title">DANH MỤC 45 BÀI BÁO KHOA HỌC KINH ĐIỂN, ĐỒ THỊ TRÍCH DẪN &amp; CHUỖI TIẾN HÓA TOÁN HỌC AI (1989 – 2025)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Evolution Lab · Trình Duyệt 68 Papers</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="../papers/INDEX.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/evolution_tree.html#tab-timeline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+      </div>
+    </section>
+<section class="library-stage-section" data-stage-section="stage4">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">Chặng 4 · Huấn luyện Thực chiến &amp; Kỹ nghệ LLM / RAG / MLOps (Ch23–Ch29)</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">Vision Training (AMP/Mixup), Small LLM từ đầu, SFT, LoRA, QLoRA, DPO, RAG, AI Agents &amp; MLOps.</p>
+        </div>
+        <span class="badge-tag" style="margin:0;">9 bài</span>
+      </div>
+      <div class="library-card-grid">
+        <article class="library-doc-card" data-doc-stage="stage4" data-search="cẩm nang thực hành huấn luyện ai: vision, small llm &amp; fine-tuning (sft, lora, qlora, dpo) docs/12_practical_ai_training_vision_llm_finetuning.html ai training lab · vision, small llm &amp; qlora/dpo">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC12</div>
+          <div class="library-doc-title">Cẩm Nang Thực Hành Huấn Luyện AI: Vision, Small LLM &amp; Fine-Tuning (SFT, LoRA, QLoRA, DPO)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: AI Training Lab · Vision, Small LLM &amp; QLoRA/DPO</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="12_practical_ai_training_vision_llm_finetuning.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/ai_training_simulations.html#tab-vision-train" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 23 — vòng đời llm và phục vụ suy luận (lifecycle &amp; serving) docs/book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html llm engineering &amp; ai training · quant, kv-cache, dpo &amp; lora">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH23</div>
+          <div class="library-doc-title">CHƯƠNG 23 — VÒNG ĐỜI LLM VÀ PHỤC VỤ SUY LUẬN (LIFECYCLE &amp; SERVING)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM Engineering &amp; AI Training · Quant, KV-Cache, DPO &amp; LoRA</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch23_llm_lifecycle_and_serving.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-quantization" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 24 — prompt engineering &amp; structured output docs/book/part11_ai_engineering/ch24_prompt_engineering_and_structured_output.html llm engineering lab · constrained decoding">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH24</div>
+          <div class="library-doc-title">CHƯƠNG 24 — PROMPT ENGINEERING &amp; STRUCTURED OUTPUT</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM Engineering Lab · Constrained Decoding</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch24_prompt_engineering_and_structured_output.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-constrained" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 25 — retrieval-augmented generation (rag) docs/book/part11_ai_engineering/ch25_retrieval_augmented_generation.html llm &amp; metrics lab · rag pipeline &amp; retrieval">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH25</div>
+          <div class="library-doc-title">CHƯƠNG 25 — RETRIEVAL-AUGMENTED GENERATION (RAG)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM &amp; Metrics Lab · RAG Pipeline &amp; Retrieval</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch25_retrieval_augmented_generation.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-rag-pipeline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 26 — ai agents: mô hình ngôn ngữ như một chính sách docs/book/part11_ai_engineering/ch26_ai_agents.html llm engineering lab · ai agent cost model">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH26</div>
+          <div class="library-doc-title">CHƯƠNG 26 — AI AGENTS: MÔ HÌNH NGÔN NGỮ NHƯ MỘT CHÍNH SÁCH</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM Engineering Lab · AI Agent Cost Model</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch26_ai_agents.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-agent-cost" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 27 — model context protocol: chuẩn hóa giao diện mô hình–công cụ docs/book/part11_ai_engineering/ch27_model_context_protocol.html llm engineering lab · mcp overhead model">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH27</div>
+          <div class="library-doc-title">CHƯƠNG 27 — MODEL CONTEXT PROTOCOL: CHUẨN HÓA GIAO DIỆN MÔ HÌNH–CÔNG CỤ</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM Engineering Lab · MCP Overhead Model</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch27_model_context_protocol.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-agent-cost" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 28 — mlops và triển khai docs/book/part11_ai_engineering/ch28_mlops_and_deployment.html metrics &amp; ops lab · tail latency &amp; drift">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH28</div>
+          <div class="library-doc-title">CHƯƠNG 28 — MLOPS VÀ TRIỂN KHAI</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Metrics &amp; Ops Lab · Tail Latency &amp; Drift</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch28_mlops_and_deployment.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/metrics_simulations.html#tab-tail-latency" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="chương 29 — đánh giá, an toàn &amp; quản trị docs/book/part11_ai_engineering/ch29_evaluation_safety_and_governance.html metrics lab · statistical uncertainty &amp; f1">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">CH29</div>
+          <div class="library-doc-title">CHƯƠNG 29 — ĐÁNH GIÁ, AN TOÀN &amp; QUẢN TRỊ</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Metrics Lab · Statistical Uncertainty &amp; F1</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="book/part11_ai_engineering/ch29_evaluation_safety_and_governance.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/metrics_simulations.html#tab-uncertainty" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage4" data-search="đại chuyên khảo tổng hợp toán học: từ d2l.ai đến hệ thống learn-ai-engineering docs/04_synthesis_d2l_learn_ai_engineering.html llm engineering lab · tổng hợp ai engineering">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC04</div>
+          <div class="library-doc-title">ĐẠI CHUYÊN KHẢO TỔNG HỢP TOÁN HỌC: TỪ D2L.AI ĐẾN HỆ THỐNG LEARN-AI-ENGINEERING</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM Engineering Lab · Tổng hợp AI Engineering</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="04_synthesis_d2l_learn_ai_engineering.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-agent-cost" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+      </div>
+    </section>
+<section class="library-stage-section" data-stage-section="stage5">
+      <div class="library-stage-header">
+        <div>
+          <h2 class="library-stage-title">Chặng 5 · Phần cứng GPU, ROCm Middleware &amp; Ánh xạ Training xuống Bộ phận GPU</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0.25rem 0 0;">Roofline, CUDA/ROCm Streams, kiến trúc TheRock/rocm-libraries và ánh xạ từng giai đoạn training xuống Tensor Core / VALU / SFU.</p>
+        </div>
+        <span class="badge-tag" style="margin:0;">7 bài</span>
+      </div>
+      <div class="library-card-grid">
+        <article class="library-doc-card" data-doc-stage="stage5" data-search="chuyên khảo 14: ánh xạ từ mô hình huấn luyện ai xuống mã thực thi gpu — từ ann / mlp đến u-net &amp; attention docs/14_model_to_gpu_kernel_mapping_ann_unet_attention.html hardware lab · model → gpu mapping (ann / u-net / attention)">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC14</div>
+          <div class="library-doc-title">Chuyên Khảo 14: Ánh Xạ Từ Mô Hình Huấn Luyện AI Xuống Mã Thực Thi GPU — Từ ANN / MLP Đến U-Net &amp; Attention</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Hardware Lab · Model → GPU Mapping (ANN / U-Net / Attention)</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="14_model_to_gpu_kernel_mapping_ann_unet_attention.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/hardware_simulations.html#tab-model-gpu-map" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage5" data-search="kiến trúc rocm hiện đại (therock, rocm-libraries) &amp; cách senior developer xây dựng lớp middleware cho card đồ họa docs/13_gpu_middleware_architecture_therock_rocm_libraries.html hardware lab · middleware therock &amp; origami">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC13</div>
+          <div class="library-doc-title">Kiến Trúc ROCm Hiện Đại (TheRock, rocm-libraries) &amp; Cách Senior Developer Xây Dựng Lớp Middleware Cho Card Đồ Họa</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Hardware Lab · Middleware TheRock &amp; Origami</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="13_gpu_middleware_architecture_therock_rocm_libraries.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/hardware_simulations.html#tab-gpu-middleware" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage5" data-search="authoring guide — bộ mô phỏng tương tác (simulations/) simulations/authoring_guide.html math lab · chuẩn tác quyền mô phỏng">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">AUTHORING_GUIDE</div>
+          <div class="library-doc-title">AUTHORING GUIDE — Bộ Mô Phỏng Tương Tác (simulations/)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Math Lab · Chuẩn Tác quyền Mô phỏng</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="../simulations/AUTHORING_GUIDE.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/math_simulations.html#tab-eigen-svd" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage5" data-search="bản đồ chương → mô phỏng (simulation map) simulations/simulation_map.html tổng quan 13 phòng thí nghiệm (62 tabs)">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">SIM_MAP</div>
+          <div class="library-doc-title">BẢN ĐỒ CHƯƠNG → MÔ PHỎNG (SIMULATION MAP)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Tổng quan 13 Phòng thí nghiệm (62 Tabs)</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="../simulations/SIMULATION_MAP.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/index.html" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage5" data-search="chuyên khảo kỹ nghệ xây dựng pipeline ai trên gpu mượt mà và tối ưu docs/08_gpu_pipeline_engineering_and_optimization.html hardware lab · double buffering &amp; streams">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC08</div>
+          <div class="library-doc-title">CHUYÊN KHẢO KỸ NGHỆ XÂY DỰNG PIPELINE AI TRÊN GPU MƯỢT MÀ VÀ TỐI ƯU</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Hardware Lab · Double Buffering &amp; Streams</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="08_gpu_pipeline_engineering_and_optimization.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/hardware_simulations.html#tab-pipeline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage5" data-search="chuyên khảo kỹ thuật và tối ưu hóa phần cứng: cuda, rocm &amp; npu docs/06_hardware_acceleration_cuda_rocm_npu.html hardware lab · roofline, enccs rocm &amp; middleware">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC06</div>
+          <div class="library-doc-title">CHUYÊN KHẢO KỸ THUẬT VÀ TỐI ƯU HÓA PHẦN CỨNG: CUDA, ROCm &amp; NPU</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: Hardware Lab · Roofline, ENCCS ROCm &amp; Middleware</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="06_hardware_acceleration_cuda_rocm_npu.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/hardware_simulations.html#tab-roofline" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+<article class="library-doc-card" data-doc-stage="stage5" data-search="hướng dẫn thực chiến tối ưu hóa triển khai mô hình ai (inference &amp; deployment) docs/07_model_deployment_optimization_guide.html llm engineering lab · quantization &amp; kv-cache">
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-indigo);margin-bottom:0.28rem;">DOC07</div>
+          <div class="library-doc-title">HƯỚNG DẪN THỰC CHIẾN TỐI ƯU HÓA TRIỂN KHAI MÔ HÌNH AI (INFERENCE &amp; DEPLOYMENT)</div>
+          <div class="library-doc-meta">Mô phỏng liên kết: LLM Engineering Lab · Quantization &amp; KV-Cache</div>
+        </div>
+        <div class="library-card-actions">
+          <a href="07_model_deployment_optimization_guide.html" class="btn" style="font-size:0.8rem;padding:0.38rem 0.78rem;">Đọc Lý thuyết →</a>
+          <a href="../simulations/llm_engineering_simulations.html#tab-kv-cache" class="btn btn-cyan" style="font-size:0.8rem;padding:0.38rem 0.72rem;">Mở Simulation →</a>
+        </div>
+      </article>
+      </div>
+    </section>
     </div>
   </main>
   <footer class="app-footer">
-    <p>AI Knowledge System — 53 trang lý thuyết HTML nhúng trực tiếp &amp; liên kết hai chiều tới 13 phòng thí nghiệm mô phỏng.</p>
+    <p>AI Knowledge System — 54 trang lý thuyết HTML độc lập đồng bộ cùng các phòng thí nghiệm mô phỏng.</p>
   </footer>
   <script src="../simulations/scripts/theory_html_bundle.js"></script>
   <script src="../simulations/scripts/common.js"></script>
   <script>
     (function () {
-      const SIM_PREFIX = '../simulations';
-      function renderDocsEntry(key) {
-        const bundle = (typeof window !== 'undefined' && window.THEORY_HTML_BUNDLE) ? window.THEORY_HTML_BUNDLE : {};
-        const entry = bundle[key] || bundle['docs/12_practical_ai_training_vision_llm_finetuning.html'] || Object.values(bundle)[0];
-        if (!entry) return;
-        const titleEl = document.getElementById('docs-active-title');
-        const frameEl = document.getElementById('docs-embedded-frame');
-        const standBtn = document.getElementById('docs-standalone-btn');
-        const simBtn = document.getElementById('docs-sim-btn');
-        if (titleEl) titleEl.textContent = entry.title || key;
-        if (frameEl) frameEl.src = '../' + entry.relHtml + '?embed=1';
-        if (standBtn) standBtn.href = '../' + entry.relHtml;
-        if (simBtn) {
-          if (entry.primarySim && entry.primarySim.file) {
-            simBtn.href = SIM_PREFIX + '/' + entry.primarySim.file;
-            simBtn.textContent = 'Chuyển sang Simulation: ' + entry.primarySim.label + ' →';
-            simBtn.style.display = 'inline-flex';
-          } else {
-            simBtn.style.display = 'none';
-          }
-        }
-        document.querySelectorAll('.docs-dir-link').forEach(a => {
-          a.classList.toggle('active', a.getAttribute('data-embed-key') === entry.relHtml);
-        });
-      }
       document.addEventListener('DOMContentLoaded', () => {
-        let currentFilterGroup = 'all';
-        const links = Array.from(document.querySelectorAll('.docs-dir-link'));
-        links.forEach(a => {
-          a.addEventListener('click', (e) => {
-            if (e && e.preventDefault) e.preventDefault();
-            const key = a.getAttribute('data-embed-key');
-            if (key) renderDocsEntry(key);
-          });
-        });
+        let currentStage = 'all';
         const searchInp = document.getElementById('docs-search-input');
         const filterBtns = Array.from(document.querySelectorAll('#docs-cat-filters [data-filter-group]'));
+        const cards = Array.from(document.querySelectorAll('.library-doc-card'));
+        const sections = Array.from(document.querySelectorAll('[data-stage-section]'));
+
         function applyFilter() {
           const q = (searchInp && searchInp.value ? searchInp.value : '').toLowerCase().trim();
-          links.forEach(a => {
-            const grpOk = currentFilterGroup === 'all' || a.getAttribute('data-doc-group') === currentFilterGroup;
-            const txtOk = !q || a.textContent.toLowerCase().includes(q) || (a.getAttribute('data-embed-key') || '').toLowerCase().includes(q);
-            a.style.display = (grpOk && txtOk) ? 'block' : 'none';
+          cards.forEach(card => {
+            const st = card.getAttribute('data-doc-stage');
+            const hay = card.getAttribute('data-search') || '';
+            const stageOk = currentStage === 'all' || st === currentStage;
+            const textOk = !q || hay.includes(q);
+            card.style.display = (stageOk && textOk) ? 'flex' : 'none';
+          });
+          sections.forEach(sec => {
+            const visibleCount = Array.from(sec.querySelectorAll('.library-doc-card')).filter(c => c.style.display !== 'none').length;
+            sec.style.display = visibleCount > 0 ? 'block' : 'none';
           });
         }
+
         if (searchInp) searchInp.addEventListener('input', applyFilter);
         filterBtns.forEach(btn => {
           btn.addEventListener('click', () => {
-            currentFilterGroup = btn.getAttribute('data-filter-group') || 'all';
+            currentStage = btn.getAttribute('data-filter-group') || 'all';
             filterBtns.forEach(b => b.classList.toggle('active', b === btn));
             applyFilter();
           });
         });
-        const docsFsBtn = document.getElementById('docs-fullscreen-btn');
-        const docsPanel = document.getElementById('docs-reader-panel');
-        if (docsFsBtn && docsPanel) {
-          docsFsBtn.addEventListener('click', () => {
-            const isFs = docsPanel.classList.toggle('is-fullscreen-panel');
-            docsFsBtn.textContent = isFs ? '✕ Thoát toàn màn hình' : '⛶ Toàn màn hình';
-          });
-        }
-        renderDocsEntry('docs/12_practical_ai_training_vision_llm_finetuning.html');
       });
     })();
   </script>
